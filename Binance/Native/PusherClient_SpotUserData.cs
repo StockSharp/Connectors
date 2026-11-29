@@ -42,8 +42,7 @@ partial class PusherClient
 		private long _subscriptionId;
 
 		public SpotUserDataClient(PusherClient parent, HttpClient httpClient)
-			: base(parent, BinanceSections.Spot, null, "ws-api/v3", ((BinanceMessageAdapter)parent.Parent).IsDemo
-				? "wss://ws-api.testnet.binance.vision" : "wss://ws-api.binance.com")
+			: base(parent, BinanceSections.Spot, null, "ws-api/v3", GetApiOrigin((BinanceMessageAdapter)parent.Parent))
 		{
 			_httpClient = httpClient;
 			Socket.InitAsync += (socket, _) =>
@@ -58,6 +57,17 @@ partial class PusherClient
 			};
 			// Complete the signed handshake before the receive loop starts on each new socket.
 			Socket.PostConnect += SubscribeAsync;
+		}
+
+		private static string GetApiOrigin(BinanceMessageAdapter adapter)
+		{
+			if (!adapter.IsDemo)
+				return "wss://ws-api.binance.com";
+
+			// Spot Demo Trading and Spot Testnet have separate WebSocket APIs.
+			return string.Equals(adapter.DemoHostRestSpot, "demo-api.binance.com", StringComparison.OrdinalIgnoreCase)
+				? "wss://demo-ws-api.binance.com"
+				: "wss://ws-api.testnet.binance.vision";
 		}
 
 		private async ValueTask SubscribeAsync(bool _, CancellationToken cancellationToken)

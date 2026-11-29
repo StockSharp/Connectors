@@ -1,0 +1,63 @@
+name: Binance Demo trading
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: binance-demo-trading
+
+jobs:
+  trading:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: binance-demo
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout Connectors
+        uses: actions/checkout@v7
+        with:
+          path: Connectors
+
+      - name: Checkout StockSharp
+        uses: actions/checkout@v7
+        with:
+          repository: StockSharp/StockSharp
+          path: 'StockSharp (GitHub)'
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            6.0.x
+            10.0.x
+
+      - name: Build
+        working-directory: Connectors
+        run: dotnet build Tests/Tests.csproj --configuration Release
+
+      - name: Check Spot and USD-M Futures orders
+        working-directory: Connectors
+        env:
+          STOCKSHARP_LIVE_TESTS: '1'
+          STOCKSHARP_LIVE_BINANCE_DEMO_TRADING: '1'
+          BINANCE_KEY: ${{ secrets.BINANCE_KEY }}
+          BINANCE_SECRET: ${{ secrets.BINANCE_SECRET }}
+        run: >
+          dotnet test Tests/Tests.csproj
+          --no-build
+          --configuration Release
+          --filter TestCategory=BinanceDemoTrading
+          --logger "trx;LogFileName=binance-demo-trading.trx"
+          --results-directory TestResults
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: binance-demo-trading-results
+          path: Connectors/TestResults/binance-demo-trading.trx
+          if-no-files-found: warn

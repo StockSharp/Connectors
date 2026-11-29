@@ -25,14 +25,17 @@ public class BinanceSpotUserDataTests : BaseTestClass
 	private static readonly TimeSpan _timeout = TimeSpan.FromSeconds(8);
 
 	[TestMethod]
-	[DataRow(false, "ws-api.binance.com")]
-	[DataRow(true, "ws-api.testnet.binance.vision")]
+	[DataRow(false, "demo-api.binance.com", "ws-api.binance.com")]
+	[DataRow(true, "testnet.binance.vision", "ws-api.testnet.binance.vision")]
+	[DataRow(true, "demo-api.binance.com", "demo-ws-api.binance.com")]
 	[CLSCompliant(false)]
 	[Timeout(20000, CooperativeCancellation = true)]
-	public async Task SpotConnectUsesSignedWebSocketAndPublishesAccountEvents(bool isDemo, string host)
+	public async Task SpotConnectUsesSignedWebSocketAndPublishesAccountEvents(bool isDemo, string demoRestHost, string host)
 	{
 		await using var exchange = new SpotExchange(CancellationToken);
-		await using var harness = new MarketDataTestHarness(exchange.CreateAdapter(isDemo));
+		var adapter = exchange.CreateAdapter(isDemo);
+		adapter.DemoHostRestSpot = demoRestHost;
+		await using var harness = new MarketDataTestHarness(adapter);
 		var (peer, connect) = await OpenSpotSubscriptionAsync(exchange, harness);
 		using (peer)
 		{

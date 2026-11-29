@@ -85,3 +85,15 @@ Some public services need additional access:
 An API key available through free registration still counts as authenticated access.
 Account feeds, licensed datasets, local terminals and closed venues are not added
 to the anonymous suite.
+
+The Binance Demo trading check uses `BINANCE_KEY` and `BINANCE_SECRET` from the
+process environment. With `STOCKSHARP_LIVE_TESTS=1` and
+`STOCKSHARP_LIVE_BINANCE_DEMO_TRADING=1` set, run:
+
+```sh
+dotnet test Tests/Tests.csproj --configuration Release --filter TestCategory=BinanceDemoTrading
+```
+
+The check places and cancels one BTCUSDT limit order on Spot Demo and one on
+USD-M Futures Demo, and verifies zero executed quantity. In Actions, run
+`Binance Demo trading` from `main` with the same two secret names.

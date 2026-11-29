@@ -35,6 +35,23 @@ using BinanceHttpClient = StockSharp.Binance.Native.HttpClient;
 public class BinanceTests : LiveMarketDataTestBase
 {
 	[TestMethod]
+	[DataRow(BinanceSections.Spot, true, "LIMIT_MAKER", null)]
+	[DataRow(BinanceSections.Margin, true, "LIMIT_MAKER", null)]
+	[DataRow(BinanceSections.Spot, false, "LIMIT", "GTC")]
+	[DataRow(BinanceSections.Futures, true, "LIMIT", "GTX")]
+	public void LimitOrderUsesTheTimeInForceRequiredByItsBinanceOrderType(
+		BinanceSections section, bool postOnly, string expectedType, string expectedTimeInForce)
+	{
+		OrderTypes? orderType = OrderTypes.Limit;
+		TimeInForce? timeInForce = TimeInForce.PutInQueue;
+
+		var type = orderType.ToNative(section, 100m, null, postOnly, out var usesTimeInForce);
+
+		AreEqual(expectedType, type);
+		AreEqual(expectedTimeInForce, usesTimeInForce ? timeInForce.ToNative(section, postOnly) : null);
+	}
+
+	[TestMethod]
 	[DataRow(429)]
 	[DataRow(418)]
 	[Timeout(10000, CooperativeCancellation = true)]

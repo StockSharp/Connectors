@@ -35,8 +35,8 @@ static class Extensions
 		{
 			case null:
 			case OrderTypes.Limit:
-				isTif = true;
-				return !section.IsCommonFutures() && postOnly == true ? "LIMIT_MAKER" : "LIMIT";
+				isTif = section.IsCommonFutures() || postOnly != true;
+				return isTif ? "LIMIT" : "LIMIT_MAKER";
 			case OrderTypes.Market:
 				return "MARKET";
 			case OrderTypes.Conditional:
