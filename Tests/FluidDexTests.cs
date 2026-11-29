@@ -25,6 +25,49 @@ using StockSharp.Messages;
 [TestClass]
 public class FluidDexTests : LiveMarketDataTestBase
 {
+	private const int _recentBlocks = 300;
+
+	private static readonly (string Address, string SecurityCode)[] _livePools =
+	[
+		("0xf063bd202e45d6b2843102cb4ece339026645d4a", "USDE-USDT-F100"),
+		("0x1dd125c32e4b5086c63cc13b3ca02c4a2a61fa9b", "SUSDE-USDT-F200"),
+		("0xb96cee75211700bc148b95b1c907d726791f4457", "REUSD-USDT-F200"),
+		("0xb9b87a1b79891a8c9251f501b1b5d71bc7c8aa24", "SUSDAI-USDT-F200"),
+	];
+
+	private (string Address, string SecurityCode) _livePool = _livePools[0];
+	private DateTime _swapTime;
+
+	[TestInitialize]
+	public async Task SelectPoolWithRecentSwapsAsync()
+	{
+		if (TestContext.TestName is not (nameof(Level1) or nameof(OrderBook) or nameof(Ticks) or nameof(Candles)))
+			return;
+
+		using var adapter = (FluidDexMessageAdapter)CreateAdapter();
+		using var client = new FluidDexRpcClient(adapter.Chain.GetDefaultRpcEndpoint(), adapter.Chain,
+			adapter.FactoryAddress, adapter.ResolverAddress, null, null);
+
+		var latest = await client.GetLatestBlockNumberAsync(CancellationToken);
+		var from = BigInteger.Max(BigInteger.Zero, latest - _recentBlocks + 1);
+		foreach (var pool in _livePools)
+		{
+			var logs = await client.GetLogsAsync(new FluidDexMarket { PoolId = pool.Address },
+				from, latest, CancellationToken);
+			var latestSwap = logs.Where(log => !log.IsRemoved).MaxBy(log => log.BlockNumber.ParseInteger());
+			if (latestSwap is null)
+				continue;
+
+			var block = latestSwap.BlockNumber.ParseInteger();
+			_livePool = pool;
+			_swapTime = await client.GetBlockTimeAsync(block, CancellationToken);
+			TestContext.WriteLine($"Selected {pool.SecurityCode} with a swap in block {block} at {_swapTime:O}.");
+			return;
+		}
+
+		Fail($"No swaps in the last {_recentBlocks} Ethereum blocks for {string.Join(", ", _livePools.Select(pool => pool.SecurityCode))}.");
+	}
+
 	[TestMethod]
 	[Timeout(10000, CooperativeCancellation = true)]
 	public async Task RpcHistoryWaitsForTheServersRetryAfter()
@@ -166,17 +209,13 @@ public class FluidDexTests : LiveMarketDataTestBase
 	/// <inheritdoc />
 	protected override MessageAdapter CreateAdapter() => new FluidDexMessageAdapter(new IncrementalIdGenerator())
 	{
-		Pools = "0x836951eb21f3df98273517b7249dceff270d34bf",
-		ProbeVolume = 0.01m,
-
-		// The default public RPC serves recent logs without an archive subscription.
-		HistoryBlockCount = 150,
+		Pools = _livePool.Address,
 	};
 
 	/// <inheritdoc />
 	protected override SecurityId TestSecurityId => new()
 	{
-		SecurityCode = "ETH-USDC-F1000",
+		SecurityCode = _livePool.SecurityCode,
 		BoardCode = BoardCodes.FluidDex,
 	};
 
@@ -188,13 +227,23 @@ public class FluidDexTests : LiveMarketDataTestBase
 	protected override TimeSpan DataTimeout => TimeSpan.FromSeconds(60);
 
 	/// <inheritdoc />
-	// Cover a half hour of swaps, including intervals between trades.
-	protected override int CandlesDepth => 30;
-
-	/// <inheritdoc />
 	protected override void ConfigureSubscription(MarketDataMessage message)
 	{
-		if (message.DataType2 == DataType.Ticks || message.DataType2.IsTFCandles)
-			message.Count = 1;
+		if (message.DataType2 == DataType.Ticks)
+		{
+			message.From = _swapTime.AddSeconds(-1);
+			message.To = _swapTime.AddSeconds(1);
+		}
+		else if (message.DataType2.IsTFCandles)
+		{
+			var interval = message.GetTimeFrame();
+			var open = new DateTime(_swapTime.Ticks / interval.Ticks * interval.Ticks, DateTimeKind.Utc);
+			message.From = open;
+			message.To = (open + interval).AddTicks(-1);
+		}
+		else
+			return;
+
+		message.Count = 1;
 	}
 }
