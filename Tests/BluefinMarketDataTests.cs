@@ -11,6 +11,7 @@ using StockSharp.Messages;
 /// Bluefin publishes market data without credentials.
 /// </summary>
 [TestClass]
+[Ignore("Bluefin retired its perpetuals API and delisted the testnet markets.")]
 public class BluefinMarketDataTests : LiveMarketDataTestBase
 {
 	/// <inheritdoc />
