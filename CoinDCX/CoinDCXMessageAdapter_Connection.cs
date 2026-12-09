@@ -76,6 +76,12 @@ public partial class CoinDCXMessageAdapter
 		await base.ResetAsync(resetMsg, cancellationToken);
 	}
 
+	/// <inheritdoc />
+	/// <remarks>The Socket.IO client handles heartbeats.</remarks>
+	protected override ValueTask TimeAsync(TimeMessage timeMsg,
+		CancellationToken cancellationToken)
+		=> default;
+
 	private ValueTask OnSocketErrorAsync(Exception error,
 		CancellationToken cancellationToken)
 		=> SendOutErrorAsync(error, cancellationToken);

@@ -19,6 +19,7 @@ public class AdapterHeartbeatTests : BaseTestClass
 	[DataRow(typeof(StockSharp.Cetus.CetusMessageAdapter))]
 	[DataRow(typeof(StockSharp.GMTrade.GMTradeMessageAdapter))]
 	[DataRow(typeof(StockSharp.Drift.DriftMessageAdapter))]
+	[DataRow(typeof(StockSharp.CoinDCX.CoinDCXMessageAdapter))]
 	[DataRow(typeof(StockSharp.CoinMarketCap.CoinMarketCapMessageAdapter))]
 	[DataRow(typeof(StockSharp.FluidDex.FluidDexMessageAdapter))]
 	[DataRow(typeof(StockSharp.Balancer.BalancerMessageAdapter))]
