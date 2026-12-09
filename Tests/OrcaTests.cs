@@ -150,16 +150,24 @@ public class OrcaTests : LiveMarketDataTestBase
 	protected override TimeSpan DataTimeout => TimeSpan.FromSeconds(60);
 
 	/// <inheritdoc />
-	protected override MessageAdapter CreateAdapter() => new OrcaMessageAdapter(new IncrementalIdGenerator())
+	protected override MessageAdapter CreateAdapter()
 	{
-		// api.mainnet-beta.solana.com throttles getTransaction after about a dozen
-		// calls, which is far less than one page of trade history needs
-		RpcEndpoint = "https://solana-rpc.publicnode.com",
-		StreamingEndpoint = "wss://solana-rpc.publicnode.com",
+		var adapter = new OrcaMessageAdapter(new IncrementalIdGenerator())
+		{
+			// api.mainnet-beta.solana.com throttles getTransaction after about a dozen
+			// calls, which is far less than one page of trade history needs
+			RpcEndpoint = "https://solana-rpc.publicnode.com",
+			StreamingEndpoint = "wss://solana-rpc.publicnode.com",
+			Pools = $"{_pool}|SOL|USDC",
+			MaximumDiscoveredPools = 0,
+		};
 
-		Pools = "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE|SOL|USDC",
-		MaximumDiscoveredPools = 0,
-	};
+		// Include enough signatures to find swaps among failed and unrelated transactions.
+		if (TestContext?.TestName == nameof(Candles))
+			adapter.MaximumHistoryTransactions = 300;
+
+		return adapter;
+	}
 
 	/// <inheritdoc />
 	protected override SecurityId TestSecurityId => new()
