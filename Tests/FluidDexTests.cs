@@ -211,6 +211,7 @@ public class FluidDexTests : LiveMarketDataTestBase
 	{
 		RpcEndpoint = "https://mainnet.gateway.tenderly.co",
 		Pools = _livePool.Address,
+		DepthLevelCount = 3,
 	};
 
 	/// <inheritdoc />
