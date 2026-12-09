@@ -10,7 +10,9 @@ using StockSharp.Messages;
 /// <summary>
 /// CryptoCom publishes market data without credentials.
 /// </summary>
+/// <remarks>The public endpoints can return Cloudflare challenges to automated runners.</remarks>
 [TestClass]
+[RegionalLiveTests]
 public class CryptoComMarketDataTests : LiveMarketDataTestBase
 {
 	/// <inheritdoc />
