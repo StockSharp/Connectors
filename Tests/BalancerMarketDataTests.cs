@@ -11,6 +11,7 @@ using StockSharp.Messages;
 /// Balancer publishes market data without credentials.
 /// </summary>
 [TestClass]
+[Ignore("Balancer pools moved to withdrawals only and the live market data API is unavailable.")]
 public class BalancerMarketDataTests : LiveMarketDataTestBase
 {
 	/// <inheritdoc />
