@@ -210,7 +210,7 @@ public abstract class LiveMarketDataTestBase : HistoryTestBase
 	[TestCategory("Integration")]
 	[Retry(1, MillisecondsDelayBetweenRetries = 1000)]
 	[Timeout(120000, CooperativeCancellation = true)]
-	public Task Level1() => RunAsync(DataType.Level1, async harness =>
+	public virtual Task Level1() => RunAsync(DataType.Level1, async harness =>
 	{
 		if (!await IsSupportedAsync(harness, DataType.Level1))
 			Inconclusive("Level1 is not supported by the adapter.");
