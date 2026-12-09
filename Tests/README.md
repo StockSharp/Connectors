@@ -32,8 +32,9 @@ entire catalog requires a separate details request for each pair.
 Poloniex checks ticks through recent public trade history with a bounded period,
 so a quiet interval without a new WebSocket trade does not fail the data check.
 
-Fluid DEX selects an Ethereum pool with a swap in the last 300 blocks. The tick
-and candle checks request the interval containing that swap through the adapter.
+The Fluid DEX tick and candle checks look for a swap in the last 5,000 Ethereum
+blocks and request its interval through the adapter. Level 1 and order book
+checks use the configured pool's current quotes.
 
 Binance archive candles run as separate interval cases with two-minute timeouts,
 below the workflow's three-minute hang collector. ZIP downloads in BinanceHistory,

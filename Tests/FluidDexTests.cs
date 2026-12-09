@@ -25,7 +25,7 @@ using StockSharp.Messages;
 [TestClass]
 public class FluidDexTests : LiveMarketDataTestBase
 {
-	private const int _recentBlocks = 300;
+	private const int _recentBlocks = 5_000;
 
 	private static readonly (string Address, string SecurityCode)[] _livePools =
 	[
@@ -41,11 +41,11 @@ public class FluidDexTests : LiveMarketDataTestBase
 	[TestInitialize]
 	public async Task SelectPoolWithRecentSwapsAsync()
 	{
-		if (TestContext.TestName is not (nameof(Level1) or nameof(OrderBook) or nameof(Ticks) or nameof(Candles)))
+		if (TestContext.TestName is not (nameof(Ticks) or nameof(Candles)))
 			return;
 
 		using var adapter = (FluidDexMessageAdapter)CreateAdapter();
-		using var client = new FluidDexRpcClient(adapter.Chain.GetDefaultRpcEndpoint(), adapter.Chain,
+		using var client = new FluidDexRpcClient(adapter.RpcEndpoint, adapter.Chain,
 			adapter.FactoryAddress, adapter.ResolverAddress, null, null);
 
 		var latest = await client.GetLatestBlockNumberAsync(CancellationToken);
@@ -209,6 +209,7 @@ public class FluidDexTests : LiveMarketDataTestBase
 	/// <inheritdoc />
 	protected override MessageAdapter CreateAdapter() => new FluidDexMessageAdapter(new IncrementalIdGenerator())
 	{
+		RpcEndpoint = "https://mainnet.gateway.tenderly.co",
 		Pools = _livePool.Address,
 	};
 
