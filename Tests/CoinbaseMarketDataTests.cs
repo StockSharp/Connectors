@@ -17,9 +17,10 @@ public class CoinbaseMarketDataTests : LiveMarketDataTestBase
 	protected override MessageAdapter CreateAdapter() => new CoinbaseMessageAdapter(new IncrementalIdGenerator());
 
 	/// <inheritdoc />
+	/// <remarks>Use a liquid product with a smaller initial book snapshot.</remarks>
 	protected override SecurityId TestSecurityId => new()
 	{
-		SecurityCode = "BTC-USD",
+		SecurityCode = "SOL-USD",
 		BoardCode = BoardCodes.Coinbase,
 	};
 }
