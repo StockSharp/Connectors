@@ -69,6 +69,26 @@ public class FluidDexTests : LiveMarketDataTestBase
 	}
 
 	[TestMethod]
+	[DataRow(false)]
+	[DataRow(true)]
+	[Timeout(6000, CooperativeCancellation = true)]
+	public async Task SocketStartupIsBoundedWhenThePeerDoesNotRespond(bool acceptUpgrade)
+	{
+		using var server = new WebSocketTestServer();
+		using var client = new FluidDexSocketClient(server.Endpoint, TimeSpan.FromMilliseconds(500));
+		var starting = client.ConnectAsync([new FluidDexMarket { PoolId = _livePools[0].Address }], CancellationToken).AsTask();
+		using var socket = acceptUpgrade ? await server.AcceptAsync(CancellationToken) : null;
+		if (socket is not null)
+		{
+			var request = await WebSocketTestServer.ReadRequestAsync(socket, CancellationToken);
+			AreEqual("eth_subscribe", request.Value<string>("method"));
+		}
+
+		var error = await ThrowsAsync<TimeoutException>(() => starting.WaitAsync(TimeSpan.FromSeconds(3), CancellationToken));
+		IsTrue(error.Message.StartsWith("Fluid DEX WebSocket startup", StringComparison.Ordinal), error.Message);
+	}
+
+	[TestMethod]
 	[Timeout(10000, CooperativeCancellation = true)]
 	public async Task RpcHistoryWaitsForTheServersRetryAfter()
 	{
@@ -209,7 +229,9 @@ public class FluidDexTests : LiveMarketDataTestBase
 	/// <inheritdoc />
 	protected override MessageAdapter CreateAdapter() => new FluidDexMessageAdapter(new IncrementalIdGenerator())
 	{
-		RpcEndpoint = "https://mainnet.gateway.tenderly.co",
+		RpcEndpoint = TestContext?.TestName is nameof(Ticks) or nameof(Candles)
+			? "https://mainnet.gateway.tenderly.co"
+			: null,
 		Pools = _livePool.Address,
 		DepthLevelCount = 3,
 	};
