@@ -256,26 +256,6 @@ public partial class CetusMessageAdapter
 			_markets.Add(market.SecurityCode, market);
 			_marketsByPool.Add(market.PoolId, market);
 		}
-
-		try
-		{
-			var probeAmount = 1m.ToBaseUnits(market.BaseToken.Decimals);
-			if (probeAmount == 0)
-				throw new InvalidOperationException(
-					"Cetus validation probe rounded to zero.");
-			_ = await ApiClient.GetExactInputQuoteAsync(market,
-				market.BaseToken.CoinType, market.QuoteToken.CoinType,
-				probeAmount, cancellationToken);
-		}
-		catch
-		{
-			using (_sync.EnterScope())
-			{
-				_markets.Remove(market.SecurityCode);
-				_marketsByPool.Remove(market.PoolId);
-			}
-			throw;
-		}
 	}
 
 	private async ValueTask<CetusToken> GetOrLoadTokenAsync(string coinType,
