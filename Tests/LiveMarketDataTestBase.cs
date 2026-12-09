@@ -18,6 +18,7 @@ using StockSharp.Messages;
 /// <remarks>
 /// Every check opens its own session against the real venue. A derived class only has to
 /// build the adapter and name an instrument that is liquid enough to produce data quickly.
+/// One retry gives a new session a chance after a transient public feed failure.
 /// </remarks>
 public abstract class LiveMarketDataTestBase : HistoryTestBase
 {
@@ -181,6 +182,7 @@ public abstract class LiveMarketDataTestBase : HistoryTestBase
 
 	[TestMethod]
 	[TestCategory("Integration")]
+	[Retry(1, MillisecondsDelayBetweenRetries = 1000)]
 	[Timeout(120000, CooperativeCancellation = true)]
 	public Task Securities() => RunAsync(async harness =>
 	{
@@ -206,6 +208,7 @@ public abstract class LiveMarketDataTestBase : HistoryTestBase
 
 	[TestMethod]
 	[TestCategory("Integration")]
+	[Retry(1, MillisecondsDelayBetweenRetries = 1000)]
 	[Timeout(120000, CooperativeCancellation = true)]
 	public Task Level1() => RunAsync(DataType.Level1, async harness =>
 	{
@@ -222,6 +225,7 @@ public abstract class LiveMarketDataTestBase : HistoryTestBase
 
 	[TestMethod]
 	[TestCategory("Integration")]
+	[Retry(1, MillisecondsDelayBetweenRetries = 1000)]
 	[Timeout(120000, CooperativeCancellation = true)]
 	public Task OrderBook() => RunAsync(DataType.MarketDepth, async harness =>
 	{
@@ -243,6 +247,7 @@ public abstract class LiveMarketDataTestBase : HistoryTestBase
 
 	[TestMethod]
 	[TestCategory("Integration")]
+	[Retry(1, MillisecondsDelayBetweenRetries = 1000)]
 	[Timeout(120000, CooperativeCancellation = true)]
 	public virtual Task Ticks() => RunAsync(DataType.Ticks, async harness =>
 	{
@@ -261,6 +266,7 @@ public abstract class LiveMarketDataTestBase : HistoryTestBase
 
 	[TestMethod]
 	[TestCategory("Integration")]
+	[Retry(1, MillisecondsDelayBetweenRetries = 1000)]
 	[Timeout(120000, CooperativeCancellation = true)]
 	public Task Candles() => RunAsync(DataType.CandleTimeFrame, async harness =>
 	{
