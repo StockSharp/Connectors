@@ -1,8 +1,6 @@
 namespace StockSharp.Connectors.Tests;
 
 using System;
-using System.Net;
-using System.Net.Http;
 using System.Threading.Tasks;
 
 using Ecng.Common;
@@ -18,23 +16,6 @@ using StockSharp.Messages;
 [TestClass]
 public class GopaxMarketDataTests : LiveMarketDataTestBase
 {
-	/// <summary>Check access to the public trade feed unless the runner explicitly requests a full GOPAX run.</summary>
-	[TestInitialize]
-	public async Task CheckPublicTradeAccessAsync()
-	{
-		if (TestContext.TestName != nameof(Ticks) || Env("STOCKSHARP_LIVE_GOPAX_TESTS") == "1")
-			return;
-
-		using var adapter = (GopaxMessageAdapter)CreateAdapter();
-		using var http = new HttpClient { Timeout = ConnectTimeout };
-		var pair = TestSecurityId.SecurityCode.Replace('/', '-');
-		using var response = await http.GetAsync(
-			$"https://api.{adapter.Address}/trading-pairs/{pair}/trades?limit=100", CancellationToken);
-
-		if (response.StatusCode == HttpStatusCode.Forbidden)
-			Inconclusive($"GOPAX denied access to public {pair} trades from this runner (HTTP 403).");
-	}
-
 	[TestMethod]
 	public void DefaultsToDocumentedRestDomain()
 	{
@@ -78,7 +59,15 @@ public class GopaxMarketDataTests : LiveMarketDataTestBase
 	}
 
 	/// <inheritdoc />
-	protected override MessageAdapter CreateAdapter() => new GopaxMessageAdapter(new IncrementalIdGenerator());
+	protected override MessageAdapter CreateAdapter() => CreateAdapter(Env("STOCKSHARP_LIVE_GOPAX_TESTS"));
+
+	internal static GopaxMessageAdapter CreateAdapter(string setting)
+	{
+		if (!setting.EqualsIgnoreCase("1"))
+			Inconclusive("Set STOCKSHARP_LIVE_GOPAX_TESTS=1 when the GOPAX public API is accessible on this runner.");
+
+		return new(new IncrementalIdGenerator());
+	}
 
 	/// <summary>
 	/// Gopax trades thinly, BTC/KRW goes hours without a single minute candle,

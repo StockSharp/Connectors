@@ -22,6 +22,8 @@ using StockSharp.Messages;
 /// Tests for the BitoPro connector.
 /// </summary>
 [TestClass]
+[RegionalLiveTests(nameof(Securities))]
+[RegionalLiveTests(nameof(Candles))]
 public class BitoProTests : LiveMarketDataTestBase
 {
 	[TestMethod]

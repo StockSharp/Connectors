@@ -83,6 +83,13 @@ public class LiveTestOptInTests : BaseTestClass
 
 	[TestMethod]
 	[DataRow(typeof(BinanceTests), nameof(BinanceTests.Securities))]
+	[DataRow(typeof(BitFlyerMarketDataTests), nameof(BitFlyerMarketDataTests.Securities))]
+	[DataRow(typeof(BitFlyerMarketDataTests), nameof(BitFlyerMarketDataTests.Level1))]
+	[DataRow(typeof(BitFlyerMarketDataTests), nameof(BitFlyerMarketDataTests.OrderBook))]
+	[DataRow(typeof(BitFlyerMarketDataTests), nameof(BitFlyerMarketDataTests.Ticks))]
+	[DataRow(typeof(BitFlyerMarketDataTests), nameof(BitFlyerMarketDataTests.Candles))]
+	[DataRow(typeof(BitoProTests), nameof(BitoProTests.Securities))]
+	[DataRow(typeof(BitoProTests), nameof(BitoProTests.Candles))]
 	[DataRow(typeof(ByBitMarketDataTests), nameof(ByBitMarketDataTests.ASpotInstrumentSaysHowManyDecimalsItsPricesHave))]
 	[DataRow(typeof(ByBitMarketDataTests), nameof(ByBitMarketDataTests.Securities))]
 	[DataRow(typeof(ByBitMarketDataTests), nameof(ByBitMarketDataTests.Candles))]
@@ -106,6 +113,11 @@ public class LiveTestOptInTests : BaseTestClass
 	[DataRow(typeof(LatokenMarketDataTests), nameof(LatokenMarketDataTests.OrderBook))]
 	[DataRow(typeof(LatokenMarketDataTests), nameof(LatokenMarketDataTests.Ticks))]
 	[DataRow(typeof(LatokenMarketDataTests), nameof(LatokenMarketDataTests.Candles))]
+	[DataRow(typeof(MercadoBitcoinMarketDataTests), nameof(MercadoBitcoinMarketDataTests.Securities))]
+	[DataRow(typeof(MercadoBitcoinMarketDataTests), nameof(MercadoBitcoinMarketDataTests.Level1))]
+	[DataRow(typeof(MercadoBitcoinMarketDataTests), nameof(MercadoBitcoinMarketDataTests.OrderBook))]
+	[DataRow(typeof(MercadoBitcoinMarketDataTests), nameof(MercadoBitcoinMarketDataTests.Ticks))]
+	[DataRow(typeof(MercadoBitcoinMarketDataTests), nameof(MercadoBitcoinMarketDataTests.Candles))]
 	[DataRow(typeof(AltCoinTraderTests), nameof(AltCoinTraderTests.Level1))]
 	[DataRow(typeof(AltCoinTraderTests), nameof(AltCoinTraderTests.OrderBook))]
 	[DataRow(typeof(AltCoinTraderTests), nameof(AltCoinTraderTests.Ticks))]
@@ -139,6 +151,10 @@ public class LiveTestOptInTests : BaseTestClass
 	[TestMethod]
 	[DataRow(typeof(BinanceHistoryTests), nameof(BinanceHistoryTests.BinHistLookupLimit))]
 	[DataRow(typeof(BinanceHistoryTests), nameof(BinanceHistoryTests.BinHistCandlesSpot))]
+	[DataRow(typeof(BitoProTests), nameof(BitoProTests.Level1))]
+	[DataRow(typeof(BitoProTests), nameof(BitoProTests.OrderBook))]
+	[DataRow(typeof(BitoProTests), nameof(BitoProTests.Ticks))]
+	[DataRow(typeof(BitoProTests), nameof(BitoProTests.PublicWebSocketStreams))]
 	[DataRow(typeof(ByBitHistoryTests), nameof(ByBitHistoryTests.ByBitHistTicksSpot))]
 	[DataRow(typeof(ByBitMarketDataTests), nameof(ByBitMarketDataTests.Level1))]
 	[DataRow(typeof(ByBitMarketDataTests), nameof(ByBitMarketDataTests.OrderBook))]
@@ -203,8 +219,10 @@ public class LiveTestOptInTests : BaseTestClass
 		{
 			using var bydfi = BYDFiMarketDataTests.CreateAdapter(setting);
 			using var gmtrade = GMTradeMarketDataTests.CreateAdapter(setting);
+			using var gopax = GopaxMarketDataTests.CreateAdapter(setting);
 			IsNotNull(bydfi);
 			IsNotNull(gmtrade);
+			IsNotNull(gopax);
 		}
 		else
 		{
@@ -212,6 +230,8 @@ public class LiveTestOptInTests : BaseTestClass
 			IsTrue(bydfi.Message.Contains("STOCKSHARP_LIVE_BYDFI_TESTS=1"));
 			var gmtrade = Throws<AssertInconclusiveException>(() => GMTradeMarketDataTests.CreateAdapter(setting));
 			IsTrue(gmtrade.Message.Contains("STOCKSHARP_LIVE_GMTRADE_TESTS=1"));
+			var gopax = Throws<AssertInconclusiveException>(() => GopaxMarketDataTests.CreateAdapter(setting));
+			IsTrue(gopax.Message.Contains("STOCKSHARP_LIVE_GOPAX_TESTS=1"));
 		}
 	}
 

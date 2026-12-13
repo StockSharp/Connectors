@@ -11,6 +11,7 @@ using StockSharp.Messages;
 /// MercadoBitcoin publishes market data without credentials.
 /// </summary>
 [TestClass]
+[RegionalLiveTests]
 public class MercadoBitcoinMarketDataTests : LiveMarketDataTestBase
 {
 	/// <inheritdoc />

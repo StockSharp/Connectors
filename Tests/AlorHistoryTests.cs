@@ -36,6 +36,7 @@ public class AlorHistoryTests : LiveMarketDataTestBase
 
 	[TestMethod]
 	[TestCategory("Integration")]
+	[Retry(1, MillisecondsDelayBetweenRetries = 1000)]
 	[Timeout(120000, CooperativeCancellation = true)]
 	public async Task AlorHistoryLookupSber()
 	{

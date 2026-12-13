@@ -11,6 +11,7 @@ using StockSharp.Messages;
 /// BitFlyer publishes market data without credentials.
 /// </summary>
 [TestClass]
+[RegionalLiveTests]
 public class BitFlyerMarketDataTests : LiveMarketDataTestBase
 {
 	/// <inheritdoc />

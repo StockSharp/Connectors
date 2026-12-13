@@ -17,7 +17,7 @@ on:
         type: boolean
         default: false
       include_gopax_tests:
-        description: 'Include GOPAX catalog, Level1, order book and candle checks when trading resumes'
+        description: 'Include GOPAX market-data checks when its public API is accessible'
         type: boolean
         default: false
       include_keyless_cmc_tests:
@@ -106,19 +106,6 @@ jobs:
         working-directory: Connectors
         run: |
           live_test_filter='TestCategory=Integration'
-          if [ "$STOCKSHARP_LIVE_REGIONAL_TESTS" != '1' ]; then
-            # BitoPro public REST returns HTTP 403 from the hosted runner.
-            live_test_filter+='&FullyQualifiedName!=StockSharp.Connectors.Tests.BitoProTests.Securities'
-            live_test_filter+='&FullyQualifiedName!=StockSharp.Connectors.Tests.BitoProTests.Candles'
-
-            # Mercado Bitcoin public API returns HTTP 403 from the hosted runner.
-            live_test_filter+='&FullyQualifiedName!=StockSharp.Connectors.Tests.MercadoBitcoinMarketDataTests.Securities'
-            live_test_filter+='&FullyQualifiedName!=StockSharp.Connectors.Tests.MercadoBitcoinMarketDataTests.Level1'
-            live_test_filter+='&FullyQualifiedName!=StockSharp.Connectors.Tests.MercadoBitcoinMarketDataTests.OrderBook'
-            live_test_filter+='&FullyQualifiedName!=StockSharp.Connectors.Tests.MercadoBitcoinMarketDataTests.Ticks'
-            live_test_filter+='&FullyQualifiedName!=StockSharp.Connectors.Tests.MercadoBitcoinMarketDataTests.Candles'
-          fi
-
           if [ "$STOCKSHARP_LIVE_COINMETRO_TESTS" != '1' ]; then
             # Coinmetro public API returns HTTP 525 during the exchange outage.
             live_test_filter+='&FullyQualifiedName!=StockSharp.Connectors.Tests.CoinmetroTests.Securities'
@@ -126,14 +113,6 @@ jobs:
             live_test_filter+='&FullyQualifiedName!=StockSharp.Connectors.Tests.CoinmetroTests.OrderBook'
             live_test_filter+='&FullyQualifiedName!=StockSharp.Connectors.Tests.CoinmetroTests.Ticks'
             live_test_filter+='&FullyQualifiedName!=StockSharp.Connectors.Tests.CoinmetroTests.Candles'
-          fi
-
-          if [ "$STOCKSHARP_LIVE_GOPAX_TESTS" != '1' ]; then
-            # GOPAX suspended trading. Its public catalog is empty and these endpoints return HTTP 404.
-            live_test_filter+='&FullyQualifiedName!=StockSharp.Connectors.Tests.GopaxMarketDataTests.Securities'
-            live_test_filter+='&FullyQualifiedName!=StockSharp.Connectors.Tests.GopaxMarketDataTests.Level1'
-            live_test_filter+='&FullyQualifiedName!=StockSharp.Connectors.Tests.GopaxMarketDataTests.OrderBook'
-            live_test_filter+='&FullyQualifiedName!=StockSharp.Connectors.Tests.GopaxMarketDataTests.Candles'
           fi
 
           if [ "$STOCKSHARP_LIVE_MOEX_TESTS" != '1' ]; then
