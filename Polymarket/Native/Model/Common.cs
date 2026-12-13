@@ -347,16 +347,19 @@ sealed class PolymarketMarket
 
 sealed class PolymarketPriceHistoryResponse
 {
-	[JsonProperty("history")]
-	public PolymarketPricePoint[] History { get; init; }
+	[JsonProperty("data", Required = Required.Always)]
+	public PolymarketPricePoint[] Data { get; init; }
+
+	[JsonProperty("pagination")]
+	public PolymarketPagination Pagination { get; init; }
 }
 
 sealed class PolymarketPricePoint
 {
-	[JsonProperty("t")]
+	[JsonProperty("timestamp", Required = Required.Always)]
 	public long Timestamp { get; init; }
 
-	[JsonProperty("p")]
+	[JsonProperty("price", Required = Required.Always)]
 	public decimal Price { get; init; }
 }
 

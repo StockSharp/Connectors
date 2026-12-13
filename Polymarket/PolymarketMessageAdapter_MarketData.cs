@@ -257,11 +257,9 @@ public partial class PolymarketMessageAdapter
 		if (from > to)
 			throw new ArgumentOutOfRangeException(nameof(mdMsg),
 				"Polymarket candle start time cannot be later than end time.");
-		var fidelity = Math.Ceiling(timeFrame.TotalMinutes).To<int>()
-			.Max(1).Min(1440);
-		var response = await RestClient.GetPriceHistoryAsync(market.TokenId,
-			from, to, fidelity, cancellationToken);
-		var candles = AggregateCandles(response?.History, timeFrame, from, to)
+		var points = await RestClient.GetPriceHistoryAsync(market.TokenId,
+			from, to, timeFrame, cancellationToken);
+		var candles = AggregateCandles(points, timeFrame, from, to)
 			.TakeLast(maximum).ToArray();
 
 		foreach (var candle in candles)

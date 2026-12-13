@@ -84,21 +84,55 @@ sealed class PolymarketRestClient : BaseLogReceiver
 			"last-trade-price?token_id=" + Escape(tokenId.ThrowIfEmpty(
 				nameof(tokenId))), false, true, cancellationToken);
 
-	public ValueTask<PolymarketPriceHistoryResponse> GetPriceHistoryAsync(
-		string tokenId, DateTime from, DateTime to, int fidelity,
+	/// <summary>Read all price observations for an outcome token over an inclusive UTC range.</summary>
+	/// <param name="tokenId">Outcome token identifier.</param>
+	/// <param name="from">Start of the range.</param>
+	/// <param name="to">End of the range.</param>
+	/// <param name="timeFrame">Requested observation interval.</param>
+	/// <param name="cancellationToken">Cancellation token.</param>
+	/// <returns>Observations in chronological order.</returns>
+	/// <exception cref="ArgumentOutOfRangeException">The start follows the end.</exception>
+	/// <exception cref="InvalidDataException">The response is empty or the cursor cannot advance.</exception>
+	public async ValueTask<PolymarketPricePoint[]> GetPriceHistoryAsync(
+		string tokenId, DateTime from, DateTime to, TimeSpan timeFrame,
 		CancellationToken cancellationToken)
 	{
 		if (from > to)
 			throw new ArgumentOutOfRangeException(nameof(from));
-		if (fidelity is < 1 or > 1440)
-			throw new ArgumentOutOfRangeException(nameof(fidelity));
-		var path = "prices-history?market=" + Escape(tokenId.ThrowIfEmpty(
-			nameof(tokenId))) + "&startTs=" + from.ToPolymarketSeconds().ToString(
-			CultureInfo.InvariantCulture) + "&endTs=" +
-			to.ToPolymarketSeconds().ToString(CultureInfo.InvariantCulture) +
-			"&fidelity=" + fidelity.ToString(CultureInfo.InvariantCulture);
-		return SendClobAsync<PolymarketPriceHistoryResponse>(HttpMethod.Get,
-			path, false, true, cancellationToken);
+
+		var token = Escape(tokenId.ThrowIfEmpty(nameof(tokenId)));
+		var bucketSeconds = (int)timeFrame.TotalSeconds;
+		var points = new List<PolymarketPricePoint>();
+
+		// The Data API accepts up to 15 days per window and excludes the ending second.
+		var until = to.ToPolymarketSeconds() + 1;
+		var start = from.ToPolymarketSeconds();
+		while (start < until)
+		{
+			var end = (start + 15 * 86_400).Min(until);
+			var path = FormattableString.Invariant(
+				$"v2/prices-history?token_id={token}&start={start}&end={end}&bucket_seconds={bucketSeconds}");
+			string cursor = null;
+			while (true)
+			{
+				var page = await SendDataAsync<PolymarketPriceHistoryResponse>(HttpMethod.Get,
+					cursor is null ? path : path + "&cursor=" + Escape(cursor), true, cancellationToken)
+					?? throw new InvalidDataException("Polymarket returned an empty price history response.");
+
+				points.AddRange(page.Data);
+				if (page.Pagination?.HasMore != true)
+					break;
+
+				var next = page.Pagination.NextCursor;
+				if (next.IsEmpty() || next == cursor)
+					throw new InvalidDataException("Polymarket price history cursor did not advance.");
+				cursor = next;
+			}
+
+			start = end;
+		}
+
+		return [.. points];
 	}
 
 	public async ValueTask<PolymarketOpenOrder[]> GetOpenOrdersAsync(int limit,
