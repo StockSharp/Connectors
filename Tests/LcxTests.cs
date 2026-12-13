@@ -2,6 +2,7 @@ namespace StockSharp.Connectors.Tests;
 
 using System;
 using System.Linq;
+using System.Net.Http;
 using System.Threading.Tasks;
 
 using Ecng.Common;
@@ -27,9 +28,29 @@ public class LcxTests : LiveMarketDataTestBase
 	/// <inheritdoc />
 	protected override SecurityId TestSecurityId => new()
 	{
-		SecurityCode = "LCX/EUR",
+		// BTC/USDT has a current ticker. ETH/BTC has archived trades and daily candles.
+		SecurityCode = TestContext.TestName is nameof(Ticks) or nameof(Candles) ? "ETH/BTC" : "BTC/USDT",
 		BoardCode = BoardCodes.Lcx,
 	};
+
+	/// <summary>Require at least one published quote before checking the adapter's book.</summary>
+	[TestInitialize]
+	public async Task CheckOrderBookAvailabilityAsync()
+	{
+		if (TestContext.TestName != nameof(OrderBook))
+			return;
+
+		using var adapter = (LcxMessageAdapter)CreateAdapter();
+		using var http = new HttpClient { Timeout = ConnectTimeout };
+		var pair = TestSecurityId.SecurityCode;
+		var response = JObject.Parse(await http.GetStringAsync(
+			$"{adapter.RestEndpoint}/api/book?pair={Uri.EscapeDataString(pair)}", CancellationToken));
+
+		if ((string)response["status"] == "success" &&
+			response["data"]?["buy"] is JArray { Count: 0 } &&
+			response["data"]?["sell"] is JArray { Count: 0 })
+			Inconclusive($"LCX publishes an empty {pair} order book.");
+	}
 
 	/// <inheritdoc />
 	protected override void ConfigureSubscription(MarketDataMessage message)
@@ -37,9 +58,8 @@ public class LcxTests : LiveMarketDataTestBase
 		if (!message.DataType2.IsCandles)
 			return;
 
-		// The public archive contains LCX/EUR trades in this window.
-		message.From = new DateTime(2026, 6, 25, 0, 0, 0, DateTimeKind.Utc);
-		message.To = new DateTime(2026, 7, 1, 0, 0, 0, DateTimeKind.Utc);
+		message.From = new DateTime(2024, 4, 20, 0, 0, 0, DateTimeKind.Utc);
+		message.To = new DateTime(2024, 4, 27, 0, 0, 0, DateTimeKind.Utc);
 	}
 
 	[TestMethod]
