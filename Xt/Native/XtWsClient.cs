@@ -174,8 +174,11 @@ sealed class XtWsClient : BaseLogReceiver
 				NullValueHandling = NullValueHandling.Ignore,
 			},
 		};
-		client.InitAsync += static (socket, _) =>
+		client.InitAsync += (socket, _) =>
 		{
+			if (!_isPrivate)
+				socket.Options.DangerousDeflateOptions = new();
+
 			socket.Options.SetRequestHeader("User-Agent", "StockSharp-XT-Connector/1.0");
 			return default;
 		};
