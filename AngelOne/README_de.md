@@ -1,21 +1,18 @@
 # Angel One SmartAPI-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Angel One SmartAPI-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Handeln Sie die Eröffnungsspanne indischer Aktien über Angel One.** Planen Sie den Einstieg in StockSharp anhand der ersten Kerzen und Trades und testen Sie ihn an früheren Handelstagen.
 
-## Wichtige Funktionen
+:::cards
+### Preisstufen
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Forex und CFDs, Fonds und ETFs.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Markieren Sie Hoch und Tief der ersten 15 Minuten. Welche Grenze erreicht der Kurs in den nächsten Kerzen zuerst?
 
-## Typische Verwendung
+### Einzelabschlüsse
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Beobachten Sie beim Ausbruch die Abschlüsse. Folgten weitere Trades jenseits der Marke oder kehrte der Kurs sofort zurück?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Angel One SmartAPI, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Handelsbot
+
+Verbinden Sie in **Designer** eine Kursbedingung mit dem Orderblock. Spielen Sie eine Sitzung nach und prüfen Sie die Einstiege im Chart.
+:::

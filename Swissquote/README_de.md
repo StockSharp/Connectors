@@ -1,18 +1,18 @@
 # Swissquote-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Swissquote-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Ordnen Sie Wertpapiere im Swissquote-Depot per ISIN zu und testen Sie eine simulierte Order.**
 
-## Wichtige Funktionen
+:::cards
+### Aktienauswahl
 
-- Typische Abdeckung: digitale Vermögenswerte, Aktien, Futures, Optionen, Forex und CFDs, Anleihen und festverzinsliche Instrumente, Fonds und ETFs.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Suchen Sie die Aktie nach Kürzel und prüfen Sie die ISIN in Ihrer Beobachtungsliste.
 
-## Typische Verwendung
+### Portfolio
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Wählen Sie das Depot und vergleichen Sie den Aktienbestand mit den offenen Verkaufsorders.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Swissquote, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Sandbox
+
+Senden Sie eine Testorder und vergleichen Sie Stückzahl und Kontostand vor und nach der Ausführung.
+:::

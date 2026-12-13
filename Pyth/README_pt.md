@@ -1,20 +1,18 @@
 # Conector Pyth Pro
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Pyth Pro** conecta o StockSharp a um serviço de dados e análises de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**O salto de preço apareceu ao mesmo tempo na Pyth Pro e na sua bolsa?**
 
-## Principais recursos
+:::cards
+### Referência
 
-- Cobertura típica: ativos digitais, Forex e CFDs.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1 e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Este adaptador é destinado a dados de mercado e não encaminha ordens.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Encontre o ativo na [lista de preços da Pyth](https://stocksharp.com/s/br2XPJor/) e adicione a cotação de referência à lista do **Terminal**.
 
-## Uso típico
+### Fonte de preços
 
-Use-o para alimentar gráficos, armazenamento de mercado, análises, pesquisas e testes de estratégias com dados do provedor.
+Escolha a fonte e confira a moeda da cotação. Compare o preço com o do mesmo par em uma corretora.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Pyth Pro, do plano de API e da conta conectada.
+### Confira o resultado
+
+Alinhe os horários. As duas fontes registraram o salto no mesmo segundo?
+:::

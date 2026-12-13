@@ -1,20 +1,18 @@
 # Conector dxFeed
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector dxFeed** conecta o StockSharp a um serviço profissional de dados e análises de mercado. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Estude preço e liquidez com as gregas e os eventos de ordens da dxFeed.**
 
-## Principais recursos
+:::cards
+### Gregas das opções
 
-- Cobertura típica: ativos digitais, ações, futuros, opções, Forex e CFDs, commodities.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens, candles e eventos do log de ordens.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Este adaptador é destinado a dados de mercado e não encaminha ordens.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Compare o delta e a volatilidade implícita de vários preços de exercício no mesmo vencimento. Repita após o ativo se mover.
 
-## Uso típico
+### Fila de ordens
 
-Use-o para alimentar gráficos, armazenamento de mercado, análises, pesquisas e testes de estratégias com dados do provedor.
+Escolha um nível e acompanhe as ofertas inseridas, canceladas e executadas para entender as mudanças na fila.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de dxFeed, do plano de API e da conta conectada.
+### Acesso aos dados
+
+[Conheça os dados da dxFeed](https://stocksharp.com/s/g8s1sdBF/) e confira os mercados, ativos e períodos da assinatura.
+:::

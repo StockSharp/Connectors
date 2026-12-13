@@ -1,21 +1,18 @@
 # Conector CoinW
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector CoinW** conecta o StockSharp a uma exchange centralizada de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Acompanhe a posição em futuros da CoinW ao lado da cotação da moeda de referência.**
 
-## Principais recursos
+:::cards
+### Mercados
 
-- Cobertura típica: ativos digitais, mercados à vista, derivativos.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Compare o spread e as quantidades no mercado à vista e futuro do mesmo ativo. Considere o tamanho do contrato.
 
-## Uso típico
+### Negócios realizados
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Localize o maior negócio da hora. O preço mudou ou os negócios seguintes saíram no mesmo nível?
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de CoinW, do plano de API e da conta conectada.
+### Posições abertas
+
+Após cada negócio, confira no **Terminal** o tamanho da posição, o preço médio e o resultado em aberto.
+:::

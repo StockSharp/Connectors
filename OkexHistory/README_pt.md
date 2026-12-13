@@ -1,19 +1,18 @@
 # Conector OkexHistory
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector OkexHistory** conecta o StockSharp a um serviço de dados e análises de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Teste com dados históricos da OKX o spread entre o mercado à vista e o perpétuo nas mesmas datas.**
 
-## Principais recursos
+:::cards
+### Histórico
 
-- Cobertura típica: ativos digitais.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: negócios tick a tick, livros de ordens e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Este adaptador é destinado a dados de mercado e não encaminha ordens.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Confira as datas no [arquivo da bolsa](https://stocksharp.com/s/vIg3dHTD/). Selecione mercado, ativo e tipo de dado no **Hydra**.
 
-## Uso típico
+### Gráficos lado a lado
 
-Use-o para alimentar gráficos, armazenamento de mercado, análises, pesquisas e testes de estratégias com dados do provedor.
+Use o mesmo intervalo nos dois gráficos do **Terminal**. Localize a primeira vela em que os preços se afastam.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de OkexHistory, do plano de API e da conta conectada.
+### Teste sua ideia
+
+Salve as duas séries no **Hydra**. No **Designer**, varie a diferença de preço exigida para entrar e compare os negócios no gráfico.
+:::

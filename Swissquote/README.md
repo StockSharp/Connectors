@@ -1,18 +1,18 @@
 # Swissquote Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Swissquote connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Match securities in your Swissquote portfolio by ISIN and try a simulated order.**
 
-## Key capabilities
+:::cards
+### Stock selection
 
-- Typical coverage: digital assets, equities, futures, options, FX and CFDs, bonds and fixed income, funds and ETFs.
-- Instrument discovery and provider reference data.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Find the stock by code and match its ISIN with the security in your watchlist.
 
-## Typical use
+### Portfolio
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Select the securities account and compare the number of shares held with the quantity in open sell orders.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Swissquote and by the connected account or API plan.
+### Sandbox
+
+Submit a test order and compare the resulting holdings and cash balance with the starting values.
+:::

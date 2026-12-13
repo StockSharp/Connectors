@@ -1,21 +1,18 @@
 # GRVT-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **GRVT-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie im GRVT-Testnetz eine Position, wenn der Kontrakt vom Index abweicht.**
 
-## Wichtige Funktionen
+:::cards
+### Kontrakt und Index
 
-- Typische Abdeckung: digitale Vermögenswerte, Derivate.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie den Kontraktkurs mit dem Index. Wie verändert sich der Abstand bei höherer Aktivität?
 
-## Typische Verwendung
+### Offene Position
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Verfolgen Sie den mittleren Einstiegskurs, den unrealisierten Gewinn oder Verlust und den Liquidationskurs.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von GRVT, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Testnetz
+
+[Testnetz öffnen](https://stocksharp.com/s/oqqHcvBG/). Verbinden Sie das Testkonto mit StockSharp und testen Sie die Eingabe und Stornierung einer Order.
+:::

@@ -1,20 +1,18 @@
 # Conector Bigul
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Bigul** conecta o StockSharp a uma corretora ou mercado eletrônico de instrumentos financeiros. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Acompanhe futuros e opções da Índia pela Bigul.** Use cotações ao vivo, o livro e ordens condicionais no StockSharp para planejar a entrada.
 
-## Principais recursos
+:::cards
+### Opções
 
-- Cobertura típica: ações, futuros e opções.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick e livros de ordens.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Confira o preço de exercício, o vencimento e o lote da opção. Calcule o prêmio por lote e veja quantos lotes estão na melhor venda.
 
-## Uso típico
+### Gestão de ordens
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Defina o gatilho da ordem condicional. Ao atingir o nível, confira o status e compare o preço de execução com o de disparo.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Bigul, do plano de API e da conta conectada.
+### Livro de ofertas
+
+Abra a lista de negócios ao lado do livro no **Terminal**. Quando uma oferta sumir, procure um negócio naquele preço.
+:::

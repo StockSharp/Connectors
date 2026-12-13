@@ -1,19 +1,18 @@
 # Conector de MOEX ISS
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de MOEX ISS** conecta StockSharp con una fuente de datos bursátiles y de mercado de Rusia. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Compara precios y dividendos de la Bolsa de Moscú.** Estudia en StockSharp cómo variaron las acciones en torno a la fecha exdividendo con datos de MOEX ISS.
 
-## Funciones principales
+:::cards
+### Mercados
 
-- Cobertura habitual: activos digitales, acciones, futuros, opciones, Forex y CFD, bonos y renta fija, fondos y ETF, materias primas, índices.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes, velas y eventos del registro de órdenes.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Este adaptador está destinado a datos de mercado y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Selecciona el segmento de negociación de la acción y carga velas diarias de varios periodos de dividendos para comparar años.
 
-## Uso habitual
+### Eventos del mercado
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Compara el dividendo por acción con la caída del día exdividendo. Cuenta cuántas sesiones tardó en recuperar el cierre previo.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de MOEX ISS, del plan de API y de la cuenta conectada.
+### Rango diario
+
+Marca el cierre anterior en el gráfico. Si hay un hueco al abrir, mira cuándo vuelve el precio a ese nivel por primera vez.
+:::

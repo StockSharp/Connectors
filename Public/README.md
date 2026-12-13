@@ -1,20 +1,18 @@
 # Public.com Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Public.com connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Compare US option strikes on Public.com by delta, implied volatility and open interest.**
 
-## Key capabilities
+:::cards
+### Options chain
 
-- Typical coverage: digital assets, equities, options, bonds and fixed income, funds and ETFs, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Check your [data access](https://stocksharp.com/s/mRsb95cY/). Select an expiry and compare calls and puts at the strike nearest the share price.
 
-## Typical use
+### Option Greeks
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+For one expiry, compare delta and implied volatility across strikes. Repeat the comparison after the underlying moves.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Public.com and by the connected account or API plan.
+### Open interest
+
+Compare open interest at the start and end of a price move. Did it rise or fall while the price rose?
+:::

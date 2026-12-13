@@ -1,19 +1,18 @@
 # CTP Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **CTP connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Trade Chinese commodity futures through CTP and distinguish today’s positions from overnight holdings.**
 
-## Key capabilities
+:::cards
+### Futures
 
-- Typical coverage: futures, options, commodities.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and order books.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Select two expiries of the same future. Check which month has more open contracts and which has the tighter spread.
 
-## Typical use
+### Order management
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+On exchanges that distinguish them, select close today or close yesterday and verify the remaining lots.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by CTP and by the connected account or API plan.
+### Open interest
+
+Compare today’s volume with the change in open interest. See how many contracts remained open after the session.
+:::

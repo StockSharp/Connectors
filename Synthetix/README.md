@@ -1,21 +1,18 @@
 # Synthetix Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Synthetix connector** connects StockSharp to an on-chain trading and liquidity protocol. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Estimate the entry price for a Synthetix position across several levels of the order book.**
 
-## Key capabilities
+:::cards
+### Contract and index
 
-- Typical coverage: on-chain assets and liquidity pools, derivatives.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported swap or blockchain transaction submission.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Compare the contract price with its index. Check how the gap changes as trading picks up.
 
-## Typical use
+### Available liquidity
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare the order size with the quantities available at several price levels. Estimate the average price for the full amount.
 
-Available networks, pools, instruments, and transaction functions depend on Synthetix, the configured RPC or indexer services, and wallet permissions.
+### Futures positions
+
+Check the number of contracts, average entry price and unrealized profit or loss while the market moves.
+:::

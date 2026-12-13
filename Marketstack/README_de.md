@@ -1,19 +1,18 @@
 # Marketstack-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Marketstack-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Untersuchen Sie mit Marketstack, wie sich eine Aktie nach einem Schluss nahe dem Tageshoch entwickelte.**
 
-## Wichtige Funktionen
+:::cards
+### Kurshistorie
 
-- Typische Abdeckung: Aktien.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+[Marketstack-Zugang einrichten](https://stocksharp.com/s/MS6MrpRW/). Wählen Sie Börse und Kursbereinigung.
 
-## Typische Verwendung
+### Historische Kurse
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Laden Sie Tageskerzen eines Monats. Vergleichen Sie Schlusskurs, Hoch und Tief, um Aktien zu finden, die nahe dem Tageshoch schlossen.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Marketstack, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Backtest
+
+Testen Sie dieselbe Strategie in **Designer** an einem ruhigen und einem volatilen Tag. Vergleichen Sie Handelszahl und maximalen Drawdown.
+:::

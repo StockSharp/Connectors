@@ -1,20 +1,18 @@
 # CoinSpot-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **CoinSpot-Konnektor** verbindet StockSharp mit der CoinSpot-Spotbörse und dem Kryptobroker. Für Marktdaten, Kontostatus und Ordervorgänge nutzt er die öffentlichen, Handels- und privaten schreibgeschützten REST-APIs von CoinSpot.
+**Kalkulieren Sie einen CoinSpot-Kauf anhand des AUD-Orderbuchs und prüfen Sie das Restguthaben.**
 
-## Wichtige Funktionen
+:::cards
+### Wechselkurs
 
-- CoinSpot-Spotmärkte und Instrumentmetadaten suchen.
-- Level-1-Ticker-, Orderbuch-Snapshots und aktuelle Tick-Trades abrufen.
-- Öffentliche Abonnements per REST-Polling in einem konfigurierbaren Intervall aktualisieren.
-- Limit- und Market-Kauf- oder Verkaufsorders aufgeben.
-- Einzelne Orders oder Gruppen passender offener Orders stornieren.
-- Salden, Portfoliostatus, offene und historische Orders sowie eigene Trades laden.
-- Öffentliche, Handels- und private schreibgeschützte API-Endpunkte getrennt konfigurieren.
+Vergleichen Sie Geld- und Briefkurs für BTC/AUD. Multiplizieren Sie die Spanne mit der Menge für die Kosten in Landeswährung.
 
-## Typische Verwendung
+### Verfügbare Liquidität
 
-Der Konnektor eignet sich zur Beobachtung des CoinSpot-Spotmarkts und für REST-basierten automatisierten Handel. Öffentliche Marktdaten benötigen keine Authentifizierung; Konto- und Orderfunktionen erfordern CoinSpot-API-Schlüssel und Secret mit passenden Berechtigungen.
+Addieren Sie die Mengen ab dem besten Briefkurs bis zur Ordergröße. Vergleichen Sie den Durchschnittskurs mit dem ersten Angebot.
 
-Der Adapter besitzt keinen WebSocket-Datenstrom und bietet weder Kerzen noch historische Level-1-Ereignisse oder Orderbücher. Öffentliche Daten werden abgefragt; die Historie aktueller Trades ist durch die Anbieterantwort begrenzt. Atomarer Ersatz sowie bedingte, Iceberg-, Post-only- und GTD-Orders werden nicht unterstützt.
+### Kontostand
+
+Vergleichen Sie Kontostand, reservierte Beträge und freie Mittel vor und nach der Ausführung.
+:::

@@ -1,19 +1,18 @@
 # Kaiko Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Kaiko connector** connects StockSharp to a digital-asset market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Which exchange moved first? Replay the same minute on two venues with Kaiko data.**
 
-## Key capabilities
+:::cards
+### Choose a market
 
-- Typical coverage: digital assets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Find a pair by symbol. Pick the exchange you want so that each chart shows where its data comes from.
 
-## Typical use
+### Compare the charts
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Download candles in **Hydra** for the same dates and interval on both venues. Look for periods when the prices moved apart.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Kaiko and by the connected account or API plan.
+### Trades as they happen
+
+Save the tape in **Hydra**. Replay a sudden jump in price to see how many trades it took and how large they were.
+:::

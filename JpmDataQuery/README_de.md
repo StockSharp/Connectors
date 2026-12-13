@@ -1,19 +1,18 @@
 # J.P. Morgan DataQuery-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **J.P. Morgan DataQuery-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie zwei Zeitreihen von J.P. Morgan DataQuery an gemeinsamen Stichtagen.**
 
-## Wichtige Funktionen
+:::cards
+### Auswahl
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Forex und CFDs, Rohstoffe.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie die Instrumentengruppe und suchen Sie beide Reihen anhand ihrer Kennungen.
 
-## Typische Verwendung
+### Kennzahl
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Wählen Sie für beide Instrumente dasselbe Merkmal und prüfen Sie die Einheiten.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von J.P. Morgan DataQuery, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Stichtage
+
+Ordnen Sie die Werte nach Datum. Markieren Sie Tage mit nur einer Beobachtung.
+:::

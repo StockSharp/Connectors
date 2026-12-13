@@ -1,21 +1,18 @@
 # Conector de Bitstamp
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Bitstamp** conecta StockSharp con un exchange centralizado de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Una gran orden desaparece del libro de Bitstamp. ¿Se ejecutó o se canceló?** Compara los cambios en la cola con las operaciones al mismo precio en StockSharp.
 
-## Funciones principales
+:::cards
+### Registro de órdenes
 
-- Cobertura habitual: activos digitales, Forex y CFD.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes, velas y eventos del registro de órdenes.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Elige un nivel y observa cuándo entra la orden, cómo varía su tamaño y cuándo desaparece.
 
-## Uso habitual
+### Cinta de operaciones
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Abre la cinta junto al libro en **Terminal**. Compara el volumen negociado a ese precio con la reducción de la cola.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Bitstamp, del plan de API y de la cuenta conectada.
+### Repetición del mercado
+
+Graba el registro de órdenes en **Hydra** y reconstruye los segundos previos al movimiento del precio.
+:::

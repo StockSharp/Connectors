@@ -1,17 +1,17 @@
 # Conector AltCoinTrader
 
-[English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
+**Compra y vende cripto en rands sudafricanos.** Con AltCoinTrader en StockSharp ves el precio en ZAR, la cantidad en venta y tu saldo disponible.
 
-El **conector AltCoinTrader** integra StockSharp con el mercado spot sudafricano de AltCoinTrader. Sus libros denominados en ZAR son útiles para descubrir precios locales, supervisar el mercado, recopilar datos y automatizar operaciones con criptomonedas.
+:::cards
+### Mercado al contado
 
-## Funciones principales
+Elige un par en ZAR. Mira cuántas monedas hay al mejor precio de venta y cuánto costarían en rands.
 
-- Descubrimiento de instrumentos spot con estado de negociación, precisión de precio y cantidad y valor mínimo de orden.
-- Cotizaciones Level 1, libros Level 2 y operaciones públicas.
-- Ticker, profundidad y operaciones en tiempo real mediante el WebSocket público.
-- Instantáneas de mercado y operaciones públicas recientes mediante REST.
-- Saldos, órdenes abiertas e históricas, ejecuciones privadas y actualizaciones de cuenta mediante el WebSocket autenticado.
-- Órdenes límite con GTC, IOC y FOK, órdenes de mercado y cancelación individual o masiva con filtros.
-- Direcciones de servicio REST y WebSocket configurables.
+### Libro de órdenes
 
-Los datos públicos están disponibles sin credenciales. Las funciones de cartera y negociación requieren una clave API y un secreto de AltCoinTrader con los permisos adecuados.
+Abre la cinta junto al libro en **Terminal**. Cuando desaparezca una oferta, busca una operación a ese precio.
+
+### Saldo de la cuenta
+
+Envía una orden limitada y observa el saldo reservado. Cancela la parte pendiente y revisa el saldo disponible.
+:::

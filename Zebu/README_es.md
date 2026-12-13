@@ -1,21 +1,18 @@
 # Conector de Zebu
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Zebu** conecta StockSharp con un bróker o mercado electrónico de instrumentos financieros. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Consulta el volumen de apertura de las acciones indias y elige el precio de una orden limitada en Zebu.**
 
-## Funciones principales
+:::cards
+### Horario de negociación
 
-- Cobertura habitual: acciones, futuros, opciones, Forex y materias primas.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Marca los primeros cinco minutos del gráfico y compara el volumen y el rango con la apertura de la sesión anterior.
 
-## Uso habitual
+### Liquidez disponible
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Compara el tamaño de la orden con la cantidad disponible en varios niveles. Estima el precio medio de toda la operación.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Zebu, del plan de API y de la cuenta conectada.
+### Gestión de órdenes
+
+Envía una orden limitada por la sesión de negociación. Comprueba en **Terminal** la confirmación, las ejecuciones parciales y la cantidad pendiente.
+:::

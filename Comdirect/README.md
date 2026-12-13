@@ -1,18 +1,18 @@
 # comdirect Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **comdirect connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Manage German brokerage positions and outstanding orders in your comdirect securities account.**
 
-## Key capabilities
+:::cards
+### Portfolio
 
-- Typical coverage: equities.
-- Instrument discovery and provider reference data.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Select the securities account and compare the number of shares held with the quantity in open sell orders.
 
-## Typical use
+### Limit orders
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Set a limit below the current offer and check that the order appears in the active list. Cancel the remaining quantity from that list.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by comdirect and by the connected account or API plan.
+### Getting started
+
+Check [comdirect access requirements](https://stocksharp.com/s/mt1sk4HI/) and have your bank’s confirmation method ready.
+:::

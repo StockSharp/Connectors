@@ -1,21 +1,18 @@
 # Bitkub-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Bitkub-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Berechnen Sie den Bitcoin-Kauf in Baht und geben Sie Ihre Bitkub-Order im StockSharp-Orderbuch auf.**
 
-## Wichtige Funktionen
+:::cards
+### Handelspaar
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades und Orderbücher.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie ein Paar in THB. Multiplizieren Sie den besten Briefkurs mit der Menge, um die Kosten vor Gebühren zu schätzen.
 
-## Typische Verwendung
+### Verfügbare Liquidität
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie auf beiden Seiten die ersten drei Stufen. Wie schnell füllt sich das Buch nach einem großen Abschluss wieder?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Bitkub, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Limitorders
+
+Wählen Sie im Orderbuch von **Terminal** den Preis und geben Sie die Menge ein. Prüfen Sie nach jedem Abschluss die Restmenge.
+:::

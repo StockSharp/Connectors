@@ -1,19 +1,18 @@
 # E*TRADE Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **E*TRADE connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Check US share quotes, send orders and track their status through your E*TRADE account.**
 
-## Key capabilities
+:::cards
+### Live quotes
 
-- Typical coverage: equities.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Add AAPL to **Terminal**. Keep the last trade and the best bid and ask in view to see where the next order could fill.
 
-## Typical use
+### Order status
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare the share count and limit with the order confirmed by the broker. Follow the status through execution or cancellation.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by E*TRADE and by the connected account or API plan.
+### Demo account
+
+Use the [E*TRADE developer sandbox](https://stocksharp.com/s/1cKrnmeU/) to test order requests with sample responses.
+:::

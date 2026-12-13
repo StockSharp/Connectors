@@ -1,20 +1,18 @@
 # Conector de Benzinga
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Benzinga** conecta StockSharp con un servicio de noticias financieras y datos de eventos. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**¿Qué noticia coincidió con el pico de volumen?** Usa titulares de Benzinga y velas históricas en StockSharp para reconstruir los minutos alrededor de un anuncio.
 
-## Funciones principales
+:::cards
+### Noticias
 
-- Cobertura habitual: acciones, futuros, opciones, fondos y ETF, índices.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, velas y noticias financieras.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- Este adaptador está destinado a datos de mercado y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Elige los canales de noticias y filtra por símbolo para ver la secuencia de titulares de una empresa.
 
-## Uso habitual
+### Volumen
 
-Úselo para incorporar noticias y eventos del proveedor a sistemas de supervisión, análisis, alertas y estrategias basadas en eventos.
+Localiza la vela de la publicación y compara el volumen de los cinco minutos anteriores y posteriores a la noticia.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Benzinga, del plan de API y de la cuenta conectada.
+### Acceso a los datos
+
+[Consulta cómo obtener una clave de Benzinga](https://stocksharp.com/s/UYTm3PYB/). Añádela a la conexión y prueba un símbolo de tu lista.
+:::

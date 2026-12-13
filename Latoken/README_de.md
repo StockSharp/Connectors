@@ -1,20 +1,18 @@
 # Latoken-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Latoken-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Bereiten Sie Ihren Bot auf die erste LATOKEN-Order vor.** StockSharp zeigt Preis- und Mengenschritte sowie die Markttiefe des gewählten Paares.
 
-## Wichtige Funktionen
+:::cards
+### Genauigkeit der Order
 
-- Typische Abdeckung: digitale Vermögenswerte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades und Orderbücher.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Prüfen Sie die zulässigen Schritte für Kurs und Menge und passen Sie die Rundung des Bots an das Paar an.
 
-## Typische Verwendung
+### Tiefe im Orderbuch
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Öffnen Sie in **Terminal** das Orderbuch neben der Handelsliste. Wie oft wird zu Ihrem Wunschkurs gehandelt?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Latoken, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Order verfolgen
+
+Beobachten Sie den Orderstatus und den reservierten Betrag. Stornieren Sie die offene Restmenge direkt im selben Fenster.
+:::

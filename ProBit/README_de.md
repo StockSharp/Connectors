@@ -1,21 +1,18 @@
 # ProBit Global-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **ProBit Global-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Ein großer Abschluss oder Hunderte kleine? Untersuchen Sie eine Volumenspitze bei ProBit Global.**
 
-## Wichtige Funktionen
+:::cards
+### Blick in die Kerze
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie eine Kerze mit hohem Volumen. Die Handelsliste zeigt, ob wenige große oder viele kleine Abschlüsse dahinterstehen.
 
-## Typische Verwendung
+### Kurssprünge im Detail
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Zeichnen Sie die Trades in **Hydra** auf. Spielen Sie einen Kurssprung nach und prüfen Sie Zahl und Größe der Abschlüsse.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von ProBit Global, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Signal für den Bot
+
+Speichern Sie Kerzen in **Hydra** und testen Sie in **Designer**, wie oft die Volumenschwelle an einem Tag überschritten wurde.
+:::

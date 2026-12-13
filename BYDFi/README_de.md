@@ -1,21 +1,18 @@
 # BYDFi-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **BYDFi-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie vor und nach dem Einstieg den Abstand zwischen einem BYDFi-Perpetual und seinem Index.**
 
-## Wichtige Funktionen
+:::cards
+### Kontrakt und Index
 
-- Typische Abdeckung: digitale Vermögenswerte, Derivate.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie den Kontraktkurs mit dem Index. Wie verändert sich der Abstand bei höherer Aktivität?
 
-## Typische Verwendung
+### Verfügbare Menge
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie in **Terminal** die gewünschte Menge mit dem Angebot zum besten Briefkurs. Prüfen Sie bei Bedarf die nächsten Preisstufen.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von BYDFi, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Offene Futures-Position
+
+Behalten Sie die Kontraktzahl, den mittleren Einstiegskurs und den unrealisierten Gewinn oder Verlust im Blick.
+:::

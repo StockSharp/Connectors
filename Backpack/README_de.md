@@ -1,21 +1,18 @@
 # Backpack Exchange-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Backpack Exchange-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Behalten Sie Spotbestände und Perpetuals auf Backpack Exchange im Blick.** In StockSharp sehen Sie, wie jede Ausführung die Position verändert.
 
-## Wichtige Funktionen
+:::cards
+### Perpetuals
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte, Derivate.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Nehmen Sie Spotpaar und Perpetual in die Watchlist auf. Prüfen Sie Markt und Mengenschritt beider Instrumente vor dem Handel.
 
-## Typische Verwendung
+### Orderverwaltung
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Nutzen Sie **Reduce Only** für einen Teilverkauf bei Derivaten. Die Order kann die Position verkleinern, ohne die Gegenposition zu eröffnen.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Backpack Exchange, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Offene Positionen
+
+Verfolgen Sie in **Terminal** nach jedem Abschluss die Positionsgröße, den mittleren Einstiegskurs und den offenen Gewinn oder Verlust.
+:::

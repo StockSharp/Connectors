@@ -1,22 +1,17 @@
 # BtcTurk Connector
 
-[Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
+**Trade BTC in Turkish lira on BtcTurk and manage limit orders from the chart.**
 
-The **BtcTurk connector** connects StockSharp to BtcTurk Kripto, a Turkish spot cryptocurrency exchange. It is intended for trading and market-data systems that work with TRY, BTC, USDT, and other markets through the standard StockSharp message model.
+:::cards
+### Pair selection
 
-## Key capabilities
+Add BTC/TRY to **Terminal**. Keep the last trade and the best bid and ask in view to see where the next order could fill.
 
-- Discovery of spot instruments and their price, volume, and order limits.
-- Level 1 quotes, Level 2 order-book snapshots, and public trades.
-- Real-time ticker, order-book, and trade streams over WebSocket.
-- Historical OHLCV candles for the intervals supported by BtcTurk.
-- Portfolio balances, open and historical orders, and account trades.
-- Market, limit, stop-market, and stop-limit order submission.
-- Individual and group order cancellation.
-- Configurable REST, historical-data, and WebSocket endpoints.
+### Order book
 
-## Typical use
+Put the tape beside the book in **Terminal**. When an offer disappears, look for a trade at that price.
 
-Use this connector in trading robots, terminals, data collectors, order-management services, and monitoring systems that operate on BtcTurk Kripto spot markets.
+### Order management
 
-Public market data does not require credentials. Trading and account operations require a BtcTurk API key and Base64-encoded secret with the appropriate permissions. For market buy orders, BtcTurk interprets quantity as an amount in the quote currency; other order quantities are expressed in the base asset.
+Set a limit on the chart in **Terminal**. Follow the fills and cancel the remaining quantity if the price moves away.
+:::

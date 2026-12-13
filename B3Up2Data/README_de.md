@@ -1,20 +1,18 @@
 # B3 UP2DATA-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **B3 UP2DATA-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Werten Sie den brasilianischen Markt nach Börsenschluss aus.** Vergleichen Sie mit Tagesdateien von B3 UP2DATA in StockSharp Aktien, Fonds und ETFs.
 
-## Wichtige Funktionen
+:::cards
+### Historische Kurse
 
-- Typische Abdeckung: Aktien.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Anbieter unterstützte Markt-, Unternehmens-, Einreichungs-, Offenlegungs- und Referenzdaten.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Dieser Adapter ist für den Datenzugriff vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Laden Sie Tageskerzen eines Monats. Vergleichen Sie Schlusskurs, Hoch und Tief, um Aktien zu finden, die nahe dem Tageshoch schlossen.
 
-## Typische Verwendung
+### Charts im Vergleich
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Vergleichen Sie die täglichen prozentualen Veränderungen einer Aktie und eines breiten Markt-ETFs. Wann lief die Aktie gegen den Markt?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von B3 UP2DATA, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Backtest
+
+Entwickeln Sie die Regel in **Designer** mit der ersten Hälfte der Daten. Testen Sie sie mit unveränderten Parametern an der zweiten Hälfte.
+:::

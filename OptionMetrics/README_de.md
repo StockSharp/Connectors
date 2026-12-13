@@ -1,20 +1,18 @@
 # OptionMetrics IvyDB-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **OptionMetrics IvyDB-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Laden Sie Ihre IvyDB-Dateien und vergleichen Sie die implizite Volatilität verschiedener Basispreise im Zeitverlauf.**
 
-## Wichtige Funktionen
+:::cards
+### Lokale Daten
 
-- Typische Abdeckung: Aktien, Optionen, Fonds und ETFs, Indizes.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie den Ordner mit den [OptionMetrics](https://stocksharp.com/s/1bI6RjP1/)-Dateien. Prüfen Sie Marktzeitzone und Erfassungszeit der Kurse.
 
-## Typische Verwendung
+### Kontraktwahl
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Wählen Sie Basiswert und Verfall. Prüfen Sie Basispreis und Losgröße vor dem Kursvergleich.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von OptionMetrics IvyDB, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Optionsgriechen
+
+Vergleichen Sie Delta und implizite Volatilität mehrerer Basispreise mit gleichem Verfall vor und nach einer Kursbewegung.
+:::

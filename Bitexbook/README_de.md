@@ -1,21 +1,18 @@
 # Bitexbook-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Bitexbook-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Spielen Sie das gespeicherte Orderprotokoll von Bitexbook für eine einzelne Preisstufe ab.**
 
-## Wichtige Funktionen
+:::cards
+### Eigenes Archiv
 
-- Typische Abdeckung: digitale Vermögenswerte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher, Kerzen und Orderlog-Ereignisse.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Öffnen Sie gespeicherte Daten in **Hydra**. Prüfen Sie vor der Wiedergabe Symbol, Zeitraum und Datenlücken.
 
-## Typische Verwendung
+### Orderprotokoll
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Wählen Sie eine Preisstufe und verfolgen Sie, wann eine Order hinzukommt, ihre Menge ändert oder verschwindet.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Bitexbook, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Wiedergabe
+
+Wählen Sie in **Hydra** die aktivste Minute und spielen Sie die Ereignisse in der ursprünglichen Reihenfolge ab.
+:::

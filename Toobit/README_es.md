@@ -1,20 +1,18 @@
 # Conector de Toobit
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Toobit** conecta StockSharp con un exchange centralizado de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Compara la oferta al contado con la demanda de futuros antes de enviar una orden limitada en Toobit.**
 
-## Funciones principales
+:::cards
+### Derivados
 
-- Cobertura habitual: activos digitales, mercados al contado, derivados.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Para un mismo token, compara la mejor venta al contado con la mejor compra del perpetuo. Repite la medición tras una ráfaga de operaciones.
 
-## Uso habitual
+### Precio y volumen
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Coloca la cinta de operaciones junto al libro en **Terminal**. Observa a qué precios se negocia más y cuánto volumen queda disponible.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Toobit, del plan de API y de la cuenta conectada.
+### Órdenes limitadas
+
+Elige el precio en el gráfico. Si la orden se ejecuta en parte, revisa la cantidad pendiente antes de cancelarla.
+:::

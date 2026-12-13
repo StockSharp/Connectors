@@ -1,20 +1,18 @@
 # SET Market Data-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **SET Market Data-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie an der Börse Thailand die Preise für Standardlose und kleinere Stückzahlen.**
 
-## Wichtige Funktionen
+:::cards
+### Kleine Stückzahlen
 
-- Typische Abdeckung: Aktien.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Anbieter unterstützte Markt-, Unternehmens-, Einreichungs-, Offenlegungs- und Referenzdaten.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse und Orderbücher.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Dieser Adapter ist für den Datenzugriff vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie auf der [SET-Website](https://stocksharp.com/s/F0ehpJ43/) eine Aktie. Vergleichen Sie die besten Kurse für ganze Lose und kleinere Stückzahlen.
 
-## Typische Verwendung
+### Orderbuch
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Beobachten Sie die ersten Preisstufen auf beiden Seiten des Orderbuchs. Wie verändert eine große Order den Spread?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von SET Market Data, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Tagesumsatz
+
+Teilen Sie den Umsatz durch die gehandelte Stückzahl. An welchem Tag war der Durchschnittskurs am höchsten?
+:::

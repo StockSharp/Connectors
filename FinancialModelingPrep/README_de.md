@@ -1,20 +1,18 @@
 # Financial Modeling Prep-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Financial Modeling Prep-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Finden Sie mit Financial Modeling Prep Aktien nahe dem 52-Wochen-Hoch und passende Meldungen.**
 
-## Wichtige Funktionen
+:::cards
+### 52-Wochen-Spanne
 
-- Typische Abdeckung: digitale Vermögenswerte, Aktien, Optionen, Forex und CFDs, Fonds und ETFs, Rohstoffe, Indizes.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Kerzen und Finanznachrichten.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Berechnen Sie den prozentualen Abstand zum 52-Wochen-Hoch, um Aktien unterschiedlicher Preisklassen zu vergleichen.
 
-## Typische Verwendung
+### Nachrichten
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Wählen Sie Unternehmen und Zeitraum. Ordnen Sie die Meldungen zeitlich, um den damaligen Informationsstand zu prüfen.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Financial Modeling Prep, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Datenzugang
+
+[So erhalten Sie einen Schlüssel für FMP](https://stocksharp.com/s/E7Dz5LPb/). Tragen Sie ihn in die Verbindung ein und testen Sie einen Wert Ihrer Watchlist.
+:::

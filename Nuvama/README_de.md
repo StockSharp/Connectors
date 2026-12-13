@@ -1,21 +1,18 @@
 # Nuvama-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Nuvama-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Beobachten Sie eine indische Aktie nahe dem Jahreshoch und prüfen Sie die Ausführungen bei Nuvama.**
 
-## Wichtige Funktionen
+:::cards
+### 52-Wochen-Spanne
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Forex und Rohstoffe.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Berechnen Sie den prozentualen Abstand zum 52-Wochen-Hoch, um Aktien unterschiedlicher Preisklassen zu vergleichen.
 
-## Typische Verwendung
+### Tiefe im Orderbuch
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Öffnen Sie in **Terminal** das Orderbuch neben der Handelsliste. Wie oft wird zu Ihrem Wunschkurs gehandelt?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Nuvama, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Ausführung prüfen
+
+Vergleichen Sie die Abschlüsse mit den Kursen bei der Orderaufgabe. Die Handelsliste zeigt die anderen Trades zu diesem Zeitpunkt.
+:::

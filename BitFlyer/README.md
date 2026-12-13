@@ -1,21 +1,18 @@
 # bitFlyer Lightning Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **bitFlyer Lightning connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Follow Bitcoin in Japanese yen on bitFlyer Lightning.** Keep the spot book and Bitcoin CFD quotes in view while monitoring your collateral in StockSharp.
 
-## Key capabilities
+:::cards
+### Markets
 
-- Typical coverage: digital assets, spot markets, derivatives, FX and CFDs.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and order books.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Watch BTC/JPY on both markets. When the spot price crosses a round yen level, check the gap to the CFD quote.
 
-## Typical use
+### Time and sales
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Watch the tape as price crosses the level. Did more trades follow beyond it or did the price slip straight back?
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by bitFlyer Lightning and by the connected account or API plan.
+### Open positions
+
+Check spot balances separately from CFD collateral. Follow the unrealized profit or loss as the yen price changes.
+:::

@@ -1,21 +1,18 @@
 # Fluid DEX-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Fluid DEX-Konnektor** verbindet StockSharp mit einem On-Chain-Handels- und Liquiditätsprotokoll. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie den Tauschkurs für unterschiedliche Beträge in einem Liquiditätspool von Fluid DEX.**
 
-## Wichtige Funktionen
+:::cards
+### Liquiditätspools
 
-- Typische Abdeckung: On-Chain-Vermögenswerte und Liquiditätspools, Derivate.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Übermittlung von Swaps oder Blockchain-Transaktionen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie beide Token und prüfen Sie die Pooladresse. Auch beim selben Paar kann sich die Handelsaktivität je nach Pool deutlich unterscheiden.
 
-## Typische Verwendung
+### Verfügbare Liquidität
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie zwei Beträge im selben Pool. Teilen Sie jeweils die erwartete Ausgabe durch die Eingabe, um den Kurs zu ermitteln.
 
-Verfügbare Netzwerke, Pools, Instrumente und Transaktionen hängen von Fluid DEX, den konfigurierten RPC- oder Indexdiensten und den Wallet-Berechtigungen ab.
+### Einzelabschlüsse
+
+Prüfen Sie Zeit und Volumen der Tauschvorgänge. Vergleichen Sie die Kurse vor und nach dem größten Tausch.
+:::

@@ -1,21 +1,18 @@
 # GuruFocus Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **GuruFocus connector** connects StockSharp to a professional market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Put company news from GuruFocus next to the stock chart. Did the opening gap last until the close?**
 
-## Key capabilities
+:::cards
+### News
 
-- Typical coverage: equities.
-- Instrument discovery and provider reference data.
-- Provider-supported market, company, filing, disclosure, and reference data.
-- Market data supported by the adapter: Level 1 quotes, candles, financial news and financial disclosures.
-- Historical data requests for charting, analysis, and backtesting.
-- Real-time subscriptions through the provider's streaming transport.
-- This adapter is intended for data access and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Open the stock's chart next to its headlines. Check how the price and trading volume changed after the announcement.
 
-## Typical use
+### Daily range
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Mark the previous close on the chart. If the opening price differs, check when the price first returns to that level.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by GuruFocus and by the connected account or API plan.
+### Historical data
+
+Pick a month and load daily candles. Compare each close with the session high and low to spot stocks that finished near their highs.
+:::

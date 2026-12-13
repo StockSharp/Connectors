@@ -1,21 +1,18 @@
 # bitFlyer Lightning-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **bitFlyer Lightning-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie Bitcoin in Yen auf bitFlyer Lightning.** In StockSharp sehen Sie Spot-Orderbuch, Bitcoin-CFD-Kurse und Ihre Sicherheiten nebeneinander.
 
-## Wichtige Funktionen
+:::cards
+### Märkte
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte, Derivate, Forex und CFDs.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades und Orderbücher.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Beobachten Sie BTC/JPY auf beiden Märkten. Wenn der Spotkurs eine runde Yen-Marke passiert, prüfen Sie den Abstand zum CFD-Kurs.
 
-## Typische Verwendung
+### Einzelabschlüsse
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Beobachten Sie beim Ausbruch die Abschlüsse. Folgten weitere Trades jenseits der Marke oder kehrte der Kurs sofort zurück?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von bitFlyer Lightning, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Offene Positionen
+
+Prüfen Sie das Spotguthaben getrennt von den CFD-Sicherheiten. Verfolgen Sie den offenen Gewinn oder Verlust bei Änderungen des Yen-Kurses.
+:::

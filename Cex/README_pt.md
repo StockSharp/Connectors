@@ -1,20 +1,18 @@
 # Conector CEX.IO
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector CEX.IO** conecta o StockSharp a uma exchange centralizada de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Acompanhe uma compra na CEX.IO do gráfico ao saldo.** Escolha o par no StockSharp, confira as ofertas e veja como a operação altera o saldo de cada moeda.
 
-## Principais recursos
+:::cards
+### Antes da compra
 
-- Cobertura típica: ativos digitais.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens e candles.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Abra o gráfico no **Terminal**. Compare o preço do último negócio com a melhor oferta de venda atual.
 
-## Uso típico
+### Escolha a ordem
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Defina o preço máximo com uma ordem limitada ou envie uma ordem a mercado para as ofertas disponíveis no livro.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de CEX.IO, do plano de API e da conta conectada.
+### Confira o resultado
+
+Verifique a quantidade e o preço de execução, além do saldo disponível e reservado de cada moeda.
+:::

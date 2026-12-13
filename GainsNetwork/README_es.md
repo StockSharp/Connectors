@@ -1,21 +1,18 @@
 # Conector de Gains Network gTrade
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Gains Network gTrade** conecta StockSharp con un protocolo de negociación y liquidez en cadena. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Elige el apalancamiento y la entrada en Gains Network y sigue el resultado abierto.**
 
-## Funciones principales
+:::cards
+### Antes de operar
 
-- Cobertura habitual: activos en cadena y pools de liquidez, derivados, Forex y CFD.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1 y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Envío de swaps o transacciones de blockchain admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Elige el par y comprueba si el mercado está abierto. Revisa el apalancamiento y la exposición total antes de enviar la orden.
 
-## Uso habitual
+### Gestión de órdenes
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Fija el disparador de una orden condicional. Al alcanzarlo, comprueba su estado y compara la ejecución con el precio de activación.
 
-Las redes, pools, instrumentos y funciones de transacción disponibles dependen de Gains Network gTrade, de los servicios RPC o de indexación y de los permisos de la cartera.
+### Posiciones abiertas
+
+Tras cada operación, consulta en **Terminal** el tamaño de la posición, la entrada media y el resultado latente.
+:::

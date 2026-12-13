@@ -1,21 +1,18 @@
 # Marketaux-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Marketaux-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Ordnen Sie mit Marketaux mehrsprachige Nachrichten zu einer Firma zeitlich und bündeln Sie ähnliche Meldungen.**
 
-## Wichtige Funktionen
+:::cards
+### Nachrichtenfilter
 
-- Typische Abdeckung: Aktien.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Anbieter unterstützte Markt-, Unternehmens-, Einreichungs-, Offenlegungs- und Referenzdaten.
-- Vom Adapter unterstützte Marktdaten: Finanznachrichten und Finanzveröffentlichungen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Dieser Adapter ist für den Datenzugriff vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+[Bei Marketaux registrieren](https://stocksharp.com/s/exwcgq9Z/), das Aktiensymbol angeben und die Sprachen der Meldungen wählen.
 
-## Typische Verwendung
+### Marktereignisse
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Wählen Sie Unternehmen und Zeitraum. Ordnen Sie die Meldungen zeitlich, um den damaligen Informationsstand zu prüfen.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Marketaux, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Erste Meldung
+
+Bündeln Sie ähnliche Artikel. Öffnen Sie die erste Quelle und prüfen Sie den damaligen Kenntnisstand.
+:::

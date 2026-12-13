@@ -1,20 +1,18 @@
 # Polygon.io-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Polygon.io-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Wie bewegt sich eine Aktie rund um den Ex-Tag?** Vergleichen Sie in StockSharp Dividenden und Kurse von Polygon.io, heute Massive.
 
-## Wichtige Funktionen
+:::cards
+### Marktereignisse
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Forex und CFDs, Indizes.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Kerzen und Finanznachrichten.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie den Schlusskurs vor dem Ex-Tag mit der nächsten Eröffnung und die Kurslücke mit der Dividende je Aktie.
 
-## Typische Verwendung
+### Historische Kurse
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Laden Sie in **Hydra** Tageskerzen mehrerer Jahre und prüfen Sie bei auffälligen Kurslücken die einzelnen Eröffnungsgeschäfte.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Polygon.io, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Backtest
+
+Entwickeln Sie die Regel in **Designer** mit der ersten Hälfte der Daten. Testen Sie sie mit unveränderten Parametern an der zweiten Hälfte.
+:::

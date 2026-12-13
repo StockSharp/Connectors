@@ -1,18 +1,18 @@
 # Conector de Dow Jones
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Dow Jones** conecta StockSharp con un servicio de noticias financieras y datos de eventos. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Cruza los titulares de Dow Jones Newswires con las operaciones del gráfico de tu proveedor de precios.**
 
-## Funciones principales
+:::cards
+### Noticias
 
-- Cobertura habitual: acciones.
-- Datos de mercado admitidos por el adaptador: noticias financieras.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Este adaptador está destinado a datos de mercado y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Coloca las noticias junto al gráfico y compara la hora del titular con el inicio del movimiento brusco.
 
-## Uso habitual
+### Volumen
 
-Úselo para incorporar noticias y eventos del proveedor a sistemas de supervisión, análisis, alertas y estrategias basadas en eventos.
+Localiza la vela de la publicación y compara el volumen de los cinco minutos anteriores y posteriores a la noticia.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Dow Jones, del plan de API y de la cuenta conectada.
+### Acceso a los datos
+
+[Consulta los datos de Dow Jones Newswires](https://stocksharp.com/s/15KbFQXS/) y revisa qué mercados, símbolos y fechas cubre tu suscripción.
+:::

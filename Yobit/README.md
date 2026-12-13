@@ -1,20 +1,18 @@
 # Yobit Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Yobit connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Compare YoBit pairs before you place a small order.** StockSharp shows the market's minimum trade size, the spread and recent trades in one workspace.
 
-## Key capabilities
+:::cards
+### Start with the minimum
 
-- Typical coverage: digital assets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and order books.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Select a pair and check the smallest amount you can trade. Compare it with the quantity your strategy would send.
 
-## Typical use
+### Last price versus the book
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Look at the last trade alongside the best bid and ask in **Terminal**. Check how far the current offers have moved.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Yobit and by the connected account or API plan.
+### Manage the remainder
+
+Follow your limit order as it fills. Cancel the outstanding quantity and check the balance available for the next order.
+:::

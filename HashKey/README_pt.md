@@ -1,21 +1,18 @@
 # Conector HashKey Global
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector HashKey Global** conecta o StockSharp a uma exchange centralizada de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Compare a cotação à vista na HashKey Global com o preço de entrada e o de liquidação do futuro.**
 
-## Principais recursos
+:::cards
+### Contratos perpétuos
 
-- Cobertura típica: ativos digitais, mercados à vista, derivativos.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Adicione o par à vista e seu perpétuo à lista. Confira o mercado e o incremento de quantidade de cada instrumento antes de operar.
 
-## Uso típico
+### Volume no melhor preço
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Abra o livro do par escolhido. Veja quanto da sua ordem cabe no primeiro nível e qual é o próximo preço.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de HashKey Global, do plano de API e da conta conectada.
+### Posição aberta
+
+Acompanhe o preço médio de entrada, o resultado em aberto e o preço de liquidação.
+:::

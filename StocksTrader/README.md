@@ -1,20 +1,18 @@
 # StocksTrader Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **StocksTrader connector** connects StockSharp to an FX/CFD broker or trading platform. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Open a demo position in StocksTrader and watch the margin change as the order fills.**
 
-## Key capabilities
+:::cards
+### Practice session
 
-- Typical coverage: equities, FX and CFDs, commodities.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Set up a practice account on the [broker's portal](https://stocksharp.com/s/42dtd6bx/). Select demo mode in StockSharp and check your first order.
 
-## Typical use
+### Live quotes
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Keep the best bid, best ask and last trade on one row in **Terminal**. See which price updates first as trading picks up.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by StocksTrader and by the connected account or API plan.
+### Open positions
+
+Check available margin before the trade. After the fill, see how much collateral the position uses.
+:::

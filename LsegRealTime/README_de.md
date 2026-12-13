@@ -1,19 +1,18 @@
 # LSEG Real-Time-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **LSEG Real-Time-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie ein LSEG-Instrument per RIC und spielen Sie Änderungen der Markttiefe ab.**
 
-## Wichtige Funktionen
+:::cards
+### Kursquelle
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Forex und CFDs, Anleihen und festverzinsliche Instrumente, Rohstoffe, Indizes.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades und Orderbücher.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Geben Sie den RIC ein und prüfen Sie Börse und Handelswährung in den Stammdaten.
 
-## Typische Verwendung
+### Letzter Kurs
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Vergleichen Sie den letzten Abschluss mit dem volumengewichteten Durchschnittspreis. Auf welcher Seite lagen die größten Trades?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von LSEG Real-Time, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Daten speichern
+
+Zeichnen Sie das Orderbuch in **Hydra** auf. Verfolgen Sie in den Sekunden um einen Kurssprung, wie schnell die besten Kurse wechselten.
+:::

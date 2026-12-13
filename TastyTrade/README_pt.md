@@ -1,21 +1,18 @@
 # Conector tastytrade
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector tastytrade** conecta o StockSharp a uma corretora ou mercado eletrônico de instrumentos financeiros. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Teste uma ordem de opções no ambiente de simulação da tastytrade e acompanhe o status no Terminal.**
 
-## Principais recursos
+:::cards
+### Ordem de teste
 
-- Cobertura típica: ativos digitais, ações, futuros, opções.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+[Configure o ambiente de testes](https://stocksharp.com/s/Ab4an8Um/). Envie uma ordem limitada no **Terminal**, verifique o status e cancele o saldo pendente.
 
-## Uso típico
+### Escolha do contrato
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Escolha o ativo subjacente e o vencimento. Confira o preço de exercício e o lote antes de comparar as cotações.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de tastytrade, do plano de API e da conta conectada.
+### Cotações ao vivo
+
+Exiba a melhor compra, a melhor venda e o último negócio na mesma linha do **Terminal**. Veja qual preço muda primeiro quando o mercado acelera.
+:::

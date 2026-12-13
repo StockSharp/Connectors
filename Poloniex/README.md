@@ -1,20 +1,18 @@
 # Poloniex Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Poloniex connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Find out which Poloniex pairs you can trade at a tight spread.** Compare quotes, recent trades and available volume without switching between exchange tabs.
 
-## Key capabilities
+:::cards
+### A short watchlist
 
-- Typical coverage: digital assets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Put several pairs in **Terminal** with their best bids, best asks and daily volumes side by side.
 
-## Typical use
+### Depth behind the quote
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Open the book for a pair. Compare the size at the best price with the amount you want to trade.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Poloniex and by the connected account or API plan.
+### After you place an order
+
+Track partial fills in StockSharp and check how much of your balance is still reserved for open orders.
+:::

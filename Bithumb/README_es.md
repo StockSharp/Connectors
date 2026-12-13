@@ -1,20 +1,18 @@
 # Conector de Bithumb
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Bithumb** conecta StockSharp con un exchange centralizado de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Opera con bitcoin frente al won surcoreano en Bithumb.** StockSharp muestra las operaciones de BTC/KRW junto a las órdenes de compra y venta pendientes.
 
-## Funciones principales
+:::cards
+### Profundidad del libro
 
-- Cobertura habitual: activos digitales.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick y libros de órdenes.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Compara en **Terminal** las cantidades a cada lado del libro antes de elegir el precio límite.
 
-## Uso habitual
+### Quién inicia la operación
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+La cinta indica hora, cantidad y lado iniciador. Sigue una serie de compras hasta que agote las ofertas de un nivel.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Bithumb, del plan de API y de la cuenta conectada.
+### Saldo disponible
+
+Comprueba cuántos wones puedes usar y cuántos están reservados en órdenes pendientes.
+:::

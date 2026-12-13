@@ -1,21 +1,18 @@
 # Flattrade Pi API-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Flattrade Pi API-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Setzen Sie bei Flattrade einen Auslösekurs für indische Aktien oder Optionen und verfolgen Sie die Position in StockSharp.**
 
-## Wichtige Funktionen
+:::cards
+### Handelszeiten
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Forex und CFDs, Rohstoffe.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie Volumen und Kursspanne der ersten fünf Minuten mit dem gleichen Zeitraum des vorigen Handelstags.
 
-## Typische Verwendung
+### Einstiegsregeln
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Setzen Sie den Auslösekurs der bedingten Order. Prüfen Sie beim Erreichen der Marke den Status und vergleichen Sie Ausführungs- und Auslösekurs.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Flattrade Pi API, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Offene Positionen
+
+Verfolgen Sie in **Terminal** nach jedem Abschluss die Positionsgröße, den mittleren Einstiegskurs und den offenen Gewinn oder Verlust.
+:::

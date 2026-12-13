@@ -1,21 +1,18 @@
 # BTC Markets-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **BTC Markets-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Kalkulieren Sie einen Kryptokauf in australischen Dollar.** Prüfen Sie das AUD-Orderbuch von BTC Markets in StockSharp und wählen Sie Ihr Limit.
 
-## Wichtige Funktionen
+:::cards
+### Spotmarkt
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Öffnen Sie BTC/AUD. Vergleichen Sie den letzten Abschluss mit dem günstigsten Verkaufsangebot, um den nächsten Kaufpreis einzuschätzen.
 
-## Typische Verwendung
+### Verfügbare Liquidität
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie die Ordergröße mit den Mengen über mehrere Preisstufen und schätzen Sie den mittleren Ausführungspreis für die gesamte Order.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von BTC Markets, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Limitorders
+
+Setzen Sie im Chart von **Terminal** ein Limit. Verfolgen Sie die Ausführungen und stornieren Sie bei Bedarf die Restmenge.
+:::

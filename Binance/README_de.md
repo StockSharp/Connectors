@@ -1,21 +1,18 @@
 # Binance-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Binance-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+Handeln Sie auf Binance direkt aus StockSharp, manuell oder mit einem Bot. Vergleichen Sie Spot- und Futures-Charts nebeneinander und testen Sie Ihre Ideen anhand historischer Daten bis hin zu einzelnen Abschlüssen.
 
-## Wichtige Funktionen
+:::cards
+### Spot und Margin
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte, Derivate.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher, Kerzen und Orderlog-Ereignisse.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Verfolgen Sie Orderbuch und Handelsverlauf. Platzieren Sie Market- und Limit-Orders über Ihr Spot- oder Margin-Konto.
 
-## Typische Verwendung
+### Futures
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Für jede USDⓈ-M- und COIN-M-Position sehen Sie den Einstiegskurs, den unrealisierten Gewinn oder Verlust und den Liquidationskurs.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Binance, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Demohandel
+
+Testen Sie Ihren Bot im [Binance Spot-Testnet](https://stocksharp.com/s/ZJ0LH7LU/) oder im [Demohandel für Binance Futures](https://stocksharp.com/s/wNFfvUws/). Prüfen Sie mit separaten Testschlüsseln, wie er Orders platziert und storniert.
+:::

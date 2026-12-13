@@ -1,19 +1,18 @@
 # RavenPack-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **RavenPack-Konnektor** verbindet StockSharp mit einem Dienst für Finanznachrichten und Ereignisdaten. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie mit RavenPack, bei welchen Meldungen die Stimmung zu einem Unternehmen umschlug.**
 
-## Wichtige Funktionen
+:::cards
+### Stimmung in den Medien
 
-- Typische Abdeckung: Aktien, Forex und CFDs, Rohstoffe, Indizes.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Finanznachrichten.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie ein Ereignis bei [RavenPack](https://stocksharp.com/s/zhIjRh25/). Prüfen Sie die Schlagzeilen beim stärksten Stimmungswechsel zum Unternehmen.
 
-## Typische Verwendung
+### Erste Meldung
 
-Geeignet, um Nachrichten und Ereignisse des Anbieters in Überwachung, Analyse, Benachrichtigungen und ereignisgesteuerte Strategien einzubinden.
+Bündeln Sie ähnliche Artikel. Öffnen Sie die erste Quelle und prüfen Sie den damaligen Kenntnisstand.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von RavenPack, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Zeitpunkt
+
+Gleichen Sie die Zeitstempel mit den Börsenzeiten ab. Trennen Sie Meldungen über Nacht von Nachrichten im Handel.
+:::

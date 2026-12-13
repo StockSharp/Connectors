@@ -1,21 +1,18 @@
 # FalconX-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **FalconX-Konnektor** verbindet StockSharp mit einem Verwahrungs-, Abwicklungs- oder institutionellen Dienst für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Planen Sie eine institutionelle FalconX-Order und vergleichen Sie die TWAP-Ausführung mit dem Ausgangskurs.**
 
-## Wichtige Funktionen
+:::cards
+### Verfügbare Liquidität
 
-- Typische Abdeckung: digitale Vermögenswerte, Forex und CFDs.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse und Orderbücher.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Konto-, Transfer- und Transaktionsabläufe.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie die Ordergröße mit den Mengen über mehrere Preisstufen und schätzen Sie den mittleren Ausführungspreis für die gesamte Order.
 
-## Typische Verwendung
+### Teilorders
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Verteilen Sie eine große Order über die Zeit und vergleichen Sie den Durchschnittspreis mit dem Kurs bei Auftragseingang.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von FalconX, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Ausführungen
+
+Vergleichen Sie im **Terminal** den Zeitpunkt der Orderaufgabe mit der ersten und letzten Ausführung.
+:::

@@ -1,20 +1,18 @@
 # Daishin CYBOS Plus Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Daishin CYBOS Plus connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Trade Korean stocks and ETFs through Daishin and monitor the opening session from StockSharp.**
 
-## Key capabilities
+:::cards
+### Stocks
 
-- Typical coverage: equities, futures, options, funds and ETFs.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Place a stock, its sector ETF and a market index on the same watchlist. Compare moves at the open.
 
-## Typical use
+### Order book
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare the number of shares on the bid and ask near the best prices. Watch how the balance changes after a trade.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Daishin CYBOS Plus and by the connected account or API plan.
+### Order management
+
+Find your order in **Terminal**. Compare its submission time with the first and last fills to see how long the trade took.
+:::

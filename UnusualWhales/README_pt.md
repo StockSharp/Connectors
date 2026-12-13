@@ -1,21 +1,18 @@
 # Conector Unusual Whales
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Unusual Whales** conecta o StockSharp a um serviço profissional de dados e análises de mercado. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Compare a atividade atípica de opções com o gráfico da ação e as notícias da empresa na Unusual Whales.**
 
-## Principais recursos
+:::cards
+### Fluxo de opções
 
-- Cobertura típica: ações e opções.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado, empresas, registros, divulgações e referência suportados pelo provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, candles, notícias financeiras e divulgações financeiras.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Este adaptador é destinado ao acesso a dados e não encaminha ordens.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Escolha um ativo no [fluxo da Unusual Whales](https://stocksharp.com/s/8nNci9IW/). Quais preços de exercício e vencimentos geraram mais alertas?
 
-## Uso típico
+### Reação da ação
 
-Use-o para alimentar gráficos, armazenamento de mercado, análises, pesquisas e testes de estratégias com dados do provedor.
+Marque o horário do alerta no gráfico da ação. Compare o preço e o volume nos cinco minutos antes e depois.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Unusual Whales, do plano de API e da conta conectada.
+### Horários
+
+Compare os horários com o pregão. Separe as notícias da noite das publicadas durante a sessão.
+:::

@@ -1,21 +1,18 @@
 # Conector Aerodrome Finance
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Aerodrome Finance** conecta o StockSharp a um protocolo de negociação e liquidez on-chain. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Veja como uma troca na Base afeta o preço de um token.** O StockSharp mostra as trocas dos pools da Aerodrome em negócios e candles.
 
-## Principais recursos
+:::cards
+### Pools de liquidez
 
-- Cobertura típica: ativos on-chain e pools de liquidez.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Envio de swaps ou transações de blockchain suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Escolha os dois tokens e confira o endereço do pool. A atividade pode variar bastante entre pools do mesmo par.
 
-## Uso típico
+### Volume negociado
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Encontre a maior troca na lista de negócios. Compare o preço com o das negociações imediatamente anterior e posterior.
 
-Redes, pools, instrumentos e funções de transação disponíveis dependem de Aerodrome Finance, dos serviços RPC ou de indexação e das permissões da carteira.
+### Reprodução do mercado
+
+Salve os negócios no **Hydra**. Reveja o minuto mais ativo e veja se o preço atingiu primeiro a máxima ou a mínima.
+:::

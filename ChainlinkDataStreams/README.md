@@ -1,20 +1,18 @@
 # Chainlink Data Streams Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Chainlink Data Streams connector** connects StockSharp to a digital-asset market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Compare Chainlink Data Streams reference prices with exchange quotes in StockSharp.**
 
-## Key capabilities
+:::cards
+### Price feed
 
-- Typical coverage: digital assets, FX and CFDs.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes.
-- Historical data requests for charting, analysis, and backtesting.
-- Real-time subscriptions through the provider's streaming transport.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Select the price feed and check which currency the quote uses. Compare the latest price with the same pair on an exchange.
 
-## Typical use
+### Check the result
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Line up the observation times. Check whether both feeds recorded the price jump in the same second.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Chainlink Data Streams and by the connected account or API plan.
+### Data access
+
+[Explore Chainlink data](https://stocksharp.com/s/wNRvhZZJ/). Check which venues, symbols and dates are included in your subscription.
+:::

@@ -1,21 +1,18 @@
 # Conector Primary
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Primary** conecta o StockSharp a uma corretora ou mercado eletrônico de instrumentos financeiros. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Compare a cotação do futuro com o ajuste e teste uma ordem no REMARKETS da Primary.**
 
-## Principais recursos
+:::cards
+### Preço de ajuste
 
-- Cobertura típica: ações, futuros, opções e commodities.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick e livros de ordens.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Marque o último ajuste no gráfico e meça a distância até o preço atual.
 
-## Uso típico
+### Contratos em aberto
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Compare os contratos em aberto no início e no fim do movimento. O número aumentou ou caiu com a alta do preço?
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Primary, do plano de API e da conta conectada.
+### Simulação
+
+Escolha reMarkets no [portal da Primary](https://stocksharp.com/s/NznWbIKq/). Conecte a conta de teste e pratique o envio e o cancelamento de uma ordem limitada.
+:::

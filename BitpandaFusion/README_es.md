@@ -1,20 +1,18 @@
 # Conector de Bitpanda Fusion
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Bitpanda Fusion** conecta StockSharp con un exchange centralizado de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Consulta la liquidez en euros del libro agregado de Bitpanda Fusion antes de comprar cripto.**
 
-## Funciones principales
+:::cards
+### Elección del par
 
-- Cobertura habitual: activos digitales, derivados.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Elige un par en EUR. Multiplica el mejor precio de venta por la cantidad para calcular el coste antes de comisiones.
 
-## Uso habitual
+### Liquidez disponible
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Suma las ventas desde la mejor oferta hasta cubrir tu orden. Compara el precio medio con la primera cotización.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Bitpanda Fusion, del plan de API y de la cuenta conectada.
+### Detalle de ejecución
+
+Si la orden se ejecuta por partes, compara en **Terminal** el precio y la cantidad de cada ejecución con la orden original.
+:::

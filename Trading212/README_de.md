@@ -1,19 +1,18 @@
 # Trading 212-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Trading 212-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Testen Sie eine Aktien- oder ETF-Order im Übungskonto von Trading 212 und prüfen Sie Ihr Depot.**
 
-## Wichtige Funktionen
+:::cards
+### Testorder
 
-- Typische Abdeckung: Aktien, Futures, Forex und CFDs, Indizes.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+[Richten Sie die Testumgebung ein](https://stocksharp.com/s/JUs30EuX/). Geben Sie in **Terminal** eine Limitorder auf, prüfen Sie den Status und streichen Sie die offene Restmenge.
 
-## Typische Verwendung
+### Aktienauswahl
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Suchen Sie die Aktie nach Kürzel und prüfen Sie die ISIN in Ihrer Beobachtungsliste.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Trading 212, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Portfolio
+
+Wählen Sie das Depot und vergleichen Sie den Aktienbestand mit den offenen Verkaufsorders.
+:::

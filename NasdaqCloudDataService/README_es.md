@@ -1,20 +1,18 @@
 # Conector de Nasdaq Cloud Data Service
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Nasdaq Cloud Data Service** conecta StockSharp con un servicio profesional de datos y análisis de mercado. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Compara cotizaciones, griegas e interés abierto de opciones de Nasdaq por precio de ejercicio.**
 
-## Funciones principales
+:::cards
+### Elección del contrato
 
-- Cobertura habitual: acciones, opciones, índices.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1 y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Este adaptador está destinado a datos de mercado y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Elige el subyacente y el vencimiento. Revisa el precio de ejercicio y el tamaño del lote antes de comparar precios.
 
-## Uso habitual
+### Griegas de opciones
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Compara delta y volatilidad implícita entre precios de ejercicio de un vencimiento. Repite al moverse el subyacente.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Nasdaq Cloud Data Service, del plan de API y de la cuenta conectada.
+### Interés abierto
+
+Compara el interés abierto al inicio y al final del movimiento. ¿Subió o bajó al subir el precio?
+:::

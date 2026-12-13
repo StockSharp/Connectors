@@ -1,21 +1,18 @@
 # MasterLink-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **MasterLink-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Prüfen Sie bei MasterLink die Liquidität taiwanischer Aktien und ETFs zum Handelsstart.**
 
-## Wichtige Funktionen
+:::cards
+### Handelszeiten
 
-- Typische Abdeckung: Aktien.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie Volumen und Kursspanne der ersten fünf Minuten mit dem gleichen Zeitraum des vorigen Handelstags.
 
-## Typische Verwendung
+### Verfügbare Menge
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie in **Terminal** die gewünschte Menge mit dem Angebot zum besten Briefkurs. Prüfen Sie bei Bedarf die nächsten Preisstufen.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von MasterLink, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Orderverwaltung
+
+Vergleichen Sie bei Teilausführungen in **Terminal** Preis und Menge jedes Abschlusses mit der ursprünglichen Order.
+:::

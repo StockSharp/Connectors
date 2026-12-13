@@ -1,20 +1,18 @@
 # Conector StocksTrader
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector StocksTrader** conecta o StockSharp a uma corretora ou plataforma de Forex/CFD. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Abra uma posição na conta demo da StocksTrader e confira a margem usada após a execução.**
 
-## Principais recursos
+:::cards
+### Simulação
 
-- Cobertura típica: ações, Forex e CFDs, commodities.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Ative a conta de teste no [portal da corretora](https://stocksharp.com/s/42dtd6bx/). Selecione o modo demo no StockSharp e confira a primeira ordem.
 
-## Uso típico
+### Cotações ao vivo
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Exiba a melhor compra, a melhor venda e o último negócio na mesma linha do **Terminal**. Veja qual preço muda primeiro quando o mercado acelera.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de StocksTrader, do plano de API e da conta conectada.
+### Posições abertas
+
+Confira a margem livre antes de operar. Após a execução, veja quanto de garantia a posição ocupa.
+:::

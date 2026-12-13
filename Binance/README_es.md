@@ -1,21 +1,18 @@
 # Conector de Binance
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Binance** conecta StockSharp con un exchange centralizado de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+Opera en Binance desde StockSharp de forma manual o con un bot. Compara los gráficos de spot y futuros en paralelo y pon a prueba tus ideas con datos históricos, operación por operación.
 
-## Funciones principales
+:::cards
+### Spot y margen
 
-- Cobertura habitual: activos digitales, mercados al contado, derivados.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes, velas y eventos del registro de órdenes.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Consulta el libro de órdenes y las últimas operaciones. Envía órdenes de mercado y limitadas desde tu cuenta de spot o de margen.
 
-## Uso habitual
+### Futuros
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Consulta el precio de entrada, las ganancias o pérdidas no realizadas y el precio de liquidación de cada posición en USDⓈ-M y COIN-M.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Binance, del plan de API y de la cuenta conectada.
+### Modo de prueba
+
+Prueba tu bot en la [red de pruebas de Binance Spot](https://stocksharp.com/s/ZJ0LH7LU/) o en la [demo de Binance Futures](https://stocksharp.com/s/wNFfvUws/). Usa claves de prueba independientes y comprueba cómo envía y cancela órdenes.
+:::

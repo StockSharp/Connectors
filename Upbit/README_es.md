@@ -1,20 +1,18 @@
 # Conector de Upbit
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Upbit** conecta StockSharp con un exchange centralizado de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**¿A qué hora hay más actividad en el mercado en wones de Upbit?** Compara los volúmenes por hora en StockSharp y observa el libro cuando aumenta la actividad.
 
-## Funciones principales
+:::cards
+### Velas intradía
 
-- Cobertura habitual: activos digitales.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Descarga en **Hydra** las velas de varios pares con KRW. Compara el volumen de la misma hora en distintos días.
 
-## Uso habitual
+### Minutos de mayor actividad
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Amplía el pico en **Terminal** y sigue las operaciones junto a los precios de compra y venta.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Upbit, del plan de API y de la cuenta conectada.
+### Horario del robot
+
+Define una franja horaria en **Designer**. Prueba la misma estrategia con y sin el filtro y compara el número de operaciones.
+:::

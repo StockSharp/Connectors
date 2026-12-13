@@ -1,21 +1,18 @@
 # tastytrade-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **tastytrade-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Testen Sie eine Optionsorder in der Sandbox von tastytrade und verfolgen Sie den Status in Terminal.**
 
-## Wichtige Funktionen
+:::cards
+### Testorder
 
-- Typische Abdeckung: digitale Vermögenswerte, Aktien, Futures, Optionen.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+[Richten Sie die Testumgebung ein](https://stocksharp.com/s/Ab4an8Um/). Geben Sie in **Terminal** eine Limitorder auf, prüfen Sie den Status und streichen Sie die offene Restmenge.
 
-## Typische Verwendung
+### Kontraktwahl
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Wählen Sie Basiswert und Verfall. Prüfen Sie Basispreis und Losgröße vor dem Kursvergleich.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von tastytrade, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Live-Kurse
+
+Zeigen Sie besten Geld- und Briefkurs sowie letzten Abschluss in einer Zeile im **Terminal**. Welcher Kurs ändert sich bei steigender Aktivität zuerst?
+:::

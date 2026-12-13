@@ -1,21 +1,18 @@
 # Conector de SynFutures
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de SynFutures** conecta StockSharp con un protocolo de negociación y liquidez en cadena. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Compara el precio de un contrato de SynFutures con el índice y la última liquidación.**
 
-## Funciones principales
+:::cards
+### Precio de ajuste
 
-- Cobertura habitual: activos en cadena y pools de liquidez, derivados.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Envío de swaps o transacciones de blockchain admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Marca el último ajuste en el gráfico y mide la distancia al precio actual.
 
-## Uso habitual
+### Contrato e índice
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Compara el precio del contrato con el índice. Observa cómo cambia la diferencia al aumentar la actividad.
 
-Las redes, pools, instrumentos y funciones de transacción disponibles dependen de SynFutures, de los servicios RPC o de indexación y de los permisos de la cartera.
+### Interés abierto
+
+Compara el interés abierto al inicio y al final del movimiento. ¿Subió o bajó al subir el precio?
+:::

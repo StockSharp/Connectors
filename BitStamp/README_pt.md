@@ -1,21 +1,18 @@
 # Conector Bitstamp
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Bitstamp** conecta o StockSharp a uma exchange centralizada de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Uma ordem grande sumiu do livro da Bitstamp. Foi executada ou cancelada?** No StockSharp, compare as mudanças na fila com os negócios no mesmo preço.
 
-## Principais recursos
+:::cards
+### Registro de ordens
 
-- Cobertura típica: ativos digitais, Forex e CFDs.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens, candles e eventos do log de ordens.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Escolha um nível e acompanhe quando a ordem entra na fila, como a quantidade muda e quando ela sai.
 
-## Uso típico
+### Negócios realizados
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Abra a lista de negócios ao lado do livro no **Terminal**. Compare o volume negociado naquele preço com a redução da fila.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Bitstamp, do plano de API e da conta conectada.
+### Reveja o mercado
+
+Grave o registro de ordens no **Hydra** e reconstrua os segundos que antecederam o movimento do preço.
+:::

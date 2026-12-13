@@ -1,19 +1,18 @@
 # CryptoQuant Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **CryptoQuant connector** connects StockSharp to a digital-asset market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Compare CryptoQuant price and volume history across timeframes to see which trading signals hold up.**
 
-## Key capabilities
+:::cards
+### Time frames
 
-- Typical coverage: digital assets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Start with daily bars to find a volatile week. Switch to hourly candles to see which session drove the move.
 
-## Typical use
+### Strategy test
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Test two candle intervals over the same dates in **Designer**. Compare the number of signals and the timing of the first trade.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by CryptoQuant and by the connected account or API plan.
+### Data access
+
+[Explore CryptoQuant data](https://stocksharp.com/s/9oqpKOdq/). Check which venues, symbols and dates are included in your subscription.
+:::

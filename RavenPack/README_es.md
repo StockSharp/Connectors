@@ -1,19 +1,18 @@
 # Conector de RavenPack
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de RavenPack** conecta StockSharp con un servicio de noticias financieras y datos de eventos. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Identifica en RavenPack las primeras noticias que marcaron un cambio de tono sobre una empresa.**
 
-## Funciones principales
+:::cards
+### Tono de las noticias
 
-- Cobertura habitual: acciones, Forex y CFD, materias primas, índices.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: noticias financieras.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Este adaptador está destinado a datos de mercado y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Elige un evento en [RavenPack](https://stocksharp.com/s/zhIjRh25/). Revisa los titulares que acompañaron el mayor cambio de tono sobre la empresa.
 
-## Uso habitual
+### Fuente original
 
-Úselo para incorporar noticias y eventos del proveedor a sistemas de supervisión, análisis, alertas y estrategias basadas en eventos.
+Agrupa las noticias parecidas. Abre la primera y comprueba qué detalles se conocían entonces.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de RavenPack, del plan de API y de la cuenta conectada.
+### Hora de publicación
+
+Contrasta las horas con la sesión bursátil y separa las noticias nocturnas de las intradía.
+:::

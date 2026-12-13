@@ -1,20 +1,18 @@
 # ThetaData-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **ThetaData-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Rekonstruieren Sie mit ThetaData eine Minutenkerze einer Option aus den einzelnen Abschlüssen.**
 
-## Wichtige Funktionen
+:::cards
+### Marktdaten
 
-- Typische Abdeckung: Aktien, Optionen, Indizes.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+[Prüfen Sie die Marktabdeckung](https://stocksharp.com/s/ayUPnyPA/). Wählen Sie eine Börse und sehen Sie nach, welche Instrumente Ihr Abo umfasst.
 
-## Typische Verwendung
+### Kontraktwahl
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Wählen Sie Basiswert und Verfall. Prüfen Sie Basispreis und Losgröße vor dem Kursvergleich.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von ThetaData, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Vom Trade zur Kerze
+
+Wählen Sie eine Minutenkerze und öffnen Sie die Trades dieser Minute. Finden Sie Eröffnung, Schluss, Hoch und Tief.
+:::

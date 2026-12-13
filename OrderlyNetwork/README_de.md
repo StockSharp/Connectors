@@ -1,21 +1,18 @@
 # Orderly Network-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Orderly Network-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Prüfen Sie die Tickgröße, testen Sie eine Post-Only-Order und verfolgen Sie die Position bei Orderly Network.**
 
-## Wichtige Funktionen
+:::cards
+### Genauigkeit der Order
 
-- Typische Abdeckung: digitale Vermögenswerte, Derivate.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Prüfen Sie die zulässigen Schritte für Kurs und Menge und passen Sie die Rundung des Bots an das Paar an.
 
-## Typische Verwendung
+### Ausführung
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie eine Post-Only-Order mit einer IOC-Order, die offene Reste sofort storniert.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Orderly Network, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Offene Position
+
+Verfolgen Sie den mittleren Einstiegskurs, den unrealisierten Gewinn oder Verlust und den Liquidationskurs.
+:::

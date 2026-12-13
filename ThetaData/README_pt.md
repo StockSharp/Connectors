@@ -1,20 +1,18 @@
 # Conector ThetaData
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector ThetaData** conecta o StockSharp a um serviço profissional de dados e análises de mercado. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Recrie um candle de um minuto de uma opção com os negócios da ThetaData.**
 
-## Principais recursos
+:::cards
+### Dados de mercado
 
-- Cobertura típica: ações, opções, índices.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Este adaptador é destinado a dados de mercado e não encaminha ordens.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+[Consulte a cobertura](https://stocksharp.com/s/ayUPnyPA/). Escolha uma bolsa e veja quais ativos fazem parte da sua assinatura.
 
-## Uso típico
+### Escolha do contrato
 
-Use-o para alimentar gráficos, armazenamento de mercado, análises, pesquisas e testes de estratégias com dados do provedor.
+Escolha o ativo subjacente e o vencimento. Confira o preço de exercício e o lote antes de comparar as cotações.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de ThetaData, do plano de API e da conta conectada.
+### Dos negócios aos candles
+
+Escolha um candle de um minuto e abra os negócios desse minuto. Identifique abertura, fechamento, máxima e mínima.
+:::

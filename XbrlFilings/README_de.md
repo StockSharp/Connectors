@@ -1,20 +1,18 @@
 # XBRL Filings-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **XBRL Filings-Konnektor** verbindet StockSharp mit einem Dienst für Finanzdaten und Referenzinformationen. Er übersetzt anbieterspezifische Daten in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Datenquellen verwenden können.
+**Finden Sie auf filings.xbrl.org den Bericht eines Unternehmens und prüfen Sie die Kennzahlen im Original.**
 
-## Wichtige Funktionen
+:::cards
+### Unternehmen
 
-- Typische Abdeckung: Aktien und Emittentenreferenzdaten.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Anbieter unterstützte Markt-, Unternehmens-, Einreichungs-, Offenlegungs- und Referenzdaten.
-- Vom Adapter unterstützte Marktdaten: Finanznachrichten und Finanzveröffentlichungen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Dieser Adapter ist für den Datenzugriff vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie das Land und suchen Sie den Emittenten. Prüfen Sie bei Namensgleichheit die Unternehmenskennung.
 
-## Typische Verwendung
+### Originalbericht
 
-Geeignet für Wertpapierstammdaten, Offenlegungsüberwachung, Emittentenrecherche, Compliance-Abläufe und historische Analysen.
+Öffnen Sie den Bericht im Betrachter. Prüfen Sie Berichtszeitraum und Währung vor dem Zahlenvergleich.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von XBRL Filings, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Aktien
+
+Wählen Sie Quartals- oder Jahreszahlen. Vergleichen Sie zwei Unternehmen derselben Branche für denselben Berichtszeitraum.
+:::

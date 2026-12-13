@@ -1,21 +1,18 @@
 # Independent Reserve Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Independent Reserve connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Estimate what a bitcoin purchase will cost in Australian dollars on Independent Reserve.**
 
-## Key capabilities
+:::cards
+### Depth behind the quote
 
-- Typical coverage: digital assets, spot markets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Open the book for a pair. Compare the size at the best price with the amount you want to trade.
 
-## Typical use
+### Choose an order
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Set a limit to specify the most you will pay, or place a market order against the offers in the book.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Independent Reserve and by the connected account or API plan.
+### Check the result
+
+Review the filled quantity and execution price. See how much of each currency is available and how much is reserved.
+:::

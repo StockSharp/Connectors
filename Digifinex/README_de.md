@@ -1,20 +1,18 @@
 # Digifinex-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Digifinex-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Welche Menge können Sie zum angezeigten DigiFinex-Kurs kaufen?** Vergleichen Sie in StockSharp die geplante Ordergröße vor dem Absenden mit dem Orderbuch.
 
-## Wichtige Funktionen
+:::cards
+### Mindestmenge
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Suchen Sie das Paar und prüfen Sie die Mindestmenge der Börse. Berücksichtigen Sie sie bei der Einstellung Ihres Bots.
 
-## Typische Verwendung
+### Verfügbare Menge
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie in **Terminal** die gewünschte Menge mit dem Angebot zum besten Briefkurs. Prüfen Sie bei Bedarf die nächsten Preisstufen.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Digifinex, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Ausführung prüfen
+
+Vergleichen Sie die Abschlüsse mit den Kursen bei der Orderaufgabe. Die Handelsliste zeigt die anderen Trades zu diesem Zeitpunkt.
+:::

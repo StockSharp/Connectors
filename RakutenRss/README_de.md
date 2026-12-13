@@ -1,19 +1,18 @@
 # Rakuten RSS-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Rakuten RSS-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie die Eröffnung in Tokio und handeln Sie japanische Aktien über Rakuten MARKETSPEED II RSS.**
 
-## Wichtige Funktionen
+:::cards
+### Handelszeiten
 
-- Typische Abdeckung: Aktien, Futures, Optionen.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie Volumen und Kursspanne der ersten fünf Minuten mit dem gleichen Zeitraum des vorigen Handelstags.
 
-## Typische Verwendung
+### Preis und Volumen
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Stellen Sie in **Terminal** die ausgeführten Trades neben das Orderbuch. So sehen Sie, zu welchen Kursen häufig gehandelt wird und welches Volumen noch verfügbar ist.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Rakuten RSS, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Orderverwaltung
+
+Senden Sie eine Limitorder über die Handelssitzung. Prüfen Sie in **Terminal** die Bestätigung, Teilausführungen und Restmenge.
+:::

@@ -1,22 +1,18 @@
 # Conector de ZB
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de ZB** conecta StockSharp con una integración heredada con un exchange de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Reconstruye velas con las operaciones guardadas de ZB y prueba una estrategia en dos intervalos.**
 
-Es posible que el servicio original ya no esté disponible. La integración se conserva por compatibilidad, para mantener sistemas existentes y para estudiar una implementación completa de un conector.
+:::cards
+### Solo datos guardados
 
-## Funciones principales
+La conexión en directo ya no está disponible. Abre una grabación anterior en **Hydra** y comprueba las fechas.
 
-- Cobertura habitual: activos digitales.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+### De operaciones a velas
 
-## Uso habitual
+Elige una vela de un minuto y abre sus operaciones. Localiza la apertura, el cierre y los dos extremos.
 
-Úselo para mantener una integración existente o como código fuente práctico para aprender a mapear datos, transacciones y detalles de protocolo a StockSharp.
+### Prueba de estrategia
 
-Antes de usarlo en producción, compruebe que la API original y las direcciones necesarias sigan disponibles.
+Prueba dos intervalos de velas para las mismas fechas en **Designer**. Compara el número de señales y la hora de la primera operación.
+:::

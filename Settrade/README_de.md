@@ -1,21 +1,18 @@
 # Settrade-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Settrade-Konnektor** verbindet StockSharp über Settrade Open API v2 mit thailändischen Aktien und Derivaten. REST- und MQTT-Dienste für Markt- und Brokerage-Daten werden im StockSharp-Nachrichtenmodell vereinheitlicht.
+**Testen Sie den Kauf thailändischer Aktien auf einem Settrade-Testkonto und kontrollieren Sie die neue Position.**
 
-## Wichtige Funktionen
+:::cards
+### Handelszeiten
 
-- Direkte Symbolsuche für das konfigurierte SET-Aktien- oder TFEX-Derivatekonto; kein vollständiger Instrumentendownload.
-- Echtzeit-Level-1-Kurse sowie Orderbuch-Snapshots und -Aktualisierungen; keine Tick-Trade-Abonnements.
-- Historische Kerzen mit anschließenden MQTT-Aktualisierungen für unterstützte Intervalle.
-- Market- und Limit-Orders sowie unterstützte TFEX-Bedingungsorders; Aktienkonten bieten keine Stop-Orders.
-- Änderung und Stornierung mit Settrade-Feldern für Gültigkeit, NVDR, Iceberg, Position und Auslöser.
-- Kontodaten, Portfolios, Positionen, Orders und Trades über Snapshots, private Themen und periodischen Abgleich.
-- Produktions- und Sandbox-Endpunkte sind konfigurierbar; je nach Funktion werden Zugangsdaten, Broker-ID, Konto, Typ und PIN benötigt.
-- Authentifizierung, MQTT-Themen und Formate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie Volumen und Kursspanne der ersten fünf Minuten mit dem gleichen Zeitraum des vorigen Handelstags.
 
-## Typische Verwendung
+### Verfügbare Liquidität
 
-Geeignet für thailändische Handelsterminals, Live-Strategien, Ordermanagement und Kontoüberwachung über Settrade.
+Vergleichen Sie die Ordergröße mit den Mengen über mehrere Preisstufen und schätzen Sie den mittleren Ausführungspreis für die gesamte Order.
 
-Symbole, Kerzenintervalle, Tiefe, Kontofunktionen, Handelsrechte und Limits werden von Settrade, dem Kontotyp und dessen Berechtigungen bestimmt.
+### Sandbox
+
+Senden Sie eine Testorder und vergleichen Sie Stückzahl und Kontostand vor und nach der Ausführung.
+:::

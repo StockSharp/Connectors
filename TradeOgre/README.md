@@ -1,19 +1,18 @@
 # TradeOgre Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **TradeOgre connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Revisit a busy minute on TradeOgre using an order book recording you saved earlier.**
 
-## Key capabilities
+:::cards
+### Saved history only
 
-- Typical coverage: digital assets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and order books.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+The live connection is no longer available. Open a previous recording in **Hydra** and check its dates.
 
-## Typical use
+### Order book replay
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Take a snapshot from your archive. Compare the quantity offered at the best price with the combined quantity at the next three levels.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by TradeOgre and by the connected account or API plan.
+### Market replay
+
+Select the busiest minute of the recording in **Hydra**. Follow the updates in their original order.
+:::

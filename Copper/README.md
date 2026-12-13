@@ -1,19 +1,18 @@
 # Copper Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Copper connector** connects StockSharp to a digital-asset custody, settlement, or institutional service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Track institutional digital assets across Copper custody accounts and ClearLoop balances.**
 
-## Key capabilities
+:::cards
+### Account balance
 
-- Typical coverage: digital assets, FX and CFDs.
-- Instrument discovery and provider reference data.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported account, transfer, and transaction workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Compare available and reserved amounts for each currency. Check which accounts hold the asset before moving funds.
 
-## Typical use
+### Transfers
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Find a transfer by its ID. Check the asset, destination and final status against the change in balance.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Copper and by the connected account or API plan.
+### Getting started
+
+[Contact Copper](https://stocksharp.com/s/zl3KNpRT/) to confirm which accounts your organization can connect and which operations they allow.
+:::

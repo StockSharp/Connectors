@@ -1,20 +1,18 @@
 # Benzinga Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Benzinga connector** connects StockSharp to a financial news and event-data service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**What hit the newswire when volume spiked?** Use Benzinga headlines and historical candles in StockSharp to reconstruct the minutes around a company announcement.
 
-## Key capabilities
+:::cards
+### News
 
-- Typical coverage: equities, futures, options, funds and ETFs, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, candles and financial news.
-- Historical data requests for charting, analysis, and backtesting.
-- Real-time subscriptions through the provider's streaming transport.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Choose the news channels you follow. Filter by ticker to see the sequence of headlines for a single company.
 
-## Typical use
+### Volume
 
-Use this connector to bring provider news and event streams into monitoring, analytics, alerting, and event-driven strategies.
+Find the candle that contains the publication time. Compare volume in the five minutes before and after the headline.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Benzinga and by the connected account or API plan.
+### Data access
+
+[Check how to get a Benzinga key](https://stocksharp.com/s/UYTm3PYB/). Add it to the connection settings and try a ticker from your watchlist.
+:::

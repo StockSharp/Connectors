@@ -1,21 +1,18 @@
 # Conector Binance
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Binance** conecta o StockSharp a uma exchange centralizada de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+Negocie na Binance pelo StockSharp, manualmente ou com um robô. Compare os gráficos do mercado à vista e de futuros lado a lado e teste suas ideias com dados históricos, negócio por negócio.
 
-## Principais recursos
+:::cards
+### À vista e margem
 
-- Cobertura típica: ativos digitais, mercados à vista, derivativos.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens, candles e eventos do log de ordens.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Acompanhe o livro de ofertas e os negócios em tempo real. Envie ordens a mercado e limitadas pela conta à vista ou de margem.
 
-## Uso típico
+### Futuros
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Confira o preço de entrada, o lucro ou prejuízo não realizado e o preço de liquidação de cada posição em USDⓈ-M e COIN-M.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Binance, do plano de API e da conta conectada.
+### Modo de teste
+
+Teste seu robô na [rede de testes da Binance Spot](https://stocksharp.com/s/ZJ0LH7LU/) ou na [conta demo da Binance Futures](https://stocksharp.com/s/wNFfvUws/). Use chaves de teste separadas e veja como ele envia e cancela ordens.
+:::

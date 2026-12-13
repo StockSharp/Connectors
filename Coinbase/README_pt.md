@@ -1,21 +1,18 @@
 # Conector Coinbase
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Coinbase** conecta o StockSharp a uma exchange centralizada de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Compare bitcoin e ether em dólar na Coinbase.** Acompanhe picos de atividade e gerencie ordens à vista no StockSharp.
 
-## Principais recursos
+:::cards
+### Lista de ativos
 
-- Cobertura típica: ativos digitais, mercados à vista, derivativos.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens, candles e eventos do log de ordens.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Coloque BTC/USD e ETH/USD em linhas vizinhas no **Terminal** e compare a variação percentual e a faixa diária.
 
-## Uso típico
+### Negócios realizados
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Escolha um pico de volume e confira se veio de poucos negócios grandes ou de uma sequência de negócios pequenos.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Coinbase, do plano de API e da conta conectada.
+### Saldo da conta
+
+Envie uma ordem limitada e confira o saldo reservado. Cancele a parte em aberto e veja quanto ficou disponível.
+:::

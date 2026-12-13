@@ -1,21 +1,18 @@
 # Conector MetaApi
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector MetaApi** conecta o StockSharp a uma corretora ou plataforma de Forex/CFD. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Conecte a conta do MetaTrader 4 ou 5 ao StockSharp pela MetaApi.**
 
-## Principais recursos
+:::cards
+### Conta
 
-- Cobertura típica: ações, futuros, opções, Forex e CFDs, commodities, índices.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Escolha a conta na [MetaApi](https://stocksharp.com/s/IhDVEzx2/). Confira o código usado pela corretora e o tamanho do contrato.
 
-## Uso típico
+### Compra e venda
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Compare a diferença entre compra e venda na abertura e alguns minutos depois. Calcule o custo de entrar em cada momento.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de MetaApi, do plano de API e da conta conectada.
+### Robô de negociação
+
+Ligue uma condição de preço ao bloco de ordens no **Designer**. Reproduza uma sessão e confira as entradas no gráfico.
+:::

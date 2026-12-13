@@ -1,19 +1,18 @@
 # BMLL-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **BMLL-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Rekonstruieren Sie die Warteschlange Order für Order mit Level-3-Daten von BMLL.**
 
-## Wichtige Funktionen
+:::cards
+### Orderwarteschlange
 
-- Typische Abdeckung: Aktien, Futures, Optionen.
-- Vom Adapter unterstützte Marktdaten: Tick-Trades, Orderbücher und Orderlog-Ereignisse.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Verfolgen Sie auf einer Preisstufe neue Orders, Löschungen und Ausführungen im Orderprotokoll.
 
-## Typische Verwendung
+### Einzelabschlüsse
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Suchen Sie den größten Trade der Stunde. Änderten sich die nächsten Kurse oder blieb der Preis gleich?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von BMLL, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Datenzugang
+
+[Prüfen Sie das Datenangebot von BMLL](https://stocksharp.com/s/DEsLAxaH/). Welche Märkte, Instrumente und Zeiträume umfasst Ihr Abo?
+:::

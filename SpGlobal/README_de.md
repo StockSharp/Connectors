@@ -1,19 +1,18 @@
 # S&P Global-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **S&P Global-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie mit S&P Global Commodity Insights den Preisabstand zweier Rohölsorten.**
 
-## Wichtige Funktionen
+:::cards
+### Preisbewertungen
 
-- Typische Abdeckung: Futures, Rohstoffe, Indizes.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie zwei Sorten eines Rohstoffs und prüfen Sie jeweils Währung, Maßeinheit und Lieferort.
 
-## Typische Verwendung
+### Stichtage
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Ordnen Sie die Werte nach Datum. Markieren Sie Tage mit nur einer Beobachtung.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von S&P Global, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Preisdifferenz
+
+Bestimmen Sie die Differenz pro Tag. Wann war der Preisaufschlag für eine Sorte am höchsten?
+:::

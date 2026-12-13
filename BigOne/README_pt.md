@@ -1,22 +1,17 @@
 # Conector BigONE
 
-[English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
+**Planeje uma operação à vista na BigONE com preço de disparo ou ordem limitada no livro.** Acompanhe o nível no livro e nos negócios do StockSharp.
 
-O **conector BigONE** integra o StockSharp aos mercados spot e de contratos da BigONE. Um único adaptador cobre pares de cripto e contratos perpétuos com margem em moeda ou USDT.
+:::cards
+### Mercado à vista
 
-## Principais recursos
+Na ordem stop limitada à vista, defina o disparo e o limite separadamente. Após a ativação, confira se a ordem ainda aguarda execução.
 
-- Descoberta de pares spot e contratos perpétuos disponíveis.
-- Cotações Level 1, livros de ofertas, negócios públicos e candles OHLCV.
-- Fluxos spot por JSON WebSocket e fluxos URL dedicados para contratos.
-- Histórico de candles spot e snapshots REST atuais dos dois mercados.
-- Saldos spot e de contratos, posições, ordens e negócios privados.
-- Ordens market, limit, IOC, FOK, post-only, stop spot e reduce-only de contratos.
-- Cancelamento individual e em grupo.
-- Endereços configuráveis para REST spot/contratos e WebSocket público e privado.
+### Ordens limitadas
 
-## Uso
+Use **Post Only** para que a ordem limitada adicione liquidez. Confira o status se o preço permitir execução imediata.
 
-Use o conector em robôs, terminais, coletores de dados, monitoramento e gestão de ordens que combinem a liquidez spot e os derivativos da BigONE.
+### Negócios realizados
 
-Dados públicos não exigem credenciais. Conta e negociação exigem uma chave de API e um segredo da BigONE.
+Observe os negócios no rompimento. Houve mais negócios além do nível ou o preço voltou logo em seguida?
+:::

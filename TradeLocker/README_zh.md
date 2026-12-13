@@ -1,20 +1,18 @@
 # TradeLocker 连接器
 [English](README.md) | [Русский](README_ru.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**TradeLocker 连接器**将 StockSharp 接入金融市场经纪商或电子交易场所。 它把提供商特有的数据和操作转换为统一的 StockSharp 消息模型，使应用程序能够在不同场所使用相同的订阅和工作流程。
+**比较伦敦开盘时的外汇点差，在 TradeLocker 模拟交易。**
 
-## 主要功能
+:::cards
+### 选择账户
 
-- 典型覆盖范围：股票、期货、外汇和差价合约、基金和 ETF、指数。
-- 发现交易品种并获取提供商参考数据。
-- 适配器支持的市场数据：Level 1 行情、K 线。
-- 请求历史数据，用于图表、分析和策略回测。
-- 提供商支持的订单提交和成交处理流程。
-- 投资组合、余额、持仓和成交状态更新。
-- 提供商特有的传输、会话和数据格式均封装在标准 StockSharp API 之后。
+[创建 TradeLocker 个人资料](https://stocksharp.com/s/bR9asH1w/)，在 **Terminal** 中选择券商的模拟账户并确认账户币种。
 
-## 适用场景
+### 货币对
 
-适用于需要直接连接提供商的实时策略、交易终端、订单管理服务和监控工具。
+从券商列表选择货币对，比较伦敦开盘时 EUR/USD 和 GBP/USD 的价差。
 
-可用交易品种、数据深度、交易权限、请求限制和服务可用性由 TradeLocker、API 套餐及所连接账户的权限决定。
+### 保证金
+
+比较成交前后的可用保证金，确认持仓占用的金额。
+:::

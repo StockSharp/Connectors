@@ -1,19 +1,18 @@
 # Conector ORATS
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector ORATS** conecta o StockSharp a um serviço profissional de dados e análises de mercado. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Compare o delta, a volatilidade implícita e os contratos em aberto de uma opção em duas datas com a ORATS.**
 
-## Principais recursos
+:::cards
+### Mesmo contrato
 
-- Cobertura típica: ações, opções.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, livros de ordens e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Este adaptador é destinado a dados de mercado e não encaminha ordens.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Escolha o histórico na [ORATS](https://stocksharp.com/s/FgTs3z3n/). Use o mesmo ativo, vencimento, preço de exercício e tipo de opção nas duas datas.
 
-## Uso típico
+### Gregas das opções
 
-Use-o para alimentar gráficos, armazenamento de mercado, análises, pesquisas e testes de estratégias com dados do provedor.
+Compare o delta e a volatilidade implícita de vários preços de exercício no mesmo vencimento. Repita após o ativo se mover.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de ORATS, do plano de API e da conta conectada.
+### Contratos em aberto
+
+Compare os contratos em aberto no início e no fim do movimento. O número aumentou ou caiu com a alta do preço?
+:::

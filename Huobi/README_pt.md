@@ -1,20 +1,18 @@
 # Conector Huobi
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Huobi** conecta o StockSharp a uma exchange centralizada de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Qual mercado se move primeiro na HTX, o à vista ou o de swaps?** Acompanhe os dois no StockSharp com o conector Huobi.
 
-## Principais recursos
+:::cards
+### Mercados
 
-- Cobertura típica: ativos digitais, mercados à vista, derivativos.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick e livros de ordens.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Escolha o par à vista e um contrato do mesmo ativo. Confira o tamanho do contrato antes de comparar os volumes dos livros.
 
-## Uso típico
+### Gráficos lado a lado
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Use o mesmo intervalo nos dois gráficos do **Terminal**. Localize a primeira vela em que os preços se afastam.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Huobi, do plano de API e da conta conectada.
+### Negócios realizados
+
+Escolha um pico de volume e confira se veio de poucos negócios grandes ou de uma sequência de negócios pequenos.
+:::

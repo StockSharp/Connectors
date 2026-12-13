@@ -1,19 +1,18 @@
 # CoinCap Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **CoinCap connector** connects StockSharp to a digital-asset market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Compare the same crypto pair across exchanges with CoinCap.** Bring market data into StockSharp for charts and backtests without opening a trading account at each venue.
 
-## Key capabilities
+:::cards
+### Choose a market
 
-- Typical coverage: digital assets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Provider-supported order submission and execution workflows.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Find a pair by symbol. Pick the exchange you want so that each chart shows where its data comes from.
 
-## Typical use
+### Compare the charts
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Download candles in **Hydra** for the same dates and interval on both venues. Look for periods when the prices moved apart.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by CoinCap and by the connected account or API plan.
+### Access the data
+
+[Get a CoinCap API key](https://stocksharp.com/s/YEL7uWKv/) and enter it in the connection settings. For live orders, connect the exchange separately.
+:::

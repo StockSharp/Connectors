@@ -1,21 +1,18 @@
 # OSL Global-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **OSL Global-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie bei OSL Global die Spotkurse bei Orderaufgabe mit den Ausführungspreisen.**
 
-## Wichtige Funktionen
+:::cards
+### Live-Kurse
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Zeigen Sie besten Geld- und Briefkurs sowie letzten Abschluss in einer Zeile im **Terminal**. Welcher Kurs ändert sich bei steigender Aktivität zuerst?
 
-## Typische Verwendung
+### Tiefe im Orderbuch
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Öffnen Sie in **Terminal** das Orderbuch neben der Handelsliste. Wie oft wird zu Ihrem Wunschkurs gehandelt?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von OSL Global, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Ausführung prüfen
+
+Vergleichen Sie die Abschlüsse mit den Kursen bei der Orderaufgabe. Die Handelsliste zeigt die anderen Trades zu diesem Zeitpunkt.
+:::

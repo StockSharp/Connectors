@@ -1,21 +1,18 @@
 # Conector de NinjaTrader
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de NinjaTrader** conecta StockSharp con un bróker o mercado electrónico de instrumentos financieros. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Prueba una estrategia de ruptura del rango de apertura en futuros con el simulador de NinjaTrader.**
 
-## Funciones principales
+:::cards
+### Niveles de precio
 
-- Cobertura habitual: futuros.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Marca el máximo y el mínimo de los primeros 15 minutos. Sigue las velas para ver qué extremo toca primero el precio.
 
-## Uso habitual
+### Lectura del mercado
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Contrasta en **Terminal** las mejores ofertas con las últimas operaciones. Mira el interés abierto junto al volumen del día.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de NinjaTrader, del plan de API y de la cuenta conectada.
+### Cuenta demo
+
+[Consulta cómo empezar](https://stocksharp.com/s/mUzs2c3S/). Conecta la cuenta demo a **Terminal**, envía una orden limitada y cancela el resto.
+:::

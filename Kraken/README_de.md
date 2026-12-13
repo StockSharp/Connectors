@@ -1,20 +1,18 @@
 # Kraken-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Kraken-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Was kostet ein Bitcoin-Kauf auf Kraken?** Vergleichen Sie BTC/USD und BTC/EUR in StockSharp und platzieren Sie eine Spot-Order direkt im Chart.
 
-## Wichtige Funktionen
+:::cards
+### Tiefe im Orderbuch
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Prüfen Sie in **Terminal**, wie viele Bitcoin zum besten Briefkurs angeboten werden und wie groß der Abstand zur nächsten Preisstufe ist.
 
-## Typische Verwendung
+### Maßstab für die Ausführung
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie Ihren Ausführungskurs mit dem volumengewichteten Durchschnittspreis (VWAP), den Kraken für das Paar liefert.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Kraken, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Handelstag nachspielen
+
+Speichern Sie die Trades in **Hydra**. Testen Sie Ihren Bot in **Designer** für denselben aktiven Zeitraum mit zwei Ordergrößen.
+:::

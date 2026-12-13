@@ -1,20 +1,18 @@
 # KRX Open API Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **KRX Open API connector** connects StockSharp to a professional market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Compare prices and turnover across Korean exchange sessions with KRX Open API.**
 
-## Key capabilities
+:::cards
+### Market selection
 
-- Typical coverage: equities.
-- Instrument discovery and provider reference data.
-- Provider-supported market, company, filing, disclosure, and reference data.
-- Market data supported by the adapter: Level 1 quotes and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for data access and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Choose a dataset on [KRX](https://stocksharp.com/s/XbWupWjA/). Start with KOSPI shares and select the trading dates in **Hydra**.
 
-## Typical use
+### Historical data
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Pick a month and load daily candles. Compare each close with the session high and low to spot stocks that finished near their highs.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by KRX Open API and by the connected account or API plan.
+### Turnover
+
+Compare daily trading value with the number of shares traded. Which day had the highest average price per share?
+:::

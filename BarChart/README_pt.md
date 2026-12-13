@@ -1,19 +1,18 @@
 # Conector Barchart
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Barchart** conecta o StockSharp a um serviço profissional de dados e análises de mercado. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Quando mudar para o próximo contrato futuro?** Compare o volume de dois vencimentos com o histórico da Barchart no StockSharp e escolha a data de rolagem no backtest.
 
-## Principais recursos
+:::cards
+### Futuros
 
-- Cobertura típica: ações, futuros, opções, Forex e CFDs, índices.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Este adaptador é destinado a dados de mercado e não encaminha ordens.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Trace o volume diário de dois vencimentos consecutivos. Localize o primeiro dia em que o próximo contrato supera o mais próximo.
 
-## Uso típico
+### Reprodução do mercado
 
-Use-o para alimentar gráficos, armazenamento de mercado, análises, pesquisas e testes de estratégias com dados do provedor.
+Salve os negócios no **Hydra**. Reveja o minuto mais ativo e veja se o preço atingiu primeiro a máxima ou a mínima.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Barchart, do plano de API e da conta conectada.
+### Acesso aos dados
+
+Confira na [Barchart OnDemand](https://stocksharp.com/s/svXyuDKf/) a cobertura das bolsas, dos contratos e dos períodos desejados.
+:::

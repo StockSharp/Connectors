@@ -1,18 +1,17 @@
 # FIX Protocol Connector
 
-The **FIX Protocol connector** connects StockSharp to brokers, exchanges, and trading systems through configurable Financial Information eXchange sessions. It maps dialect-specific messages to the unified StockSharp message model.
+**Connect your broker's FIX sessions to StockSharp.** Bring the broker's prices into your trading screen and follow each order from the first acknowledgement to the final fill.
 
-## Key capabilities
+:::cards
+### Your broker's market data
 
-- Configurable FIX dialects for multiple brokers, venues, and market segments.
-- Session logon, authentication, heartbeats, sequence tracking, resend handling, reconnection, and optional secure transport.
-- Instrument discovery and market data such as Level 1 quotes, trades, order books, candles, news, and order-log events when supported by the dialect.
-- Order submission, replacement, cancellation, mass cancellation, status, and execution workflows when supported by the counterparty.
-- Portfolio, balance, and position updates for transactional sessions.
-- Sender, target, account, endpoint, and session settings exposed through the standard StockSharp configuration model.
+Choose the broker's FIX dialect and connect the market data session. Display the quotes, trades and depth included in your feed.
 
-## Typical use
+### Order management
 
-Use this connector for custom broker integrations, exchange gateways, live strategies, order-management services, and normalized market-data access.
+Send a limit order through the trading session. Check the broker's acknowledgement, partial fills and remaining quantity in **Terminal**.
 
-Exact messages, fields, order types, recovery behavior, and permissions depend on the selected FIX dialect and the counterparty's session specification.
+### Trial run
+
+Ask your broker for a test session. Check that the orders your bot sends match the executions and positions reported by the broker.
+:::

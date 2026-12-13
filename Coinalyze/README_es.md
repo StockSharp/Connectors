@@ -1,19 +1,18 @@
 # Conector de Coinalyze
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Coinalyze** integra StockSharp con la API de análisis del mercado de criptomonedas de Coinalyze. Convierte precios históricos e indicadores de derivados en velas estándar de StockSharp para instrumentos de futuros o contado.
+**Compara la financiación y las liquidaciones de Coinalyze con el precio de un perpetuo.**
 
-## Funciones principales
+:::cards
+### Tasas de financiación
 
-- Seleccionar instrumentos de futuros o contado y limitar opcionalmente el descubrimiento por bolsa.
-- Descargar velas históricas de precio, interés abierto, tasa de financiación, liquidaciones o relación entre posiciones largas y cortas.
-- Utilizar los intervalos compatibles con la API de Coinalyze.
-- Convertir opcionalmente a dólares los valores de interés abierto y liquidaciones.
-- Configurar un límite de hasta 2.000 registros históricos por solicitud.
-- Autenticar las solicitudes con un token de API de Coinalyze.
+Compara el precio y la financiación de un perpetuo. Marca los cambios de signo de la tasa.
 
-## Uso habitual
+### Liquidaciones
 
-Use este conector para backtesting, investigación de derivados y análisis comparativo de métricas históricas de Coinalyze. Seleccione el tipo de mercado y la métrica antes de suscribirse, y aplique un filtro de bolsa cuando necesite reducir el universo.
+Localiza el pico diario y compara las liquidaciones de largos y cortos durante ese movimiento.
 
-El adaptador es histórico y funciona solo por REST. No ofrece velas en directo, Level 1, operaciones tick a tick, profundidad, carteras ni ejecución de órdenes. Los símbolos, intervalos, profundidad histórica y frecuencia de solicitudes dependen de la API de Coinalyze.
+### Acceso a los datos
+
+[Consulta cómo obtener una clave de Coinalyze](https://stocksharp.com/s/d5bxSL0e/). Añádela a la conexión y prueba un símbolo de tu lista.
+:::

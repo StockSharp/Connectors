@@ -1,20 +1,18 @@
 # Paradex-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Paradex-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie die Markttiefe zweier Paradex-Märkte und testen Sie eine Order im Testnetz.**
 
-## Wichtige Funktionen
+:::cards
+### Zwei Instrumente
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades und Orderbücher.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie Spotpaar und Future auf denselben Basiswert. Vergleichen Sie Kurse und Markttiefe in beiden Orderbüchern.
 
-## Typische Verwendung
+### Verfügbare Liquidität
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie die Ordergröße mit den Mengen über mehrere Preisstufen und schätzen Sie den mittleren Ausführungspreis für die gesamte Order.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Paradex, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Testnetz
+
+[Testnetz öffnen](https://stocksharp.com/s/PZyXdk3J/). Verbinden Sie das Testkonto mit StockSharp und testen Sie die Eingabe und Stornierung einer Order.
+:::

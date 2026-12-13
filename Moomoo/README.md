@@ -1,20 +1,18 @@
 # Moomoo Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Moomoo connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Explore how options react to a stock move and try a simulated order on moomoo.**
 
-## Key capabilities
+:::cards
+### Option Greeks
 
-- Typical coverage: digital assets, equities, options, bonds and fixed income, funds and ETFs, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+For one expiry, compare delta and implied volatility across strikes. Repeat the comparison after the underlying moves.
 
-## Typical use
+### Read the market
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+In **Terminal**, compare the bid and ask with the latest trades. Check open interest separately from the day's volume.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Moomoo and by the connected account or API plan.
+### Demo account
+
+[Check how to start a demo](https://stocksharp.com/s/AIxATBrk/). Connect the demo account to **Terminal**, place a limit order and cancel any unfilled quantity.
+:::

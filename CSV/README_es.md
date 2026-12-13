@@ -1,20 +1,18 @@
 # Conector de CSV
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de CSV** conecta StockSharp con una fuente de datos configurable. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Convierte una exportación de tu bróker en un backtest.** Importa tus operaciones, cotizaciones o velas a StockSharp y prueba una estrategia con los datos que ya tienes.
 
-## Funciones principales
+:::cards
+### Tus archivos
 
-- Cobertura habitual: acciones, futuros, opciones.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Este adaptador está destinado a datos de mercado y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Elige el tipo de datos y asigna las columnas de hora, precio y volumen. Guarda una configuración por formato de archivo.
 
-## Uso habitual
+### Revisa el resultado
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Importa primero un día. Compara la hora de la primera operación y el último precio con el archivo original antes de cargar el resto.
 
-Los campos, instrumentos y períodos disponibles dependen de la fuente de datos configurada.
+### Prueba histórica
+
+Ajusta la regla en la primera mitad del histórico en **Designer**. Conserva los parámetros y pruébala en la segunda mitad.
+:::

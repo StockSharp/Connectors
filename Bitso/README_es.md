@@ -1,21 +1,18 @@
 # Conector de Bitso
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Bitso** conecta StockSharp con un exchange centralizado de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Opera bitcoin en pesos mexicanos en Bitso y prueba tu bot con una cuenta de ensayo independiente.**
 
-## Funciones principales
+:::cards
+### Elección del par
 
-- Cobertura habitual: activos digitales, mercados al contado.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick y libros de órdenes.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Añade BTC/MXN a **Terminal** y compara el último cruce con las mejores ofertas de compra y venta para estimar el próximo precio.
 
-## Uso habitual
+### Último precio
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Compara el último cruce con el precio medio ponderado por volumen. ¿A qué lado de esa media se hicieron las mayores operaciones?
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Bitso, del plan de API y de la cuenta conectada.
+### Cuenta demo
+
+[Configura el simulador de Bitso](https://stocksharp.com/s/QgkJKKeR/). Conecta las claves de prueba en StockSharp y revisa las órdenes del robot.
+:::

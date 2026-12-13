@@ -1,21 +1,18 @@
 # Korbit Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Korbit connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Find the busiest hours for won pairs on Korbit and inspect the trades behind a spike.**
 
-## Key capabilities
+:::cards
+### A day in candles
 
-- Typical coverage: digital assets, spot markets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Download intraday candles in **Hydra** for several KRW pairs. Compare volume at the same hour on different days.
 
-## Typical use
+### The busiest minutes
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Zoom into a spike in **Terminal** and follow new trades alongside the bids and asks.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Korbit and by the connected account or API plan.
+### Your balance
+
+See how much won is available and how much is tied up in orders that have yet to fill.
+:::

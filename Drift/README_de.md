@@ -1,21 +1,18 @@
 # Drift-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Drift-Konnektor** verbindet StockSharp mit einem On-Chain-Handels- und Liquiditätsprotokoll. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie Solana-Perpetuals und steuern Sie die Positionsgröße mit dem Drift-Konnektor für Velocity.**
 
-## Wichtige Funktionen
+:::cards
+### Open Interest
 
-- Typische Abdeckung: On-Chain-Vermögenswerte und Liquiditätspools, Derivate.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Übermittlung von Swaps oder Blockchain-Transaktionen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie das Open Interest am Anfang und Ende einer Kursbewegung. Hat sich die Gesamtposition des Marktes vergrößert oder verkleinert?
 
-## Typische Verwendung
+### Live-Kurse
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Zeigen Sie letzten Abschluss und Index nebeneinander an. Vergleichen Sie die Differenz vor und nach einer Umsatzspitze.
 
-Verfügbare Netzwerke, Pools, Instrumente und Transaktionen hängen von Drift, den konfigurierten RPC- oder Indexdiensten und den Wallet-Berechtigungen ab.
+### Orderverwaltung
+
+Nutzen Sie **Reduce Only** für einen Teilverkauf bei Derivaten. Die Order kann die Position verkleinern, ohne die Gegenposition zu eröffnen.
+:::

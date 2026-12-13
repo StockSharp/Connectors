@@ -1,18 +1,18 @@
 # ESMA FIRDS Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **ESMA FIRDS connector** connects StockSharp to a financial-data and reference-information service. It translates provider-specific data into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different data sources.
+**Identify European securities by ISIN, instrument class and venue with ESMA FIRDS.**
 
-## Key capabilities
+:::cards
+### Instrument details
 
-- Typical coverage: equities and issuer reference data.
-- Instrument discovery and provider reference data.
-- Provider-supported market, company, filing, disclosure, and reference data.
-- This adapter is intended for data access and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Look up the security by ISIN. Check its full name and trading venue before comparing it with your portfolio.
 
-## Typical use
+### Asset class
 
-Use this connector for security master data, disclosure monitoring, issuer research, compliance workflows, and historical analysis.
+Select a CFI category and limit the search to active instruments. Check which listings match your criteria.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by ESMA FIRDS and by the connected account or API plan.
+### Data access
+
+Check an instrument against the [ESMA register](https://stocksharp.com/s/n17nlxcp/) using its ISIN and venue code.
+:::

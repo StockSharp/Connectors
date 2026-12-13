@@ -1,21 +1,17 @@
 # CoinTR Connector
 
-[Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
+**Inspect the trades behind a Turkish lira candle on CoinTR before choosing a limit price.**
 
-The **CoinTR connector** connects StockSharp to CoinTR, a cryptocurrency exchange focused on the Turkish market. It provides access to CoinTR spot instruments through the standard StockSharp message model.
+:::cards
+### Pair selection
 
-## Key capabilities
+Choose a pair quoted in TRY. Multiply the best ask by your quantity to estimate the cost before fees.
 
-- Spot instrument discovery with price and quantity precision and trading limits.
-- Level 1 quotes, Level 2 order-book snapshots, and public trades.
-- Real-time tickers, order books, trades, and candles over WebSocket.
-- Historical OHLCV candles for CoinTR-supported intervals.
-- Portfolio balances, active orders, and private fill notifications.
-- Market, limit, and trigger order submission and order cancellation.
-- Configurable REST, public WebSocket, and private WebSocket endpoints.
+### From trades to candles
 
-## Typical use
+Pick a one-minute candle and open the trades for that minute. Find the first trade, the last one and the two extremes.
 
-Use the connector in trading robots, terminals, market-data collectors, monitoring tools, and order-management services that operate on CoinTR spot markets.
+### Order management
 
-Public market data does not require credentials. Trading and account operations require an API key, secret, and passphrase with suitable permissions. For a market buy, CoinTR interprets volume as an amount in the quote currency; limit orders and market sells use the base asset quantity.
+Choose a price from the book in **Terminal**. Enter the quantity and check the remaining volume after each fill.
+:::

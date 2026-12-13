@@ -1,21 +1,18 @@
 # Unusual Whales-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Unusual Whales-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie auffällige Optionsumsätze bei Unusual Whales mit Aktienchart und Unternehmensmeldungen.**
 
-## Wichtige Funktionen
+:::cards
+### Optionshandel
 
-- Typische Abdeckung: Aktien und Optionen.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Anbieter unterstützte Markt-, Unternehmens-, Einreichungs-, Offenlegungs- und Referenzdaten.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Kerzen, Finanznachrichten und Finanzveröffentlichungen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Dieser Adapter ist für den Datenzugriff vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie ein Kürzel im [Feed von Unusual Whales](https://stocksharp.com/s/8nNci9IW/). Für welche Basispreise und Laufzeiten gab es die meisten Meldungen?
 
-## Typische Verwendung
+### Kursreaktion
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Markieren Sie den Zeitpunkt der Meldung im Aktienchart. Vergleichen Sie Kurs und Volumen in den fünf Minuten davor und danach.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Unusual Whales, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Zeitpunkt
+
+Gleichen Sie die Zeitstempel mit den Börsenzeiten ab. Trennen Sie Meldungen über Nacht von Nachrichten im Handel.
+:::

@@ -1,20 +1,18 @@
 # Conector BingX
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector BingX** conecta o StockSharp a uma exchange centralizada de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Uma mudança no preço à vista pode disparar uma ordem de futuros na BingX? Teste a regra no modo de demonstração.**
 
-## Principais recursos
+:::cards
+### Dois gráficos
 
-- Cobertura típica: ativos digitais, mercados à vista, derivativos.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick e livros de ordens.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Abra no **Terminal** o par à vista e o contrato perpétuo do mesmo ativo. Use o mesmo intervalo para comparar as velas.
 
-## Uso típico
+### Monte o robô
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+No **Designer**, ligue o preço à vista à condição de entrada. No bloco de envio da ordem, selecione o futuro.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de BingX, do plano de API e da conta conectada.
+### Conta demo
+
+[Veja como começar](https://stocksharp.com/s/2T1bdPL4/). Conecte a conta demo ao **Terminal**, envie uma ordem limitada e cancele o saldo pendente.
+:::

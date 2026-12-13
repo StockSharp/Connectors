@@ -1,21 +1,18 @@
 # DNSE Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **DNSE connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Follow the opening auction in Vietnam and trade shares through DNSE from StockSharp.**
 
-## Key capabilities
+:::cards
+### Opening auction
 
-- Typical coverage: equities.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Select two consecutive sessions. Compare the first traded price with the previous close, then check the first five minutes of volume.
 
-## Typical use
+### Stocks
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Choose a stock and check the number of shares per lot. Compare the value of one lot with the funds available in your account.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by DNSE and by the connected account or API plan.
+### Execution details
+
+Find your order in **Terminal**. Compare its submission time with the first and last fills to see how long the trade took.
+:::

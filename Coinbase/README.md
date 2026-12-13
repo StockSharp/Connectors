@@ -1,21 +1,18 @@
 # Coinbase Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Coinbase connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Compare bitcoin and ether against the dollar on Coinbase.** Track the busiest moments and manage spot orders in StockSharp.
 
-## Key capabilities
+:::cards
+### Watchlist
 
-- Typical coverage: digital assets, spot markets, derivatives.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books, candles and order-log events.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Put BTC/USD and ETH/USD on two rows in **Terminal**. Compare percentage changes and daily ranges at a glance.
 
-## Typical use
+### Time and sales
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Pick a jump in volume. The tape shows whether a handful of large trades or a steady stream of small ones made up the move.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Coinbase and by the connected account or API plan.
+### Account balance
+
+Place a limit order and watch how much of your balance is reserved. Cancel the unfilled part and check the available amount again.
+:::

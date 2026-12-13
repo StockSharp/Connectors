@@ -1,19 +1,18 @@
 # Conector S&P Global
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector S&P Global** conecta o StockSharp a um serviço profissional de dados e análises de mercado. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Acompanhe a diferença de preço entre dois tipos de petróleo com a S&P Global Commodity Insights.**
 
-## Principais recursos
+:::cards
+### Avaliações de preço
 
-- Cobertura típica: futuros, commodities, índices.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Este adaptador é destinado a dados de mercado e não encaminha ordens.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Escolha dois tipos de uma matéria-prima. Confira a moeda, a unidade e o local de entrega de cada cotação.
 
-## Uso típico
+### Datas em comum
 
-Use-o para alimentar gráficos, armazenamento de mercado, análises, pesquisas e testes de estratégias com dados do provedor.
+Alinhe os dados por data. Marque os dias com valor em apenas uma série.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de S&P Global, do plano de API e da conta conectada.
+### Diferença de preço
+
+Calcule a diferença a cada data e encontre o dia em que o prêmio de um dos tipos foi maior.
+:::

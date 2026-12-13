@@ -1,21 +1,18 @@
 # SEC EDGAR Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **SEC EDGAR connector** gives StockSharp read-only access to official United States Securities and Exchange Commission filing data. It maps issuers, filings, and XBRL company facts to StockSharp securities, news, and a dedicated fundamental-data message type.
+**Compare revenue across US companies using the figures they filed with SEC EDGAR.**
 
-## Key capabilities
+:::cards
+### Company filings
 
-- Company discovery by ticker or CIK using the SEC company-ticker catalogue.
-- Filing retrieval as StockSharp news, including recent submissions and a configurable number of historical submission files.
-- Configurable filing-form filters such as 10-K, 10-Q, 8-K, 20-F, 40-F, and 6-K.
-- XBRL company facts with date and record-count filters through the dedicated Company Facts data type.
-- Finite REST requests suitable for historical collection and periodic refresh; the adapter does not open a push stream.
-- No API key is required, but SEC policy requires an identifying User-Agent and respectful request pacing.
-- No price quotes, trades, order books, candles, portfolios, or order-entry operations are provided.
-- SEC endpoints, CIK handling, pagination files, and response formats are hidden behind the standard StockSharp API.
+Find the issuer by ticker. Compare the latest annual report on Form 10-K with the previous year's filing.
 
-## Typical use
+### Data field
 
-Use this connector for filing monitors, fundamental-research pipelines, issuer screening, and datasets that combine SEC disclosures with market data from another connector.
+Choose the same attribute for both instruments and check the units of the reported values.
 
-Coverage and timeliness depend on data published by the SEC. Request pacing, historical-file limits, fact limits, and filing-form filters are controlled by the adapter settings and SEC access policy.
+### Stocks
+
+Choose quarterly or annual figures. Compare the same reporting periods across two companies in one industry.
+:::

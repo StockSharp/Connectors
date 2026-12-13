@@ -1,20 +1,18 @@
 # Conector Phillip POEMS
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Phillip POEMS** conecta o StockSharp a uma corretora ou mercado eletrônico de instrumentos financeiros. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Conecte a conta da Phillip POEMS e acompanhe a execução de uma ordem stop limitada de ações.**
 
-## Principais recursos
+:::cards
+### Acesso à conta
 
-- Cobertura típica: ações, futuros, Forex e CFDs, fundos e ETFs.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick e livros de ordens.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+[Solicite acesso à corretora](https://stocksharp.com/s/xF2J8z1Z/). Conecte a conta ao **Terminal** e confira os instrumentos disponíveis.
 
-## Uso típico
+### Ordens stop
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Defina o gatilho e o limite. Após o disparo, confira a quantidade executada no seu preço ou em condição melhor.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Phillip POEMS, do plano de API e da conta conectada.
+### Gestão de ordens
+
+Se a execução for parcial, compare no **Terminal** o preço e a quantidade de cada negócio com a ordem original.
+:::

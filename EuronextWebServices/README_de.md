@@ -1,20 +1,18 @@
 # Euronext Web Services-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Euronext Web Services-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie die ersten Trades europäischer Aktien mit Euronext Web Services.**
 
-## Wichtige Funktionen
+:::cards
+### Handelszeiten
 
-- Typische Abdeckung: Aktien.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Anbieter unterstützte Markt-, Unternehmens-, Einreichungs-, Offenlegungs- und Referenzdaten.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Dieser Adapter ist für den Datenzugriff vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie den ersten Abschluss mit dem Vortagesschluss und prüfen Sie das Volumen der ersten fünf Minuten.
 
-## Typische Verwendung
+### Verfügbare Liquidität
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Vergleichen Sie die Stückzahlen nahe den besten Geld- und Briefkursen vor und nach einem Abschluss.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Euronext Web Services, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Datenzugang
+
+[Prüfen Sie das Datenangebot von Euronext](https://stocksharp.com/s/8omkLNjH/). Welche Märkte, Instrumente und Zeiträume umfasst Ihr Abo?
+:::

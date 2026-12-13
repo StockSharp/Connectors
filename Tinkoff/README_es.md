@@ -1,21 +1,18 @@
 # Conector de Tinkoff
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Tinkoff** conecta StockSharp con un bróker o servicio de negociación para los mercados rusos. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Crea un robot para T-Investments en StockSharp.** Pruébalo con una cartera virtual antes de conectar tu cuenta real.
 
-## Funciones principales
+:::cards
+### Cartera
 
-- Cobertura habitual: acciones, futuros, opciones, Forex y CFD, bonos y renta fija.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Reúne acciones, bonos y fondos en **Terminal**. Consulta la cantidad y el precio medio de compra de cada posición.
 
-## Uso habitual
+### Crea un robot
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Conecta una condición de precio al bloque de órdenes en **Designer**. Reproduce una sesión y revisa las entradas en el gráfico.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Tinkoff, del plan de API y de la cuenta conectada.
+### Operación de prueba
+
+[Configura el simulador de T-Investments](https://stocksharp.com/s/HsuUT10n/). Añade saldo virtual y contrasta las posiciones con las órdenes del robot.
+:::

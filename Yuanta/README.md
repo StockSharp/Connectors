@@ -1,20 +1,18 @@
 # Yuanta SPARK API Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Yuanta SPARK API connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Track Taiwan futures against the last settlement and monitor your position through Yuanta SPARK.**
 
-## Key capabilities
+:::cards
+### Settlement price
 
-- Typical coverage: equities, futures, options.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Mark the previous settlement on the chart. Measure how far the current price is from that level.
 
-## Typical use
+### Open interest
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare open interest at the start and end of a price move. Did it rise or fall while the price rose?
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Yuanta SPARK API and by the connected account or API plan.
+### Futures positions
+
+Check the number of contracts, average entry price and unrealized profit or loss while the market moves.
+:::

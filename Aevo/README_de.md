@@ -1,21 +1,18 @@
 # Aevo-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Aevo-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie Kryptooptionen und Perpetuals auf Aevo in einer Ansicht.** StockSharp zeigt Optionsprämien, Positionen und freie Margin.
 
-## Wichtige Funktionen
+:::cards
+### Optionen
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte, Derivate.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades und Orderbücher.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Suchen Sie Call und Put mit gleichem Basispreis und Verfall. Vergleichen Sie die Briefkurse, während sich der Perpetual bewegt.
 
-## Typische Verwendung
+### Offene Positionen
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Prüfen Sie vor dem Trade die freie Margin. Sehen Sie nach der Ausführung, wie viel Sicherheit die Position bindet.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Aevo, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Testnetz
+
+[Öffnen Sie das Aevo-Testnetz](https://stocksharp.com/s/3PKooDro/). Wählen Sie es in StockSharp aus und üben Sie die Orderaufgabe mit separaten Testschlüsseln.
+:::

@@ -1,21 +1,18 @@
 # Foxbit-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Foxbit-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie den Bitcoin-Umsatz in Real und handeln Sie auf Foxbit aus StockSharp.**
 
-## Wichtige Funktionen
+:::cards
+### Handelspaar
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Fügen Sie BTC/BRL im **Terminal** hinzu. Vergleichen Sie den letzten Abschluss mit den besten Geld- und Briefkursen.
 
-## Typische Verwendung
+### Umsatz
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Teilen Sie den Umsatz durch die Anzahl der Trades desselben Zeitraums, um den Mittelwert in Real zu erhalten.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Foxbit, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Limitorders
+
+Wählen Sie im Orderbuch von **Terminal** den Preis und geben Sie die Menge ein. Prüfen Sie nach jedem Abschluss die Restmenge.
+:::

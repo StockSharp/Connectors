@@ -1,20 +1,18 @@
 # Bigul-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Bigul-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie indische Futures und Optionen über Bigul.** Planen Sie in StockSharp den Einstieg mit Livekursen, Orderbuch und bedingten Orders.
 
-## Wichtige Funktionen
+:::cards
+### Optionen
 
-- Typische Abdeckung: Aktien, Futures und Optionen.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades und Orderbücher.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Prüfen Sie Basispreis, Verfall und Losgröße der Option. Berechnen Sie die Prämie je Los und prüfen Sie die angebotene Loszahl zum besten Briefkurs.
 
-## Typische Verwendung
+### Orderverwaltung
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Setzen Sie den Auslösekurs der bedingten Order. Prüfen Sie beim Erreichen der Marke den Status und vergleichen Sie Ausführungs- und Auslösekurs.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Bigul, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Orderbuch
+
+Öffnen Sie in **Terminal** die Handelsliste neben dem Orderbuch. Verschwindet ein Angebot, suchen Sie nach einem Abschluss zu diesem Kurs.
+:::

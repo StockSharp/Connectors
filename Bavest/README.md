@@ -1,21 +1,18 @@
 # Bavest Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Bavest connector** connects StockSharp to a professional market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**See the company behind a stock chart.** Bring Bavest prices, financial statements and company news together in StockSharp to study an earnings reaction.
 
-## Key capabilities
+:::cards
+### Stocks
 
-- Typical coverage: equities.
-- Instrument discovery and provider reference data.
-- Provider-supported market, company, filing, disclosure, and reference data.
-- Market data supported by the adapter: Level 1 quotes, candles, financial news and financial disclosures.
-- Historical data requests for charting, analysis, and backtesting.
-- Real-time subscriptions through the provider's streaming transport.
-- This adapter is intended for data access and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Choose quarterly or annual figures. Compare the same reporting periods across two companies in one industry.
 
-## Typical use
+### News
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Find the earnings announcement date. Compare the next closing price with the price just before the release.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Bavest and by the connected account or API plan.
+### Data access
+
+[Check how to get a Bavest key](https://stocksharp.com/s/tQGTdaiZ/). Add it to the connection settings and try a ticker from your watchlist.
+:::

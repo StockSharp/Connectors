@@ -1,21 +1,18 @@
 # Conector de Phemex
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Phemex** conecta StockSharp con un exchange centralizado de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Observa cómo cambia la diferencia con el perpetuo de Phemex cuando aumentan las compras al contado.**
 
-## Funciones principales
+:::cards
+### Derivados
 
-- Cobertura habitual: activos digitales, mercados al contado, derivados.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Para un mismo token, compara la mejor venta al contado con la mejor compra del perpetuo. Repite la medición tras una ráfaga de operaciones.
 
-## Uso habitual
+### Quién inicia la operación
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+La cinta indica hora, cantidad y lado iniciador. Sigue una serie de compras hasta que agote las ofertas de un nivel.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Phemex, del plan de API y de la cuenta conectada.
+### Posición en futuros
+
+Consulta la cantidad de contratos, el precio medio de entrada y las ganancias o pérdidas latentes.
+:::

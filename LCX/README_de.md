@@ -1,21 +1,18 @@
 # LCX-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **LCX-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Wie viel ist zum letzten LCX-Spotkurs noch verfügbar? Vergleichen Sie Chart und Orderbuch.**
 
-## Wichtige Funktionen
+:::cards
+### Vor dem Kauf
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie im Chart von **Terminal** den letzten Abschluss mit dem aktuellen Briefkurs.
 
-## Typische Verwendung
+### Verfügbare Menge
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie in **Terminal** die gewünschte Menge mit dem Angebot zum besten Briefkurs. Prüfen Sie bei Bedarf die nächsten Preisstufen.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von LCX, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Restmenge
+
+Verfolgen Sie die Ausführung Ihrer Limitorder. Stornieren Sie bei Bedarf den Rest und prüfen Sie das freie Guthaben für den nächsten Trade.
+:::

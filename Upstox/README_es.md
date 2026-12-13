@@ -1,21 +1,18 @@
 # Conector de Upstox V3
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Upstox V3** conecta StockSharp con un bróker o mercado electrónico de instrumentos financieros. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Compara opciones indias por delta y volatilidad implícita y prueba una orden en el simulador de Upstox.**
 
-## Funciones principales
+:::cards
+### Griegas de opciones
 
-- Cobertura habitual: acciones, futuros, opciones, Forex y CFD, fondos y ETF.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Compara delta y volatilidad implícita entre precios de ejercicio de un vencimiento. Repite al moverse el subyacente.
 
-## Uso habitual
+### Interés abierto
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Compara el interés abierto al inicio y al final del movimiento. ¿Subió o bajó al subir el precio?
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Upstox V3, del plan de API y de la cuenta conectada.
+### Orden de prueba
+
+[Configura el entorno de pruebas](https://stocksharp.com/s/Ok6HS1Ol/). Envía una orden limitada en **Terminal**, comprueba su estado y cancela el resto sin ejecutar.
+:::

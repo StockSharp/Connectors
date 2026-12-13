@@ -1,21 +1,18 @@
 # Ostium Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Ostium connector** connects StockSharp to an on-chain trading and liquidity protocol. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Follow the gap to the index and your open position on Ostium as the market moves.**
 
-## Key capabilities
+:::cards
+### Contract and index
 
-- Typical coverage: on-chain assets and liquidity pools, derivatives.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported swap or blockchain transaction submission.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Compare the contract price with its index. Check how the gap changes as trading picks up.
 
-## Typical use
+### Open interest
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare open interest at the start and end of a price move. Did it rise or fall while the price rose?
 
-Available networks, pools, instruments, and transaction functions depend on Ostium, the configured RPC or indexer services, and wallet permissions.
+### Futures positions
+
+Check the number of contracts, average entry price and unrealized profit or loss while the market moves.
+:::

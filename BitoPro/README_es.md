@@ -1,21 +1,17 @@
 # Conector BitoPro
 
-[English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
+**Opera bitcoin en dólares taiwaneses en BitoPro y revisa las operaciones de cada vela.**
 
-El **conector BitoPro** conecta StockSharp con BitoPro, un exchange de criptomonedas regulado y orientado a Taiwán, con mercados spot activos en TWD.
+:::cards
+### Elección del par
 
-## Capacidades principales
+Añade BTC/TWD a **Terminal** y compara el último cruce con las mejores ofertas de compra y venta para estimar el próximo precio.
 
-- Descubrimiento de instrumentos spot, precisión de precio y cantidad y límites de negociación.
-- Datos Level 1, instantáneas del libro Level 2 y operaciones públicas.
-- Tickers, libros y operaciones en tiempo real mediante WebSocket.
-- Velas OHLCV históricas para todos los intervalos ofrecidos por BitoPro.
-- Saldos, órdenes abiertas e históricas e historial de operaciones privadas.
-- Órdenes limit, market, stop-limit y post-only, con cancelación individual y masiva.
-- Direcciones REST y WebSocket configurables.
+### De operaciones a velas
 
-## Uso habitual
+Elige una vela de un minuto y abre sus operaciones. Localiza la apertura, el cierre y los dos extremos.
 
-Puede utilizarse en robots, terminales, recolectores de datos de mercados TWD, sistemas de supervisión y gestión de órdenes.
+### Saldo de la cuenta
 
-Los datos públicos no requieren credenciales. Las operaciones de cuenta y trading requieren correo electrónico, clave API y secreto. BitoPro recibe las compras market en la divisa cotizada; el conector convierte el volumen base de StockSharp con el último precio público.
+Envía una orden limitada y observa el saldo reservado. Cancela la parte pendiente y revisa el saldo disponible.
+:::

@@ -1,21 +1,18 @@
 # Conector de GMTrade
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de GMTrade** conecta StockSharp con un protocolo de negociación y liquidez en cadena. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Sigue los perpetuos de GMTrade, su índice y tu posición en Solana en una sola pantalla.**
 
-## Funciones principales
+:::cards
+### Cotizaciones en vivo
 
-- Cobertura habitual: activos en cadena y pools de liquidez, derivados.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- Este adaptador está destinado a datos de mercado y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Observa el último cruce junto al índice. Compara la diferencia antes y después de un pico de actividad.
 
-## Uso habitual
+### De operaciones a velas
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Elige una vela de un minuto y abre sus operaciones. Localiza la apertura, el cierre y los dos extremos.
 
-Las redes, pools, instrumentos y profundidad de datos disponibles dependen de GMTrade y de los servicios RPC o de indexación configurados.
+### Posiciones abiertas
+
+Tras cada operación, consulta en **Terminal** el tamaño de la posición, la entrada media y el resultado latente.
+:::

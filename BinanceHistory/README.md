@@ -1,19 +1,17 @@
 # Binance Historical Data Connector
 
-The **Binance Historical Data connector** imports public Binance market-data archives into StockSharp. It converts exchange files and reference data into the unified StockSharp message model for consistent storage, analysis, and replay.
+**Replay a day on Binance down to individual trades.** Load spot and futures history into StockSharp to see how a strategy would have handled a sharp move.
 
-## Key capabilities
+:::cards
+### Historical data
 
-- Coverage for digital-asset spot and derivatives markets.
-- Instrument discovery and contract reference data.
-- Historical Level 1 quotes, tick trades, aggregated depth bands, and time-frame candles.
-- Depth bands are converted to volume-weighted price buckets rather than individual exchange price levels. COIN-M prices use the contract size from exchange specifications. Inconsistent or crossed archive data is rejected.
-- Date-range downloads suitable for automated market-data backfilling.
-- This adapter is intended for historical data and does not provide live subscriptions or order routing.
-- Binance archive formats and identifiers are normalized behind the standard StockSharp API.
+Start with candles to find the biggest move of the month. Download trades just for that date to inspect the move in detail.
 
-## Typical use
+### Market replay
 
-Use this connector to populate local storage, repair gaps in historical series, and prepare data for research and strategy backtesting.
+Save individual trades in **Hydra**. Replay the busiest minute and check whether the high or low came first.
 
-Available instruments, files, date ranges, and data granularity depend on the archives published by Binance.
+### Backtest
+
+Test two candle intervals over the same dates in **Designer**. Compare the number of signals and the timing of the first trade.
+:::

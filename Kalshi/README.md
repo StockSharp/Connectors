@@ -1,21 +1,18 @@
 # Kalshi Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Kalshi connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Follow the price of a Kalshi event contract and try an order in the demo market.**
 
-## Key capabilities
+:::cards
+### The outcome
 
-- Typical coverage: options.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Read the question and check when trading ends. Compare the bid and ask for the same outcome.
 
-## Typical use
+### Order book
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Watch the first few levels on both sides of the book. See how the spread changes when a large order arrives.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Kalshi and by the connected account or API plan.
+### Demo account
+
+[Check how to start a demo](https://stocksharp.com/s/K1cxMj8j/). Connect the demo account to **Terminal**, place a limit order and cancel any unfilled quantity.
+:::

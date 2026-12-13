@@ -1,21 +1,18 @@
 # Bitso-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Bitso-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Handeln Sie Bitcoin in mexikanischen Pesos auf Bitso und testen Sie den Bot mit einem eigenen Testkonto.**
 
-## Wichtige Funktionen
+:::cards
+### Handelspaar
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades und Orderbücher.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Fügen Sie BTC/MXN im **Terminal** hinzu. Vergleichen Sie den letzten Abschluss mit den besten Geld- und Briefkursen.
 
-## Typische Verwendung
+### Letzter Kurs
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie den letzten Abschluss mit dem volumengewichteten Durchschnittspreis. Auf welcher Seite lagen die größten Trades?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Bitso, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Demokonto
+
+[Richten Sie den Demohandel bei Bitso ein](https://stocksharp.com/s/QgkJKKeR/). Nutzen Sie die Testschlüssel in StockSharp und prüfen Sie die Orders Ihres Bots.
+:::

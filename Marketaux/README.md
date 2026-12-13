@@ -1,21 +1,18 @@
 # Marketaux Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Marketaux connector** connects StockSharp to a professional market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Turn repeated headlines in several languages into a timeline for one company with Marketaux.**
 
-## Key capabilities
+:::cards
+### News filters
 
-- Typical coverage: equities.
-- Instrument discovery and provider reference data.
-- Provider-supported market, company, filing, disclosure, and reference data.
-- Market data supported by the adapter: financial news and financial disclosures.
-- Historical data requests for charting, analysis, and backtesting.
-- Real-time subscriptions through the provider's streaming transport.
-- This adapter is intended for data access and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+[Register with Marketaux](https://stocksharp.com/s/exwcgq9Z/), select a stock and choose the languages to include in the feed.
 
-## Typical use
+### Market events
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Choose a company and a date range. Line up the headlines by time to see what the market knew at each point.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Marketaux and by the connected account or API plan.
+### Original coverage
+
+Group similar articles. Open the source of the first story to see which details were available at the time.
+:::

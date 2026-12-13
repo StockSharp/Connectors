@@ -1,20 +1,18 @@
 # Conector de Coincall
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Coincall** integra StockSharp con opciones y futuros de Coincall. La configuración de producto selecciona la superficie de derivados; REST ofrece instantáneas e historia y las sesiones WebSocket autenticadas proporcionan actualizaciones en directo y privadas.
+**Sigue las opciones de Coincall junto a sus futuros y al índice subyacente.**
 
-## Funciones principales
+:::cards
+### Opciones
 
-- Descubrir instrumentos de opciones o futuros de Coincall.
-- Suscribirse a Level 1, profundidad, operaciones tick a tick y velas por intervalo.
-- Descargar operaciones recientes y velas históricas antes de continuar con WebSocket.
-- Enviar órdenes limitadas, de mercado y condicionales con precio de activación y parámetros compatibles GTC, IOC, FOK, post-only y reduce-only.
-- Modificar o cancelar una orden y cancelar grupos de órdenes coincidentes.
-- Cargar saldos, posiciones, órdenes abiertas e históricas y operaciones propias.
-- Conciliar el estado privado con un intervalo configurable.
+Elige un precio de ejercicio y un vencimiento. Compara las primas por lote de la call y la put al moverse el subyacente.
 
-## Uso habitual
+### Cotizaciones en vivo
 
-Use este conector para vigilar derivados y automatizar la negociación de opciones o futuros en Coincall. El descubrimiento y las instantáneas REST pueden conectarse sin credenciales, pero el WebSocket y todas las funciones privadas requieren una clave y un secreto de API.
+Observa el último cruce junto al índice. Compara la diferencia antes y después de un pico de actividad.
 
-Cada instancia selecciona una sola superficie de producto. No se admiten órdenes iceberg ni vencimientos absolutos; los libros se entregan como instantáneas y no hay registro de órdenes. Los instrumentos, permisos de negociación y límites de API dependen de Coincall.
+### Interés abierto
+
+Compara el interés abierto al principio y al final del movimiento para ver si creció o disminuyó la exposición total.
+:::

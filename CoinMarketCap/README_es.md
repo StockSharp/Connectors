@@ -1,20 +1,18 @@
 # Conector de CoinMarketCap
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de CoinMarketCap** conecta StockSharp con un servicio de datos y análisis de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Compara en StockSharp la evolución diaria y el volumen de criptomonedas de CoinMarketCap.**
 
-## Funciones principales
+:::cards
+### Búsqueda de instrumentos
 
-- Cobertura habitual: activos digitales.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1 y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- Este adaptador está destinado a datos de mercado y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Revisa el nombre y la divisa. Con símbolos similares, compara los identificadores del proveedor antes de descargar el histórico.
 
-## Uso habitual
+### Lista de seguimiento
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Compara la variación diaria y el volumen de varias monedas. ¿Aumentó también el volumen al subir el precio?
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de CoinMarketCap, del plan de API y de la cuenta conectada.
+### Acceso a los datos
+
+[Consulta cómo obtener una clave de CoinMarketCap](https://stocksharp.com/s/5SZinQ68/). Añádela a la conexión y prueba un símbolo de tu lista.
+:::

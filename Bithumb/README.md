@@ -1,20 +1,18 @@
 # Bithumb Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Bithumb connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Trade bitcoin against the Korean won on Bithumb.** StockSharp puts each BTC/KRW trade next to the prices where buyers and sellers are waiting.
 
-## Key capabilities
+:::cards
+### A live price ladder
 
-- Typical coverage: digital assets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and order books.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+In **Terminal**, compare the quantities on either side of the book before placing a limit order.
 
-## Typical use
+### Who took the initiative?
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+The trade tape shows the time, size and initiating side of each trade. Follow a run of purchases as it reaches the next price level.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Bithumb and by the connected account or API plan.
+### Your balance
+
+See how much won is available and how much is tied up in orders that have yet to fill.
+:::

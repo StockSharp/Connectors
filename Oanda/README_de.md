@@ -1,21 +1,18 @@
 # OANDA-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **OANDA-Konnektor** verbindet StockSharp mit einem Forex-/CFD-Broker oder einer Handelsplattform. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie ein Währungspaar von der Asien-Eröffnung bis zum US-Schluss.** Wählen Sie mit OANDA-Kursen in StockSharp eine Handelszeit und testen Sie den Einstieg im Demokonto.
 
-## Wichtige Funktionen
+:::cards
+### Währungspaare
 
-- Typische Abdeckung: Forex und CFDs, Rohstoffe.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Öffnen Sie EUR/USD im **Terminal**. Markieren Sie Hoch und Tief der Nacht. Welche Marke fällt nach Handelsbeginn in London zuerst?
 
-## Typische Verwendung
+### Geld- und Briefkurs
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie die Geld-Brief-Spanne bei Handelsbeginn und einige Minuten später. Was hätte der Einstieg jeweils gekostet?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von OANDA, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Demokonto
+
+[Eröffnen Sie ein Demokonto bei OANDA](https://stocksharp.com/s/5JsTiuAP/). Üben Sie im Demomodus von StockSharp das Öffnen und Schließen einer Position.
+:::

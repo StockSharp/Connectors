@@ -1,20 +1,18 @@
 # CoinAPI-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **CoinAPI-Konnektor** verbindet StockSharp mit einem Markt- und Analysedienst für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie Orderbücher mehrerer Kryptobörsen über eine CoinAPI-Verbindung.**
 
-## Wichtige Funktionen
+:::cards
+### Märkte
 
-- Typische Abdeckung: digitale Vermögenswerte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie ein Paar an zwei Börsen in derselben Kurswährung und richten Sie die Daten zeitlich aus.
 
-## Typische Verwendung
+### Daten speichern
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Zeichnen Sie das Orderbuch in **Hydra** auf. Verfolgen Sie in den Sekunden um einen Kurssprung, wie schnell die besten Kurse wechselten.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von CoinAPI, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Datenzugang
+
+[So erhalten Sie einen Schlüssel für CoinAPI](https://stocksharp.com/s/Jq8JPNRm/). Tragen Sie ihn in die Verbindung ein und testen Sie einen Wert Ihrer Watchlist.
+:::

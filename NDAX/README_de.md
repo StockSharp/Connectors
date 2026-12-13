@@ -1,21 +1,18 @@
 # NDAX-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **NDAX-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie den letzten Bitcoin-Trade bei NDAX mit den aktuellen Angeboten in kanadischen Dollar.**
 
-## Wichtige Funktionen
+:::cards
+### Aktuelle Kurse
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie in **Terminal** den letzten Abschluss mit dem besten Geld- und Briefkurs. Gibt es zu diesem Preis noch Angebote?
 
-## Typische Verwendung
+### Verfügbare Menge
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie in **Terminal** die gewünschte Menge mit dem Angebot zum besten Briefkurs. Prüfen Sie bei Bedarf die nächsten Preisstufen.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von NDAX, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Limit im Chart
+
+Wählen Sie Ihren Preis direkt im Chart. Bei einer Teilausführung sehen Sie die Restmenge und können diese stornieren.
+:::

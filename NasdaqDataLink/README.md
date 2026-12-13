@@ -1,19 +1,18 @@
 # Nasdaq Data Link Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Nasdaq Data Link connector** connects StockSharp to a professional market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Turn a Nasdaq Data Link price series into candles for a strategy test.**
 
-## Key capabilities
+:::cards
+### Dataset
 
-- Typical coverage: equities, futures, options, FX and CFDs, commodities, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Find a price table in [Nasdaq Data Link](https://stocksharp.com/s/qxtVGqed/). Note the database code, series code and frequency.
 
-## Typical use
+### Candle fields
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Assign the open, high, low and close columns. Check the first candle against the source row.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Nasdaq Data Link and by the connected account or API plan.
+### Backtest
+
+Run the same strategy on a quiet day and a volatile one in **Designer**. Compare trade counts and maximum drawdown.
+:::

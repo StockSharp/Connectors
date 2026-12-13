@@ -1,21 +1,18 @@
 # Polymarket CLOB-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Polymarket CLOB-Konnektor** verbindet StockSharp mit einem On-Chain-Handels- und Liquiditätsprotokoll. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie auf Polymarket die Kurse zweier Ausgänge und die jeweils verfügbare Menge.**
 
-## Wichtige Funktionen
+:::cards
+### Ereignis
 
-- Typische Abdeckung: On-Chain-Vermögenswerte und Liquiditätspools, Derivate.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Übermittlung von Swaps oder Blockchain-Transaktionen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Lesen Sie die Frage und prüfen Sie das Handelsende. Vergleichen Sie Geld- und Briefkurs für denselben Ausgang.
 
-## Typische Verwendung
+### Volumen zum besten Kurs
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Prüfen Sie im Orderbuch, welcher Teil Ihrer Order auf die erste Preisstufe passt und wo die nächste liegt.
 
-Verfügbare Netzwerke, Pools, Instrumente und Transaktionen hängen von Polymarket CLOB, den konfigurierten RPC- oder Indexdiensten und den Wallet-Berechtigungen ab.
+### Limit im Chart
+
+Wählen Sie Ihren Preis direkt im Chart. Bei einer Teilausführung sehen Sie die Restmenge und können diese stornieren.
+:::

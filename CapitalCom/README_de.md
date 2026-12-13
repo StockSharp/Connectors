@@ -1,21 +1,18 @@
 # Capital.com-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Capital.com-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Testen Sie CFDs auf Indizes, Währungen und Rohstoffe mit dem Demokonto von Capital.com.**
 
-## Wichtige Funktionen
+:::cards
+### Geld- und Briefkurs
 
-- Typische Abdeckung: Aktien, Futures, Forex und CFDs, Anleihen und festverzinsliche Instrumente, Rohstoffe, Indizes.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie die Geld-Brief-Spanne bei Handelsbeginn und einige Minuten später. Was hätte der Einstieg jeweils gekostet?
 
-## Typische Verwendung
+### Offene Positionen
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Verfolgen Sie in **Terminal** nach jedem Abschluss die Positionsgröße, den mittleren Einstiegskurs und den offenen Gewinn oder Verlust.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Capital.com, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Demokonto
+
+[Erkunden Sie die Demo von Capital.com](https://stocksharp.com/s/PY9XgUh3/) und prüfen Sie die verfügbaren Instrumente im Testkonto.
+:::

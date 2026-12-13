@@ -1,20 +1,18 @@
 # Conector de Open DART
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Open DART** conecta StockSharp con un servicio de datos financieros e información de referencia. Traduce los datos específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo con distintas fuentes de datos.
+**Sigue los informes de un emisor coreano y localiza la última versión en Open DART.**
 
-## Funciones principales
+:::cards
+### Informes
 
-- Cobertura habitual: acciones y datos de referencia de emisores.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado, empresas, presentaciones, divulgaciones y referencia admitidos por el proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, noticias financieras y divulgaciones financieras.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Este adaptador está destinado al acceso a datos y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Elige la empresa en [Open DART](https://stocksharp.com/s/WP6bhS54/). Filtra por tipo de informe y ejercicio fiscal.
 
-## Uso habitual
+### Eventos del mercado
 
-Úselo para datos maestros de valores, supervisión de divulgaciones, investigación de emisores, procesos de cumplimiento y análisis histórico.
+Elige una empresa y un periodo. Ordena los titulares para ver la información disponible en cada momento.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Open DART, del plan de API y de la cuenta conectada.
+### Revisiones
+
+Compara la lista completa con los informes definitivos y comprueba la fecha de la última versión.
+:::

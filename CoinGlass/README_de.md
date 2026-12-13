@@ -1,19 +1,18 @@
 # CoinGlass-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **CoinGlass-Konnektor** verbindet StockSharp mit der CoinGlass-API für Kryptomarktanalysen. Er bildet ausgewählte Daten zu Futures, Spot, Optionen, Bitcoin-ETFs und Ethereum-ETFs auf StockSharp-Instrumente, Level-1-Nachrichten und historische Kerzen ab.
+**Erkennen Sie mit CoinGlass, wann Kurssprünge mit Liquidationen und sinkendem Open Interest zusammenfielen.**
 
-## Wichtige Funktionen
+:::cards
+### Open Interest
 
-- Einen CoinGlass-Markttyp wählen und Abfragen optional nach Börse oder Symbol einschränken.
-- Die im konfigurierten Datensatz verfügbaren Instrumente suchen.
-- Aktuelle Level-1-Kennzahlen wie Preis, Volumen, Veränderung und verfügbares Open Interest abrufen.
-- Level-1-Snapshots in einem konfigurierbaren Intervall abfragen.
-- Historische Zeitrahmenserien für Preis, Open Interest, Funding Rate oder Liquidationen laden.
-- Ein Verlaufslimit von bis zu 1.000 Datensätzen pro Anfrage festlegen.
+Vergleichen Sie das Open Interest am Anfang und Ende einer Kursbewegung. Hat sich die Gesamtposition des Marktes vergrößert oder verkleinert?
 
-## Typische Verwendung
+### Liquidationen
 
-Der Konnektor eignet sich für Research-Dashboards, Derivateüberwachung und historische Analysen von CoinGlass-Kennzahlen. API-Token, Markttyp und Metrik werden konfiguriert; Börse oder Symbol können für einen gezielten Datensatz eingeschränkt werden.
+Suchen Sie die Tagesspitze und vergleichen Sie die Liquidationen von Long- und Short-Positionen während der Bewegung.
 
-CoinGlass ist eine Analysequelle und kein Ausführungsplatz. Der Adapter bietet keine Orders, Portfolios, Tick-Trades oder Markttiefe. Historische Level-1-Ereignisse und Live-Kerzenaktualisierungen werden nicht unterstützt; Kerzenanfragen liefern nur Historie. Datenverfügbarkeit und Anfragegrenzen hängen vom CoinGlass-Tarif ab.
+### Datenzugang
+
+[So erhalten Sie einen Schlüssel für CoinGlass](https://stocksharp.com/s/TMFeKYWM/). Tragen Sie ihn in die Verbindung ein und testen Sie einen Wert Ihrer Watchlist.
+:::

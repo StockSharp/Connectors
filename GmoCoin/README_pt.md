@@ -1,21 +1,18 @@
 # Conector GMO Coin
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector GMO Coin** conecta o StockSharp a uma exchange centralizada de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Calcule o custo de comprar bitcoin em ienes na GMO Coin e acompanhe a execução.**
 
-## Principais recursos
+:::cards
+### Cotação em ienes
 
-- Cobertura típica: ativos digitais, mercados à vista, derivativos.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Compare a melhor compra e a melhor venda. Confira quantos bitcoins estão disponíveis no próximo nível.
 
-## Uso típico
+### Quem tomou a iniciativa?
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+O histórico mostra horário, quantidade e lado agressor. Acompanhe uma sequência de compras até esgotar as ofertas de um nível.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de GMO Coin, do plano de API e da conta conectada.
+### Ordem limitada
+
+Defina um preço no **Terminal**. Acompanhe a ordem e os ienes reservados até a execução ou o cancelamento.
+:::

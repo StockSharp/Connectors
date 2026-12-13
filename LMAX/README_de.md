@@ -1,21 +1,18 @@
 # LMAX-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **LMAX-Konnektor** verbindet StockSharp mit einem Forex-/CFD-Broker oder einer Handelsplattform. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie den EUR/USD-Spread bei LMAX zur Londoner Eröffnung.** Zeichnen Sie das Orderbuch in StockSharp auf und spielen Sie die ersten Minuten nach.
 
-## Wichtige Funktionen
+:::cards
+### Geld- und Briefkurs
 
-- Typische Abdeckung: Forex und CFDs.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie Geld- und Briefkurs vor und nach Handelsbeginn und prüfen Sie die verfügbaren Mengen.
 
-## Typische Verwendung
+### Daten speichern
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Zeichnen Sie das Orderbuch in **Hydra** auf. Verfolgen Sie in den Sekunden um einen Kurssprung, wie schnell die besten Kurse wechselten.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von LMAX, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Demokonto
+
+[Eröffnen Sie ein Demokonto bei LMAX](https://stocksharp.com/s/eWUIlQXt/). Üben Sie im Demomodus von StockSharp das Öffnen und Schließen einer Position.
+:::

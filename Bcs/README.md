@@ -1,20 +1,18 @@
 # BCS Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **BCS connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Manage a BCS portfolio in StockSharp with bond yields, stock quotes and limit orders.**
 
-## Key capabilities
+:::cards
+### Bonds
 
-- Typical coverage: equities, futures, options, FX and commodities.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Find two bonds of one issuer with different maturities. Compare the quoted price and yield for each issue.
 
-## Typical use
+### Stocks
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Choose a stock and check the number of shares per lot. Compare the value of one lot with the funds available in your account.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by BCS and by the connected account or API plan.
+### Limit orders
+
+Set a limit below the current offer and check that the order appears in the active list. Cancel the remaining quantity from that list.
+:::

@@ -1,21 +1,18 @@
 # Conector de BTC Markets
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de BTC Markets** conecta StockSharp con un exchange centralizado de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Calcula el coste de comprar cripto en dólares australianos.** Consulta el libro en AUD de BTC Markets en StockSharp antes de elegir el precio límite.
 
-## Funciones principales
+:::cards
+### Mercado al contado
 
-- Cobertura habitual: activos digitales, mercados al contado.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Abre BTC/AUD. Compara el último cruce con la venta más baja para estimar el precio de la próxima compra.
 
-## Uso habitual
+### Liquidez disponible
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Compara el tamaño de la orden con la cantidad disponible en varios niveles. Estima el precio medio de toda la operación.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de BTC Markets, del plan de API y de la cuenta conectada.
+### Órdenes limitadas
+
+Fija un límite en el gráfico de **Terminal**. Sigue las ejecuciones y cancela el resto si el precio se aleja.
+:::

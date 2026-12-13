@@ -1,16 +1,17 @@
 # Conector Quidax
 
-[English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
+**Comprueba cuántas monedas hay al mejor precio en Quidax antes de enviar una orden.**
 
-El **conector Quidax** integra StockSharp con el mercado al contado de Quidax. Resulta especialmente útil para observar y negociar criptomonedas cotizadas en NGN y otras monedas fiduciarias africanas, además de pares entre criptomonedas.
+:::cards
+### Liquidez disponible
 
-## Funciones principales
+Compara en **Terminal** tu compra prevista con la cantidad al mejor precio de venta. Revisa los niveles siguientes si hace falta.
 
-- Descubrimiento de instrumentos al contado con composición del par, precisión de precio y volumen y valor mínimo de orden.
-- Cotizaciones de nivel 1, libros de órdenes de nivel 2, operaciones públicas y velas históricas.
-- Suscripciones continuas de datos mediante consultas REST con intervalo configurable.
-- Saldos de carteras, órdenes abiertas e históricas y ejecuciones privadas.
-- Órdenes limitadas y de mercado, cancelación individual y cancelación masiva filtrada.
-- Dirección REST, identificador de cuenta o subcuenta e intervalo de consulta configurables.
+### Profundidad del libro
 
-Los datos públicos están disponibles sin credenciales. Las operaciones de cartera y negociación requieren una clave secreta de Quidax. El identificador `me` apunta al propietario del token y puede sustituirse por un identificador de subcuenta compatible.
+Abre en **Terminal** el libro y la cinta. Observa con qué frecuencia hay operaciones al precio que te interesa.
+
+### Gestión de órdenes
+
+Si la orden se ejecuta por partes, compara en **Terminal** el precio y la cantidad de cada ejecución con la orden original.
+:::

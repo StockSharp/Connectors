@@ -1,19 +1,18 @@
 # Fireblocks-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Fireblocks-Konnektor** verbindet StockSharp mit einem Verwahrungs-, Abwicklungs- oder institutionellen Dienst für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie Guthaben und Übertragungen zwischen Fireblocks-Vault-Konten.**
 
-## Wichtige Funktionen
+:::cards
+### Wallets
 
-- Typische Abdeckung: digitale Vermögenswerte, Forex und CFDs.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Konto-, Transfer- und Transaktionsabläufe.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie freie und reservierte Beträge je Währung. Prüfen Sie vor der Übertragung, auf welchen Konten der Bestand liegt.
 
-## Typische Verwendung
+### Übertragungen
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Suchen Sie die Übertragung per ID. Gleichen Sie Asset, Ziel und Endstatus mit der Saldoänderung ab.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Fireblocks, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Testnetz
+
+[Erkunden Sie die Fireblocks-Sandbox](https://stocksharp.com/s/abtSHQ4e/). Verfolgen Sie eine Testübertragung vor dem Einsatz echter Konten.
+:::

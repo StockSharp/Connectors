@@ -1,19 +1,18 @@
 # Conector 1inch
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector 1inch** conecta o StockSharp a um protocolo de negociação e liquidez on-chain. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Compare a quantidade estimada de tokens na 1inch com o valor recebido.**
 
-## Principais recursos
+:::cards
+### Rede e tokens
 
-- Cobertura típica: ativos on-chain e pools de liquidez.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1.
-- Envio de swaps ou transações de blockchain suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Confira o acesso no [portal da 1inch](https://stocksharp.com/s/PddeoUx2/). Escolha a rede e confira os endereços de entrada e saída.
 
-## Uso típico
+### Taxa por valor
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Peça duas cotações e divida a quantidade a receber pela quantidade a entregar para comparar as taxas.
 
-Redes, pools, instrumentos e funções de transação disponíveis dependem de 1inch, dos serviços RPC ou de indexação e das permissões da carteira.
+### Troca de tokens
+
+Após a troca, compare os tokens recebidos com a cotação original e confira os dois saldos.
+:::

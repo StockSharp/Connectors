@@ -1,21 +1,18 @@
 # Primary Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Primary connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Compare a futures quote with the settlement price and practice an order in Primary's REMARKETS environment.**
 
-## Key capabilities
+:::cards
+### Settlement price
 
-- Typical coverage: equities, futures, options and commodities.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and order books.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Mark the previous settlement on the chart. Measure how far the current price is from that level.
 
-## Typical use
+### Open interest
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare open interest at the start and end of a price move. Did it rise or fall while the price rose?
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Primary and by the connected account or API plan.
+### Practice session
+
+Choose reMarkets in the [Primary portal](https://stocksharp.com/s/NznWbIKq/). Connect the test account and try placing and cancelling a limit order.
+:::

@@ -1,20 +1,18 @@
 # Conector de Coincheck
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Coincheck** conecta StockSharp con un exchange centralizado de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Sigue el precio del bitcoin en yenes en Coincheck.** StockSharp reúne el libro de BTC/JPY, la cinta de operaciones y tus órdenes en una sola pantalla.
 
-## Funciones principales
+:::cards
+### Cotización en yenes
 
-- Cobertura habitual: activos digitales.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick y libros de órdenes.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Compara la mejor compra y venta y consulta cuántos bitcoins hay disponibles en el nivel siguiente.
 
-## Uso habitual
+### Cada operación cuenta
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Guarda las operaciones en **Hydra**. Reproduce un salto de precio y observa cuántas operaciones se cruzaron y de qué tamaño.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Coincheck, del plan de API y de la cuenta conectada.
+### Orden limitada
+
+Fija un precio en **Terminal** y sigue el estado de la orden y los yenes reservados hasta su ejecución o cancelación.
+:::

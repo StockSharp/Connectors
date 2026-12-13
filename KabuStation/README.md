@@ -1,20 +1,18 @@
 # Mitsubishi UFJ eSmart kabu Station API Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Mitsubishi UFJ eSmart kabu Station API connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Watch option quotes and Greeks together in kabu Station as the underlying moves.**
 
-## Key capabilities
+:::cards
+### Contract selection
 
-- Typical coverage: equities, futures, options, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and order books.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Choose an underlying and expiry. Check the strike and lot size before comparing the quotes.
 
-## Typical use
+### Option Greeks
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+For one expiry, compare delta and implied volatility across strikes. Repeat the comparison after the underlying moves.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Mitsubishi UFJ eSmart kabu Station API and by the connected account or API plan.
+### Price and volume
+
+Put the trade tape next to the book in **Terminal**. See which prices attract the most trades and how much is still on offer.
+:::

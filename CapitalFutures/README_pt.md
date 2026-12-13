@@ -1,19 +1,18 @@
 # Conector Capital Futures API
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Capital Futures API** conecta o StockSharp a uma corretora ou mercado eletrônico de instrumentos financeiros. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Negocie futuros e opções de Taiwan no StockSharp pela Capital Futures.**
 
-## Principais recursos
+:::cards
+### Opções
 
-- Cobertura típica: futuros, opções.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick e livros de ordens.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Escolha o preço de exercício e o vencimento. Compare os prêmios por lote de call e put conforme o ativo se move.
 
-## Uso típico
+### Gestão de ordens
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Escolha o preço no livro do **Terminal**. Digite a quantidade e confira o volume restante a cada execução.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Capital Futures API, do plano de API e da conta conectada.
+### Contratos em aberto
+
+Compare o volume do dia com a variação dos contratos em aberto. Quantos ficaram abertos no fechamento?
+:::

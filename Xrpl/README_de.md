@@ -1,21 +1,18 @@
 # XRPL-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **XRPL-Konnektor** verbindet StockSharp mit der in XRP Ledger integrierten dezentralen Börse. Konfigurierte Währungspaare, Ledger-Orderbücher, ausgeführte Angebote, Kontosalden und signierte Transaktionen werden in StockSharp-Nachrichten übersetzt.
+**Bestimmen Sie einen Token auf dem XRP Ledger anhand seiner Emittentenadresse und prüfen Sie die Handelskosten.**
 
-## Wichtige Funktionen
+:::cards
+### Token-Emittent
 
-- Erkennung konfigurierter XRP- und ausgegebener Tokenpaare mit optionaler Auswahl einer zugangsbeschränkten DEX-Domäne.
-- Level-1-Kurse und Orderbuch-Snapshots mit konfigurierbarer Tiefe und laufenden Ledger-Aktualisierungen.
-- Historische und aktuelle Tick-Trades aus Buchänderungen sowie daraus erzeugte Zeitrahmenkerzen.
-- Limit-Angebote und preisgeschützte IOC-Market-Angebote sowie Stornierung, Ersetzung und verfolgte Gruppenstornierung.
-- Kontosalden, offene Angebote, Orderstatus, Ausführungen, Gebühren und Transaktionsstatus.
-- Öffentliche Daten benötigen nur RPC und WebSocket; Handel erfordert klassische Kontoadresse und Family Seed.
-- Historie ist durch das Ledger-Scanlimit begrenzt; Live-Snapshots nutzen das konfigurierte Abfrageintervall.
-- Beträge, Emittenten, Signierung, Sequenzen, Gebühren und Ereignisse werden hinter der StockSharp-API verborgen.
+Prüfen Sie Währungscode und Adresse des Emittenten. Assets mit gleichem Kürzel können von verschiedenen Emittenten stammen.
 
-## Typische Verwendung
+### Verfügbare Liquidität
 
-Geeignet für XRPL-DEX-Terminals, Ledger-Analysen, historische Studien, Kontoüberwachung und direkte Ausführung von Angeboten.
+Vergleichen Sie die Ordergröße mit den Mengen über mehrere Preisstufen und schätzen Sie den mittleren Ausführungspreis für die gesamte Order.
 
-Paare, Liquidität, Ledger-Historie, Kosten, Finalität, Domänenzugriff und Endpunkte hängen vom XRPL-Zustand und Dienst ab.
+### Handelskosten
+
+Vergleichen Sie den Handelswert mit der Saldoänderung und prüfen Sie Höhe und Währung der Gebühr.
+:::

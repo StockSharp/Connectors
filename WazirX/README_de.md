@@ -1,21 +1,18 @@
 # WazirX-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **WazirX-Konnektor** verbindet StockSharp mit der zentralisierten Kryptowährungs-Spotbörse WazirX. REST- und WebSocket-Daten sowie Kontovorgänge werden in das einheitliche StockSharp-Nachrichtenmodell übersetzt.
+**Prüfen Sie Mindestgröße und verfügbare Liquidität einer Spotorder auf WazirX.**
 
-## Wichtige Funktionen
+:::cards
+### Mindestmenge
 
-- Spotmarktsuche mit Preis- und Mengenschritten sowie Handelsregeln.
-- Echtzeit-Level-1, Tick-Trades, Orderbücher und Zeitrahmenkerzen über öffentliche Streams.
-- REST-Snapshots und verfügbare Trade- und Kerzenhistorie vor der Live-Fortsetzung.
-- Limit- und unterstützte Stop-Limit-Orders, einzelne oder gefilterte Gruppenstornierung sowie Order- und Ausführungsstatus.
-- Salden und Portfolios über private Streams mit REST-Abgleich.
-- Private Vorgänge benötigen API-Schlüssel und Secret; öffentliche Daten funktionieren ohne Handelszugangsdaten.
-- Market-Orders und atomare Orderersetzung werden vom Adapter nicht angeboten.
-- Authentifizierung, Symbole, Transporte, Filter und Formate werden hinter der StockSharp-API verborgen.
+Suchen Sie das Paar und prüfen Sie die Mindestmenge der Börse. Berücksichtigen Sie sie bei der Einstellung Ihres Bots.
 
-## Typische Verwendung
+### Volumen zum besten Kurs
 
-Geeignet für WazirX-Spotterminals, Live-Strategien, Charts, Kontoüberwachung und Ordermanagement.
+Prüfen Sie im Orderbuch, welcher Teil Ihrer Order auf die erste Preisstufe passt und wo die nächste liegt.
 
-Märkte, Historie, Stop-Limit-Unterstützung, Rechte, Filter, Limits und Verfügbarkeit werden von WazirX und dem Konto bestimmt.
+### Limit im Chart
+
+Wählen Sie Ihren Preis direkt im Chart. Bei einer Teilausführung sehen Sie die Restmenge und können diese stornieren.
+:::

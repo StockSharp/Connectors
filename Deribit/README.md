@@ -1,20 +1,18 @@
 # Deribit Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Deribit connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Compare bitcoin options on Deribit before you place an order.** See how the premium and open interest change across strikes and expiries in StockSharp.
 
-## Key capabilities
+:::cards
+### Find a contract
 
-- Typical coverage: digital assets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books, candles and financial news.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Choose an expiry and compare calls and puts at the same strike. Check the minimum order size and price increment.
 
-## Typical use
+### Read the market
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+In **Terminal**, compare the bid and ask with the latest trades. Check open interest separately from the day's volume.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Deribit and by the connected account or API plan.
+### Practice with test funds
+
+[Create a Deribit test account](https://stocksharp.com/s/SxT6iT3d/). Connect it in demo mode with its own keys and follow a limit order from submission to cancellation.
+:::

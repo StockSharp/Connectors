@@ -1,20 +1,18 @@
 # TradeLocker Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **TradeLocker connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Compare currency spreads at the London open and try a demo trade with TradeLocker.**
 
-## Key capabilities
+:::cards
+### Account selection
 
-- Typical coverage: equities, futures, FX and CFDs, funds and ETFs, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+[Create a TradeLocker profile](https://stocksharp.com/s/bR9asH1w/). Choose your broker’s demo account in **Terminal** and confirm the account currency.
 
-## Typical use
+### Currency pairs
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Select a pair from your broker's list. Compare the spread on EUR/USD and GBP/USD as the London session begins.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by TradeLocker and by the connected account or API plan.
+### Margin
+
+Compare free margin before and after the fill. Check how much the open position uses.
+:::

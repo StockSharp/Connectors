@@ -1,19 +1,18 @@
 # Gopax Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Gopax connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**How much would a bitcoin purchase cost in Korean won on GOPAX?** Compare the offers in StockSharp before you choose a price.
 
-## Key capabilities
+:::cards
+### Spot market
 
-- Typical coverage: digital assets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Open BTC/KRW and compare the latest trade with the day's high and low. Where is bitcoin trading within that range?
 
-## Typical use
+### Available liquidity
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare the quantity at the best ask with the size you want to buy. Check the next price level if you need more.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Gopax and by the connected account or API plan.
+### Limit orders
+
+Set a limit on the chart in **Terminal**. Follow the fills and cancel the remaining quantity if the price moves away.
+:::

@@ -1,19 +1,18 @@
 # Barchart-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Barchart-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Wann wechselt der Handel zum nächsten Futures-Kontrakt?** Vergleichen Sie in StockSharp mit Barchart-Daten die Umsätze beider Laufzeiten und wählen Sie den Rolltermin für Ihren Backtest.
 
-## Wichtige Funktionen
+:::cards
+### Futures
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Forex und CFDs, Indizes.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Zeigen Sie das Tagesvolumen zweier aufeinanderfolgender Laufzeiten. Wann übertrifft der nächste Kontrakt erstmals den vorderen?
 
-## Typische Verwendung
+### Handelsverlauf
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Speichern Sie Einzelabschlüsse in **Hydra**. Spielen Sie die aktivste Minute nach. Kam zuerst das Hoch oder das Tief?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Barchart, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Datenzugang
+
+Prüfen Sie bei [Barchart OnDemand](https://stocksharp.com/s/svXyuDKf/), welche Börsen, Kontrakte und Zeiträume abgedeckt sind.
+:::

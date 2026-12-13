@@ -1,20 +1,18 @@
 # Kotak Neo Trade API v2-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Kotak Neo Trade API v2-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Schätzen Sie den Durchschnittskurs im Orderbuch von Kotak Neo und vergleichen Sie ihn mit den Ausführungen.**
 
-## Wichtige Funktionen
+:::cards
+### Markt einschätzen
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Forex und CFDs, Rohstoffe, Indizes.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades und Orderbücher.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie in **Terminal** Geld- und Briefkurs mit den letzten Abschlüssen. Betrachten Sie das Open Interest neben dem Tagesvolumen.
 
-## Typische Verwendung
+### Verfügbare Liquidität
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie die Ordergröße mit den Mengen über mehrere Preisstufen und schätzen Sie den mittleren Ausführungspreis für die gesamte Order.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Kotak Neo Trade API v2, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Orderstatus
+
+Vergleichen Sie im **Terminal** den Zeitpunkt der Orderaufgabe mit der ersten und letzten Ausführung.
+:::

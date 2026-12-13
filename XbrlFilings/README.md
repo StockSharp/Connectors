@@ -1,20 +1,18 @@
 # XBRL Filings Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **XBRL Filings connector** connects StockSharp to a financial-data and reference-information service. It translates provider-specific data into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different data sources.
+**Find a company filing on filings.xbrl.org and check the figures in the original report.**
 
-## Key capabilities
+:::cards
+### Reporting company
 
-- Typical coverage: equities and issuer reference data.
-- Instrument discovery and provider reference data.
-- Provider-supported market, company, filing, disclosure, and reference data.
-- Market data supported by the adapter: financial news and financial disclosures.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for data access and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Choose a country and find the issuer. Check the company identifier if several names match.
 
-## Typical use
+### Original report
 
-Use this connector for security master data, disclosure monitoring, issuer research, compliance workflows, and historical analysis.
+Open the filing in the viewer. Check the reporting period and currency before comparing figures.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by XBRL Filings and by the connected account or API plan.
+### Stocks
+
+Choose quarterly or annual figures. Compare the same reporting periods across two companies in one industry.
+:::

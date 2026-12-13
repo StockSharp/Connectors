@@ -1,20 +1,18 @@
 # Bitmart Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Bitmart connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Follow BitMart spot and futures side by side, from the first burst of volume to your final fill.**
 
-## Key capabilities
+:::cards
+### Markets
 
-- Typical coverage: digital assets, spot markets, derivatives.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and order books.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Compare the spread and available quantity for the same asset on spot and futures. Check the contract size before comparing volumes.
 
-## Typical use
+### Time and sales
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Pick a jump in volume. The tape shows whether a handful of large trades or a steady stream of small ones made up the move.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Bitmart and by the connected account or API plan.
+### Execution details
+
+Find your order in **Terminal**. Compare its submission time with the first and last fills to see how long the trade took.
+:::

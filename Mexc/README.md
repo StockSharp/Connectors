@@ -1,20 +1,18 @@
 # Mexc Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Mexc connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Did volume spike first on MEXC spot or futures? Turn the answer into a rule for your bot.**
 
-## Key capabilities
+:::cards
+### Two markets
 
-- Typical coverage: digital assets, spot markets, derivatives.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and order books.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Select the spot pair and a futures contract for the same asset. Compare their prices and book depth side by side.
 
-## Typical use
+### Inside a candle
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Pick a candle with high volume. Use the trade tape to see whether it came from a few large trades or a steady stream of small ones.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Mexc and by the connected account or API plan.
+### An alert for your bot
+
+Save candles in **Hydra**. Test a volume threshold in **Designer** and see how often it would have triggered during the day.
+:::

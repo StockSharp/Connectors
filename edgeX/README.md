@@ -1,20 +1,18 @@
 # edgeX Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **edgeX connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Find out how long a gap between edgeX spot and perpetual prices lasts.**
 
-## Key capabilities
+:::cards
+### Derivatives
 
-- Typical coverage: digital assets, spot markets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and order books.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+For the same token, compare the best ask on spot with the best bid on the perpetual. Measure the gap again after a burst of trades.
 
-## Typical use
+### Save the data
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Record the book in **Hydra**. Replay the seconds around a price jump to see how quickly the best quotes changed.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by edgeX and by the connected account or API plan.
+### Test a rule
+
+Save both price series in **Hydra**. Try different entry thresholds in **Designer** and compare the trades on the chart.
+:::

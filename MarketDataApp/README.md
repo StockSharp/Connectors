@@ -1,19 +1,18 @@
 # MarketData.app Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **MarketData.app connector** connects StockSharp to a professional market-data service. It translates provider-specific data into the unified StockSharp message model, so applications can use the same requests and workflows across different data sources.
+**Compare a US stock before the opening bell with its regular session and explore the options chain on MarketData.app.**
 
-## Key capabilities
+:::cards
+### Extended hours
 
-- Typical coverage: equities, ETFs, options, indices and funds.
-- Instrument discovery, including option-chain lookup, and provider reference data.
-- Market data supported by the adapter: Level 1 quote snapshots and candles.
-- Historical candle requests for charting, analysis, and backtesting; option candles are not provided by the service.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Enable extended hours for the stock. Compare the last premarket price with the opening trade.
 
-## Typical use
+### Daily range
 
-Use this connector to feed charts, instrument and option discovery, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Mark the previous close on the chart. If the opening price differs, check when the price first returns to that level.
 
-Available instruments, history depth, adjustments, rate limits, entitlements, and service availability are controlled by MarketData.app and by the connected API plan.
+### Options chain
+
+Check your [data access](https://stocksharp.com/s/FFVONczt/). Select an expiry and compare calls and puts at the strike nearest the share price.
+:::

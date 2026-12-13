@@ -1,21 +1,18 @@
 # Conector m.Stock
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector m.Stock** conecta o StockSharp a uma corretora indiana e aos segmentos de bolsa por ela suportados. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Reproduza o livro da m.Stock quando uma ação indiana se aproxima da máxima anual.**
 
-## Principais recursos
+:::cards
+### Faixa de 52 semanas
 
-- Cobertura típica: ações, índices, futuros, opções, derivativos cambiais, fundos e títulos indianos.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens e candles.
-- Solicitações de candles históricos para gráficos, análises e backtests.
-- Fluxos suportados pelo provedor para envio, alteração, cancelamento e execução de ordens.
-- Atualizações de carteiras, saldos, posições, ordens e negócios.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Calcule a distância percentual da última cotação até a máxima de 52 semanas para comparar ações de preços diferentes.
 
-## Uso típico
+### Salve os dados
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto a uma conta m.Stock.
+Grave o livro no **Hydra** e reveja os segundos em torno de um salto de preço. Observe a velocidade das mudanças nas melhores ofertas.
 
-Instrumentos, segmentos de bolsa, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de m.Stock, das bolsas e da conta conectada.
+### Robô de negociação
+
+Ligue uma condição de preço ao bloco de ordens no **Designer**. Reproduza uma sessão e confira as entradas no gráfico.
+:::

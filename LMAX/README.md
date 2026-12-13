@@ -1,21 +1,18 @@
 # LMAX Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **LMAX connector** connects StockSharp to an FX/CFD broker or trading platform. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Follow the EUR/USD spread on LMAX at the London open.** Record the order book in StockSharp and replay the first minutes of trading.
 
-## Key capabilities
+:::cards
+### Bid and ask
 
-- Typical coverage: FX and CFDs.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Compare the best bid and ask before and after the open. Note how much currency is available at each quote.
 
-## Typical use
+### Save the data
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Record the book in **Hydra**. Replay the seconds around a price jump to see how quickly the best quotes changed.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by LMAX and by the connected account or API plan.
+### Demo account
+
+[Open a LMAX demo account](https://stocksharp.com/s/eWUIlQXt/). Select demo mode in StockSharp and practice opening and closing a position.
+:::

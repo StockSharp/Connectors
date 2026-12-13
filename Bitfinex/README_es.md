@@ -1,20 +1,18 @@
 # Conector de Bitfinex
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Bitfinex** conecta StockSharp con un exchange centralizado de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Sigue cada orden de Bitfinex desde la primera cotización hasta la última ejecución.** StockSharp reúne gráfico, libro y órdenes activas en una pantalla.
 
-## Funciones principales
+:::cards
+### Precio y volumen
 
-- Cobertura habitual: activos digitales.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes, velas y eventos del registro de órdenes.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Coloca la cinta de operaciones junto al libro en **Terminal**. Observa a qué precios se negocia más y cuánto volumen queda disponible.
 
-## Uso habitual
+### Órdenes limitadas
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Elige el precio en el gráfico. Si la orden se ejecuta en parte, revisa la cantidad pendiente antes de cancelarla.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Bitfinex, del plan de API y de la cuenta conectada.
+### Practica en Bitfinex
+
+[Activa la simulación](https://stocksharp.com/s/U12YjBAB/) en una subcuenta y practica con los pares de prueba para enviar y cancelar órdenes.
+:::

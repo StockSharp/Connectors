@@ -1,21 +1,18 @@
 # Lime Trader Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Lime Trader connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Connect a US stock's 52-week range to its option prices in Lime Trader.**
 
-## Key capabilities
+:::cards
+### 52-week range
 
-- Typical coverage: equities, options.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Compare each last price with its 52-week high. Express the gap as a percentage to rank stocks of different prices.
 
-## Typical use
+### Option Greeks
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+For one expiry, compare delta and implied volatility across strikes. Repeat the comparison after the underlying moves.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Lime Trader and by the connected account or API plan.
+### Your limit order
+
+Set a price on the chart. If only part of the order fills, check the remaining quantity before you cancel it.
+:::

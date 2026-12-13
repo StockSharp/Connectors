@@ -1,21 +1,18 @@
 # Sierra Chart DTC Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Sierra Chart DTC connector** connects StockSharp to a trading or market-data protocol. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**See how futures trade around the previous settlement with Sierra Chart DTC.**
 
-## Key capabilities
+:::cards
+### Settlement price
 
-- Typical coverage: digital assets, equities, futures, options, FX and CFDs, bonds and fixed income, funds and ETFs, commodities, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Mark the previous settlement on the chart. Measure how far the current price is from that level.
 
-## Typical use
+### Open interest
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare open interest at the start and end of a price move. Did it rise or fall while the price rose?
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Sierra Chart DTC and by the connected account or API plan.
+### Price and volume
+
+Put the trade tape next to the book in **Terminal**. See which prices attract the most trades and how much is still on offer.
+:::

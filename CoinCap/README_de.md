@@ -1,19 +1,18 @@
 # CoinCap-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **CoinCap-Konnektor** verbindet StockSharp mit einem Markt- und Analysedienst für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie dasselbe Kryptopaar mit CoinCap an mehreren Börsen.** Holen Sie Kursdaten für Charts und Backtests in StockSharp, ohne an jeder Börse ein Handelskonto zu eröffnen.
 
-## Wichtige Funktionen
+:::cards
+### Markt wählen
 
-- Typische Abdeckung: digitale Vermögenswerte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Suchen Sie das Paar über das Symbol und wählen Sie für jeden Chart die Börse als Datenquelle.
 
-## Typische Verwendung
+### Kurse vergleichen
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Laden Sie in **Hydra** Kerzen beider Börsen für denselben Zeitraum und dasselbe Intervall. Suchen Sie nach Phasen, in denen die Kurse auseinanderliefen.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von CoinCap, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Datenzugang
+
+[Holen Sie Ihren CoinCap-API-Schlüssel](https://stocksharp.com/s/YEL7uWKv/) und tragen Sie ihn in die Verbindungseinstellungen ein. Für Orders verbinden Sie die Börse separat.
+:::

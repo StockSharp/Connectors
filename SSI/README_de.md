@@ -1,21 +1,18 @@
 # SSI-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **SSI-Konnektor** verbindet StockSharp über SSI FastConnect API v3 mit dem vietnamesischen Wertpapiermarkt. Er überführt SSI-Marktdaten und Brokerage-Vorgänge in das einheitliche StockSharp-Nachrichtenmodell.
+**Untersuchen Sie mit SSI einen Umsatzsprung bei vietnamesischen Aktien und prüfen Sie Ihre Ausführungskurse.**
 
-## Wichtige Funktionen
+:::cards
+### Tagesumsatz
 
-- Suche nach Wertpapieren und Indizes von HOSE, HNX und UPCOM, einschließlich Aktien und unterstützten Futures.
-- Echtzeit-Level-1-Kurse, Tick-Trades und Orderbücher mit anfänglichen REST-Snapshots, sofern verfügbar.
-- Historische Zeitrahmenkerzen mit anschließenden Streaming-Aktualisierungen für unterstützte Intervalle.
-- Übermittlung, Ersetzung und Stornierung einzelner Orders einschließlich SSI-spezifischer Bedingungen.
-- Kontensuche sowie Salden-, Positions-, Order- und Ausführungsdaten über Streaming und regelmäßigen Abgleich.
-- Konfigurierbare REST- und WebSocket-Endpunkte sowie Portfolio-Abfrageintervalle.
-- FastConnect-Zugangsdaten sind erforderlich; der Handel benötigt zusätzlich Client-ID, Konto, privaten RSA-Schlüssel und aktuelles OTP.
-- SSI-Sitzungen, Formate und Stream-Themen werden hinter der standardisierten StockSharp-API verborgen.
+Teilen Sie den Umsatz durch die gehandelte Stückzahl. An welchem Tag war der Durchschnittskurs am höchsten?
 
-## Typische Verwendung
+### Handelsvolumen
 
-Geeignet für vietnamesische Handelsterminals, Live-Strategien, Ordermanagement und Überwachung mit direktem SSI-Brokerzugang.
+Wählen Sie eine Volumenspitze. Die Handelsliste zeigt, ob wenige große oder viele kleine Abschlüsse dahinterstehen.
 
-Instrumente, Historientiefe, Handelsrechte, Limits und Verfügbarkeit werden von SSI und den Rechten des verbundenen FastConnect-Kontos bestimmt.
+### Orderverwaltung
+
+Vergleichen Sie bei Teilausführungen in **Terminal** Preis und Menge jedes Abschlusses mit der ursprünglichen Order.
+:::

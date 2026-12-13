@@ -1,21 +1,18 @@
 # Conector THORChain
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector THORChain** conecta o StockSharp a um protocolo de negociação e liquidez on-chain. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Compare na THORChain as cotações entre redes para dois valores antes de transferir os ativos.**
 
-## Principais recursos
+:::cards
+### Escolha da rede
 
-- Cobertura típica: ativos on-chain e pools de liquidez.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Envio de swaps ou transações de blockchain suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Escolha ativo e rede de cada lado. Confira o endereço e a rede de destino antes de confirmar.
 
-## Uso típico
+### Taxa por valor
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Peça duas cotações e divida a quantidade a receber pela quantidade a entregar para comparar as taxas.
 
-Redes, pools, instrumentos e funções de transação disponíveis dependem de THORChain, dos serviços RPC ou de indexação e das permissões da carteira.
+### Troca de tokens
+
+Após a troca, compare os tokens recebidos com a cotação original e confira os dois saldos.
+:::

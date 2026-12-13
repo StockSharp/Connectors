@@ -1,21 +1,18 @@
 # LS Securities Open API Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **LS Securities Open API connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Compare the opening minutes of a Korean stock and an ETF with LS Securities.**
 
-## Key capabilities
+:::cards
+### Side by side
 
-- Typical coverage: equities, funds and ETFs.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Use the same interval on both charts in **Terminal**. Look for the first candle where the prices start to diverge.
 
-## Typical use
+### Trading hours
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Mark the first five minutes on the chart. Compare the volume and range with the same period of the previous session.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by LS Securities Open API and by the connected account or API plan.
+### Portfolio
+
+Select the securities account and compare the number of shares held with the quantity in open sell orders.
+:::

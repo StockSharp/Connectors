@@ -1,20 +1,18 @@
 # QMT Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **QMT connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Replay the opening minutes of a Chinese stock in QMT and test a breakout rule.**
 
-## Key capabilities
+:::cards
+### Trading hours
 
-- Typical coverage: equities, futures, options, bonds and fixed income, funds and ETFs, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Mark the first five minutes on the chart. Compare the volume and range with the same period of the previous session.
 
-## Typical use
+### Price levels
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Mark the high and low of the first 15 minutes. Follow the next few candles to see which boundary the price reaches first.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by QMT and by the connected account or API plan.
+### Build a bot
+
+Connect a price condition to an order block in **Designer**. Replay a session and check every entry on the chart.
+:::

@@ -1,19 +1,18 @@
 # AlorHistory Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **AlorHistory connector** connects StockSharp to a source of Russian exchange and market data. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Study past sessions on the Moscow Exchange.** With Alor candles in StockSharp, check how often an opening gap closed by the end of the day.
 
-## Key capabilities
+:::cards
+### Instrument search
 
-- Typical coverage: equities, futures, options.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: candles.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Select MOEX, find a stock by ticker and load several months of candles in **Hydra**. Include the day before your test starts.
 
-## Typical use
+### Daily range
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Mark the previous close on the chart. If the opening price differs, check when the price first returns to that level.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by AlorHistory and by the connected account or API plan.
+### Backtest
+
+Run the same strategy on a quiet day and a volatile one in **Designer**. Compare trade counts and maximum drawdown.
+:::

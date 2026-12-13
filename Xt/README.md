@@ -1,21 +1,18 @@
 # XT.COM Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **XT.COM connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Watch spot buying on XT.COM alongside your perpetual futures position.**
 
-## Key capabilities
+:::cards
+### Two charts, one interval
 
-- Typical coverage: digital assets, spot markets, derivatives.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Open a spot pair and its perpetual contract in **Terminal**. Set the same time frame to compare the moves candle by candle.
 
-## Typical use
+### Who took the initiative?
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+The trade tape shows the time, size and initiating side of each trade. Follow a run of purchases as it reaches the next price level.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by XT.COM and by the connected account or API plan.
+### Position details
+
+Follow the average entry price, unrealized profit or loss and liquidation price as the market moves.
+:::

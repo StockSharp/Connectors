@@ -1,20 +1,18 @@
 # Databento Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Databento connector** connects StockSharp to a professional market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Rebuild market depth from Databento order events, then replay individual trades in StockSharp.**
 
-## Key capabilities
+:::cards
+### Order queue
 
-- Typical coverage: equities, futures, options, FX and CFDs, bonds and fixed income, commodities, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books, candles and order-log events.
-- Historical data requests for charting, analysis, and backtesting.
-- Real-time subscriptions through the provider's streaming transport.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Pick one price level. Follow new orders, cancellations and trades to explain each change in the queue.
 
-## Typical use
+### Market replay
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Save individual trades in **Hydra**. Replay the busiest minute and check whether the high or low came first.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Databento and by the connected account or API plan.
+### Data access
+
+[Check how to get a Databento key](https://stocksharp.com/s/mvw6S4mz/). Add it to the connection settings and try a ticker from your watchlist.
+:::

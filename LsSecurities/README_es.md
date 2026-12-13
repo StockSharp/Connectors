@@ -1,21 +1,18 @@
 # Conector de LS Securities Open API
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de LS Securities Open API** conecta StockSharp con un bróker o mercado electrónico de instrumentos financieros. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Compara la apertura de una acción coreana y un ETF con LS Securities.**
 
-## Funciones principales
+:::cards
+### Gráficos en paralelo
 
-- Cobertura habitual: acciones, fondos y ETF.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Usa el mismo intervalo en ambos gráficos de **Terminal**. Busca la primera vela en la que los precios se separan.
 
-## Uso habitual
+### Horario de negociación
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Marca los primeros cinco minutos del gráfico y compara el volumen y el rango con la apertura de la sesión anterior.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de LS Securities Open API, del plan de API y de la cuenta conectada.
+### Cartera
+
+Selecciona la cuenta y compara las acciones en cartera con las órdenes de venta abiertas.
+:::

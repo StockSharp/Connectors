@@ -1,21 +1,18 @@
 # Conector de Zoomex
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Zoomex** conecta StockSharp con un exchange centralizado de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Sigue la diferencia entre un perpetuo de Zoomex y su índice junto con el precio de liquidación de tu posición.**
 
-## Funciones principales
+:::cards
+### Contrato e índice
 
-- Cobertura habitual: activos digitales, mercados al contado, derivados.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Compara el precio del contrato con el índice. Observa cómo cambia la diferencia al aumentar la actividad.
 
-## Uso habitual
+### Interés abierto
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Compara el interés abierto al inicio y al final del movimiento. ¿Subió o bajó al subir el precio?
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Zoomex, del plan de API y de la cuenta conectada.
+### Posición abierta
+
+Sigue el precio medio de entrada, las ganancias o pérdidas latentes y el precio de liquidación.
+:::

@@ -1,21 +1,18 @@
 # Conector Bavest
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Bavest** conecta o StockSharp a um serviço profissional de dados e análises de mercado. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Como a ação reagiu aos resultados?** Compare cotações, demonstrativos financeiros e notícias da empresa com a Bavest no StockSharp.
 
-## Principais recursos
+:::cards
+### Ações
 
-- Cobertura típica: ações.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado, empresas, registros, divulgações e referência suportados pelo provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, candles, notícias financeiras e divulgações financeiras.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Este adaptador é destinado ao acesso a dados e não encaminha ordens.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Escolha dados trimestrais ou anuais. Compare duas empresas do mesmo setor no mesmo período contábil.
 
-## Uso típico
+### Notícias
 
-Use-o para alimentar gráficos, armazenamento de mercado, análises, pesquisas e testes de estratégias com dados do provedor.
+Localize o anúncio dos resultados. Compare o fechamento seguinte com o preço anterior à divulgação.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Bavest, do plano de API e da conta conectada.
+### Acesso aos dados
+
+[Veja como obter uma chave da Bavest](https://stocksharp.com/s/tQGTdaiZ/). Informe a chave nas configurações de conexão e teste um ativo da sua lista.
+:::

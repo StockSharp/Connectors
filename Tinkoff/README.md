@@ -1,21 +1,18 @@
 # Tinkoff Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Tinkoff connector** connects StockSharp to a broker or trading service for Russian markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Build a trading bot for T-Investments in StockSharp.** Try it with a virtual portfolio before connecting your brokerage account.
 
-## Key capabilities
+:::cards
+### Portfolio
 
-- Typical coverage: equities, futures, options, FX and CFDs, bonds and fixed income.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+View shares, bonds and funds together in **Terminal**. Check the quantity and average purchase price of each holding.
 
-## Typical use
+### Build a bot
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Connect a price condition to an order block in **Designer**. Replay a session and check every entry on the chart.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Tinkoff and by the connected account or API plan.
+### Practice trade
+
+[Set up the T-Investments sandbox](https://stocksharp.com/s/HsuUT10n/). Fund the practice portfolio with virtual cash and compare its positions with the bot's orders.
+:::

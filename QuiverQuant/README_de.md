@@ -1,21 +1,18 @@
 # Quiver Quantitative-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Quiver Quantitative-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Ermitteln Sie mit Quiver Quantitative, wann Geschäfte von US-Kongressmitgliedern und Führungskräften publik wurden.**
 
-## Wichtige Funktionen
+:::cards
+### Geschäfte im US-Kongress
 
-- Typische Abdeckung: Aktien.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Anbieter unterstützte Markt-, Unternehmens-, Einreichungs-, Offenlegungs- und Referenzdaten.
-- Vom Adapter unterstützte Marktdaten: Finanznachrichten und Finanzveröffentlichungen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Dieser Adapter ist für den Datenzugriff vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie in den [Daten von Quiver](https://stocksharp.com/s/37dSXZJn/) ein Unternehmen und suchen Sie nach Käufen und Verkäufen, die US-Abgeordnete gemeldet haben.
 
-## Typische Verwendung
+### Käufe der Geschäftsleitung
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Suchen Sie nach Aktienkäufen der Führungskräfte. Haben mehrere in derselben Woche zugekauft?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Quiver Quantitative, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Tag der Meldung
+
+Vergleichen Sie Handelsdatum und Meldedatum. Berücksichtigen Sie den Handel im Test erst ab der Veröffentlichung.
+:::

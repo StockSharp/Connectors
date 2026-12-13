@@ -1,20 +1,18 @@
 # Poloniex-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Poloniex-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Welche Poloniex-Paare bieten einen engen Spread und genug Volumen für Ihre Order?** Vergleichen Sie Kurse, Abschlüsse und Orderbücher in StockSharp.
 
-## Wichtige Funktionen
+:::cards
+### Beobachtungsliste
 
-- Typische Abdeckung: digitale Vermögenswerte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Zeigen Sie in **Terminal** für mehrere Paare die besten Geld- und Briefkurse sowie das Tagesvolumen an.
 
-## Typische Verwendung
+### Volumen zum besten Kurs
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Prüfen Sie im Orderbuch, welcher Teil Ihrer Order auf die erste Preisstufe passt und wo die nächste liegt.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Poloniex, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Nach der Orderaufgabe
+
+Verfolgen Sie Teilausführungen und prüfen Sie, welcher Betrag durch offene Orders gebunden bleibt.
+:::

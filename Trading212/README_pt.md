@@ -1,19 +1,18 @@
 # Conector Trading 212
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Trading 212** conecta o StockSharp a uma corretora ou mercado eletrônico de instrumentos financeiros. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Teste uma ordem de ação ou ETF na conta de prática da Trading 212 e confira a carteira.**
 
-## Principais recursos
+:::cards
+### Ordem de teste
 
-- Cobertura típica: ações, futuros, Forex e CFDs, índices.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+[Configure o ambiente de testes](https://stocksharp.com/s/JUs30EuX/). Envie uma ordem limitada no **Terminal**, verifique o status e cancele o saldo pendente.
 
-## Uso típico
+### Escolha da ação
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Busque a ação pelo código e confira o ISIN na lista de acompanhamento.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Trading 212, do plano de API e da conta conectada.
+### Carteira
+
+Selecione a conta e compare as ações em carteira com a quantidade nas ordens de venda abertas.
+:::

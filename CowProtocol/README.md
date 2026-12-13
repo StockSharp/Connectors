@@ -1,20 +1,18 @@
 # CoW Protocol Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **CoW Protocol connector** connects StockSharp to an on-chain trading and liquidity protocol. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Specify a minimum amount to receive in a CoW Protocol token swap and verify settlement.**
 
-## Key capabilities
+:::cards
+### Network selection
 
-- Typical coverage: on-chain assets and liquidity pools.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported swap or blockchain transaction submission.
-- Portfolio, balance, position, and execution-state updates.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Choose the network, then verify both token addresses. Check the direction of the swap before requesting a quote.
 
-## Typical use
+### Limit orders
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Choose the sell and buy tokens. Compare the quoted output with the minimum you set on your limit order.
 
-Available networks, pools, instruments, and transaction functions depend on CoW Protocol, the configured RPC or indexer services, and wallet permissions.
+### Token swap
+
+After the swap, compare the tokens received with the original quote and check both balances.
+:::

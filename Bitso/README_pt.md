@@ -1,21 +1,18 @@
 # Conector Bitso
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Bitso** conecta o StockSharp a uma exchange centralizada de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Negocie bitcoin em pesos mexicanos na Bitso e teste o robô com uma conta separada de simulação.**
 
-## Principais recursos
+:::cards
+### Escolha do par
 
-- Cobertura típica: ativos digitais, mercados à vista.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick e livros de ordens.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Adicione BTC/MXN ao **Terminal**. Compare o último negócio com as melhores ofertas de compra e venda para estimar a próxima execução.
 
-## Uso típico
+### Último preço
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Compare o último negócio com o preço médio ponderado pelo volume. Veja de que lado da média saíram os maiores negócios.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Bitso, do plano de API e da conta conectada.
+### Conta demo
+
+[Configure o simulador da Bitso](https://stocksharp.com/s/QgkJKKeR/). Use as chaves de teste no StockSharp e confira as ordens enviadas pelo robô.
+:::

@@ -1,21 +1,18 @@
 # Longbridge OpenAPI Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Longbridge OpenAPI connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**See how an opening move changes prices and holdings in your Longbridge account.**
 
-## Key capabilities
+:::cards
+### Opening auction
 
-- Typical coverage: equities, options, funds and ETFs.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Select two consecutive sessions. Compare the first traded price with the previous close, then check the first five minutes of volume.
 
-## Typical use
+### Order book
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Watch the first few levels on both sides of the book. See how the spread changes when a large order arrives.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Longbridge OpenAPI and by the connected account or API plan.
+### Portfolio
+
+Select the securities account and compare the number of shares held with the quantity in open sell orders.
+:::

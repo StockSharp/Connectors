@@ -1,20 +1,18 @@
 # Daishin CYBOS Plus-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Daishin CYBOS Plus-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Handeln Sie koreanische Aktien und ETFs über Daishin und verfolgen Sie die Eröffnung in StockSharp.**
 
-## Wichtige Funktionen
+:::cards
+### Aktien
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Fonds und ETFs.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Nehmen Sie Aktie, Branchen-ETF und Marktindex in dieselbe Liste auf. Vergleichen Sie die Eröffnung.
 
-## Typische Verwendung
+### Orderbuch
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie die Stückzahlen nahe den besten Geld- und Briefkursen vor und nach einem Abschluss.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Daishin CYBOS Plus, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Orderverwaltung
+
+Vergleichen Sie im **Terminal** den Zeitpunkt der Orderaufgabe mit der ersten und letzten Ausführung.
+:::

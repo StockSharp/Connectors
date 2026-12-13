@@ -1,21 +1,18 @@
 # Conector de Rithmic
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Rithmic** conecta StockSharp con un bróker o mercado electrónico de instrumentos financieros. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Opera con futuros a través de Rithmic desde el libro.** StockSharp muestra las cantidades por nivel junto a tus ejecuciones.
 
-## Funciones principales
+:::cards
+### Libro de órdenes
 
-- Cobertura habitual: futuros, opciones.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Elige el vencimiento del futuro. Observa si el volumen comprador se agota o se repone tras cada operación a ese precio.
 
-## Uso habitual
+### Posiciones abiertas
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Tras cada operación, consulta en **Terminal** el tamaño de la posición, la entrada media y el resultado latente.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Rithmic, del plan de API y de la cuenta conectada.
+### Operación de prueba
+
+[Solicita una prueba de Rithmic](https://stocksharp.com/s/raXPh8Pf/) y practica la apertura y el cierre de una posición en el simulador.
+:::

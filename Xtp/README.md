@@ -1,19 +1,18 @@
 # XTP Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **XTP connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Follow bids and offers on Shanghai and Shenzhen stocks and review executions through XTP.**
 
-## Key capabilities
+:::cards
+### Daily price limits
 
-- Typical coverage: equities, options, bonds and fixed income, funds and ETFs, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and order books.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Check the upper and lower price limits for a stock. How far is the best offer from the upper limit?
 
-## Typical use
+### Price and volume
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Put the trade tape next to the book in **Terminal**. See which prices attract the most trades and how much is still on offer.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by XTP and by the connected account or API plan.
+### Execution review
+
+Compare your fills with the quotes you saw when you placed the order. The trade tape shows what else traded at the time.
+:::

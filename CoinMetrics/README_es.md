@@ -1,20 +1,18 @@
 # Conector de Coin Metrics
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Coin Metrics** conecta StockSharp con un servicio de datos y análisis de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Sigue un movimiento de cripto operación a operación en varias bolsas con Coin Metrics.**
 
-## Funciones principales
+:::cards
+### Mercados
 
-- Cobertura habitual: activos digitales.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- Este adaptador está destinado a datos de mercado y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Elige un par en dos mercados. Usa la misma moneda de cotización y alinea las series por hora.
 
-## Uso habitual
+### Repetición del mercado
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Guarda las operaciones en **Hydra**. Reproduce el minuto más activo y comprueba si el precio tocó primero el máximo o el mínimo.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Coin Metrics, del plan de API y de la cuenta conectada.
+### Acceso a los datos
+
+[Consulta los datos de Coin Metrics](https://stocksharp.com/s/kdrSguFv/) y revisa qué mercados, símbolos y fechas cubre tu suscripción.
+:::

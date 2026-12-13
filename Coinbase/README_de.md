@@ -1,21 +1,18 @@
 # Coinbase-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Coinbase-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie Bitcoin und Ether zum Dollar auf Coinbase.** Beobachten Sie Handelsspitzen und verwalten Sie Spotorders in StockSharp.
 
-## Wichtige Funktionen
+:::cards
+### Beobachtungsliste
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte, Derivate.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher, Kerzen und Orderlog-Ereignisse.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Zeigen Sie BTC/USD und ETH/USD in **Terminal** untereinander an und vergleichen Sie prozentuale Änderungen und Tagesspannen.
 
-## Typische Verwendung
+### Einzelabschlüsse
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Wählen Sie eine Volumenspitze. Die Handelsliste zeigt, ob wenige große oder viele kleine Abschlüsse dahinterstehen.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Coinbase, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Kontostand
+
+Geben Sie eine Limitorder ein und prüfen Sie den reservierten Betrag. Stornieren Sie den offenen Teil und vergleichen Sie das freie Guthaben.
+:::

@@ -1,20 +1,18 @@
 # Zero Hash Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Zero Hash connector** connects StockSharp to a digital-asset custody, settlement, or institutional service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Estimate the cost of a digital asset order and track each execution through Zero Hash.**
 
-## Key capabilities
+:::cards
+### Available liquidity
 
-- Typical coverage: digital assets, FX and CFDs.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and order books.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported account, transfer, and transaction workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Compare the order size with the quantities available at several price levels. Estimate the average price for the full amount.
 
-## Typical use
+### Order management
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+If an order fills in parts, compare the price and quantity of each trade with the original order in **Terminal**.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Zero Hash and by the connected account or API plan.
+### Order status
+
+Find your order in **Terminal**. Compare its submission time with the first and last fills to see how long the trade took.
+:::

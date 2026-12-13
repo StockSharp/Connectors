@@ -1,19 +1,18 @@
 # LSEG Real-Time Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **LSEG Real-Time connector** connects StockSharp to a professional market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Follow an LSEG instrument by RIC and replay changes in market depth.**
 
-## Key capabilities
+:::cards
+### Quote source
 
-- Typical coverage: equities, futures, options, FX and CFDs, bonds and fixed income, commodities, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and order books.
-- Real-time subscriptions through the provider's streaming transport.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Enter the RIC and check the exchange and trading currency in the instrument details.
 
-## Typical use
+### Latest price
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Compare the last trade with the volume-weighted average price. Check where the largest trades took place relative to that average.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by LSEG Real-Time and by the connected account or API plan.
+### Save the data
+
+Record the book in **Hydra**. Replay the seconds around a price jump to see how quickly the best quotes changed.
+:::

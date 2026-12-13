@@ -1,19 +1,18 @@
 # Conector E*TRADE
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector E*TRADE** conecta o StockSharp a uma corretora ou mercado eletrônico de instrumentos financeiros. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Consulte ações americanas, envie ordens e acompanhe o estado delas pela conta E*TRADE.**
 
-## Principais recursos
+:::cards
+### Cotações ao vivo
 
-- Cobertura típica: ações.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Adicione AAPL ao **Terminal**. Compare o último negócio com as melhores ofertas de compra e venda para estimar a próxima execução.
 
-## Uso típico
+### Estado da ordem
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Confira quantidade e limite na confirmação da corretora e acompanhe a execução ou o cancelamento.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de E*TRADE, do plano de API e da conta conectada.
+### Conta demo
+
+Teste o envio de ordens com respostas de exemplo no [ambiente de teste da E*TRADE](https://stocksharp.com/s/1cKrnmeU/).
+:::

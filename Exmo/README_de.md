@@ -1,19 +1,18 @@
 # Exmo-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Exmo-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Liegt der letzte EXMO-Trade über dem volumengewichteten Durchschnitt? Prüfen Sie Trades, Orderbuch und Guthaben in einem Fenster.**
 
-## Wichtige Funktionen
+:::cards
+### Letzter Kurs
 
-- Typische Abdeckung: digitale Vermögenswerte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades und Orderbücher.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie den letzten Abschluss mit dem volumengewichteten Durchschnittspreis. Auf welcher Seite lagen die größten Trades?
 
-## Typische Verwendung
+### Preis und Volumen
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Stellen Sie in **Terminal** die ausgeführten Trades neben das Orderbuch. So sehen Sie, zu welchen Kursen häufig gehandelt wird und welches Volumen noch verfügbar ist.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Exmo, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Kontostand
+
+Geben Sie eine Limitorder ein und prüfen Sie den reservierten Betrag. Stornieren Sie den offenen Teil und vergleichen Sie das freie Guthaben.
+:::

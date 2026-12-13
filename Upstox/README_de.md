@@ -1,21 +1,18 @@
 # Upstox V3-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Upstox V3-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie Delta und implizite Volatilität indischer Optionen und testen Sie eine Order in der Upstox-Sandbox.**
 
-## Wichtige Funktionen
+:::cards
+### Optionsgriechen
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Forex und CFDs, Fonds und ETFs.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie Delta und implizite Volatilität mehrerer Basispreise mit gleichem Verfall vor und nach einer Kursbewegung.
 
-## Typische Verwendung
+### Open Interest
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie das Open Interest am Anfang und Ende der Bewegung. Stieg oder fiel es bei steigendem Kurs?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Upstox V3, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Testorder
+
+[Richten Sie die Testumgebung ein](https://stocksharp.com/s/Ok6HS1Ol/). Geben Sie in **Terminal** eine Limitorder auf, prüfen Sie den Status und streichen Sie die offene Restmenge.
+:::

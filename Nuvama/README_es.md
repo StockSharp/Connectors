@@ -1,21 +1,18 @@
 # Conector de Nuvama
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Nuvama** conecta StockSharp con un bróker o mercado electrónico de instrumentos financieros. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Sigue una acción india cerca de su máximo anual y revisa las ejecuciones en Nuvama.**
 
-## Funciones principales
+:::cards
+### Rango de 52 semanas
 
-- Cobertura habitual: acciones, futuros, opciones, Forex y materias primas.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Calcula en porcentaje la distancia al máximo de 52 semanas para comparar acciones de distintos precios.
 
-## Uso habitual
+### Profundidad del libro
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Abre en **Terminal** el libro y la cinta. Observa con qué frecuencia hay operaciones al precio que te interesa.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Nuvama, del plan de API y de la cuenta conectada.
+### Revisa la ejecución
+
+Compara tus ejecuciones con las cotizaciones al enviar la orden. Consulta en la cinta qué otras operaciones se cruzaron en ese momento.
+:::

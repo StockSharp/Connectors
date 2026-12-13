@@ -1,21 +1,18 @@
 # BloFin-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **BloFin-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Testen Sie eine Perpetual-Strategie im Demomodus von BloFin und verfolgen Sie die Margin je Position.**
 
-## Wichtige Funktionen
+:::cards
+### Perpetuals
 
-- Typische Abdeckung: digitale Vermögenswerte, Derivate.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Beobachten Sie die ersten Preisstufen auf beiden Seiten des Orderbuchs. Wie verändert eine große Order den Spread?
 
-## Typische Verwendung
+### Vor dem Handel
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Prüfen Sie Hebel und Liquidationskurs jeder Position. Wie weit liegt der aktuelle Kurs davon entfernt?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von BloFin, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Demokonto
+
+[Richten Sie den Demohandel bei BloFin ein](https://stocksharp.com/s/uJRBeGna/). Nutzen Sie die Testschlüssel in StockSharp und prüfen Sie die Orders Ihres Bots.
+:::

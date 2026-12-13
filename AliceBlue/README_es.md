@@ -1,21 +1,18 @@
 # Conector de Alice Blue ANT API
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Alice Blue ANT API** conecta StockSharp con un bróker o mercado electrónico de instrumentos financieros. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Opera acciones indias y sus derivados con Alice Blue.** Sigue la acción y su futuro en StockSharp desde la apertura hasta la última ejecución.
 
-## Funciones principales
+:::cards
+### Futuros
 
-- Cobertura habitual: acciones, futuros, opciones, Forex y CFD, fondos y ETF, materias primas, índices.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Revisa el vencimiento y el tamaño del lote. Compara el valor de un lote de futuros con el del número equivalente de acciones.
 
-## Uso habitual
+### Libro de órdenes
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Observa los primeros niveles de ambos lados del libro y cómo cambia el diferencial al entrar una orden grande.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Alice Blue ANT API, del plan de API y de la cuenta conectada.
+### Posiciones abiertas
+
+Tras cada operación, consulta en **Terminal** el tamaño de la posición, la entrada media y el resultado latente.
+:::

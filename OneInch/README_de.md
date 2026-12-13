@@ -1,19 +1,18 @@
 # 1inch-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **1inch-Konnektor** verbindet StockSharp mit einem On-Chain-Handels- und Liquiditätsprotokoll. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie bei 1inch die erwartete Token-Menge mit dem tatsächlichen Ergebnis.**
 
-## Wichtige Funktionen
+:::cards
+### Netz und Token
 
-- Typische Abdeckung: On-Chain-Vermögenswerte und Liquiditätspools.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse.
-- Vom Anbieter unterstützte Übermittlung von Swaps oder Blockchain-Transaktionen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Prüfen Sie den Zugang im [1inch-Portal](https://stocksharp.com/s/PddeoUx2/). Wählen Sie das Netzwerk und prüfen Sie beide Token-Adressen.
 
-## Typische Verwendung
+### Kurs nach Menge
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Fragen Sie zwei Mengen ab und teilen Sie jeweils den erwarteten Auszahlungsbetrag durch den Einsatz.
 
-Verfügbare Netzwerke, Pools, Instrumente und Transaktionen hängen von 1inch, den konfigurierten RPC- oder Indexdiensten und den Wallet-Berechtigungen ab.
+### Token-Tausch
+
+Vergleichen Sie die erhaltene Menge mit dem ursprünglichen Angebot und prüfen Sie beide Guthaben.
+:::

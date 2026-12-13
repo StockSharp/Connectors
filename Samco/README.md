@@ -1,21 +1,18 @@
 # Samco Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Samco connector** connects StockSharp to the Samco Trade API for Indian securities and derivatives. It exposes the broker's market-data and trading services through the unified StockSharp message model.
+**Follow an Indian stock as it tests its yearly high and place a limit order with Samco.**
 
-## Key capabilities
+:::cards
+### 52-week range
 
-- Instrument discovery for supported NSE, BSE, NFO, BFO, CDS, MCX, and MFO stocks, futures, and options.
-- Real-time Level 1 quotes, tick trades, and five-level order-book data through the Samco feed.
-- Historical time-frame candles, with continued updates produced through streaming or REST polling.
-- Limit and supported broker order submission, modification, and individual cancellation; atomic group cancellation is not exposed.
-- Portfolio limits, holdings, positions, orders, and trades, with private state reconciled by polling.
-- Optional WebSocket market data with REST fallback and configurable polling and service endpoints.
-- Authentication uses either an existing daily session token or Samco API credentials, subject to the broker's session rules.
-- Samco-specific identifiers, sessions, and payloads are hidden behind the standard StockSharp API.
+Compare each last price with its 52-week high. Express the gap as a percentage to rank stocks of different prices.
 
-## Typical use
+### Time and sales
 
-Use this connector for Indian-market trading terminals, live strategies, portfolio monitors, and order-management applications connected to a Samco account.
+Watch the tape as price crosses the level. Did more trades follow beyond it or did the price slip straight back?
 
-Instrument coverage, five-level depth, historical availability, trading permissions, rate limits, and session lifetime are controlled by Samco and the connected account.
+### Limit orders
+
+Set a limit below the current offer and check that the order appears in the active list. Cancel the remaining quantity from that list.
+:::

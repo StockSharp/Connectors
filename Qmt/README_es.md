@@ -1,20 +1,18 @@
 # Conector de QMT
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de QMT** conecta StockSharp con un bróker o mercado electrónico de instrumentos financieros. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Reproduce la apertura de una acción china con QMT y prueba una regla de ruptura.**
 
-## Funciones principales
+:::cards
+### Horario de negociación
 
-- Cobertura habitual: acciones, futuros, opciones, bonos y renta fija, fondos y ETF, índices.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Marca los primeros cinco minutos del gráfico y compara el volumen y el rango con la apertura de la sesión anterior.
 
-## Uso habitual
+### Niveles de precio
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Marca el máximo y el mínimo de los primeros 15 minutos. Sigue las velas para ver qué extremo toca primero el precio.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de QMT, del plan de API y de la cuenta conectada.
+### Crea un robot
+
+Conecta una condición de precio al bloque de órdenes en **Designer**. Reproduce una sesión y revisa las entradas en el gráfico.
+:::

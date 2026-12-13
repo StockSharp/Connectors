@@ -1,19 +1,18 @@
 # Conector Goldman Sachs Marquee
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Goldman Sachs Marquee** conecta o StockSharp a um serviço profissional de dados e análises de mercado. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Compare compra, venda e ponto médio de dois ativos do Goldman Sachs Marquee.**
 
-## Principais recursos
+:::cards
+### Ponto médio
 
-- Cobertura típica: ações, futuros, opções, Forex e CFDs, títulos e renda fixa, fundos e ETFs, commodities, índices.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1 e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Este adaptador é destinado a dados de mercado e não encaminha ordens.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Trace o ponto médio entre compra e venda. Confira se a mudança veio de um lado ou dos dois.
 
-## Uso típico
+### Datas em comum
 
-Use-o para alimentar gráficos, armazenamento de mercado, análises, pesquisas e testes de estratégias com dados do provedor.
+Alinhe os dados por data. Marque os dias com valor em apenas uma série.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Goldman Sachs Marquee, do plano de API e da conta conectada.
+### Gráficos lado a lado
+
+Use o mesmo intervalo nos dois gráficos do **Terminal**. Localize a primeira vela em que os preços se afastam.
+:::

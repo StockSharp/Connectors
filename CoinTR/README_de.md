@@ -1,21 +1,17 @@
 # CoinTR-Konnektor
 
-[English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
+**Prüfen Sie die Trades einer CoinTR-Kerze und wählen Sie Ihr Limit in türkischen Lira.**
 
-Der **CoinTR-Konnektor** verbindet StockSharp mit CoinTR, einer auf den türkischen Markt ausgerichteten Kryptobörse. Er stellt CoinTR-Spotinstrumente über das standardisierte StockSharp-Nachrichtenmodell bereit.
+:::cards
+### Handelspaar
 
-## Wichtigste Funktionen
+Wählen Sie ein Paar in TRY. Multiplizieren Sie den besten Briefkurs mit der Menge, um die Kosten vor Gebühren zu schätzen.
 
-- Abruf von Spotinstrumenten, Preis- und Mengenpräzision sowie Handelsgrenzen.
-- Level-1-Kurse, Level-2-Orderbuch-Snapshots und öffentliche Trades.
-- Echtzeit-Ticker, Orderbücher, Trades und Kerzen über WebSocket.
-- Historische OHLCV-Kerzen für die von CoinTR unterstützten Intervalle.
-- Portfoliosalden, aktive Orders und private Ausführungsbenachrichtigungen.
-- Aufgabe von Market-, Limit- und Trigger-Orders sowie Orderstornierung.
-- Konfigurierbare REST-, öffentliche und private WebSocket-Endpunkte.
+### Vom Trade zur Kerze
 
-## Typischer Einsatz
+Wählen Sie eine Minutenkerze und öffnen Sie die Trades dieser Minute. Finden Sie Eröffnung, Schluss, Hoch und Tief.
 
-Der Konnektor eignet sich für Handelsroboter, Terminals, Marktdatensammler, Überwachungssysteme und Order-Management-Dienste für CoinTR-Spotmärkte.
+### Orderverwaltung
 
-Öffentliche Marktdaten benötigen keine Zugangsdaten. Für Handel und Kontozugriff sind API-Schlüssel, Secret und Passphrase mit passenden Berechtigungen erforderlich. Bei einem Market-Kauf interpretiert CoinTR das Volumen als Betrag in der Notierungswährung; Limit-Orders und Market-Verkäufe verwenden die Menge des Basiswerts.
+Wählen Sie im Orderbuch von **Terminal** den Preis und geben Sie die Menge ein. Prüfen Sie nach jedem Abschluss die Restmenge.
+:::

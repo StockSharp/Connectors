@@ -1,20 +1,18 @@
 # Coin Metrics-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Coin Metrics-Konnektor** verbindet StockSharp mit einem Markt- und Analysedienst für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie mit Coin Metrics Kursbewegungen börsenübergreifend Tick für Tick.**
 
-## Wichtige Funktionen
+:::cards
+### Märkte
 
-- Typische Abdeckung: digitale Vermögenswerte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie ein Paar an zwei Börsen in derselben Kurswährung und richten Sie die Daten zeitlich aus.
 
-## Typische Verwendung
+### Handelsverlauf
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Speichern Sie Einzelabschlüsse in **Hydra**. Spielen Sie die aktivste Minute nach. Kam zuerst das Hoch oder das Tief?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Coin Metrics, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Datenzugang
+
+[Prüfen Sie das Datenangebot von Coin Metrics](https://stocksharp.com/s/kdrSguFv/). Welche Märkte, Instrumente und Zeiträume umfasst Ihr Abo?
+:::

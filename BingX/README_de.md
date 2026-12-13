@@ -1,20 +1,18 @@
 # BingX-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **BingX-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Kann der Spotkurs eine Futures-Order bei BingX auslösen? Testen Sie die Regel im Demomodus.**
 
-## Wichtige Funktionen
+:::cards
+### Zwei Charts im Vergleich
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte, Derivate.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades und Orderbücher.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Öffnen Sie in **Terminal** das Spotpaar und den passenden Perpetual-Kontrakt. Vergleichen Sie die Kerzen im gleichen Zeitintervall.
 
-## Typische Verwendung
+### Bot zusammenstellen
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Verbinden Sie in **Designer** den Spotpreis mit der Einstiegsbedingung. Wählen Sie im Orderblock den Future.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von BingX, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Demokonto
+
+[Einstieg in den Demohandel](https://stocksharp.com/s/2T1bdPL4/). Verbinden Sie das Demokonto mit **Terminal**, platzieren Sie eine Limitorder und stornieren Sie die offene Menge.
+:::

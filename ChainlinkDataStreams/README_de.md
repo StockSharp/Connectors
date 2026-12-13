@@ -1,20 +1,18 @@
 # Chainlink Data Streams-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Chainlink Data Streams-Konnektor** verbindet StockSharp mit einem Markt- und Analysedienst für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie die Referenzpreise von Chainlink Data Streams in StockSharp mit Börsenkursen.**
 
-## Wichtige Funktionen
+:::cards
+### Kursquelle
 
-- Typische Abdeckung: digitale Vermögenswerte, Forex und CFDs.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Prüfen Sie die Währung des gewählten Feeds. Vergleichen Sie den Kurs mit demselben Paar an der Börse.
 
-## Typische Verwendung
+### Ergebnis prüfen
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Gleichen Sie die Zeitstempel ab. Meldeten beide Quellen den Sprung in derselben Sekunde?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Chainlink Data Streams, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Datenzugang
+
+[Prüfen Sie das Datenangebot von Chainlink](https://stocksharp.com/s/wNRvhZZJ/). Welche Märkte, Instrumente und Zeiträume umfasst Ihr Abo?
+:::

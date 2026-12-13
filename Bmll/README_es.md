@@ -1,19 +1,18 @@
 # Conector de BMLL
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de BMLL** conecta StockSharp con un servicio profesional de datos y análisis de mercado. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Reconstruye la cola de órdenes con el histórico de nivel 3 de BMLL, orden por orden.**
 
-## Funciones principales
+:::cards
+### Cola de órdenes
 
-- Cobertura habitual: acciones, futuros, opciones.
-- Datos de mercado admitidos por el adaptador: operaciones tick a tick, libros de órdenes y eventos del registro de órdenes.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- Este adaptador está destinado a datos de mercado y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Elige un nivel y sigue las altas, cancelaciones y cruces que modificaron su cola de órdenes.
 
-## Uso habitual
+### Últimas operaciones
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Localiza la mayor operación de la hora. ¿Cambió el precio o siguieron los cruces en ese nivel?
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de BMLL, del plan de API y de la cuenta conectada.
+### Acceso a los datos
+
+[Consulta los datos de BMLL](https://stocksharp.com/s/DEsLAxaH/) y revisa qué mercados, símbolos y fechas cubre tu suscripción.
+:::

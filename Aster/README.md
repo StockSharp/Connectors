@@ -1,20 +1,18 @@
 # Aster Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Aster connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Compare spot and perpetual prices on Aster.** Follow both markets in StockSharp, then check the prices you actually received on each fill.
 
-## Key capabilities
+:::cards
+### Derivatives
 
-- Typical coverage: digital assets, spot markets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and order books.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+For the same token, compare the best ask on spot with the best bid on the perpetual. Measure the gap again after a burst of trades.
 
-## Typical use
+### Side by side
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Use the same interval on both charts in **Terminal**. Look for the first candle where the prices start to diverge.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Aster and by the connected account or API plan.
+### Execution details
+
+If an order fills in parts, compare the price and quantity of each trade with the original order in **Terminal**.
+:::

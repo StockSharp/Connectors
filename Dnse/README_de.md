@@ -1,21 +1,18 @@
 # DNSE-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **DNSE-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie Vietnams Eröffnungsauktion und handeln Sie Aktien über DNSE aus StockSharp.**
 
-## Wichtige Funktionen
+:::cards
+### Eröffnungsauktion
 
-- Typische Abdeckung: Aktien.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie den ersten Abschluss mit dem Vortagesschluss und prüfen Sie das Volumen der ersten fünf Minuten.
 
-## Typische Verwendung
+### Aktien
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Prüfen Sie die Stückzahl je Los und vergleichen Sie den Wert eines Loses mit dem freien Guthaben.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von DNSE, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Ausführungen
+
+Vergleichen Sie im **Terminal** den Zeitpunkt der Orderaufgabe mit der ersten und letzten Ausführung.
+:::

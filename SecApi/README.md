@@ -1,21 +1,18 @@
 # SEC API Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **SEC API connector** connects StockSharp to a financial-data and reference-information service. It translates provider-specific data into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different data sources.
+**Use SEC API to compare the stocks funds hold with the shares company executives buy.**
 
-## Key capabilities
+:::cards
+### Ownership reports
 
-- Typical coverage: equities and issuer reference data.
-- Instrument discovery and provider reference data.
-- Provider-supported market, company, filing, disclosure, and reference data.
-- Market data supported by the adapter: financial news and financial disclosures.
-- Historical data requests for charting, analysis, and backtesting.
-- Real-time subscriptions through the provider's streaming transport.
-- This adapter is intended for data access and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Check [SEC API coverage](https://stocksharp.com/s/hzj7AQUB/) for Form 13F. Compare the holdings a fund reported in two consecutive quarters.
 
-## Typical use
+### Insider activity
 
-Use this connector for security master data, disclosure monitoring, issuer research, compliance workflows, and historical analysis.
+Look up purchases by company executives. Check whether several insiders bought shares in the same week.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by SEC API and by the connected account or API plan.
+### Disclosure date
+
+Compare the trade date with the day it was reported. Use the disclosure date when testing a signal.
+:::

@@ -1,20 +1,18 @@
 # Bitbank Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Bitbank connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Replay a day of yen trading on bitbank.** Download both candles and individual trades in StockSharp to see what happened between a candle's open and close.
 
-## Key capabilities
+:::cards
+### Start with a chart
 
-- Typical coverage: digital assets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Select BTC/JPY in **Hydra** and save a day of candles. Find the minute with the widest gap between high and low.
 
-## Typical use
+### Zoom in to the trade
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Load the trades for that minute. Check whether the price reached the high or the low first.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Bitbank and by the connected account or API plan.
+### Test the sequence
+
+Replay the trades in **Designer** to see which of your bot's price conditions would have fired first.
+:::

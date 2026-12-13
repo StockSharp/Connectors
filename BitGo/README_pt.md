@@ -1,21 +1,18 @@
 # Conector BitGo
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector BitGo** conecta o StockSharp a um serviço institucional, de custódia ou liquidação de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Planeje ordens grandes com a BitGo Prime e acompanhe o saldo livre após as execuções no StockSharp.**
 
-## Principais recursos
+:::cards
+### Liquidez disponível
 
-- Cobertura típica: ativos digitais, Forex e CFDs.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1 e livros de ordens.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de contas, transferências e transações suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Some as ofertas de venda desde a melhor até cobrir a ordem. Compare o preço médio com a primeira oferta.
 
-## Uso típico
+### Ordens fracionadas
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Divida uma ordem grande ao longo do tempo e compare o preço médio com a cotação inicial.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de BitGo, do plano de API e da conta conectada.
+### Saldo da conta
+
+Confira o preço e a quantidade executada. Compare o valor do negócio com a variação do saldo.
+:::

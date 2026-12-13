@@ -1,18 +1,17 @@
 # Gate.io Historical Data Connector
 
-The **Gate.io Historical Data connector** imports public Gate.io market-data archives into StockSharp. It converts spot and derivatives datasets into the unified StockSharp message model for storage, analysis, and replay.
+**Replay Gate spot and futures history to compare a strategy on different candle intervals.**
 
-## Key capabilities
+:::cards
+### Historical data
 
-- Instrument discovery for spot, perpetual-futures, and delivery-futures markets.
-- Historical tick trades, incremental order books, and time-frame candles.
-- Date-range downloads for systematic market-data backfilling.
-- Native symbols and market variants are mapped to StockSharp security identifiers.
-- This adapter is intended for historical data and does not provide live subscriptions or order routing.
-- Gate.io archive formats are hidden behind the standard StockSharp API.
+Select the Gate market before downloading a symbol. For futures, distinguish contracts settled in BTC from those settled in USDT.
 
-## Typical use
+### Market replay
 
-Use this connector to prepare crypto histories for charting, analytics, order-book research, and strategy backtesting.
+Save individual trades in **Hydra**. Replay the busiest minute and check whether the high or low came first.
 
-Available instruments, files, dates, depths, and candle intervals depend on the public datasets published by Gate.io.
+### Strategy test
+
+Test two candle intervals over the same dates in **Designer**. Compare the number of signals and the timing of the first trade.
+:::

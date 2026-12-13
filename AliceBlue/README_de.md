@@ -1,21 +1,18 @@
 # Alice Blue ANT API-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Alice Blue ANT API-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Handeln Sie indische Aktien und Derivate über Alice Blue.** Verfolgen Sie Aktie und Future in StockSharp von der Eröffnung bis zur letzten Ausführung.
 
-## Wichtige Funktionen
+:::cards
+### Futures
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Forex und CFDs, Fonds und ETFs, Rohstoffe, Indizes.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Prüfen Sie Verfall und Losgröße. Vergleichen Sie den Wert eines Futures-Loses mit dem Wert der entsprechenden Aktienzahl.
 
-## Typische Verwendung
+### Orderbuch
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Beobachten Sie die ersten Preisstufen auf beiden Seiten des Orderbuchs. Wie verändert eine große Order den Spread?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Alice Blue ANT API, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Offene Positionen
+
+Verfolgen Sie in **Terminal** nach jedem Abschluss die Positionsgröße, den mittleren Einstiegskurs und den offenen Gewinn oder Verlust.
+:::

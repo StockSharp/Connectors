@@ -1,21 +1,18 @@
 # Conector de Ourbit
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Ourbit** conecta StockSharp con un exchange centralizado de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Compara el precio al contado con el interés abierto en futuros de Ourbit y revisa tus ejecuciones.**
 
-## Funciones principales
+:::cards
+### Dos gráficos, un mismo intervalo
 
-- Cobertura habitual: activos digitales, mercados al contado, derivados.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Abre en **Terminal** el par al contado y su contrato perpetuo. Elige el mismo intervalo para comparar las velas.
 
-## Uso habitual
+### Lectura del mercado
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Contrasta en **Terminal** las mejores ofertas con las últimas operaciones. Mira el interés abierto junto al volumen del día.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Ourbit, del plan de API y de la cuenta conectada.
+### Detalle de ejecución
+
+Si la orden se ejecuta por partes, compara en **Terminal** el precio y la cantidad de cada ejecución con la orden original.
+:::

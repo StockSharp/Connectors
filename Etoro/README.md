@@ -1,21 +1,18 @@
 # eToro Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **eToro connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Practise managing an eToro portfolio with virtual funds and follow open positions in StockSharp.**
 
-## Key capabilities
+:::cards
+### Price chart
 
-- Typical coverage: digital assets, equities, futures, FX and CFDs, commodities, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Start with daily bars to find a volatile week. Switch to hourly candles to see which session drove the move.
 
-## Typical use
+### Open positions
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Track the position size, average entry and floating profit or loss in **Terminal** as each trade comes in.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by eToro and by the connected account or API plan.
+### Demo account
+
+[See how to open a eToro practice account](https://stocksharp.com/s/qdwQ5IMn/). Try placing an order and finding it in your order history.
+:::

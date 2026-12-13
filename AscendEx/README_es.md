@@ -1,17 +1,17 @@
 # Conector AscendEX
 
-[English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
+**Planifica una compra al contado en AscendEX con el libro a la vista.** Consulta en StockSharp el volumen hasta tu precio límite y el saldo libre.
 
-El **conector AscendEX** integra StockSharp con la API AscendEX Pro publicada. Un único adaptador cubre mercados spot cash, margen y futuros perpetuos, por lo que resulta útil para estrategias criptográficas multimarco y para conservar la implementación del protocolo documentado de la plataforma.
+:::cards
+### Mercado al contado
 
-## Capacidades principales
+Elige un nivel en el gráfico. Suma el volumen de venta desde la mejor oferta hasta ese precio para ver la cantidad disponible.
 
-- Descubrimiento de instrumentos spot, de margen y de futuros perpetuos con estado, pasos de precio y volumen y límites de órdenes.
-- Cotizaciones de nivel 1, libros de nivel 2, operaciones públicas y velas OHLCV.
-- Instantáneas e historial por REST y WebSockets separados en tiempo real para spot y futuros.
-- Saldos cash y margin, garantías y posiciones de futuros, órdenes abiertas e históricas y ejecuciones.
-- Órdenes market, limit, stop-market y stop-limit con GTC, IOC, FOK, post-only y reduce-only para futuros.
-- Cancelación individual y masiva de órdenes.
-- Direcciones configurables para REST y ambos WebSockets, grupo de cuenta y modo cash o margin.
+### Saldo de la cuenta
 
-Los datos públicos no requieren credenciales. Las funciones de cartera y negociación requieren clave API, secreto y el grupo de cuenta asignado por AscendEX.
+Envía una orden limitada y observa el saldo reservado. Cancela la parte pendiente y revisa el saldo disponible.
+
+### Últimas operaciones
+
+Observa la cinta al cruzarse el nivel. ¿Hubo más operaciones fuera del rango o el precio volvió enseguida?
+:::

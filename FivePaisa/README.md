@@ -1,21 +1,18 @@
 # 5paisa Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **5paisa connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Check Indian option premiums and available size in the 5paisa book before placing an order.**
 
-## Key capabilities
+:::cards
+### Options
 
-- Typical coverage: equities, futures, options, FX and CFDs.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Compare bids for two strikes. Look at how many contracts you could sell at the best bid on each.
 
-## Typical use
+### Order book
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare the number of shares on the bid and ask near the best prices. Watch how the balance changes after a trade.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by 5paisa and by the connected account or API plan.
+### Execution details
+
+If an order fills in parts, compare the price and quantity of each trade with the original order in **Terminal**.
+:::

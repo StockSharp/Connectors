@@ -1,18 +1,18 @@
 # MT Newswires Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **MT Newswires connector** connects StockSharp to a financial news and event-data service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**What was the first headline about a company today? Rebuild the news sequence with MT Newswires.**
 
-## Key capabilities
+:::cards
+### News feed
 
-- Typical coverage: equities.
-- Market data supported by the adapter: financial news.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Choose the feed and a ticker. Set the start of the search to the previous close.
 
-## Typical use
+### Market events
 
-Use this connector to bring provider news and event streams into monitoring, analytics, alerting, and event-driven strategies.
+Choose a company and a date range. Line up the headlines by time to see what the market knew at each point.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by MT Newswires and by the connected account or API plan.
+### Publication time
+
+Compare the timestamps with the exchange's trading hours. Separate overnight news from intraday updates.
+:::

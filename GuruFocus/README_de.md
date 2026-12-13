@@ -1,21 +1,18 @@
 # GuruFocus-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **GuruFocus-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Stellen Sie GuruFocus-Meldungen neben den Aktienchart. Bestand die Eröffnungslücke noch zum Schluss?**
 
-## Wichtige Funktionen
+:::cards
+### Nachrichten
 
-- Typische Abdeckung: Aktien.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Anbieter unterstützte Markt-, Unternehmens-, Einreichungs-, Offenlegungs- und Referenzdaten.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Kerzen, Finanznachrichten und Finanzveröffentlichungen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Dieser Adapter ist für den Datenzugriff vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Öffnen Sie neben dem Aktienchart die Unternehmensmeldungen. Prüfen Sie Kurs- und Volumenänderungen nach der Meldung.
 
-## Typische Verwendung
+### Tagesspanne
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Markieren Sie den Vortagesschluss im Chart. Bei einer Eröffnungslücke prüfen Sie, wann der Kurs diese Marke erstmals wieder erreicht.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von GuruFocus, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Historische Kurse
+
+Laden Sie Tageskerzen eines Monats. Vergleichen Sie Schlusskurs, Hoch und Tief, um Aktien zu finden, die nahe dem Tageshoch schlossen.
+:::

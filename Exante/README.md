@@ -1,21 +1,18 @@
 # EXANTE Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **EXANTE connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Check how much of an EXANTE limit order could fill at the first price level.**
 
-## Key capabilities
+:::cards
+### Available liquidity
 
-- Typical coverage: equities, futures, options, FX and commodities.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Compare the order size with the quantities available at several price levels. Estimate the average price for the full amount.
 
-## Typical use
+### Your limit order
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Set a price on the chart. If only part of the order fills, check the remaining quantity before you cancel it.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by EXANTE and by the connected account or API plan.
+### Demo account
+
+[Check how to start a demo](https://stocksharp.com/s/8FKxHYdx/). Connect the demo account to **Terminal**, place a limit order and cancel any unfilled quantity.
+:::

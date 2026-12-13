@@ -1,20 +1,18 @@
 # Conector B3 UP2DATA
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector B3 UP2DATA** conecta o StockSharp a um serviço profissional de dados e análises de mercado. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Analise o mercado brasileiro após o fechamento.** Carregue os arquivos diários do UP2DATA da B3 no StockSharp e compare ações, fundos e ETFs entre pregões.
 
-## Principais recursos
+:::cards
+### Histórico de mercado
 
-- Cobertura típica: ações.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado, empresas, registros, divulgações e referência suportados pelo provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1 e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Este adaptador é destinado ao acesso a dados e não encaminha ordens.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Carregue um mês de candles diários. Compare o fechamento com a máxima e a mínima para encontrar ações que terminaram o pregão perto da máxima.
 
-## Uso típico
+### Gráficos lado a lado
 
-Use-o para alimentar gráficos, armazenamento de mercado, análises, pesquisas e testes de estratégias com dados do provedor.
+Compare a variação diária percentual de uma ação com a de um ETF de mercado amplo. Veja em quais pregões a ação andou na contramão do mercado.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de B3 UP2DATA, do plano de API e da conta conectada.
+### Teste histórico
+
+Ajuste a regra na primeira metade do histórico no **Designer**. Mantenha os parâmetros e teste na segunda metade.
+:::

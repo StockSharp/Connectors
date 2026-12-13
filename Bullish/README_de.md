@@ -1,21 +1,18 @@
 # Bullish-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Bullish-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Beobachten Sie die Liquidität auf Bullish bei großen Trades und gleichen Sie Ausführungen mit dem Saldo ab.**
 
-## Wichtige Funktionen
+:::cards
+### Orderbuch
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte, Derivate.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie auf beiden Seiten die ersten drei Stufen. Wie schnell füllt sich das Buch nach einem großen Abschluss wieder?
 
-## Typische Verwendung
+### Einzelabschlüsse
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Öffnen Sie in **Terminal** die Handelsliste neben dem Orderbuch. Verschwindet ein Angebot, suchen Sie nach einem Abschluss zu diesem Kurs.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Bullish, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Orderverwaltung
+
+Prüfen Sie Preis und Menge einer Ausführung. Vergleichen Sie den Gegenwert mit der Änderung des Kontostands.
+:::

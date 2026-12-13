@@ -1,20 +1,18 @@
 # Jainam Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Jainam connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Follow an Indian stock approaching its 52-week high on Jainam.**
 
-## Key capabilities
+:::cards
+### 52-week range
 
-- Typical coverage: equities, futures, options, FX and commodities.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and order books.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Compare each last price with its 52-week high. Express the gap as a percentage to rank stocks of different prices.
 
-## Typical use
+### Order book
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Watch the first few levels on both sides of the book. See how the spread changes when a large order arrives.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Jainam and by the connected account or API plan.
+### Execution review
+
+Compare your fills with the quotes you saw when you placed the order. The trade tape shows what else traded at the time.
+:::

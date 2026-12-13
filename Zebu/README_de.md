@@ -1,21 +1,18 @@
 # Zebu-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Zebu-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Prüfen Sie das Eröffnungsvolumen indischer Aktien und wählen Sie ein Orderlimit bei Zebu.**
 
-## Wichtige Funktionen
+:::cards
+### Handelszeiten
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Forex und Rohstoffe.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie Volumen und Kursspanne der ersten fünf Minuten mit dem gleichen Zeitraum des vorigen Handelstags.
 
-## Typische Verwendung
+### Verfügbare Liquidität
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie die Ordergröße mit den Mengen über mehrere Preisstufen und schätzen Sie den mittleren Ausführungspreis für die gesamte Order.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Zebu, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Orderverwaltung
+
+Senden Sie eine Limitorder über die Handelssitzung. Prüfen Sie in **Terminal** die Bestätigung, Teilausführungen und Restmenge.
+:::

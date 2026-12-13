@@ -1,20 +1,18 @@
 # Hyperliquid-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Hyperliquid-Konnektor** verbindet StockSharp mit einem On-Chain-Handels- und Liquiditätsprotokoll. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie Spot- und Perpetual-Preise bei Hyperliquid für Ihre konkrete Ordergröße.**
 
-## Wichtige Funktionen
+:::cards
+### Derivate
 
-- Typische Abdeckung: On-Chain-Vermögenswerte und Liquiditätspools.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades und Orderbücher.
-- Vom Anbieter unterstützte Übermittlung von Swaps oder Blockchain-Transaktionen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie beim selben Token den besten Spot-Briefkurs mit dem besten Perpetual-Geldkurs. Messen Sie den Abstand nach einer Folge von Trades erneut.
 
-## Typische Verwendung
+### Verfügbare Liquidität
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie die Ordergröße mit den Mengen über mehrere Preisstufen und schätzen Sie den mittleren Ausführungspreis für die gesamte Order.
 
-Verfügbare Netzwerke, Pools, Instrumente und Transaktionen hängen von Hyperliquid, den konfigurierten RPC- oder Indexdiensten und den Wallet-Berechtigungen ab.
+### Testnetz
+
+[Testnetz öffnen](https://stocksharp.com/s/KlhLScPI/). Verbinden Sie das Testkonto mit StockSharp und testen Sie die Eingabe und Stornierung einer Order.
+:::

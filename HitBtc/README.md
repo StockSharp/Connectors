@@ -1,20 +1,18 @@
 # HitBTC Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **HitBTC connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**What does a trade on HitBTC cost after fees?** Check the rates for the pair in StockSharp and factor them into your backtest before placing an order.
 
-## Key capabilities
+:::cards
+### Maker and taker
 
-- Typical coverage: digital assets, spot markets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Compare the exchange's rates for adding and taking liquidity. Check the price tick and quantity increment for your order.
 
-## Typical use
+### Put costs into the test
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Set the commission in **Designer** and replay the same trades. Compare the result with your run before fees.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by HitBTC and by the connected account or API plan.
+### Practice order handling
+
+[Explore the HitBTC demo](https://stocksharp.com/s/3DUpb4lj/). Try placing a limit order, changing the price and cancelling the remainder with virtual funds.
+:::

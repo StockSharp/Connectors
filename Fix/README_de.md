@@ -1,18 +1,17 @@
 # FIX-Protokollkonnektor
 
-Der **FIX-Protokollkonnektor** verbindet StockSharp über konfigurierbare Financial-Information-eXchange-Sitzungen mit Brokern, Börsen und Handelssystemen. Er bildet dialektspezifische Nachrichten auf das einheitliche StockSharp-Nachrichtenmodell ab.
+**Verbinden Sie die FIX-Sitzungen Ihres Brokers mit StockSharp.** Empfangen Sie Brokerkurse und verfolgen Sie jede Order von der Empfangsbestätigung bis zur letzten Ausführung.
 
-## Wichtige Funktionen
+:::cards
+### Kurse vom Broker
 
-- Konfigurierbare FIX-Dialekte für verschiedene Broker, Handelsplätze und Marktsegmente.
-- Sitzungsanmeldung, Authentifizierung, Heartbeats, Sequenzverfolgung, Wiederholungen, Neuverbindung und optional sicherer Transport.
-- Instrumentensuche und Marktdaten wie Level 1, Trades, Orderbücher, Kerzen, Nachrichten und Orderlog-Ereignisse, sofern vom Dialekt unterstützt.
-- Orderaufgabe, Änderung, Stornierung, Massenstornierung, Statusabfrage und Ausführungsverarbeitung, sofern von der Gegenpartei unterstützt.
-- Portfolio-, Salden- und Positionsaktualisierungen für transaktionale Sitzungen.
-- Absender-, Ziel-, Konto-, Endpunkt- und Sitzungseinstellungen über das standardisierte StockSharp-Konfigurationsmodell.
+Wählen Sie den FIX-Dialekt des Brokers und verbinden Sie die Marktdatensitzung. Zeigen Sie die abonnierten Kurse, Trades und Orderbücher an.
 
-## Typische Verwendung
+### Orderverwaltung
 
-Geeignet für individuelle Brokeranbindungen, Börsengateways, Live-Strategien, Ordermanagement-Dienste und vereinheitlichten Marktdatenzugriff.
+Senden Sie eine Limitorder über die Handelssitzung. Prüfen Sie in **Terminal** die Bestätigung, Teilausführungen und Restmenge.
 
-Nachrichten, Felder, Ordertypen, Wiederherstellung und Rechte hängen vom gewählten FIX-Dialekt und der Sitzungsspezifikation der Gegenpartei ab.
+### Probelauf
+
+Fordern Sie beim Broker eine Testsitzung an. Gleichen Sie die Orders Ihres Bots mit den gemeldeten Ausführungen und Positionen ab.
+:::

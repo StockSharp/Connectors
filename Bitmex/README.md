@@ -1,20 +1,18 @@
 # Bitmex Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Bitmex connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Revisit a BitMEX order queue and model fees on your archived trades.**
 
-## Key capabilities
+:::cards
+### Saved history only
 
-- Typical coverage: digital assets, FX and CFDs.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books, candles and order-log events.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+The live connection is no longer available. Open a previous recording in **Hydra** and check its dates.
 
-## Typical use
+### Order queue
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Pick one price level. Follow new orders, cancellations and trades to explain each change in the queue.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Bitmex and by the connected account or API plan.
+### Put costs into the test
+
+Set the commission in **Designer** and replay the same trades. Compare the result with your run before fees.
+:::

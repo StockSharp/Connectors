@@ -1,20 +1,18 @@
 # Conector Public.com
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Public.com** conecta o StockSharp a uma corretora ou mercado eletrônico de instrumentos financeiros. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Compare na Public.com o delta, a volatilidade implícita e os contratos em aberto por preço de exercício.**
 
-## Principais recursos
+:::cards
+### Cadeia de opções
 
-- Cobertura típica: ativos digitais, ações, opções, títulos e renda fixa, fundos e ETFs, índices.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1 e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Confira o [acesso aos dados](https://stocksharp.com/s/mRsb95cY/). Escolha o vencimento e compare call e put no preço de exercício mais próximo da ação.
 
-## Uso típico
+### Gregas das opções
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Compare o delta e a volatilidade implícita de vários preços de exercício no mesmo vencimento. Repita após o ativo se mover.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Public.com, do plano de API e da conta conectada.
+### Contratos em aberto
+
+Compare os contratos em aberto no início e no fim do movimento. O número aumentou ou caiu com a alta do preço?
+:::

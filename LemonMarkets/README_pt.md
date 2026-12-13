@@ -1,20 +1,18 @@
 # Conector lemon.markets
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector lemon.markets** conecta o StockSharp a uma corretora ou mercado eletrônico de instrumentos financeiros. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Busque o título pelo ISIN e teste uma mudança na carteira no ambiente de testes da lemon.markets.**
 
-## Principais recursos
+:::cards
+### Dados do ativo
 
-- Cobertura típica: ações, fundos e ETFs.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Busque pelo ISIN e confira o nome completo e o mercado com os dados da carteira.
 
-## Uso típico
+### Carteira
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Selecione a conta e compare as ações em carteira com a quantidade nas ordens de venda abertas.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de lemon.markets, do plano de API e da conta conectada.
+### Ambiente de testes
+
+Envie uma ordem de teste e compare a posição e o saldo antes e depois.
+:::

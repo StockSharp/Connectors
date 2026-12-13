@@ -1,21 +1,18 @@
 # Wisdom Capital-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Wisdom Capital-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Beobachten Sie mit Wisdom Capital das Open Interest, wenn indische Futures die Eröffnungsspanne verlassen.**
 
-## Wichtige Funktionen
+:::cards
+### Preisstufen
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Forex und Rohstoffe.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Markieren Sie Hoch und Tief der ersten 15 Minuten. Welche Grenze erreicht der Kurs in den nächsten Kerzen zuerst?
 
-## Typische Verwendung
+### Open Interest
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie das Open Interest am Anfang und Ende der Bewegung. Stieg oder fiel es bei steigendem Kurs?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Wisdom Capital, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Tiefe im Orderbuch
+
+Öffnen Sie in **Terminal** das Orderbuch neben der Handelsliste. Wie oft wird zu Ihrem Wunschkurs gehandelt?
+:::

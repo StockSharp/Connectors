@@ -1,20 +1,18 @@
 # Conector Osmosis
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Osmosis** conecta o StockSharp a um protocolo de negociação e liquidez on-chain. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Compare a cotação da Osmosis com as trocas recentes do mesmo par.**
 
-## Principais recursos
+:::cards
+### Taxa por valor
 
-- Cobertura típica: ativos on-chain e pools de liquidez.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1 e negócios tick a tick.
-- Envio de swaps ou transações de blockchain suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Peça duas cotações e divida a quantidade a receber pela quantidade a entregar para comparar as taxas.
 
-## Uso típico
+### Atividade
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Compare a quantidade e o tamanho médio das trocas em duas horas consecutivas para o mesmo par.
 
-Redes, pools, instrumentos e funções de transação disponíveis dependem de Osmosis, dos serviços RPC ou de indexação e das permissões da carteira.
+### Saldo da carteira
+
+Confira o saldo disponível de cada token antes e depois da troca.
+:::

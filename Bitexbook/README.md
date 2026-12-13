@@ -1,21 +1,18 @@
 # Bitexbook Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Bitexbook connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Replay a saved Bitexbook order log to see how the queue changed at one price.**
 
-## Key capabilities
+:::cards
+### Your archive
 
-- Typical coverage: digital assets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books, candles and order-log events.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Open the data you saved in **Hydra**. Check the symbol, dates and gaps in the recording before replay.
 
-## Typical use
+### Order log
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Watch orders appear, change and disappear. Follow one price level from the moment a large order joins the queue.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Bitexbook and by the connected account or API plan.
+### Market replay
+
+Select the busiest minute of the recording in **Hydra**. Follow the updates in their original order.
+:::

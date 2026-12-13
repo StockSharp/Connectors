@@ -1,20 +1,18 @@
 # Conector Tardis.dev
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Tardis.dev** conecta o StockSharp a um serviço de dados e análises de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Reconstitua um minuto de negociação de criptoativos com os negócios e o livro histórico da Tardis.dev.**
 
-## Principais recursos
+:::cards
+### Histórico de mercado
 
-- Cobertura típica: ativos digitais.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Este adaptador é destinado a dados de mercado e não encaminha ordens.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Consulte as [datas disponíveis na Tardis.dev](https://stocksharp.com/s/jNwGEQ1D/). Escolha uma bolsa e um dia com negócios e atualizações do livro de ofertas.
 
-## Uso típico
+### Livro histórico
 
-Use-o para alimentar gráficos, armazenamento de mercado, análises, pesquisas e testes de estratégias com dados do provedor.
+Escolha um instante no arquivo. Compare o volume no melhor preço com a soma dos três níveis seguintes.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Tardis.dev, do plano de API e da conta conectada.
+### Reprodução
+
+Selecione o minuto mais ativo no **Hydra** e reproduza os eventos na ordem original.
+:::

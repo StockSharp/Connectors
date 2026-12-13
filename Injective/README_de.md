@@ -1,21 +1,18 @@
 # Injective-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Injective-Konnektor** verbindet StockSharp mit einem On-Chain-Handels- und Liquiditätsprotokoll. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Prüfen Sie bei Injective Tickgröße und Indexstand, bevor Sie die Positionsgröße festlegen.**
 
-## Wichtige Funktionen
+:::cards
+### Genauigkeit der Order
 
-- Typische Abdeckung: On-Chain-Vermögenswerte und Liquiditätspools, Derivate.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Übermittlung von Swaps oder Blockchain-Transaktionen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Prüfen Sie die zulässigen Schritte für Kurs und Menge und passen Sie die Rundung des Bots an das Paar an.
 
-## Typische Verwendung
+### Kontrakt und Index
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie den Kontraktkurs mit dem Index. Wie verändert sich der Abstand bei höherer Aktivität?
 
-Verfügbare Netzwerke, Pools, Instrumente und Transaktionen hängen von Injective, den konfigurierten RPC- oder Indexdiensten und den Wallet-Berechtigungen ab.
+### Offene Position
+
+Verfolgen Sie den mittleren Einstiegskurs, den unrealisierten Gewinn oder Verlust und den Liquidationskurs.
+:::

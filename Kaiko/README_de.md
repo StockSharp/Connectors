@@ -1,19 +1,18 @@
 # Kaiko-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Kaiko-Konnektor** verbindet StockSharp mit einem Markt- und Analysedienst für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Welche Börse reagierte zuerst? Vergleichen Sie mit Kaiko dieselbe Minute an zwei Handelsplätzen.**
 
-## Wichtige Funktionen
+:::cards
+### Markt wählen
 
-- Typische Abdeckung: digitale Vermögenswerte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Suchen Sie das Paar über das Symbol und wählen Sie für jeden Chart die Börse als Datenquelle.
 
-## Typische Verwendung
+### Kurse vergleichen
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Laden Sie in **Hydra** Kerzen beider Börsen für denselben Zeitraum und dasselbe Intervall. Suchen Sie nach Phasen, in denen die Kurse auseinanderliefen.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Kaiko, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Kurssprünge im Detail
+
+Zeichnen Sie die Trades in **Hydra** auf. Spielen Sie einen Kurssprung nach und prüfen Sie Zahl und Größe der Abschlüsse.
+:::

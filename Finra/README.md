@@ -1,20 +1,18 @@
 # FINRA Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **FINRA connector** connects StockSharp to a financial-data and reference-information service. It translates provider-specific data into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different data sources.
+**Study short selling in US equities using FINRA trade reports and short interest data.**
 
-## Key capabilities
+:::cards
+### Short sales
 
-- Typical coverage: equities and issuer reference data.
-- Instrument discovery and provider reference data.
-- Provider-supported market, company, filing, disclosure, and reference data.
-- Market data supported by the adapter: Level 1 quotes.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for data access and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+For one trading day, compare reported short sale volume with total volume in the same Reg SHO report.
 
-## Typical use
+### Short interest
 
-Use this connector for security master data, disclosure monitoring, issuer research, compliance workflows, and historical analysis.
+For each reporting date, check the shares still sold short and the estimated days to cover at average volume.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by FINRA and by the connected account or API plan.
+### Data access
+
+[Explore FINRA data](https://stocksharp.com/s/7hqyg5gk/). Check which venues, symbols and dates are included in your subscription.
+:::

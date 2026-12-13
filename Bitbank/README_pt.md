@@ -1,20 +1,18 @@
 # Conector Bitbank
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Bitbank** conecta o StockSharp a uma exchange centralizada de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Reveja um dia de negócios em ienes na bitbank.** No StockSharp, baixe velas e negócios individuais para ver o que aconteceu entre a abertura e o fechamento.
 
-## Principais recursos
+:::cards
+### Comece pelo gráfico
 
-- Cobertura típica: ativos digitais.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens e candles.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Salve um dia de velas de BTC/JPY no **Hydra**. Localize o minuto com a maior diferença entre máxima e mínima.
 
-## Uso típico
+### Confira os negócios
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Carregue os negócios daquele minuto. Veja pelo horário se o preço atingiu primeiro a máxima ou a mínima.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Bitbank, do plano de API e da conta conectada.
+### Teste a sequência
+
+Reproduza os negócios no **Designer** e descubra qual condição de preço do robô teria sido acionada primeiro.
+:::

@@ -1,21 +1,18 @@
 # Kalshi-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Kalshi-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie einen Ereigniskontrakt bei Kalshi und testen Sie eine Demoorder.**
 
-## Wichtige Funktionen
+:::cards
+### Ereignis
 
-- Typische Abdeckung: Optionen.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Lesen Sie die Frage und prüfen Sie das Handelsende. Vergleichen Sie Geld- und Briefkurs für denselben Ausgang.
 
-## Typische Verwendung
+### Orderbuch
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Beobachten Sie die ersten Preisstufen auf beiden Seiten des Orderbuchs. Wie verändert eine große Order den Spread?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Kalshi, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Demokonto
+
+[Einstieg in den Demohandel](https://stocksharp.com/s/K1cxMj8j/). Verbinden Sie das Demokonto mit **Terminal**, platzieren Sie eine Limitorder und stornieren Sie die offene Menge.
+:::

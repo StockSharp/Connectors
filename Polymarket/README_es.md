@@ -1,21 +1,18 @@
 # Conector de Polymarket CLOB
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Polymarket CLOB** conecta StockSharp con un protocolo de negociación y liquidez en cadena. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Compara los precios de dos resultados en Polymarket y la cantidad disponible en cada uno.**
 
-## Funciones principales
+:::cards
+### Resultado
 
-- Cobertura habitual: activos en cadena y pools de liquidez, derivados.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Envío de swaps o transacciones de blockchain admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Lee la pregunta y comprueba cuándo cierra el mercado. Compara los precios de compra y venta del mismo resultado.
 
-## Uso habitual
+### Volumen al mejor precio
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Abre el libro del par elegido. Comprueba qué parte de tu orden cabe en el primer nivel y a qué precio está el siguiente.
 
-Las redes, pools, instrumentos y funciones de transacción disponibles dependen de Polymarket CLOB, de los servicios RPC o de indexación y de los permisos de la cartera.
+### Órdenes limitadas
+
+Elige el precio en el gráfico. Si la orden se ejecuta en parte, revisa la cantidad pendiente antes de cancelarla.
+:::

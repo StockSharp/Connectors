@@ -1,20 +1,18 @@
 # Jupiter Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Jupiter connector** connects StockSharp to an on-chain trading and liquidity protocol. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**See how the exchange rate on Jupiter changes with the size of your Solana swap.**
 
-## Key capabilities
+:::cards
+### Token pair
 
-- Typical coverage: on-chain assets and liquidity pools, derivatives.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported swap or blockchain transaction submission.
-- Portfolio, balance, position, and execution-state updates.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Check both token addresses and the direction of the swap before requesting a quote.
 
-## Typical use
+### Rate by size
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Request prices for two amounts. Divide the expected output by the input to compare unit rates.
 
-Available networks, pools, instruments, and transaction functions depend on Jupiter, the configured RPC or indexer services, and wallet permissions.
+### Token swap
+
+After the swap, compare the tokens received with the original quote and check both balances.
+:::

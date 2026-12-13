@@ -1,21 +1,18 @@
 # Bitunix-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Bitunix-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie den Abstand der Bitunix-Futures zum Index und reduzieren Sie Positionen schrittweise.**
 
-## Wichtige Funktionen
+:::cards
+### Futures
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte, Derivate.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie den Bitunix-Kontrakt und prüfen Sie Hebel und Margin-Modus. Vergleichen Sie Positionsgröße und Ausführung.
 
-## Typische Verwendung
+### Live-Kurse
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Zeigen Sie letzten Abschluss und Index nebeneinander an. Vergleichen Sie die Differenz vor und nach einer Umsatzspitze.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Bitunix, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Orderverwaltung
+
+Nutzen Sie **Reduce Only** für einen Teilverkauf bei Derivaten. Die Order kann die Position verkleinern, ohne die Gegenposition zu eröffnen.
+:::

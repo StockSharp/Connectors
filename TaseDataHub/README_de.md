@@ -1,20 +1,18 @@
 # TASE Data Hub-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **TASE Data Hub-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Finden Sie mit TASE Data Hub Aktien in Tel Aviv mit steigendem Volumen und größeren Einzelabschlüssen.**
 
-## Wichtige Funktionen
+:::cards
+### Historische Kurse
 
-- Typische Abdeckung: Aktien.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Anbieter unterstützte Markt-, Unternehmens-, Einreichungs-, Offenlegungs- und Referenzdaten.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Dieser Adapter ist für den Datenzugriff vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Laden Sie Tageskerzen eines Monats. Vergleichen Sie Schlusskurs, Hoch und Tief, um Aktien zu finden, die nahe dem Tageshoch schlossen.
 
-## Typische Verwendung
+### Tagesumsatz
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Teilen Sie den Umsatz durch die gehandelte Stückzahl. An welchem Tag war der Durchschnittskurs am höchsten?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von TASE Data Hub, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Durchschnittsgröße
+
+Teilen Sie das Tagesvolumen durch die Anzahl der Abschlüsse. Stieg mit dem Volumen auch die mittlere Handelsgröße?
+:::

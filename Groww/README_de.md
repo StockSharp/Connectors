@@ -1,21 +1,18 @@
 # Groww Trading API-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Groww Trading API-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Wie ändert sich das Open Interest, wenn ein Future bei Groww die Eröffnungsspanne verlässt?**
 
-## Wichtige Funktionen
+:::cards
+### Preisstufen
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Fonds und ETFs, Rohstoffe, Indizes.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Markieren Sie Hoch und Tief der ersten 15 Minuten. Welche Grenze erreicht der Kurs in den nächsten Kerzen zuerst?
 
-## Typische Verwendung
+### Markt einschätzen
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie in **Terminal** Geld- und Briefkurs mit den letzten Abschlüssen. Betrachten Sie das Open Interest neben dem Tagesvolumen.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Groww Trading API, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Limit im Chart
+
+Wählen Sie Ihren Preis direkt im Chart. Bei einer Teilausführung sehen Sie die Restmenge und können diese stornieren.
+:::

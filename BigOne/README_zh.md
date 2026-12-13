@@ -1,22 +1,17 @@
 # BigONE 连接器
 
-[English](README.md) | [Русский](README_ru.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
+**在 BigONE 现货市场设置触发价或挂出限价单。** 通过 StockSharp 盘口和逐笔成交跟踪目标价位的交易。
 
-**BigONE 连接器**将 StockSharp 接入 BigONE 现货和合约市场。一个消息适配器即可处理普通加密货币交易对，以及币本位或 USDT 本位永续合约。
+:::cards
+### 现货市场
 
-## 主要功能
+现货止损限价单可分别设置触发价与委托价。触发后检查订单是否仍在等待成交。
 
-- 获取现货交易对和可用永续合约。
-- Level 1 行情、订单簿、公开成交和 OHLCV K 线。
-- 通过 JSON WebSocket 接收现货流，并通过独立 URL 接收合约流。
-- 现货 K 线历史及两类市场的最新 REST 快照。
-- 现货与合约余额、合约持仓、订单和私有成交记录。
-- 市价、限价、IOC、FOK、post-only、现货止损和合约 reduce-only 订单。
-- 单笔及批量撤单。
-- 可配置现货/合约 REST、公开 WebSocket 和私有 WebSocket 地址。
+### 限价单
 
-## 使用场景
+限价单选择 **Post Only** 可只挂单提供流动性。如果该价格会立即成交，请检查订单状态。
 
-适用于结合 BigONE 现货流动性和衍生品的交易机器人、终端、行情采集、监控及订单管理系统。
+### 逐笔成交
 
-公开行情无需凭据。账户查询和交易需要 BigONE API 密钥与 Secret。
+价格突破时查看逐笔成交。突破后是否持续有成交，还是价格立刻回落？
+:::

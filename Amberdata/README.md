@@ -1,20 +1,18 @@
 # Amberdata Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Amberdata connector** connects StockSharp to a digital-asset market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Which exchange moved first?** Use Amberdata in StockSharp to line up crypto trades and order books from different venues around the same price jump.
 
-## Key capabilities
+:::cards
+### Markets
 
-- Typical coverage: digital assets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Real-time subscriptions through the provider's streaming transport.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Select one pair on two exchanges. Check trade timestamps against the same time zone and look for the first print outside the previous range.
 
-## Typical use
+### Save the data
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Record the book in **Hydra**. Replay the seconds around a price jump to see how quickly the best quotes changed.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Amberdata and by the connected account or API plan.
+### Volume
+
+Pick a jump in volume. The tape shows whether a handful of large trades or a steady stream of small ones made up the move.
+:::

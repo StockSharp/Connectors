@@ -1,20 +1,18 @@
 # Conector de TASE Data Hub
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de TASE Data Hub** conecta StockSharp con un servicio profesional de datos y análisis de mercado. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Busca en TASE Data Hub acciones de Tel Aviv donde aumentaron el volumen y el tamaño medio de las operaciones.**
 
-## Funciones principales
+:::cards
+### Histórico de mercado
 
-- Cobertura habitual: acciones.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado, empresas, presentaciones, divulgaciones y referencia admitidos por el proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1 y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Este adaptador está destinado al acceso a datos y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Carga un mes de velas diarias. Compara el cierre con el máximo y el mínimo de cada día para detectar acciones que cerraron cerca de sus máximos.
 
-## Uso habitual
+### Importe negociado
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Compara el importe diario con las acciones negociadas. ¿Qué día tuvo el precio medio más alto?
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de TASE Data Hub, del plan de API y de la cuenta conectada.
+### Tamaño medio
+
+Divide el volumen diario por el número de operaciones. Comprueba si también creció el tamaño medio al aumentar el volumen.
+:::

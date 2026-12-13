@@ -1,20 +1,18 @@
 # Velo Data Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Velo Data connector** connects StockSharp to a digital-asset market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**See whether a widening gap between spot and futures coincided with rising open interest on Velo Data.**
 
-## Key capabilities
+:::cards
+### Market selection
 
-- Typical coverage: digital assets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, candles and financial news.
-- Historical data requests for charting, analysis, and backtesting.
-- Real-time subscriptions through the provider's streaming transport.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Pick an asset in [Velo Data](https://stocksharp.com/s/b5TwYsU7/). Compare its spot and futures prices over the same period.
 
-## Typical use
+### Contract and index
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Compare the contract price with its index. Check how the gap changes as trading picks up.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Velo Data and by the connected account or API plan.
+### Open interest
+
+Compare open interest at the start and end of a price move. Did it rise or fall while the price rose?
+:::

@@ -1,18 +1,18 @@
 # Variational Omni Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Variational Omni connector** connects StockSharp to a digital-asset market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Follow mark prices, turnover and open interest across perpetual markets on Variational Omni.**
 
-## Key capabilities
+:::cards
+### Mark price
 
-- Typical coverage: digital assets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Take two readings of the mark price for one contract. Note the time and the size of the move.
 
-## Typical use
+### Trading activity
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Compare turnover across perpetual contracts in the same currency. Which market saw the most trading by value?
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Variational Omni and by the connected account or API plan.
+### Open interest
+
+Compare open interest at the start and end of a price move. Did it rise or fall while the price rose?
+:::

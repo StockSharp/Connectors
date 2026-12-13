@@ -1,21 +1,18 @@
 # Conector Paxos
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Paxos** conecta o StockSharp a um serviço institucional, de custódia ou liquidação de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Acompanhe uma transferência de ativos digitais na Paxos do saldo disponível até o crédito na conta.**
 
-## Principais recursos
+:::cards
+### Acesso à Paxos
 
-- Cobertura típica: ativos digitais, Forex e CFDs.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de contas, transferências e transações suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+[Teste o ambiente da Paxos](https://stocksharp.com/s/Yb53hsHg/). Verifique se a conta tem acesso a cotações ao vivo e ao histórico de candles.
 
-## Uso típico
+### Carteiras
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Compare os valores livres e reservados por moeda e veja em quais contas está o ativo antes da transferência.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Paxos, do plano de API e da conta conectada.
+### Transferências
+
+Encontre a transferência pelo ID. Confira ativo, destino e estado final com a mudança no saldo.
+:::

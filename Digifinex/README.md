@@ -1,20 +1,18 @@
 # Digifinex Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Digifinex connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**How much can you trade at the price on your DigiFinex screen?** In StockSharp you can check the order size against the current book before sending it.
 
-## Key capabilities
+:::cards
+### Minimum order
 
-- Typical coverage: digital assets, spot markets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Find the pair and check the smallest amount the exchange accepts. Use it when setting your bot's trade size.
 
-## Typical use
+### Available liquidity
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare the quantity at the best ask with your intended purchase in **Terminal**. Look at the next offers if you need more.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Digifinex and by the connected account or API plan.
+### Execution review
+
+Compare your fills with the quotes you saw when you placed the order. The trade tape shows what else traded at the time.
+:::

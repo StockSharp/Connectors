@@ -1,21 +1,18 @@
 # Bybit Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Bybit connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Compare Bybit options as bitcoin moves.** Track the sensitivity of each contract in StockSharp and try your first trade with virtual funds.
 
-## Key capabilities
+:::cards
+### Options
 
-- Typical coverage: digital assets, spot markets, derivatives.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books, candles and order-log events.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Choose two strikes with the same expiry. Compare delta, gamma and open interest as the underlying price changes.
 
-## Typical use
+### Available liquidity
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Watch the first few levels on both sides of the book. See how the spread changes when a large order arrives.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Bybit and by the connected account or API plan.
+### Demo account
+
+[Set up Bybit paper trading](https://stocksharp.com/s/1HeEnSIk/). Connect the demo keys in StockSharp and check the orders your bot sends.
+:::

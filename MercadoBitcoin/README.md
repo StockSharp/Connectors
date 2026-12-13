@@ -1,21 +1,18 @@
 # Mercado Bitcoin Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Mercado Bitcoin connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Estimate the average price in Brazilian reais for a bitcoin order on Mercado Bitcoin.**
 
-## Key capabilities
+:::cards
+### Plan a purchase
 
-- Typical coverage: digital assets, spot markets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Open the chart in **Terminal**. Compare the last trade with the price sellers are asking right now.
 
-## Typical use
+### Available liquidity
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare the order size with the quantities available at several price levels. Estimate the average price for the full amount.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Mercado Bitcoin and by the connected account or API plan.
+### Order management
+
+If an order fills in parts, compare the price and quantity of each trade with the original order in **Terminal**.
+:::

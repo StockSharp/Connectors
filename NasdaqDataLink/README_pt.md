@@ -1,19 +1,18 @@
 # Conector Nasdaq Data Link
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Nasdaq Data Link** conecta o StockSharp a um serviço profissional de dados e análises de mercado. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Transforme uma série de preços da Nasdaq Data Link em candles para testar a estratégia.**
 
-## Principais recursos
+:::cards
+### Dados
 
-- Cobertura típica: ações, futuros, opções, Forex e CFDs, commodities, índices.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1 e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Este adaptador é destinado a dados de mercado e não encaminha ordens.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Encontre uma tabela de preços na [Nasdaq Data Link](https://stocksharp.com/s/qxtVGqed/). Confira o código da base, o da série e a frequência.
 
-## Uso típico
+### Colunas
 
-Use-o para alimentar gráficos, armazenamento de mercado, análises, pesquisas e testes de estratégias com dados do provedor.
+Indique abertura, máxima, mínima e fechamento. Compare o primeiro candle com a linha original.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Nasdaq Data Link, do plano de API e da conta conectada.
+### Teste histórico
+
+Teste a mesma estratégia no **Designer** em um dia calmo e outro volátil. Compare o número de negócios e a queda máxima.
+:::

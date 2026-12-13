@@ -1,20 +1,18 @@
 # Benzinga-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Benzinga-Konnektor** verbindet StockSharp mit einem Dienst für Finanznachrichten und Ereignisdaten. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Welche Meldung erschien bei der Volumenspitze?** Rekonstruieren Sie in StockSharp mit Benzinga-Nachrichten und historischen Kerzen die Minuten rund um eine Unternehmensmeldung.
 
-## Wichtige Funktionen
+:::cards
+### Nachrichten
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Fonds und ETFs, Indizes.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Kerzen und Finanznachrichten.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie Nachrichtenkanäle und filtern Sie nach Börsenkürzel. So sehen Sie die Abfolge der Meldungen zu einem Unternehmen.
 
-## Typische Verwendung
+### Handelsvolumen
 
-Geeignet, um Nachrichten und Ereignisse des Anbieters in Überwachung, Analyse, Benachrichtigungen und ereignisgesteuerte Strategien einzubinden.
+Suchen Sie die Kerze zum Zeitpunkt der Meldung. Vergleichen Sie das Volumen in den fünf Minuten davor und danach.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Benzinga, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Datenzugang
+
+[So erhalten Sie einen Schlüssel für Benzinga](https://stocksharp.com/s/UYTm3PYB/). Tragen Sie ihn in die Verbindung ein und testen Sie einen Wert Ihrer Watchlist.
+:::

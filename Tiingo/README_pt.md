@@ -1,20 +1,18 @@
 # Conector Tiingo
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Tiingo** conecta o StockSharp a um serviço profissional de dados e análises de mercado. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Compare as notícias da Tiingo com o gráfico da ação para ver quanto tempo o mercado levou para reagir.**
 
-## Principais recursos
+:::cards
+### Dados de mercado
 
-- Cobertura típica: ativos digitais, ações, Forex e CFDs, fundos e ETFs.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, candles e notícias financeiras.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Este adaptador é destinado a dados de mercado e não encaminha ordens.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+[Consulte a cobertura](https://stocksharp.com/s/kcmI7Zsq/). Escolha uma bolsa e veja quais ativos fazem parte da sua assinatura.
 
-## Uso típico
+### Horários
 
-Use-o para alimentar gráficos, armazenamento de mercado, análises, pesquisas e testes de estratégias com dados do provedor.
+Compare os horários com o pregão. Separe as notícias da noite das publicadas durante a sessão.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Tiingo, do plano de API e da conta conectada.
+### Notícias
+
+Abra o gráfico ao lado das notícias da empresa e veja como preço e volume mudaram após o anúncio.
+:::

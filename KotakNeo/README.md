@@ -1,20 +1,18 @@
 # Kotak Neo Trade API v2 Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Kotak Neo Trade API v2 connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Estimate an order's average price on Kotak Neo and compare it with the fills.**
 
-## Key capabilities
+:::cards
+### Read the market
 
-- Typical coverage: equities, futures, options, FX and CFDs, commodities, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and order books.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+In **Terminal**, compare the bid and ask with the latest trades. Check open interest separately from the day's volume.
 
-## Typical use
+### Available liquidity
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare the order size with the quantities available at several price levels. Estimate the average price for the full amount.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Kotak Neo Trade API v2 and by the connected account or API plan.
+### Order status
+
+Find your order in **Terminal**. Compare its submission time with the first and last fills to see how long the trade took.
+:::

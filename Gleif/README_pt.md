@@ -1,18 +1,18 @@
 # Conector GLEIF
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector GLEIF** conecta o StockSharp a um serviço de dados financeiros e informações de referência. Ele traduz dados específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos com diferentes fontes de dados.
+**Quais títulos têm o mesmo emissor? Consulte o LEI na GLEIF e encontre os códigos ISIN vinculados.**
 
-## Principais recursos
+:::cards
+### Entidade jurídica
 
-- Cobertura típica: ações e dados de referência de emissores.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado, empresas, registros, divulgações e referência suportados pelo provedor.
-- Este adaptador é destinado ao acesso a dados e não encaminha ordens.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+[Busque o emissor na GLEIF](https://stocksharp.com/s/FFrjfKZk/). Se os nomes forem parecidos, confira a razão social e o LEI.
 
-## Uso típico
+### Títulos vinculados
 
-Use-o para dados mestres de valores mobiliários, monitoramento de divulgações, pesquisa de emissores, fluxos de conformidade e análise histórica.
+Abra a lista de ISIN da empresa e compare com os títulos da carteira.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de GLEIF, do plano de API e da conta conectada.
+### Peso do emissor
+
+Agrupe as emissões por LEI e calcule a participação do emissor na carteira.
+:::

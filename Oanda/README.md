@@ -1,21 +1,18 @@
 # OANDA Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **OANDA connector** connects StockSharp to an FX/CFD broker or trading platform. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Follow a currency pair from the Asian session to the US close.** Use OANDA quotes in StockSharp to choose when to trade and try the entry on a practice account.
 
-## Key capabilities
+:::cards
+### Currency pairs
 
-- Typical coverage: FX and CFDs, commodities.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Open EUR/USD in **Terminal**. Mark the overnight high and low, then watch which level breaks first as London opens.
 
-## Typical use
+### Bid and ask
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare the bid and ask at the open and again a few minutes later. Check what it would cost to enter at each point.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by OANDA and by the connected account or API plan.
+### Demo account
+
+[Open a OANDA demo account](https://stocksharp.com/s/5JsTiuAP/). Select demo mode in StockSharp and practice opening and closing a position.
+:::

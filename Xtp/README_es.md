@@ -1,19 +1,18 @@
 # Conector de XTP
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de XTP** conecta StockSharp con un bróker o mercado electrónico de instrumentos financieros. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Sigue las ofertas de acciones de Shanghái y Shenzhen y revisa las ejecuciones en XTP.**
 
-## Funciones principales
+:::cards
+### Límites de precio
 
-- Cobertura habitual: acciones, opciones, bonos y renta fija, fondos y ETF, índices.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick y libros de órdenes.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Consulta los límites diarios de la acción. ¿A qué distancia está la mejor oferta de venta del límite superior?
 
-## Uso habitual
+### Precio y volumen
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Coloca la cinta de operaciones junto al libro en **Terminal**. Observa a qué precios se negocia más y cuánto volumen queda disponible.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de XTP, del plan de API y de la cuenta conectada.
+### Revisa la ejecución
+
+Compara tus ejecuciones con las cotizaciones al enviar la orden. Consulta en la cinta qué otras operaciones se cruzaron en ese momento.
+:::

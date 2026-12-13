@@ -1,17 +1,17 @@
 # Coinstore Connector
 
-[Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
+**See which trades drove a Coinstore volume spike, then set a passive limit order from StockSharp.**
 
-The **Coinstore connector** connects StockSharp to Coinstore's spot cryptocurrency market. It is useful for tracking the exchange's broad listing market and for automating trading in crypto-to-stablecoin pairs.
+:::cards
+### From trades to candles
 
-## Key capabilities
+Pick a one-minute candle and open the trades for that minute. Find the first trade, the last one and the two extremes.
 
-- Spot instrument discovery with trading state, price and amount precision, and minimum-order metadata.
-- Level 1 values, Level 2 order books, public trades, and OHLCV candles.
-- Real-time ticker, depth, trade, and candle subscriptions over WebSocket.
-- Recent trades, order-book snapshots, and candle history through REST.
-- Portfolio balances, active orders, order status, and private executions.
-- Market, limit, post-only, and immediate-or-cancel orders, plus individual and bulk cancellation.
-- Configurable REST and WebSocket service addresses.
+### Volume
 
-Public market data works without credentials. Portfolio and trading operations require a Coinstore API key and secret. Private state is refreshed through authenticated REST requests.
+Pick a jump in volume. The tape shows whether a handful of large trades or a steady stream of small ones made up the move.
+
+### Limit orders
+
+Choose **Post Only** for a limit order that should add liquidity. Check the order status if your price would match an existing order immediately.
+:::

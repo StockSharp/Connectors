@@ -1,20 +1,18 @@
 # Velo Data-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Velo Data-Konnektor** verbindet StockSharp mit einem Markt- und Analysedienst für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Prüfen Sie mit Velo Data, ob mit dem Abstand zwischen Spot- und Futureskurs auch das Open Interest stieg.**
 
-## Wichtige Funktionen
+:::cards
+### Marktauswahl
 
-- Typische Abdeckung: digitale Vermögenswerte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Kerzen und Finanznachrichten.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie bei [Velo Data](https://stocksharp.com/s/b5TwYsU7/) einen Basiswert und vergleichen Sie Spot- und Futureskurse im selben Zeitraum.
 
-## Typische Verwendung
+### Kontrakt und Index
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Vergleichen Sie den Kontraktkurs mit dem Index. Wie verändert sich der Abstand bei höherer Aktivität?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Velo Data, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Open Interest
+
+Vergleichen Sie das Open Interest am Anfang und Ende der Bewegung. Stieg oder fiel es bei steigendem Kurs?
+:::

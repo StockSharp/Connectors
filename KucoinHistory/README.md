@@ -1,18 +1,17 @@
 # KuCoin Historical Data Connector
 
-The **KuCoin Historical Data connector** imports public KuCoin market-data archives into StockSharp. It normalizes downloadable spot and futures data into the unified StockSharp message model.
+**Check which price your KuCoin strategy would have reached first inside a single candle.**
 
-## Key capabilities
+:::cards
+### Historical data
 
-- Instrument discovery and reference data for spot and futures markets.
-- Historical tick trades, order books, and time-frame candles.
-- Date-range downloads for repeatable backfilling of market-data storage.
-- Exchange symbols and market segments are mapped to StockSharp security identifiers.
-- This adapter is intended for historical data and does not provide live subscriptions or order routing.
-- KuCoin archive transport and file formats are hidden behind the standard StockSharp API.
+Check available dates in the [exchange archive](https://stocksharp.com/s/PSFGTI01/). Choose the market, symbol and data type in **Hydra**.
 
-## Typical use
+### Market replay
 
-Use this connector to prepare KuCoin histories for charting, analytics, market replay, and strategy backtesting.
+Save individual trades in **Hydra**. Replay the busiest minute and check whether the high or low came first.
 
-Available instruments, files, dates, depths, and candle intervals depend on the public datasets retained by KuCoin.
+### Test the sequence
+
+Replay the trades in **Designer** to see which of your bot's price conditions would have fired first.
+:::

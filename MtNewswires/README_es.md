@@ -1,18 +1,18 @@
 # Conector de MT Newswires
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de MT Newswires** conecta StockSharp con un servicio de noticias financieras y datos de eventos. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**¿Cuál fue el primer titular de la empresa hoy? Reconstruye la secuencia con MT Newswires.**
 
-## Funciones principales
+:::cards
+### Canal
 
-- Cobertura habitual: acciones.
-- Datos de mercado admitidos por el adaptador: noticias financieras.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Este adaptador está destinado a datos de mercado y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Elige la fuente y el símbolo. Inicia la búsqueda al cierre de la sesión anterior.
 
-## Uso habitual
+### Eventos del mercado
 
-Úselo para incorporar noticias y eventos del proveedor a sistemas de supervisión, análisis, alertas y estrategias basadas en eventos.
+Elige una empresa y un periodo. Ordena los titulares para ver la información disponible en cada momento.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de MT Newswires, del plan de API y de la cuenta conectada.
+### Hora de publicación
+
+Contrasta las horas con la sesión bursátil y separa las noticias nocturnas de las intradía.
+:::

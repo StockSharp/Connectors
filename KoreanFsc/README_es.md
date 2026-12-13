@@ -1,20 +1,18 @@
 # Conector de Korean FSC
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Korean FSC** conecta StockSharp con un servicio profesional de datos y análisis de mercado. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Compara la negociación diaria de acciones coreanas con datos de Korean FSC.**
 
-## Funciones principales
+:::cards
+### Selección
 
-- Cobertura habitual: acciones.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado, empresas, presentaciones, divulgaciones y referencia admitidos por el proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1 y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Este adaptador está destinado al acceso a datos y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Busca la acción por código y comprueba su ISIN en tu lista de seguimiento.
 
-## Uso habitual
+### Rango diario
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Marca el cierre anterior en el gráfico. Si hay un hueco al abrir, mira cuándo vuelve el precio a ese nivel por primera vez.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Korean FSC, del plan de API y de la cuenta conectada.
+### Importe negociado
+
+Compara el importe diario con las acciones negociadas. ¿Qué día tuvo el precio medio más alto?
+:::

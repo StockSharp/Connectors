@@ -1,19 +1,18 @@
 # Conector de Glassnode
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Glassnode** conecta StockSharp con un servicio de datos y análisis de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Crea un historial en dólares con Glassnode para probar tu estrategia en distintos criptoactivos.**
 
-## Funciones principales
+:::cards
+### Precios en dólares
 
-- Cobertura habitual: activos digitales.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1 y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Este adaptador está destinado a datos de mercado y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Elige el activo y el intervalo en **Hydra**. Descarga los precios en dólares del periodo de prueba.
 
-## Uso habitual
+### Intervalos
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Busca una semana volátil en velas diarias. Pasa a las horarias para ver qué sesión impulsó el movimiento.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Glassnode, del plan de API y de la cuenta conectada.
+### Prueba histórica
+
+Prueba la misma estrategia en **Designer** en un día tranquilo y otro volátil. Compara el número de operaciones y la caída máxima.
+:::

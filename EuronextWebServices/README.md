@@ -1,20 +1,18 @@
 # Euronext Web Services Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Euronext Web Services connector** connects StockSharp to a professional market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Follow the first trades of the day in European shares with Euronext Web Services.**
 
-## Key capabilities
+:::cards
+### Trading hours
 
-- Typical coverage: equities.
-- Instrument discovery and provider reference data.
-- Provider-supported market, company, filing, disclosure, and reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for data access and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Select two consecutive sessions. Compare the first traded price with the previous close, then check the first five minutes of volume.
 
-## Typical use
+### Available liquidity
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Compare the number of shares on the bid and ask near the best prices. Watch how the balance changes after a trade.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Euronext Web Services and by the connected account or API plan.
+### Data access
+
+[Explore Euronext data](https://stocksharp.com/s/8omkLNjH/). Check which venues, symbols and dates are included in your subscription.
+:::

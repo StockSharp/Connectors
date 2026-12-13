@@ -1,22 +1,18 @@
 # Bittrex Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Bittrex connector** connects StockSharp to a legacy digital-asset exchange integration. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Use your saved Bittrex trades to compare one-minute and five-minute signals.**
 
-The upstream service may no longer be available. This integration is retained for compatibility, maintenance of existing systems, and study of a complete connector implementation.
+:::cards
+### Saved history only
 
-## Key capabilities
+The live connection is no longer available. Open a previous recording in **Hydra** and check its dates.
 
-- Typical coverage: digital assets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+### From trades to candles
 
-## Typical use
+Pick a one-minute candle and open the trades for that minute. Find the first trade, the last one and the two extremes.
 
-Use this connector to support an existing integration or as practical source code for learning how market data, transactions, and protocol details are mapped into StockSharp.
+### Strategy test
 
-Before operational use, verify that the upstream API and required endpoints are still available.
+Test two candle intervals over the same dates in **Designer**. Compare the number of signals and the timing of the first trade.
+:::

@@ -1,21 +1,18 @@
 # Bluefin Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Bluefin connector** connects StockSharp to an on-chain trading and liquidity protocol. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Trade Bluefin perpetuals on Sui with index prices, open interest and your liquidation level in one place.**
 
-## Key capabilities
+:::cards
+### Live quotes
 
-- Typical coverage: on-chain assets and liquidity pools, derivatives.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported swap or blockchain transaction submission.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Watch the last trade alongside the index. Compare the gap before and after a burst of trading.
 
-## Typical use
+### Open interest
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare open interest at the start and end of a price move. See whether traders added exposure or reduced it overall.
 
-Available networks, pools, instruments, and transaction functions depend on Bluefin, the configured RPC or indexer services, and wallet permissions.
+### Before you trade
+
+Review the leverage and liquidation price on each position. Check how far the current price is from that level.
+:::

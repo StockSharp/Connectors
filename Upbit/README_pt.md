@@ -1,20 +1,18 @@
 # Conector Upbit
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Upbit** conecta o StockSharp a uma exchange centralizada de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Em qual horário o mercado em won da Upbit é mais ativo?** Compare volumes por hora no StockSharp e acompanhe o livro nos picos de negociação.
 
-## Principais recursos
+:::cards
+### Velas intradiárias
 
-- Cobertura típica: ativos digitais.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens e candles.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Baixe no **Hydra** as velas de vários pares com KRW. Compare o volume da mesma hora em dias diferentes.
 
-## Uso típico
+### Minutos de pico
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Amplie o trecho no **Terminal** e acompanhe os negócios ao lado dos preços de compra e venda.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Upbit, do plano de API e da conta conectada.
+### Horário do robô
+
+Defina uma janela de negociação no **Designer**. Teste a estratégia com e sem esse filtro e compare o número de negócios.
+:::

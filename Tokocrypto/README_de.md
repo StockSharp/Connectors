@@ -1,21 +1,17 @@
 # Tokocrypto-Konnektor
 
-[English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
+**Schätzen Sie anhand mehrerer Orderbuchstufen auf Tokocrypto die Kosten eines Bitcoin-Kaufs in indonesischen Rupiah.**
 
-Der **Tokocrypto-Konnektor** verbindet StockSharp mit dem MAIN-Spotmarkt von Tokocrypto. Er eignet sich für den indonesisch ausgerichteten Kryptohandel und für Anwendungen, die Tokocrypto-Marktdaten im StockSharp-Nachrichtenmodell benötigen.
+:::cards
+### Volumen zum besten Kurs
 
-## Hauptfunktionen
+Prüfen Sie im Orderbuch, welcher Teil Ihrer Order auf die erste Preisstufe passt und wo die nächste liegt.
 
-- Ermittlung der MAIN-Spotinstrumente mit Preis-, Volumen- und Mindestorderfiltern.
-- Level-1-Kurse, Level-2-Orderbücher, öffentliche Trades und OHLCV-Kerzen.
-- Live-Ticker, partielle Orderbücher, Trades und Kerzen über WebSocket.
-- Historische Kerzen und aktuelle Marktschnappschüsse über die öffentliche REST-API.
-- Spotguthaben, offene und historische Orders sowie eigene Ausführungen.
-- Market-, Limit-, Stop-Market-, Stop-Limit-, Post-only-, IOC- und FOK-Orders.
-- Einzel- und Gruppenstornierung; Account-REST-, Marktdaten-REST- und WebSocket-Adressen sind konfigurierbar.
+### Wer treibt den Kurs?
 
-## Typische Verwendung
+Die Handelsliste zeigt Zeit, Menge und auslösende Seite. Verfolgen Sie, wie eine Kaufserie das Angebot auf einer Preisstufe aufbraucht.
 
-Der Konnektor kann in Handelsrobotern, Terminals, Marktdatensammlern, Überwachungsdiensten und Ordermanagementsystemen für Tokocrypto-Spotinstrumente eingesetzt werden.
+### Orderverwaltung
 
-Öffentliche Marktdaten benötigen keine Zugangsdaten. Konto- und Handelsfunktionen erfordern einen Tokocrypto-API-Schlüssel und ein Secret.
+Vergleichen Sie bei Teilausführungen in **Terminal** Preis und Menge jedes Abschlusses mit der ursprünglichen Order.
+:::

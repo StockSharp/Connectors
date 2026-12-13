@@ -1,21 +1,18 @@
 # Paxos-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Paxos-Konnektor** verbindet StockSharp mit einem Verwahrungs-, Abwicklungs- oder institutionellen Dienst für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie einen Transfer digitaler Vermögenswerte bei Paxos vom verfügbaren Guthaben bis zur Gutschrift.**
 
-## Wichtige Funktionen
+:::cards
+### Paxos-Zugang
 
-- Typische Abdeckung: digitale Vermögenswerte, Forex und CFDs.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Konto-, Transfer- und Transaktionsabläufe.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+[Paxos-Sandbox testen](https://stocksharp.com/s/Yb53hsHg/). Prüfen Sie die Freischaltung von Live-Kursen und historischen Kerzen für Ihr Konto.
 
-## Typische Verwendung
+### Wallets
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie freie und reservierte Beträge je Währung. Prüfen Sie vor der Übertragung, auf welchen Konten der Bestand liegt.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Paxos, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Übertragungen
+
+Suchen Sie die Übertragung per ID. Gleichen Sie Asset, Ziel und Endstatus mit der Saldoänderung ab.
+:::

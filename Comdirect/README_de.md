@@ -1,18 +1,18 @@
 # comdirect-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **comdirect-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verwalten Sie Positionen und offene Orders Ihres comdirect-Depots in StockSharp.**
 
-## Wichtige Funktionen
+:::cards
+### Portfolio
 
-- Typische Abdeckung: Aktien.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie das Depot und vergleichen Sie den Aktienbestand mit den offenen Verkaufsorders.
 
-## Typische Verwendung
+### Limitorders
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Setzen Sie ein Kauflimit unter dem besten Briefkurs. Suchen Sie die Order in der Liste und stornieren Sie die Restmenge.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von comdirect, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Erste Verbindung
+
+Prüfen Sie die [Voraussetzungen bei comdirect](https://stocksharp.com/s/mt1sk4HI/) und halten Sie Ihr TAN-Verfahren bereit.
+:::

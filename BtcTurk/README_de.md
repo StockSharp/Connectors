@@ -1,22 +1,17 @@
 # BtcTurk-Konnektor
 
-[English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
+**Handeln Sie BTC in türkischen Lira auf BtcTurk und steuern Sie Limitorders im Chart.**
 
-Der **BtcTurk-Konnektor** verbindet StockSharp mit BtcTurk Kripto, einer türkischen Spotbörse für Kryptowährungen. Er eignet sich für Handels- und Marktdatensysteme, die Märkte in TRY, BTC, USDT und weiteren Währungen über das einheitliche Nachrichtenmodell von StockSharp verwenden.
+:::cards
+### Handelspaar
 
-## Hauptfunktionen
+Fügen Sie BTC/TRY im **Terminal** hinzu. Vergleichen Sie den letzten Abschluss mit den besten Geld- und Briefkursen.
 
-- Abruf von Spotinstrumenten sowie Preis-, Mengen- und Ordergrenzen.
-- Level-1-Kurse, Level-2-Orderbuch-Snapshots und öffentliche Trades.
-- Echtzeit-Ticker, Orderbücher und Trades über WebSocket.
-- Historische OHLCV-Kerzen für die von BtcTurk unterstützten Intervalle.
-- Portfoliobestände, offene und historische Orders sowie Kontotrades.
-- Aufgabe von Market-, Limit-, Stop-Market- und Stop-Limit-Orders.
-- Stornierung einzelner Orders oder von Ordergruppen.
-- Konfigurierbare REST-, Historien- und WebSocket-Endpunkte.
+### Orderbuch
 
-## Typische Verwendung
+Öffnen Sie in **Terminal** die Handelsliste neben dem Orderbuch. Verschwindet ein Angebot, suchen Sie nach einem Abschluss zu diesem Kurs.
 
-Der Konnektor kann in Handelsrobotern, Terminals, Datensammlern, Ordermanagement- und Überwachungssystemen für die Spotmärkte von BtcTurk Kripto eingesetzt werden.
+### Orderverwaltung
 
-Öffentliche Marktdaten benötigen keine Zugangsdaten. Für Handel und Kontozugriff sind ein BtcTurk-API-Schlüssel und ein Base64-kodiertes Geheimnis mit passenden Rechten erforderlich. Bei Market-Kauforders versteht BtcTurk die Menge als Betrag in der Kurswährung; bei anderen Orders wird sie im Basiswert angegeben.
+Setzen Sie im Chart von **Terminal** ein Limit. Verfolgen Sie die Ausführungen und stornieren Sie bei Bedarf die Restmenge.
+:::

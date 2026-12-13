@@ -1,19 +1,18 @@
 # ACTIV Financial-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **ACTIV Financial-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie Kursänderungen bis zum einzelnen Trade.** Mit ACTIV in StockSharp sehen Sie Livekurse und untersuchen aktive Minuten anhand historischer Ticks.
 
-## Wichtige Funktionen
+:::cards
+### Live-Kurse
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Forex und CFDs, Anleihen und festverzinsliche Instrumente, Fonds und ETFs, Indizes.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Zeigen Sie besten Geld- und Briefkurs sowie letzten Abschluss in einer Zeile im **Terminal**. Welcher Kurs ändert sich bei steigender Aktivität zuerst?
 
-## Typische Verwendung
+### Handelsvolumen
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Wählen Sie eine Volumenspitze. Die Handelsliste zeigt, ob wenige große oder viele kleine Abschlüsse dahinterstehen.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von ACTIV Financial, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Datenzugang
+
+Prüfen Sie das [Datenangebot von Options](https://stocksharp.com/s/QaJOUpKX/) und die für Ihr Unternehmen freigeschalteten Börsen und historischen Daten.
+:::

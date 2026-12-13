@@ -1,20 +1,18 @@
 # Bithumb-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Bithumb-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Handeln Sie Bitcoin gegen südkoreanische Won auf Bithumb.** In StockSharp sehen Sie BTC/KRW-Abschlüsse neben den offenen Kauf- und Verkaufsorders.
 
-## Wichtige Funktionen
+:::cards
+### Orderbuch
 
-- Typische Abdeckung: digitale Vermögenswerte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades und Orderbücher.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie in **Terminal** die Mengen auf mehreren Preisstufen und wählen Sie Ihr Limit.
 
-## Typische Verwendung
+### Wer treibt den Kurs?
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Die Handelsliste zeigt Zeit, Menge und auslösende Seite. Verfolgen Sie, wie eine Kaufserie das Angebot auf einer Preisstufe aufbraucht.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Bithumb, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Kontostand
+
+Prüfen Sie, wie viele Won verfügbar und wie viele durch offene Orders gebunden sind.
+:::

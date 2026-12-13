@@ -1,21 +1,18 @@
 # Conector de Deepcoin
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Deepcoin** conecta StockSharp con un exchange centralizado de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Gestiona órdenes de contado y posiciones separadas de futuros de Deepcoin en paralelo.**
 
-## Funciones principales
+:::cards
+### Mercados
 
-- Cobertura habitual: activos digitales, mercados al contado, derivados.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Compara el diferencial y la cantidad en contado y futuros del mismo activo. Ten en cuenta el tamaño de cada contrato.
 
-## Uso habitual
+### Tamaño de la orden
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Elige el mercado y comprueba la unidad de cantidad. Compara el cambio de posición con la ejecución.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Deepcoin, del plan de API y de la cuenta conectada.
+### Gestión de órdenes
+
+Activa **Reduce Only** para cerrar parte de una posición en derivados. La orden reduce la exposición sin abrir una posición contraria.
+:::

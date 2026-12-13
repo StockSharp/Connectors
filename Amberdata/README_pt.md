@@ -1,20 +1,18 @@
 # Conector Amberdata
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Amberdata** conecta o StockSharp a um serviço de dados e análises de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Qual corretora se moveu primeiro?** Com a Amberdata no StockSharp, compare negócios e livros de várias corretoras de cripto nos mesmos segundos.
 
-## Principais recursos
+:::cards
+### Mercados
 
-- Cobertura típica: ativos digitais.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Este adaptador é destinado a dados de mercado e não encaminha ordens.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Selecione o mesmo par em duas corretoras. Use o mesmo fuso horário e localize o primeiro negócio fora da faixa anterior.
 
-## Uso típico
+### Salve os dados
 
-Use-o para alimentar gráficos, armazenamento de mercado, análises, pesquisas e testes de estratégias com dados do provedor.
+Grave o livro no **Hydra** e reveja os segundos em torno de um salto de preço. Observe a velocidade das mudanças nas melhores ofertas.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Amberdata, do plano de API e da conta conectada.
+### Volume negociado
+
+Escolha um pico de volume e confira se veio de poucos negócios grandes ou de uma sequência de negócios pequenos.
+:::

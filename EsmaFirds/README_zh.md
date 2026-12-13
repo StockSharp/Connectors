@@ -1,18 +1,18 @@
 # ESMA FIRDS 连接器
 [English](README.md) | [Русский](README_ru.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**ESMA FIRDS 连接器**将 StockSharp 接入金融数据与参考信息服务。 它把提供商特有的数据转换为统一的 StockSharp 消息模型，使应用程序能够在不同数据源中使用相同的订阅和工作流程。
+**通过 ESMA FIRDS 按 ISIN、品种类别和交易场所识别欧洲证券。**
 
-## 主要功能
+:::cards
+### 证券详情
 
-- 典型覆盖范围：股票、发行人参考信息。
-- 发现交易品种并获取提供商参考数据。
-- 提供商支持的市场、公司、申报、披露和参考数据。
-- 此适配器用于访问数据，不提供订单路由。
-- 提供商特有的传输、会话和数据格式均封装在标准 StockSharp API 之后。
+按 ISIN 查找证券，核对全称和交易场所与持仓是否一致。
 
-## 适用场景
+### 资产类别
 
-适用于证券主数据、披露监控、发行人研究、合规流程和历史分析。
+选择 CFI 分类并仅搜索有效品种，核对符合条件的证券。
 
-可用交易品种、数据深度、交易权限、请求限制和服务可用性由 ESMA FIRDS、API 套餐及所连接账户的权限决定。
+### 获取数据
+
+用 ISIN 和市场代码在 [ESMA 登记库](https://stocksharp.com/s/n17nlxcp/) 核对证券。
+:::

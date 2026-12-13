@@ -1,21 +1,18 @@
 # 0x-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **0x-Konnektor** verbindet StockSharp mit 0x Swap API v2 und unterstützten EVM-Netzen. Konfigurierte Tokenpaare werden als Instrumente dargestellt; ausführbare Preise, Wallet-Salden und geroutete Swaps werden in StockSharp-Nachrichten übersetzt.
+**Vergleichen Sie 0x-Kurse für zwei Beträge und prüfen Sie die in Ihrer Wallet eingegangene Tokenmenge.**
 
-## Wichtige Funktionen
+:::cards
+### Zugang zum Tausch
 
-- Erkennung konfigurierter Tokenpaare auf Ethereum, Optimism, BNB Chain, Polygon, Base, Arbitrum, Avalanche und Linea.
-- Per Abfrage ermittelte Level-1-Geld- und Briefpreise aus ausführbaren 0x-Preisproben.
-- Abruf, Signierung und Übertragung sofortiger Market-Swaps über JSON-RPC des gewählten Netzes.
-- Optionale automatische Allowance-Freigabe sowie Slippage-, Probevolumen- und Belegzeitlimit-Einstellungen.
-- Wallet-Tokensalden und Verfolgung von Belegen, Orderstatus und Ausführungen.
-- Konfigurierbare 0x-Dashboard-API-ID, Wallet, Tokenpaare sowie API- und RPC-Endpunkte.
-- Keine Tick-Trades, Orderbücher, Kerzen, Historie, ruhenden Orders, Ersetzung oder Stornierung.
-- Routen, Einheiten, Freigaben, Signierung und EVM-Belege werden hinter der StockSharp-API verborgen.
+[Erstellen Sie ein 0x-Konto](https://stocksharp.com/s/ruNcTqxu/). Wählen Sie ein Netzwerk und prüfen Sie vor der Kursanfrage beide Token-Adressen.
 
-## Typische Verwendung
+### Kurs nach Menge
 
-Geeignet für die Überwachung ausführbarer Tokenpreise, Wallet-Dashboards und direkte, von 0x geroutete Swaps in einem unterstützten EVM-Netz.
+Fragen Sie zwei Mengen ab und teilen Sie jeweils den erwarteten Auszahlungsbetrag durch den Einsatz.
 
-Paare, Routen, Liquidität, Preiseinfluss, Gas, Freigaben, Finalität und Limits hängen von 0x, Netz und RPC-Anbieter ab.
+### Token-Tausch
+
+Vergleichen Sie die erhaltene Menge mit dem ursprünglichen Angebot und prüfen Sie beide Guthaben.
+:::

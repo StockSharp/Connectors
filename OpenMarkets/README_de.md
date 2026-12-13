@@ -1,20 +1,18 @@
 # OpenMarkets-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **OpenMarkets-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie den letzten Kurs einer australischen Aktie bei OpenMarkets mit dem volumengewichteten Tageskurs.**
 
-## Wichtige Funktionen
+:::cards
+### Letzter Kurs
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Anleihen und festverzinsliche Instrumente, Fonds und ETFs, Indizes.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie den letzten Abschluss mit dem volumengewichteten Durchschnittspreis. Auf welcher Seite lagen die größten Trades?
 
-## Typische Verwendung
+### Verfügbare Menge
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie in **Terminal** die gewünschte Menge mit dem Angebot zum besten Briefkurs. Prüfen Sie bei Bedarf die nächsten Preisstufen.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von OpenMarkets, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Portfolio
+
+Wählen Sie das Depot und vergleichen Sie den Aktienbestand mit den offenen Verkaufsorders.
+:::

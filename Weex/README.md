@@ -1,21 +1,18 @@
 # WEEX Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **WEEX connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Check how the WEEX mark price moves against the index and compare spot and futures depth.**
 
-## Key capabilities
+:::cards
+### Mark price
 
-- Typical coverage: digital assets, spot markets, derivatives.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Take two readings of the mark price for one contract. Note the time and the size of the move.
 
-## Typical use
+### Contract and index
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare the contract price with its index. Check how the gap changes as trading picks up.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by WEEX and by the connected account or API plan.
+### Spot versus perpetuals
+
+Compare both order books in **Terminal**. Check the bid on one market against the ask on the other for the size you need.
+:::

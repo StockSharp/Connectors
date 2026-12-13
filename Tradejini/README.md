@@ -1,20 +1,18 @@
 # Tradejini Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Tradejini connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Test an opening-range strategy on Indian stocks and track orders through Tradejini.**
 
-## Key capabilities
+:::cards
+### Price levels
 
-- Typical coverage: equities, futures, options, FX and commodities.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Mark the high and low of the first 15 minutes. Follow the next few candles to see which boundary the price reaches first.
 
-## Typical use
+### Trading by time of day
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Set a trading window in **Designer**. Run the same strategy with and without that filter and compare the number of fills.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Tradejini and by the connected account or API plan.
+### Order management
+
+Send a limit order through the trading session. Check the broker's acknowledgement, partial fills and remaining quantity in **Terminal**.
+:::

@@ -1,21 +1,18 @@
 # Conector 5paisa
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector 5paisa** conecta o StockSharp a uma corretora ou mercado eletrônico de instrumentos financeiros. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Confira os prêmios e as quantidades das opções indianas no livro da 5paisa antes da ordem.**
 
-## Principais recursos
+:::cards
+### Opções
 
-- Cobertura típica: ações, futuros, opções, Forex e CFDs.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Compare dois preços de exercício. Quantos contratos seria possível vender na melhor compra de cada um?
 
-## Uso típico
+### Livro de ofertas
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Compare as quantidades de ações nas melhores ofertas de compra e venda antes e depois de um negócio.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de 5paisa, do plano de API e da conta conectada.
+### Detalhes da execução
+
+Se a execução for parcial, compare no **Terminal** o preço e a quantidade de cada negócio com a ordem original.
+:::

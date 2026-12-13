@@ -1,20 +1,18 @@
 # Conector de Coinigy
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Coinigy** conecta StockSharp con un servicio de datos y análisis de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Compara la misma moneda en varias bolsas.** Con Coinigy puedes ver precios, operaciones y libros de órdenes en paralelo en StockSharp.
 
-## Funciones principales
+:::cards
+### Mercados
 
-- Cobertura habitual: activos digitales.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Elige un par y comprueba la bolsa junto al símbolo. Añade el mismo par de otra bolsa con la misma moneda de cotización.
 
-## Uso habitual
+### Gráficos en paralelo
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Usa el mismo intervalo en ambos gráficos de **Terminal**. Busca la primera vela en la que los precios se separan.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Coinigy, del plan de API y de la cuenta conectada.
+### Liquidez disponible
+
+Observa los primeros niveles de ambos lados del libro y cómo cambia el diferencial al entrar una orden grande.
+:::

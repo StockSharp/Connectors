@@ -1,21 +1,18 @@
 # Deriv Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Deriv connector** connects StockSharp to an FX/CFD broker or trading platform. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Test a timed Deriv contract against the ticks that determine its outcome.**
 
-## Key capabilities
+:::cards
+### Entry conditions
 
-- Typical coverage: options, FX and CFDs, commodities.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Choose the contract type, amount and duration. For a barrier contract, mark the barrier on the price chart.
 
-## Typical use
+### Market replay
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Save individual trades in **Hydra**. Replay the busiest minute and check whether the high or low came first.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Deriv and by the connected account or API plan.
+### Demo account
+
+[Explore the Deriv demo](https://stocksharp.com/s/SGwMiFUw/) and check which instruments are available on a practice account.
+:::

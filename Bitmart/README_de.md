@@ -1,20 +1,18 @@
 # Bitmart-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Bitmart-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie Spot und Futures auf BitMart nebeneinander, von der Volumenspitze bis zur letzten Ausführung.**
 
-## Wichtige Funktionen
+:::cards
+### Märkte
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte, Derivate.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades und Orderbücher.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie Spanne und Tiefe am Spot- und Terminmarkt desselben Basiswerts. Berücksichtigen Sie die Kontraktgröße.
 
-## Typische Verwendung
+### Einzelabschlüsse
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Wählen Sie eine Volumenspitze. Die Handelsliste zeigt, ob wenige große oder viele kleine Abschlüsse dahinterstehen.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Bitmart, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Ausführungen
+
+Vergleichen Sie im **Terminal** den Zeitpunkt der Orderaufgabe mit der ersten und letzten Ausführung.
+:::

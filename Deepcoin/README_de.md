@@ -1,21 +1,18 @@
 # Deepcoin-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Deepcoin-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verwalten Sie Spotorders und einzelne Futures-Positionen auf Deepcoin nebeneinander.**
 
-## Wichtige Funktionen
+:::cards
+### Märkte
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte, Derivate.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie Spanne und Tiefe am Spot- und Terminmarkt desselben Basiswerts. Berücksichtigen Sie die Kontraktgröße.
 
-## Typische Verwendung
+### Ordergröße
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Wählen Sie Markt und Mengeneinheit. Vergleichen Sie die Positionsänderung mit der ausgeführten Menge.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Deepcoin, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Orderverwaltung
+
+Nutzen Sie **Reduce Only** für einen Teilverkauf bei Derivaten. Die Order kann die Position verkleinern, ohne die Gegenposition zu eröffnen.
+:::

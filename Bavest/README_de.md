@@ -1,21 +1,18 @@
 # Bavest-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Bavest-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Wie reagierte die Aktie auf die Geschäftszahlen?** Vergleichen Sie in StockSharp Kurse, Finanzberichte und Unternehmensnachrichten von Bavest.
 
-## Wichtige Funktionen
+:::cards
+### Aktien
 
-- Typische Abdeckung: Aktien.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Anbieter unterstützte Markt-, Unternehmens-, Einreichungs-, Offenlegungs- und Referenzdaten.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Kerzen, Finanznachrichten und Finanzveröffentlichungen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Dieser Adapter ist für den Datenzugriff vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie Quartals- oder Jahreszahlen. Vergleichen Sie zwei Unternehmen derselben Branche für denselben Berichtszeitraum.
 
-## Typische Verwendung
+### Nachrichten
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Suchen Sie den Veröffentlichungstermin. Vergleichen Sie den nächsten Schlusskurs mit dem Kurs unmittelbar vor der Meldung.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Bavest, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Datenzugang
+
+[So erhalten Sie einen Schlüssel für Bavest](https://stocksharp.com/s/tQGTdaiZ/). Tragen Sie ihn in die Verbindung ein und testen Sie einen Wert Ihrer Watchlist.
+:::

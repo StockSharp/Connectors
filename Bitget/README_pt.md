@@ -1,20 +1,18 @@
 # Conector Bitget
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Bitget** conecta o StockSharp a uma exchange centralizada de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Compare a liquidez à vista e nos futuros da Bitget e teste uma ordem com saldo virtual.**
 
-## Principais recursos
+:::cards
+### Dois instrumentos
 
-- Cobertura típica: ativos digitais, mercados à vista, derivativos.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick e livros de ordens.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Selecione o par à vista e um contrato futuro do mesmo ativo. Compare os preços e a profundidade dos livros.
 
-## Uso típico
+### Gestão de ordens
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Se a execução for parcial, compare no **Terminal** o preço e a quantidade de cada negócio com a ordem original.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Bitget, do plano de API e da conta conectada.
+### Conta demo
+
+[Veja como começar](https://stocksharp.com/s/Ot8OFwDI/). Conecte a conta demo ao **Terminal**, envie uma ordem limitada e cancele o saldo pendente.
+:::

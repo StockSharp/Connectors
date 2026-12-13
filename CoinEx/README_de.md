@@ -1,20 +1,18 @@
 # CoinEx-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **CoinEx-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Signal am Spotmarkt, Order am Futures-Markt von CoinEx.** Bauen Sie in StockSharp einen Bot, der einen Markt beobachtet und auf dem anderen handelt.
 
-## Wichtige Funktionen
+:::cards
+### Zwei Instrumente
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte, Derivate.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades und Orderbücher.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie Spotpaar und Future auf denselben Basiswert. Vergleichen Sie Kurse und Markttiefe in beiden Orderbüchern.
 
-## Typische Verwendung
+### Bot zusammenstellen
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Verbinden Sie in **Designer** den Spotpreis mit der Einstiegsbedingung. Wählen Sie im Orderblock den Future.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von CoinEx, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Ergebnis prüfen
+
+Testen Sie die Regel mit historischen Daten. Mit verbundenem Konto sehen Sie in **Terminal** die Position und den unrealisierten Gewinn oder Verlust.
+:::

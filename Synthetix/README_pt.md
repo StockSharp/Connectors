@@ -1,21 +1,18 @@
 # Conector Synthetix
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Synthetix** conecta o StockSharp a um protocolo de negociação e liquidez on-chain. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Estime o preço de entrada na Synthetix com base em vários níveis do livro de ofertas.**
 
-## Principais recursos
+:::cards
+### Contrato e índice
 
-- Cobertura típica: ativos on-chain e pools de liquidez, derivativos.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Envio de swaps ou transações de blockchain suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Compare o preço do contrato com o índice. Veja como a diferença muda quando a negociação se intensifica.
 
-## Uso típico
+### Liquidez disponível
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Compare o tamanho da ordem com o volume em vários níveis de preço e estime o preço médio para a quantidade total.
 
-Redes, pools, instrumentos e funções de transação disponíveis dependem de Synthetix, dos serviços RPC ou de indexação e das permissões da carteira.
+### Posição em futuros
+
+Confira o número de contratos, o preço médio de entrada e o resultado em aberto enquanto os preços mudam.
+:::

@@ -1,21 +1,18 @@
 # Conector Lime Trader
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Lime Trader** conecta o StockSharp a uma corretora ou mercado eletrônico de instrumentos financeiros. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Compare a faixa de 52 semanas de uma ação americana com as cotações das opções na Lime Trader.**
 
-## Principais recursos
+:::cards
+### Faixa de 52 semanas
 
-- Cobertura típica: ações, opções.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1 e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Calcule a distância percentual da última cotação até a máxima de 52 semanas para comparar ações de preços diferentes.
 
-## Uso típico
+### Gregas das opções
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Compare o delta e a volatilidade implícita de vários preços de exercício no mesmo vencimento. Repita após o ativo se mover.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Lime Trader, do plano de API e da conta conectada.
+### Ordens limitadas
+
+Defina o preço no gráfico. Se a execução for parcial, confira o saldo da ordem antes de cancelá-lo.
+:::

@@ -1,19 +1,18 @@
 # Goldman Sachs Marquee Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Goldman Sachs Marquee connector** connects StockSharp to a professional market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Compare bid, ask and midpoint for two instruments from Goldman Sachs Marquee.**
 
-## Key capabilities
+:::cards
+### Midpoint
 
-- Typical coverage: equities, futures, options, FX and CFDs, bonds and fixed income, funds and ETFs, commodities, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Plot the midpoint between bid and ask. Check whether a change came from one side or both.
 
-## Typical use
+### Matching dates
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Line up the observations by date. Flag any days when only one series has a value.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Goldman Sachs Marquee and by the connected account or API plan.
+### Side by side
+
+Use the same interval on both charts in **Terminal**. Look for the first candle where the prices start to diverge.
+:::

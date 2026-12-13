@@ -1,19 +1,18 @@
 # Conector de CoinCap
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de CoinCap** conecta StockSharp con un servicio de datos y análisis de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Compara un mismo par en distintas plataformas con CoinCap.** Obtén datos para gráficos y pruebas históricas en StockSharp sin abrir una cuenta de trading en cada mercado.
 
-## Funciones principales
+:::cards
+### Elige el mercado
 
-- Cobertura habitual: activos digitales.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Busca el par por símbolo y selecciona la plataforma de origen de cada gráfico.
 
-## Uso habitual
+### Compara los precios
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Descarga en **Hydra** las velas de dos mercados para las mismas fechas e intervalo. Localiza los momentos en que los precios se separaron.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de CoinCap, del plan de API y de la cuenta conectada.
+### Acceso a los datos
+
+[Obtén una clave API de CoinCap](https://stocksharp.com/s/YEL7uWKv/) e introdúcela en la conexión. Para enviar órdenes, conecta la plataforma de trading por separado.
+:::

@@ -1,20 +1,18 @@
 # Bitfinex-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Bitfinex-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie eine Bitfinex-Order bis zur letzten Teilausführung.** StockSharp zeigt Chart, Orderbuch und aktive Orders auf einem Bildschirm.
 
-## Wichtige Funktionen
+:::cards
+### Preis und Volumen
 
-- Typische Abdeckung: digitale Vermögenswerte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher, Kerzen und Orderlog-Ereignisse.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Stellen Sie in **Terminal** die ausgeführten Trades neben das Orderbuch. So sehen Sie, zu welchen Kursen häufig gehandelt wird und welches Volumen noch verfügbar ist.
 
-## Typische Verwendung
+### Limit im Chart
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Wählen Sie Ihren Preis direkt im Chart. Bei einer Teilausführung sehen Sie die Restmenge und können diese stornieren.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Bitfinex, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Üben auf Bitfinex
+
+[Richten Sie Paper Trading ein](https://stocksharp.com/s/U12YjBAB/). Üben Sie mit Testpaaren auf einem separaten Unterkonto, Orders aufzugeben und zu stornieren.
+:::

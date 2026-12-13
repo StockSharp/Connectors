@@ -1,21 +1,18 @@
 # Saxo OpenAPI-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Saxo OpenAPI-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Testen Sie einen Devisenhandel auf dem Saxo-Demokonto und beobachten Sie die freie Margin.**
 
-## Wichtige Funktionen
+:::cards
+### Testorder
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Forex und CFDs.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+[Richten Sie die Testumgebung ein](https://stocksharp.com/s/5iq8w9lj/). Geben Sie in **Terminal** eine Limitorder auf, prüfen Sie den Status und streichen Sie die offene Restmenge.
 
-## Typische Verwendung
+### Währungspaare
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Wählen Sie die Paare aus der Brokerliste und vergleichen Sie die Spreads von EUR/USD und GBP/USD zum Londoner Handelsbeginn.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Saxo OpenAPI, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Margin
+
+Vergleichen Sie die freie Margin vor und nach der Ausführung. Wie viel bindet die offene Position?
+:::

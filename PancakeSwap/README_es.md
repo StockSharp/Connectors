@@ -1,20 +1,18 @@
 # Conector de PancakeSwap
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de PancakeSwap** conecta StockSharp con un protocolo de negociación y liquidez en cadena. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Compara dos fondos de PancakeSwap. ¿En cuál obtendrías más tokens por el mismo importe?**
 
-## Funciones principales
+:::cards
+### Fondos de liquidez
 
-- Cobertura habitual: activos en cadena y pools de liquidez.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Envío de swaps o transacciones de blockchain admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Elige los dos tokens y revisa la dirección del pool. Dos pools del mismo par pueden tener niveles de actividad muy distintos.
 
-## Uso habitual
+### Actividad
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Compara el número y el volumen de intercambios en cada fondo durante la misma hora.
 
-Las redes, pools, instrumentos y funciones de transacción disponibles dependen de PancakeSwap, de los servicios RPC o de indexación y de los permisos de la cartera.
+### Tamaño de la orden
+
+Pide precios para dos importes en el mismo pool. Divide la cantidad prevista de salida por la de entrada para comparar tipos de cambio.
+:::

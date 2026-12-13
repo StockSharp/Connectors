@@ -1,19 +1,18 @@
 # QUODD-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **QUODD-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Finden Sie mit QUODD Aktien nahe dem 52-Wochen-Hoch und beobachten Sie die Geld- und Briefkurse.**
 
-## Wichtige Funktionen
+:::cards
+### Marktdaten
 
-- Typische Abdeckung: Aktien, Optionen.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse und Kerzen.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+[Prüfen Sie die Marktabdeckung](https://stocksharp.com/s/k9qiefdb/). Wählen Sie eine Börse und sehen Sie nach, welche Instrumente Ihr Abo umfasst.
 
-## Typische Verwendung
+### 52-Wochen-Spanne
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Berechnen Sie den prozentualen Abstand zum 52-Wochen-Hoch, um Aktien unterschiedlicher Preisklassen zu vergleichen.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von QUODD, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Live-Kurse
+
+Zeigen Sie besten Geld- und Briefkurs sowie letzten Abschluss in einer Zeile im **Terminal**. Welcher Kurs ändert sich bei steigender Aktivität zuerst?
+:::

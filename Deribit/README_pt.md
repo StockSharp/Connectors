@@ -1,20 +1,18 @@
 # Conector Deribit
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Deribit** conecta o StockSharp a uma exchange centralizada de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Compare opções de bitcoin na Deribit antes de negociar.** Veja no StockSharp como o prêmio e os contratos em aberto variam conforme o preço de exercício e o vencimento.
 
-## Principais recursos
+:::cards
+### Escolha do contrato
 
-- Cobertura típica: ativos digitais.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens, candles e notícias financeiras.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Compare uma call e uma put com o mesmo vencimento e preço de exercício. Confira a quantidade mínima e o incremento de preço.
 
-## Uso típico
+### Leitura do mercado
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Compare no **Terminal** as melhores ofertas com os últimos negócios. Veja o total de contratos em aberto ao lado do volume do dia.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Deribit, do plano de API e da conta conectada.
+### Ordem de teste
+
+[Crie uma conta de teste na Deribit](https://stocksharp.com/s/SxT6iT3d/). Conecte as chaves dessa conta no modo demo e pratique o envio e o cancelamento de uma ordem limitada.
+:::

@@ -1,21 +1,18 @@
 # Kiwoom REST API-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Kiwoom REST API-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Üben Sie mit Kiwoom die ersten Handelsminuten am koreanischen Aktienmarkt.**
 
-## Wichtige Funktionen
+:::cards
+### Handelszeiten
 
-- Typische Abdeckung: Aktien, Fonds und ETFs.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie Volumen und Kursspanne der ersten fünf Minuten mit dem gleichen Zeitraum des vorigen Handelstags.
 
-## Typische Verwendung
+### Preis und Volumen
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Stellen Sie in **Terminal** die ausgeführten Trades neben das Orderbuch. So sehen Sie, zu welchen Kursen häufig gehandelt wird und welches Volumen noch verfügbar ist.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Kiwoom REST API, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Übungskonto
+
+Richten Sie im [Brokerportal](https://stocksharp.com/s/Qdb2M4YK/) ein Testkonto ein. Prüfen Sie die erste Order in StockSharp im Demomodus.
+:::

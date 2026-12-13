@@ -1,21 +1,18 @@
 # Financial Datasets Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Financial Datasets connector** connects StockSharp to a professional market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Investigate how US shares moved around company announcements with Financial Datasets.**
 
-## Key capabilities
+:::cards
+### News
 
-- Typical coverage: equities.
-- Instrument discovery and provider reference data.
-- Provider-supported market, company, filing, disclosure, and reference data.
-- Market data supported by the adapter: Level 1 quotes, candles, financial news and financial disclosures.
-- Historical data requests for charting, analysis, and backtesting.
-- Real-time subscriptions through the provider's streaming transport.
-- This adapter is intended for data access and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Choose a company and a date range. Line up the headlines by time to see what the market knew at each point.
 
-## Typical use
+### Market events
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Find the last close before the announcement and the first one after it. Compare the return with a typical day for the stock.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Financial Datasets and by the connected account or API plan.
+### Data access
+
+[Explore Financial Datasets data](https://stocksharp.com/s/2b6EHcGu/). Check which venues, symbols and dates are included in your subscription.
+:::

@@ -1,21 +1,17 @@
 # MAX Exchange コネクター
 
-[English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md)
+**MAX Exchange の台湾ドル建てペアで買いの約定と残りの板の数量を追えます。**
 
-**MAX Exchange コネクター**は、StockSharp を MaiCoin Group が運営する台湾の現物取引所へ接続します。TWD と USDT 建ての暗号資産市場に特に適しています。
+:::cards
+### 売りと買いの勢い
 
-## 主な機能
+歩み値で時刻、数量、売買のどちらが約定を主導したかを確認。連続した買いで売り板が薄くなる様子を追えます。
 
-- 取引状態、精度、最小注文数量を含む現物銘柄の取得。
-- Level 1、Level 2 板情報、公開約定、OHLCV ローソク足。
-- WebSocket によるティッカー、板、約定、ローソク足のリアルタイム配信。
-- REST API v3 による過去ローソク足と最新市場スナップショット。
-- 残高、未約定・過去注文、プライベート約定。
-- Market、Limit、Stop Market、Stop Limit、Post-only、IOC Limit 注文。
-- 個別・一括取消と、変更可能な REST／WebSocket アドレス。
+### 最良気配の数量
 
-## 利用例
+選んだ通貨ペアの板を開き、最良気配で取引できる数量と次の価格帯を確認します。
 
-自動売買、取引端末、TWD 市場データ収集、監視、注文管理システムに利用できます。
+### 結果を確認
 
-公開市場データに認証情報は不要です。口座情報と取引には MAX Exchange の API キーとシークレットが必要です。
+約定数量と価格を確認し、各通貨の利用可能残高と注文で拘束されている金額を照合できます。
+:::

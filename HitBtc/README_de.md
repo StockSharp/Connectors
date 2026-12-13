@@ -1,20 +1,18 @@
 # HitBTC-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **HitBTC-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Was bleibt nach den HitBTC-Gebühren vom Ergebnis übrig?** Prüfen Sie in StockSharp die Gebühren des Paares und beziehen Sie die Kosten in den Backtest ein.
 
-## Wichtige Funktionen
+:::cards
+### Maker und Taker
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie die Gebühren für das Bereitstellen und Entnehmen von Liquidität. Prüfen Sie Preis- und Mengenschritte.
 
-## Typische Verwendung
+### Kosten im Backtest
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Stellen Sie in **Designer** die Provision ein und wiederholen Sie den Test für denselben Zeitraum. Vergleichen Sie das Ergebnis mit dem Lauf ohne Gebühren.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von HitBTC, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Orders üben
+
+[Lernen Sie die HitBTC-Demo kennen](https://stocksharp.com/s/3DUpb4lj/). Platzieren Sie eine Limitorder mit virtuellem Guthaben, ändern Sie das Limit und stornieren Sie die Restmenge.
+:::

@@ -1,19 +1,18 @@
 # Conector ACTIV Financial
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector ACTIV Financial** conecta o StockSharp a um serviço profissional de dados e análises de mercado. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Acompanhe uma mudança de preço negócio a negócio.** Com a ACTIV no StockSharp, veja cotações ao vivo e reveja os minutos mais ativos com o histórico de ticks.
 
-## Principais recursos
+:::cards
+### Cotações ao vivo
 
-- Cobertura típica: ações, futuros, opções, Forex e CFDs, títulos e renda fixa, fundos e ETFs, índices.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Este adaptador é destinado a dados de mercado e não encaminha ordens.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Exiba a melhor compra, a melhor venda e o último negócio na mesma linha do **Terminal**. Veja qual preço muda primeiro quando o mercado acelera.
 
-## Uso típico
+### Volume negociado
 
-Use-o para alimentar gráficos, armazenamento de mercado, análises, pesquisas e testes de estratégias com dados do provedor.
+Escolha um pico de volume e confira se veio de poucos negócios grandes ou de uma sequência de negócios pequenos.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de ACTIV Financial, do plano de API e da conta conectada.
+### Acesso aos dados
+
+Consulte a [cobertura da Options](https://stocksharp.com/s/QaJOUpKX/) e confirme as bolsas e os históricos disponíveis para sua empresa.
+:::

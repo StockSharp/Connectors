@@ -1,20 +1,18 @@
 # OptionMetrics IvyDB Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **OptionMetrics IvyDB connector** connects StockSharp to a professional market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Use your OptionMetrics IvyDB files in StockSharp to compare implied volatility across strikes on a past trading day.**
 
-## Key capabilities
+:::cards
+### Local data
 
-- Typical coverage: equities, options, funds and ETFs, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Real-time subscriptions through the provider's streaming transport.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Select the folder with your [OptionMetrics](https://stocksharp.com/s/1bI6RjP1/) files. Check the market time zone and the option snapshot time.
 
-## Typical use
+### Contract selection
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Choose an underlying and expiry. Check the strike and lot size before comparing the quotes.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by OptionMetrics IvyDB and by the connected account or API plan.
+### Option Greeks
+
+For one expiry, compare delta and implied volatility across strikes. Repeat the comparison after the underlying moves.
+:::

@@ -1,19 +1,18 @@
 # Conector Cboe DataShop / LiveVol
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Cboe DataShop / LiveVol** conecta o StockSharp a um serviço profissional de dados e análises de mercado. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Analise opções dos EUA com cotações históricas, gregas e volatilidade implícita da Cboe DataShop.**
 
-## Principais recursos
+:::cards
+### Gregas das opções
 
-- Cobertura típica: ações, opções.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Este adaptador é destinado a dados de mercado e não encaminha ordens.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Compare o delta e a volatilidade implícita de vários preços de exercício no mesmo vencimento. Repita após o ativo se mover.
 
-## Uso típico
+### Cotações ao vivo
 
-Use-o para alimentar gráficos, armazenamento de mercado, análises, pesquisas e testes de estratégias com dados do provedor.
+Compare o horário da cotação com o último negócio. Uma cotação antiga pode explicar a diferença de preço.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Cboe DataShop / LiveVol, do plano de API e da conta conectada.
+### Histórico de mercado
+
+[Conheça os dados da Cboe](https://stocksharp.com/s/qfV51RY3/) e confira os mercados, ativos e períodos da assinatura.
+:::

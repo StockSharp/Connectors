@@ -1,20 +1,18 @@
 # Tiingo-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Tiingo-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie Unternehmensmeldungen von Tiingo mit dem Aktienchart und prüfen Sie die Reaktionszeit des Marktes.**
 
-## Wichtige Funktionen
+:::cards
+### Marktdaten
 
-- Typische Abdeckung: digitale Vermögenswerte, Aktien, Forex und CFDs, Fonds und ETFs.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Kerzen und Finanznachrichten.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+[Prüfen Sie die Marktabdeckung](https://stocksharp.com/s/kcmI7Zsq/). Wählen Sie eine Börse und sehen Sie nach, welche Instrumente Ihr Abo umfasst.
 
-## Typische Verwendung
+### Zeitpunkt
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Gleichen Sie die Zeitstempel mit den Börsenzeiten ab. Trennen Sie Meldungen über Nacht von Nachrichten im Handel.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Tiingo, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Nachrichten
+
+Öffnen Sie neben dem Aktienchart die Unternehmensmeldungen. Prüfen Sie Kurs- und Volumenänderungen nach der Meldung.
+:::

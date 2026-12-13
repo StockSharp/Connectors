@@ -1,20 +1,18 @@
 # CoW Protocol-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **CoW Protocol-Konnektor** verbindet StockSharp mit einem On-Chain-Handels- und Liquiditätsprotokoll. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Legen Sie beim Tausch über CoW Protocol die Mindestmenge für den Empfang fest und prüfen Sie die Abrechnung.**
 
-## Wichtige Funktionen
+:::cards
+### Netzwerkauswahl
 
-- Typische Abdeckung: On-Chain-Vermögenswerte und Liquiditätspools.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Übermittlung von Swaps oder Blockchain-Transaktionen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie das Netzwerk und prüfen Sie beide Tokenadressen und die Tauschrichtung vor der Kursanfrage.
 
-## Typische Verwendung
+### Limitorders
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Wählen Sie beide Token und vergleichen Sie das Angebot mit dem Mindestbetrag Ihrer Limitorder.
 
-Verfügbare Netzwerke, Pools, Instrumente und Transaktionen hängen von CoW Protocol, den konfigurierten RPC- oder Indexdiensten und den Wallet-Berechtigungen ab.
+### Token-Tausch
+
+Vergleichen Sie die erhaltene Menge mit dem ursprünglichen Angebot und prüfen Sie beide Guthaben.
+:::

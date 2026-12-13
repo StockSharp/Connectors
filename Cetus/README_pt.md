@@ -1,19 +1,18 @@
 # Conector Cetus
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Cetus** conecta o StockSharp a um protocolo de negociação e liquidez on-chain. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Simule uma troca nos pools da Cetus na Sui e confira a quantidade recebida.**
 
-## Principais recursos
+:::cards
+### Pools de liquidez
 
-- Cobertura típica: ativos on-chain e pools de liquidez.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1 e negócios tick a tick.
-- Envio de swaps ou transações de blockchain suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Escolha os dois tokens e confira o endereço do pool. A atividade pode variar bastante entre pools do mesmo par.
 
-## Uso típico
+### Tamanho da ordem
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Consulte dois valores no mesmo pool. Divida a quantidade esperada de saída pela de entrada para comparar as taxas.
 
-Redes, pools, instrumentos e funções de transação disponíveis dependem de Cetus, dos serviços RPC ou de indexação e das permissões da carteira.
+### Troca de tokens
+
+Após a troca, compare os tokens recebidos com a cotação original e confira os dois saldos.
+:::

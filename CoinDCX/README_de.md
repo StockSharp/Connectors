@@ -1,21 +1,18 @@
 # CoinDCX-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **CoinDCX-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie die geplanten und tatsächlichen Kosten einer CoinDCX-Spotorder in Rupien.**
 
-## Wichtige Funktionen
+:::cards
+### Handelspaar
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie ein Paar in INR. Multiplizieren Sie den besten Briefkurs mit der Menge, um die Kosten vor Gebühren zu schätzen.
 
-## Typische Verwendung
+### Verfügbare Liquidität
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie die gewünschte Menge mit dem Angebot zum besten Briefkurs. Prüfen Sie bei Bedarf die nächste Preisstufe.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von CoinDCX, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Ausführungen
+
+Prüfen Sie Preis und Menge einer Ausführung. Vergleichen Sie den Gegenwert mit der Änderung des Kontostands.
+:::

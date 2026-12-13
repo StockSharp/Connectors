@@ -1,21 +1,18 @@
 # Conector de GMO Coin
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de GMO Coin** conecta StockSharp con un exchange centralizado de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Calcula el coste en yenes de una compra de bitcoin en GMO Coin y sigue su ejecución.**
 
-## Funciones principales
+:::cards
+### Cotización en yenes
 
-- Cobertura habitual: activos digitales, mercados al contado, derivados.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Compara la mejor compra y venta y consulta cuántos bitcoins hay disponibles en el nivel siguiente.
 
-## Uso habitual
+### Quién inicia la operación
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+La cinta indica hora, cantidad y lado iniciador. Sigue una serie de compras hasta que agote las ofertas de un nivel.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de GMO Coin, del plan de API y de la cuenta conectada.
+### Orden limitada
+
+Fija un precio en **Terminal** y sigue el estado de la orden y los yenes reservados hasta su ejecución o cancelación.
+:::

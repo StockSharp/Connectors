@@ -1,19 +1,18 @@
 # AlphaVantage Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **AlphaVantage connector** connects StockSharp to a professional market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**How did a stock, a currency and Bitcoin behave in the same week?** Bring Alpha Vantage candles into StockSharp to compare their moves over time.
 
-## Key capabilities
+:::cards
+### Markets
 
-- Typical coverage: equities, futures, options, FX and CFDs, funds and ETFs.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: candles.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Load daily closes and use dates shared by all three markets. Compare percentage changes so the price units do not distort the picture.
 
-## Typical use
+### Backtest
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Build a rule on the first half of the history in **Designer**. Keep the settings and test it on the second half.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by AlphaVantage and by the connected account or API plan.
+### Data access
+
+[Get an Alpha Vantage key](https://stocksharp.com/s/tMEUri5a/) and enter it in the connection settings. Start with one symbol and check the earliest candle.
+:::

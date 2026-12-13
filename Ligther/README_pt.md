@@ -1,20 +1,18 @@
 # Conector Ligther
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Ligther** conecta o StockSharp a uma exchange centralizada de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Reproduza o livro da Lighter e teste uma ordem limitada na rede de testes.**
 
-## Principais recursos
+:::cards
+### Salve os dados
 
-- Cobertura típica: ativos digitais, mercados à vista.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick e livros de ordens.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Grave o livro no **Hydra** e reveja os segundos em torno de um salto de preço. Observe a velocidade das mudanças nas melhores ofertas.
 
-## Uso típico
+### Ordens limitadas
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Defina o preço no gráfico. Se a execução for parcial, confira o saldo da ordem antes de cancelá-lo.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Ligther, do plano de API e da conta conectada.
+### Rede de testes
+
+[Acesse a rede de testes](https://stocksharp.com/s/SX0OHaEZ/). Conecte a conta de teste ao StockSharp para enviar e cancelar uma ordem.
+:::

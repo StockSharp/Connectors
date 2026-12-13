@@ -1,20 +1,18 @@
 # CSV-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **CSV-Konnektor** verbindet StockSharp mit einer konfigurierbaren Datenquelle. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Nutzen Sie einen Brokerexport für den Backtest.** Importieren Sie eigene Trades, Kurse oder Kerzen in StockSharp und testen Sie Ihre Strategie mit vorhandenen Daten.
 
-## Wichtige Funktionen
+:::cards
+### Eigene Dateien
 
-- Typische Abdeckung: Aktien, Futures, Optionen.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie den Datentyp und ordnen Sie Zeit, Preis und Volumen den Spalten zu. Speichern Sie für jedes Dateiformat eigene Einstellungen.
 
-## Typische Verwendung
+### Ergebnis prüfen
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Importieren Sie zunächst einen Tag. Prüfen Sie die Uhrzeit des ersten Trades und den letzten Preis anhand der Originaldatei, bevor Sie den Rest laden.
 
-Verfügbare Felder, Instrumente und Zeiträume hängen von der konfigurierten Datenquelle ab.
+### Backtest
+
+Entwickeln Sie die Regel in **Designer** mit der ersten Hälfte der Daten. Testen Sie sie mit unveränderten Parametern an der zweiten Hälfte.
+:::

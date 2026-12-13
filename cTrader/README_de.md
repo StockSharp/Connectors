@@ -1,19 +1,18 @@
 # cTrader-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **cTrader-Konnektor** verbindet StockSharp mit einem Forex-/CFD-Broker oder einer Handelsplattform. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verbinden Sie Ihr cTrader-Konto mit StockSharp.** Behalten Sie Devisencharts, Orderbuch und Brokerpositionen im Blick.
 
-## Wichtige Funktionen
+:::cards
+### Währungspaare
 
-- Typische Abdeckung: Forex und CFDs.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Orderbücher und Kerzen.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie die Paare aus der Brokerliste und vergleichen Sie die Spreads von EUR/USD und GBP/USD zum Londoner Handelsbeginn.
 
-## Typische Verwendung
+### Offene Positionen
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Verfolgen Sie in **Terminal** nach jedem Abschluss die Positionsgröße, den mittleren Einstiegskurs und den offenen Gewinn oder Verlust.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von cTrader, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Demokonto
+
+[Erstellen Sie ein cTrader-Demokonto](https://stocksharp.com/s/4vq2p7TI/). Wählen Sie es beim Verbinden und prüfen Sie die Margin für die Testposition.
+:::

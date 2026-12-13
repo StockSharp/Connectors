@@ -1,18 +1,18 @@
 # Conector de comdirect
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de comdirect** conecta StockSharp con un bróker o mercado electrónico de instrumentos financieros. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Gestiona posiciones y órdenes activas de tu cuenta de valores alemana de comdirect.**
 
-## Funciones principales
+:::cards
+### Cartera
 
-- Cobertura habitual: acciones.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Selecciona la cuenta y compara las acciones en cartera con las órdenes de venta abiertas.
 
-## Uso habitual
+### Órdenes limitadas
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Coloca una compra por debajo de la mejor venta. Busca la orden activa y cancela el resto sin ejecutar.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de comdirect, del plan de API y de la cuenta conectada.
+### Primera conexión
+
+Consulta los [requisitos de comdirect](https://stocksharp.com/s/mt1sk4HI/) y prepara la confirmación bancaria.
+:::

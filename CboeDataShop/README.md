@@ -1,19 +1,18 @@
 # Cboe DataShop / LiveVol Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Cboe DataShop / LiveVol connector** connects StockSharp to a professional market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Look inside historical US option trades with Cboe DataShop quotes, Greeks and implied volatility.**
 
-## Key capabilities
+:::cards
+### Option Greeks
 
-- Typical coverage: equities, options.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+For one expiry, compare delta and implied volatility across strikes. Repeat the comparison after the underlying moves.
 
-## Typical use
+### Live quotes
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Check the time of the last quote against the most recent trade. An older quote can explain an apparent price gap.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Cboe DataShop / LiveVol and by the connected account or API plan.
+### Historical data
+
+[Explore Cboe data](https://stocksharp.com/s/qfV51RY3/). Check which venues, symbols and dates are included in your subscription.
+:::

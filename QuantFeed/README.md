@@ -1,19 +1,18 @@
 # QuantHouse QuantFEED Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **QuantHouse QuantFEED connector** connects StockSharp to a professional market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Replay a QuantHouse QuantFEED session and see how the order book changed between trades.**
 
-## Key capabilities
+:::cards
+### Your files
 
-- Typical coverage: equities, futures, options, FX and CFDs, bonds and fixed income, funds and ETFs, commodities, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Point StockSharp to the data folder. Check the market time zone against the first minute of regular trading.
 
-## Typical use
+### Order book replay
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Take a snapshot from your archive. Compare the quantity offered at the best price with the combined quantity at the next three levels.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by QuantHouse QuantFEED and by the connected account or API plan.
+### Trades as they happen
+
+Save the tape in **Hydra**. Replay a sudden jump in price to see how many trades it took and how large they were.
+:::

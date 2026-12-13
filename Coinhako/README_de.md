@@ -1,20 +1,18 @@
 # Coinhako-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Coinhako-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie Bitcoin-Preise in Singapur-Dollar auf Coinhako und prüfen Sie die Orderkosten.**
 
-## Wichtige Funktionen
+:::cards
+### Wechselkurs
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte, Derivate.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie Geld- und Briefkurs für BTC/SGD. Multiplizieren Sie die Spanne mit der Menge für die Kosten in Landeswährung.
 
-## Typische Verwendung
+### Limitorders
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Setzen Sie ein Kauflimit unter dem besten Briefkurs. Suchen Sie die Order in der Liste und stornieren Sie die Restmenge.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Coinhako, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Kontostand
+
+Prüfen Sie Preis und Menge einer Ausführung. Vergleichen Sie den Gegenwert mit der Änderung des Kontostands.
+:::

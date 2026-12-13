@@ -1,19 +1,18 @@
 # AlgoSeek-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **AlgoSeek-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Spielen Sie einen US-Handelstag mit Ihren AlgoSeek-Dateien nach.** Vergleichen Sie in StockSharp die Kurse einzelner Börsen mit den besten Preisen des Gesamtmarkts.
 
-## Wichtige Funktionen
+:::cards
+### Eigene Dateien
 
-- Typische Abdeckung: Aktien, Futures, Optionen.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie den Datenordner. Prüfen Sie anhand der ersten regulären Handelsminute die Zeitzone des Marktes.
 
-## Typische Verwendung
+### Live-Kurse
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Aktivieren Sie den NBBO-Filter für den besten Geld- und Briefkurs aller US-Börsen. Vergleichen Sie die Spanne mit der eines Handelsplatzes.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von AlgoSeek, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Backtest
+
+Testen Sie dieselbe Strategie in **Designer** an einem ruhigen und einem volatilen Tag. Vergleichen Sie Handelszahl und maximalen Drawdown.
+:::

@@ -1,20 +1,18 @@
 # CoinGecko-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **CoinGecko-Konnektor** verbindet StockSharp mit einem Markt- und Analysedienst für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Erstellen Sie eine CoinGecko-Watchlist und vergleichen Sie Kurse und Volumen.**
 
-## Wichtige Funktionen
+:::cards
+### Beobachtungsliste
 
-- Typische Abdeckung: digitale Vermögenswerte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie Tagesänderung und Handelsvolumen mehrerer Coins. Stieg mit dem Preis auch der Umsatz?
 
-## Typische Verwendung
+### Charts im Vergleich
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Zeigen Sie zwei Werte in derselben Währung und vergleichen Sie die prozentuale Entwicklung ab demselben Datum.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von CoinGecko, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Datenzugang
+
+[So erhalten Sie einen Schlüssel für CoinGecko](https://stocksharp.com/s/bsDTSA60/). Tragen Sie ihn in die Verbindung ein und testen Sie einen Wert Ihrer Watchlist.
+:::

@@ -1,20 +1,18 @@
 # Bitfinex Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Bitfinex connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Follow a Bitfinex order from the first quote to the last fill.** Keep the chart, order book and your live orders together in StockSharp.
 
-## Key capabilities
+:::cards
+### Price and volume
 
-- Typical coverage: digital assets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books, candles and order-log events.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Put the trade tape next to the book in **Terminal**. See which prices attract the most trades and how much is still on offer.
 
-## Typical use
+### Your limit order
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Set a price on the chart. If only part of the order fills, check the remaining quantity before you cancel it.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Bitfinex and by the connected account or API plan.
+### Practice on Bitfinex
+
+[Set up paper trading](https://stocksharp.com/s/U12YjBAB/) on a separate sub-account. Use the test pairs to practice placing and cancelling orders.
+:::

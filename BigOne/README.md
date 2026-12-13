@@ -1,22 +1,17 @@
 # BigONE Connector
 
-[Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
+**Plan a spot trade on BigONE with a trigger price or a resting limit order.** Use the StockSharp order book and tape to follow what happens at your level.
 
-The **BigONE connector** connects StockSharp to BigONE spot and contract markets. It provides a single message adapter for applications that need both ordinary crypto pairs and coin- or USDT-margined derivatives.
+:::cards
+### Spot market
 
-## Key capabilities
+For a spot stop-limit order, choose the trigger price and the limit separately. After activation check whether the order is still waiting for a fill.
 
-- Discovery of spot pairs and available perpetual contract instruments.
-- Level 1 quotes, order books, public trades, and OHLCV candles.
-- Live spot streams through the JSON WebSocket API and dedicated URL streams for contracts.
-- Spot candle history and current REST snapshots for both market families.
-- Spot and contract balances, contract positions, orders, and private trade history.
-- Market, limit, IOC, FOK, post-only, spot stop, and reduce-only contract orders.
-- Individual and group cancellation.
-- Configurable spot and contract REST, public WebSocket, and private WebSocket addresses.
+### Limit orders
 
-## Typical use
+Choose **Post Only** for a limit order that should add liquidity. Check the order status if your price would match an existing order immediately.
 
-Use the connector in trading robots, terminals, market-data collectors, monitoring services, and order-management systems that combine BigONE spot liquidity with derivatives.
+### Time and sales
 
-Public market data does not require credentials. Account and trading operations require a BigONE API key and secret.
+Watch the tape as price crosses the level. Did more trades follow beyond it or did the price slip straight back?
+:::

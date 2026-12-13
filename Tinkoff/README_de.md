@@ -1,21 +1,18 @@
 # Tinkoff-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Tinkoff-Konnektor** verbindet StockSharp mit einem Broker oder Handelsdienst für russische Märkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Erstellen Sie in StockSharp einen Bot für T-Investments.** Testen Sie ihn mit einem virtuellen Depot, bevor Sie Ihr Konto verbinden.
 
-## Wichtige Funktionen
+:::cards
+### Portfolio
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Forex und CFDs, Anleihen und festverzinsliche Instrumente.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Zeigen Sie Aktien, Anleihen und Fonds in **Terminal** gemeinsam an. Prüfen Sie Stückzahl und Einstandskurs je Position.
 
-## Typische Verwendung
+### Handelsbot
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Verbinden Sie in **Designer** eine Kursbedingung mit dem Orderblock. Spielen Sie eine Sitzung nach und prüfen Sie die Einstiege im Chart.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Tinkoff, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Testorder
+
+[Richten Sie die T-Investments-Sandbox ein](https://stocksharp.com/s/HsuUT10n/). Fügen Sie virtuelles Guthaben hinzu und gleichen Sie Positionen und Bot-Orders ab.
+:::

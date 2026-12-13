@@ -1,21 +1,18 @@
 # Conector de WazirX
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de WazirX** conecta StockSharp con el exchange centralizado de criptomonedas al contado WazirX. Traduce los datos REST y WebSocket y las operaciones de cuenta al modelo unificado de mensajes de StockSharp.
+**Comprueba el tamaño mínimo y la liquidez disponible para una orden al contado en WazirX.**
 
-## Funciones principales
+:::cards
+### Orden mínima
 
-- Descubrimiento de mercados al contado con incrementos de precio y cantidad y reglas de negociación.
-- Nivel 1, operaciones tick a tick, libros y velas en tiempo real mediante flujos públicos.
-- Instantáneas REST e historial disponible de operaciones y velas antes de continuar en vivo.
-- Órdenes limitadas y stop-limit admitidas, cancelación individual o grupal filtrada y actualizaciones de órdenes y ejecuciones.
-- Saldos y carteras mediante flujos privados con conciliación REST.
-- Las operaciones privadas requieren clave y secreto API; los datos públicos no necesitan credenciales de negociación.
-- El adaptador no ofrece órdenes de mercado ni sustitución atómica.
-- La autenticación, los símbolos, transportes, filtros y formatos de WazirX quedan ocultos tras la API estándar de StockSharp.
+Busca el par y consulta la cantidad mínima que acepta la plataforma. Tenla en cuenta al configurar el tamaño de las órdenes del robot.
 
-## Uso habitual
+### Volumen al mejor precio
 
-Úselo para terminales al contado de WazirX, estrategias en vivo, gráficos, supervisión de cuentas y gestión de órdenes.
+Abre el libro del par elegido. Comprueba qué parte de tu orden cabe en el primer nivel y a qué precio está el siguiente.
 
-Los mercados, el historial, los stop-limit, los permisos, los filtros, los límites y la disponibilidad dependen de WazirX y de la cuenta conectada.
+### Órdenes limitadas
+
+Elige el precio en el gráfico. Si la orden se ejecuta en parte, revisa la cantidad pendiente antes de cancelarla.
+:::

@@ -1,21 +1,18 @@
 # Conector de Primary
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Primary** conecta StockSharp con un bróker o mercado electrónico de instrumentos financieros. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Compara la cotización del futuro con su ajuste y practica una orden en REMARKETS de Primary.**
 
-## Funciones principales
+:::cards
+### Precio de ajuste
 
-- Cobertura habitual: acciones, futuros, opciones y materias primas.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick y libros de órdenes.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Marca el último ajuste en el gráfico y mide la distancia al precio actual.
 
-## Uso habitual
+### Interés abierto
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Compara el interés abierto al inicio y al final del movimiento. ¿Subió o bajó al subir el precio?
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Primary, del plan de API y de la cuenta conectada.
+### Práctica
+
+Elige reMarkets en el [portal de Primary](https://stocksharp.com/s/NznWbIKq/). Conecta tu cuenta de prueba y practica el envío y la cancelación de una orden limitada.
+:::

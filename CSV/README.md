@@ -1,20 +1,18 @@
 # CSV Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **CSV connector** connects StockSharp to a configurable data source. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Turn a broker export into a backtest.** Bring your own trades, quotes or candles into StockSharp and test a strategy on the data you already have.
 
-## Key capabilities
+:::cards
+### Your files
 
-- Typical coverage: equities, futures, options.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Portfolio, balance, position, and execution-state updates.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Choose the data type and match the columns to time, price and volume. Save separate settings for files with different layouts.
 
-## Typical use
+### Check the result
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Import a single day first. Match the first trade time and the last price to the source file before loading the rest.
 
-Available fields, instruments, and time ranges depend on the configured source data.
+### Backtest
+
+Build a rule on the first half of the history in **Designer**. Keep the settings and test it on the second half.
+:::

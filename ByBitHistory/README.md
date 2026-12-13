@@ -1,18 +1,17 @@
 # Bybit Historical Data Connector
 
-The **Bybit Historical Data connector** imports public Bybit market-data archives into StockSharp. It normalizes downloadable exchange data for spot and derivative instruments into the standard StockSharp message model.
+**Replay Bybit spot and derivatives sessions using archived trades and order book updates.**
 
-## Key capabilities
+:::cards
+### Historical data
 
-- Instrument discovery for spot, linear, inverse, and options markets.
-- Historical tick trades for supported spot and derivative instruments.
-- Historical incremental order-book data for supported markets and depths.
-- Date-range downloads suitable for bulk backfilling and repeatable research datasets.
-- This adapter is intended for historical data and does not provide live subscriptions or order routing.
-- Bybit archive formats and market identifiers are hidden behind the standard StockSharp API.
+Check [Bybit’s public archive](https://stocksharp.com/s/3LYytmO9/) for the symbol and date. Choose the matching market in **Hydra**.
 
-## Typical use
+### Market replay
 
-Use this connector to build trade and order-book histories for analytics, market replay, and strategy backtesting.
+Save individual trades in **Hydra**. Replay the busiest minute and check whether the high or low came first.
 
-Available instruments, dates, order-book depths, and files depend on the public datasets retained by Bybit.
+### Backtest
+
+Run the same strategy on a quiet day and a volatile one in **Designer**. Compare trade counts and maximum drawdown.
+:::

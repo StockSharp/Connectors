@@ -1,21 +1,18 @@
 # Conector Settrade
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Settrade** conecta o StockSharp à Settrade Open API v2 para ações e derivativos tailandeses. Ele unifica os serviços REST e MQTT de mercado e corretagem no modelo de mensagens do StockSharp.
+**Simule a compra de ações tailandesas em uma conta de teste da Settrade e confira a nova posição.**
 
-## Principais recursos
+:::cards
+### Horário de negociação
 
-- Pesquisa direta por símbolo para a conta configurada de ações SET ou derivativos TFEX; não baixa o catálogo completo.
-- Cotações de nível 1 e snapshots e atualizações do livro em tempo real; não oferece assinaturas de negócios tick a tick.
-- Candles históricos seguidos de atualizações MQTT para os intervalos suportados.
-- Ordens a mercado e limitadas, além de condicionais TFEX suportadas; contas de ações não expõem stops.
-- Alteração e cancelamento com campos Settrade de validade, NVDR, iceberg, posição e gatilho quando aplicável.
-- Informações da conta, carteiras, posições, ordens e negócios por snapshots, tópicos privados e conciliação periódica.
-- Endpoints de produção e sandbox configuráveis; credenciais, Broker ID, conta, tipo e PIN são exigidos conforme a operação.
-- Autenticação, tópicos MQTT e formatos Settrade ficam ocultos atrás da API padrão do StockSharp.
+Marque os cinco primeiros minutos e compare o volume e a amplitude com o mesmo período do pregão anterior.
 
-## Uso típico
+### Liquidez disponível
 
-Use-o em terminais do mercado tailandês, estratégias ao vivo, gestão de ordens e monitoramento de contas via Settrade.
+Compare o tamanho da ordem com o volume em vários níveis de preço e estime o preço médio para a quantidade total.
 
-Símbolos, intervalos, profundidade, funções, permissões e limites dependem da Settrade, do tipo de conta e de suas autorizações.
+### Ambiente de testes
+
+Envie uma ordem de teste e compare a posição e o saldo antes e depois.
+:::

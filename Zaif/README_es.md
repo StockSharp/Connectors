@@ -1,20 +1,18 @@
 # Conector de Zaif
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Zaif** conecta StockSharp con un exchange centralizado de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**¿Cuántos yenes cuesta comprar bitcoin en Zaif?** Compara en StockSharp el último precio con las ofertas disponibles.
 
-## Funciones principales
+:::cards
+### Pares de divisas
 
-- Cobertura habitual: activos digitales.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick y libros de órdenes.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Elige BTC/JPY y otro par en yenes. Observa cómo cambia el diferencial de cada mercado entre operaciones.
 
-## Uso habitual
+### Libro de órdenes
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Abre la cinta junto al libro en **Terminal**. Cuando desaparezca una oferta, busca una operación a ese precio.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Zaif, del plan de API y de la cuenta conectada.
+### Órdenes limitadas
+
+Fija un límite en el gráfico de **Terminal**. Sigue las ejecuciones y cancela el resto si el precio se aleja.
+:::

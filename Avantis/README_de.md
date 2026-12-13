@@ -1,20 +1,18 @@
 # Avantis-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Avantis-Konnektor** verbindet StockSharp mit einem On-Chain-Handels- und Liquiditätsprotokoll. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verwalten Sie über Avantis gehebelte Positionen auf Base.** Behalten Sie in StockSharp Kurse, Open Interest und Positionsgröße im Blick.
 
-## Wichtige Funktionen
+:::cards
+### Vor dem Handel
 
-- Typische Abdeckung: On-Chain-Vermögenswerte und Liquiditätspools, Derivate, Forex und CFDs.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse.
-- Vom Anbieter unterstützte Übermittlung von Swaps oder Blockchain-Transaktionen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie das Paar und prüfen Sie die Handelszeit. Kontrollieren Sie vor dem Senden den Hebel und den gesamten Positionswert.
 
-## Typische Verwendung
+### Open Interest
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie das Open Interest am Anfang und Ende einer Kursbewegung. Hat sich die Gesamtposition des Marktes vergrößert oder verkleinert?
 
-Verfügbare Netzwerke, Pools, Instrumente und Transaktionen hängen von Avantis, den konfigurierten RPC- oder Indexdiensten und den Wallet-Berechtigungen ab.
+### Offene Positionen
+
+Verfolgen Sie in **Terminal** nach jedem Abschluss die Positionsgröße, den mittleren Einstiegskurs und den offenen Gewinn oder Verlust.
+:::

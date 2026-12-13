@@ -1,20 +1,18 @@
 # Conector de HitBTC
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de HitBTC** conecta StockSharp con un exchange centralizado de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**¿Qué resultado queda después de las comisiones de HitBTC?** Consulta las tarifas del par en StockSharp e incluye los costes en la prueba histórica.
 
-## Funciones principales
+:::cards
+### Maker y taker
 
-- Cobertura habitual: activos digitales, mercados al contado.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Compara las tarifas por aportar o retirar liquidez. Revisa los incrementos de precio y cantidad que admite el par.
 
-## Uso habitual
+### Costes en la simulación
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Ajusta la comisión en **Designer** y repite la prueba en el mismo periodo. Compara el resultado con el obtenido sin comisiones.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de HitBTC, del plan de API y de la cuenta conectada.
+### Practica con órdenes
+
+[Descubre la demo de HitBTC](https://stocksharp.com/s/3DUpb4lj/). Con fondos virtuales, envía una orden limitada, cambia el precio y cancela el saldo pendiente.
+:::

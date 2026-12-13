@@ -1,20 +1,18 @@
 # Korean FSC Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Korean FSC connector** connects StockSharp to a professional market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Use Korean FSC data to compare the daily turnover of Korean stocks.**
 
-## Key capabilities
+:::cards
+### Stock selection
 
-- Typical coverage: equities.
-- Instrument discovery and provider reference data.
-- Provider-supported market, company, filing, disclosure, and reference data.
-- Market data supported by the adapter: Level 1 quotes and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for data access and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Find the stock by code and match its ISIN with the security in your watchlist.
 
-## Typical use
+### Daily range
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Mark the previous close on the chart. If the opening price differs, check when the price first returns to that level.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Korean FSC and by the connected account or API plan.
+### Turnover
+
+Compare daily trading value with the number of shares traded. Which day had the highest average price per share?
+:::

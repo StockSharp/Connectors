@@ -1,21 +1,18 @@
 # Bitso Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Bitso connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Trade bitcoin against the Mexican peso on Bitso. Test your bot with a separate practice account.**
 
-## Key capabilities
+:::cards
+### Pair selection
 
-- Typical coverage: digital assets, spot markets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and order books.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Add BTC/MXN to **Terminal**. Keep the last trade and the best bid and ask in view to see where the next order could fill.
 
-## Typical use
+### Latest price
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare the last trade with the volume-weighted average price. Check where the largest trades took place relative to that average.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Bitso and by the connected account or API plan.
+### Demo account
+
+[Set up Bitso paper trading](https://stocksharp.com/s/QgkJKKeR/). Connect the demo keys in StockSharp and check the orders your bot sends.
+:::

@@ -1,20 +1,18 @@
 # Conector TradeLocker
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector TradeLocker** conecta o StockSharp a uma corretora ou mercado eletrônico de instrumentos financeiros. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Compare os spreads de moedas na abertura de Londres e simule uma operação na TradeLocker.**
 
-## Principais recursos
+:::cards
+### Escolha da conta
 
-- Cobertura típica: ações, futuros, Forex e CFDs, fundos e ETFs, índices.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1 e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+[Crie um perfil na TradeLocker](https://stocksharp.com/s/bR9asH1w/). Selecione a conta demo da sua corretora no **Terminal** e confira a moeda da conta.
 
-## Uso típico
+### Pares de moedas
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Escolha os pares da corretora e compare os spreads de EUR/USD e GBP/USD na abertura de Londres.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de TradeLocker, do plano de API e da conta conectada.
+### Margem
+
+Compare a margem livre antes e depois da execução. Veja quanto a posição exige.
+:::

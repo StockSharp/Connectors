@@ -1,19 +1,18 @@
 # Barchart Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Barchart connector** connects StockSharp to a professional market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**See when trading shifts to the next futures contract.** With Barchart history in StockSharp you can compare expiries and choose a rollover date for your backtest.
 
-## Key capabilities
+:::cards
+### Futures
 
-- Typical coverage: equities, futures, options, FX and CFDs, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Plot daily volume for two consecutive expiries. Find the first day the next contract trades more than the front month.
 
-## Typical use
+### Market replay
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Save individual trades in **Hydra**. Replay the busiest minute and check whether the high or low came first.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Barchart and by the connected account or API plan.
+### Data access
+
+Check [Barchart OnDemand coverage](https://stocksharp.com/s/svXyuDKf/) for the exchange, contract and history you plan to use.
+:::

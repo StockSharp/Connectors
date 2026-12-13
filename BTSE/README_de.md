@@ -1,21 +1,18 @@
 # BTSE-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **BTSE-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Wechseln Sie auf BTSE zwischen Spot und Futures.** Prüfen Sie in StockSharp die Kontraktgröße, verfolgen Sie Ausführungen und bauen Sie Positionen schrittweise ab.
 
-## Wichtige Funktionen
+:::cards
+### Futures
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte, Derivate.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Geben Sie eine ganze Anzahl Futures-Kontrakte ein. Rechnen Sie diese für den Vergleich mit einer Spotorder in Einheiten des Basiswerts um.
 
-## Typische Verwendung
+### Orderverwaltung
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Nutzen Sie **Reduce Only** für einen Teilverkauf bei Derivaten. Die Order kann die Position verkleinern, ohne die Gegenposition zu eröffnen.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von BTSE, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Testnetz
+
+Testen Sie eine Futures-Order auf der [BTSE-Testplattform](https://stocksharp.com/s/o0vEuE7w/) und prüfen Sie die Restposition nach einer Teilschließung.
+:::

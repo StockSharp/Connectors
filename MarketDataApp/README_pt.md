@@ -1,19 +1,18 @@
 # Conector MarketData.app
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector MarketData.app** conecta o StockSharp a um serviço profissional de dados de mercado. Ele traduz dados específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas solicitações e fluxos com diferentes fontes de dados.
+**Compare o pré-mercado de uma ação americana com o pregão regular e consulte a cadeia de opções na MarketData.app.**
 
-## Principais recursos
+:::cards
+### Horário estendido
 
-- Cobertura típica: ações, ETFs, opções, índices e fundos.
-- Pesquisa de instrumentos, incluindo cadeias de opções, e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: instantâneos de cotações de nível 1 e candles.
-- Solicitações de candles históricos para gráficos, análises e backtests; o serviço não fornece candles de opções.
-- Este adaptador é destinado a dados de mercado e não encaminha ordens.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Inclua o horário estendido. Compare o último preço do pré-mercado com a abertura.
 
-## Uso típico
+### Faixa do dia
 
-Use-o para alimentar gráficos, descobrir instrumentos e opções, armazenar dados de mercado, realizar análises e pesquisas e testar estratégias com dados do provedor.
+Marque no gráfico o fechamento anterior. Se houver um gap na abertura, veja quando o preço volta a esse nível pela primeira vez.
 
-Instrumentos, profundidade do histórico, ajustes, limites, direitos de dados e disponibilidade dependem de MarketData.app e do plano de API conectado.
+### Cadeia de opções
+
+Confira o [acesso aos dados](https://stocksharp.com/s/FFVONczt/). Escolha o vencimento e compare call e put no preço de exercício mais próximo da ação.
+:::

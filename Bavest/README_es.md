@@ -1,21 +1,18 @@
 # Conector de Bavest
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Bavest** conecta StockSharp con un servicio profesional de datos y análisis de mercado. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**¿Cómo reaccionó la acción a los resultados?** Compara cotizaciones, estados financieros y noticias de la empresa con Bavest en StockSharp.
 
-## Funciones principales
+:::cards
+### Acciones
 
-- Cobertura habitual: acciones.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado, empresas, presentaciones, divulgaciones y referencia admitidos por el proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, velas, noticias financieras y divulgaciones financieras.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- Este adaptador está destinado al acceso a datos y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Elige cifras trimestrales o anuales. Compara dos empresas del mismo sector en el mismo periodo contable.
 
-## Uso habitual
+### Noticias
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Busca la fecha del anuncio de resultados. Compara el cierre posterior con el precio previo a la publicación.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Bavest, del plan de API y de la cuenta conectada.
+### Acceso a los datos
+
+[Consulta cómo obtener una clave de Bavest](https://stocksharp.com/s/tQGTdaiZ/). Añádela a la conexión y prueba un símbolo de tu lista.
+:::

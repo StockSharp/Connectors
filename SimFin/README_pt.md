@@ -1,21 +1,18 @@
 # Conector SimFin
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector SimFin** dá ao StockSharp acesso somente leitura a fundamentos empresariais e histórico diário de preços da SimFin. Os registros são convertidos em instrumentos, snapshots de nível 1, candles diários e um tipo específico de mensagens fundamentais.
+**Compare o lucro trimestral com o histórico diário da ação na SimFin.**
 
-## Principais recursos
+:::cards
+### Demonstrações financeiras
 
-- Pesquisa de empresas e instrumentos por ticker ou identificador de empresa SimFin.
-- Registro diário mais recente disponível como snapshot de nível 1.
-- Candles OHLCV diários históricos; intervalos intradiários e atualizações ao vivo não são suportados.
-- Demonstrativos configuráveis de resultados, balanço, fluxo de caixa e métricas derivadas.
-- Controles de período fiscal, datas, valores padronizados ou reportados, indicadores e máximo de registros.
-- Somente assinaturas REST finitas para pesquisa e histórico; não há streaming.
-- Não fornece ticks, livros, notícias, carteiras nem operações de negociação.
-- Autenticação, limitação de frequência e formatos SimFin ficam ocultos atrás da API padrão do StockSharp.
+Escolha uma empresa na [SimFin](https://stocksharp.com/s/e1FbZixF/) e encontre o trimestre com a maior variação do lucro operacional.
 
-## Uso típico
+### Ações
 
-Use-o para triagem fundamental, avaliação, análise diária e backtests que combinem SimFin com execução ou dados intradiários de outro conector.
+Escolha dados trimestrais ou anuais. Compare duas empresas do mesmo setor no mesmo período contábil.
 
-Empresas, campos, histórico, frequência, limites e acesso dependem da SimFin e do plano de API conectado.
+### Histórico de mercado
+
+Carregue um mês de candles diários. Compare o fechamento com a máxima e a mínima para encontrar ações que terminaram o pregão perto da máxima.
+:::

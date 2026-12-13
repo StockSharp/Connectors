@@ -1,21 +1,18 @@
 # Conector de Unusual Whales
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Unusual Whales** conecta StockSharp con un servicio profesional de datos y análisis de mercado. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Relaciona la actividad inusual en opciones con el gráfico de la acción y las noticias de la empresa en Unusual Whales.**
 
-## Funciones principales
+:::cards
+### Actividad en opciones
 
-- Cobertura habitual: acciones y opciones.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado, empresas, presentaciones, divulgaciones y referencia admitidos por el proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, velas, noticias financieras y divulgaciones financieras.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- Este adaptador está destinado al acceso a datos y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Elige un símbolo en el [flujo de Unusual Whales](https://stocksharp.com/s/8nNci9IW/). ¿Qué precios de ejercicio y vencimientos generaron más alertas?
 
-## Uso habitual
+### Reacción de la acción
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Marca la hora de la alerta en el gráfico de la acción. Compara el precio y el volumen cinco minutos antes y después.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Unusual Whales, del plan de API y de la cuenta conectada.
+### Hora de publicación
+
+Contrasta las horas con la sesión bursátil y separa las noticias nocturnas de las intradía.
+:::

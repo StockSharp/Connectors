@@ -1,21 +1,17 @@
 # Tokocrypto Connector
 
-[Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
+**See how many rupiah a bitcoin order costs across the Tokocrypto order book.**
 
-The **Tokocrypto connector** connects StockSharp to Tokocrypto's MAIN spot market. It is intended for Indonesian-focused cryptocurrency trading and for applications that need Tokocrypto market data in the StockSharp message model.
+:::cards
+### Depth behind the quote
 
-## Key capabilities
+Open the book for a pair. Compare the size at the best price with the amount you want to trade.
 
-- MAIN spot instrument discovery with price, volume, and minimum-order filters.
-- Level 1 quotes, Level 2 order books, public trades, and OHLCV candles.
-- Live ticker, partial order-book, trade, and candle streams over WebSocket.
-- Historical candles and recent market snapshots through the public REST API.
-- Spot balances, open and historical orders, and private trade history.
-- Market, limit, stop-market, stop-limit, post-only, IOC, and FOK orders.
-- Individual and group cancellation with configurable account REST, market-data REST, and WebSocket addresses.
+### Who took the initiative?
 
-## Typical use
+The trade tape shows the time, size and initiating side of each trade. Follow a run of purchases as it reaches the next price level.
 
-Use this connector in trading robots, terminals, market-data collectors, monitoring services, and order-management systems that work with Tokocrypto spot instruments.
+### Order management
 
-Public market data does not require credentials. Account and trading operations require a Tokocrypto API key and secret.
+If an order fills in parts, compare the price and quantity of each trade with the original order in **Terminal**.
+:::

@@ -1,21 +1,18 @@
 # TradeStation-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **TradeStation-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Untersuchen Sie den Einfluss der Handelszeiten auf eine Strategie und testen Sie Orders im TradeStation-Simulator.**
 
-## Wichtige Funktionen
+:::cards
+### Testorder
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Forex und CFDs, Indizes.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+[Richten Sie die Testumgebung ein](https://stocksharp.com/s/vsn1UEX2/). Geben Sie in **Terminal** eine Limitorder auf, prüfen Sie den Status und streichen Sie die offene Restmenge.
 
-## Typische Verwendung
+### Volumengewichteter Kurs
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie den letzten Kurs mit dem heutigen volumengewichteten Durchschnitt. Markieren Sie im Chart, wo der Kurs diese Marke kreuzte.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von TradeStation, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Handelszeiten testen
+
+Legen Sie in **Designer** ein Zeitfenster fest. Testen Sie dieselbe Strategie mit und ohne Zeitfilter und vergleichen Sie die Zahl der Abschlüsse.
+:::

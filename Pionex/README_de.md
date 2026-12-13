@@ -1,21 +1,18 @@
 # Pionex-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Pionex-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Erstellen Sie in Designer einen Futures-Bot mit dem Pionex-Spotkurs als Signal.**
 
-## Wichtige Funktionen
+:::cards
+### Zwei Charts im Vergleich
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte, Derivate.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Öffnen Sie in **Terminal** das Spotpaar und den passenden Perpetual-Kontrakt. Vergleichen Sie die Kerzen im gleichen Zeitintervall.
 
-## Typische Verwendung
+### Bot zusammenstellen
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Verbinden Sie in **Designer** den Spotpreis mit der Einstiegsbedingung. Wählen Sie im Orderblock den Future.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Pionex, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Offene Position
+
+Verfolgen Sie den mittleren Einstiegskurs, den unrealisierten Gewinn oder Verlust und den Liquidationskurs.
+:::

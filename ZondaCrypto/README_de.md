@@ -1,21 +1,18 @@
 # Zonda-Crypto-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Zonda-Crypto-Konnektor** verbindet StockSharp mit der zentralisierten Kryptowährungs-Spotbörse zondacrypto. REST- und WebSocket-Daten sowie Kontovorgänge werden in das einheitliche StockSharp-Nachrichtenmodell übersetzt.
+**Schätzen Sie die Kosten eines Kryptokaufs in polnischen Złoty und verwalten Sie die Restorder auf Zonda Crypto.**
 
-## Wichtige Funktionen
+:::cards
+### Volumen zum besten Kurs
 
-- Spotmarktsuche mit Währung, Preis- und Mengenschritten sowie Mindestbetrag.
-- Echtzeit-Level-1, Tick-Trades und Orderbuch-Snapshots und -Aktualisierungen über öffentliche Streams.
-- REST-Snapshots und verfügbare jüngste Trade-Historie vor der Live-Fortsetzung; keine Kerzendaten.
-- Market- und Limit-Orders mit unterstützten GTC-, IOC-, FOK- und Post-only-Optionen.
-- Einzelne oder gefilterte Gruppenstornierung sowie Order- und Ausführungsstatus; keine atomare Ersetzung.
-- Wallet-Salden und Portfolios über private Streams mit periodischem REST-Abgleich.
-- Private Vorgänge benötigen API-Schlüssel und Secret; öffentliche Daten funktionieren ohne Handelszugangsdaten.
-- Authentifizierung, Marktcodes, Transporte, Filter und Formate werden hinter der StockSharp-API verborgen.
+Prüfen Sie im Orderbuch, welcher Teil Ihrer Order auf die erste Preisstufe passt und wo die nächste liegt.
 
-## Typische Verwendung
+### Verfügbare Liquidität
 
-Geeignet für zondacrypto-Spotterminals, Live-Strategien, Analyse jüngster Trades, Kontoüberwachung und Ordermanagement.
+Vergleichen Sie die Ordergröße mit den Mengen über mehrere Preisstufen und schätzen Sie den mittleren Ausführungspreis für die gesamte Order.
 
-Märkte, jüngste Historie, Handelsrechte, Orderoptionen, Limits und Verfügbarkeit werden von zondacrypto und dem Konto bestimmt.
+### Restmenge
+
+Verfolgen Sie die Ausführung Ihrer Limitorder. Stornieren Sie bei Bedarf den Rest und prüfen Sie das freie Guthaben für den nächsten Trade.
+:::

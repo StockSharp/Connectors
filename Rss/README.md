@@ -1,17 +1,18 @@
 # RSS Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **RSS connector** connects StockSharp to a financial news and event-data service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Read the headlines behind a price move.** Bring your preferred financial RSS feed into StockSharp and compare publication times with the chart.
 
-## Key capabilities
+:::cards
+### Getting started
 
-- Market data supported by the adapter: financial news.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Paste the feed address from a publisher, exchange or company. Choose a period to see the posts still available in the feed.
 
-## Typical use
+### News
 
-Use this connector to bring provider news and event streams into monitoring, analytics, alerting, and event-driven strategies.
+Scan headlines in chronological order. Read the summary or follow the source link when the publisher includes one.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by RSS and by the connected account or API plan.
+### Price chart
+
+Find the candle that contains the publication time. Compare volume in the five minutes before and after the headline.
+:::

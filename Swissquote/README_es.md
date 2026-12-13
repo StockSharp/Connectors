@@ -1,18 +1,18 @@
 # Conector de Swissquote
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Swissquote** conecta StockSharp con un bróker o mercado electrónico de instrumentos financieros. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Identifica los valores de tu cartera de Swissquote por ISIN y prueba una orden simulada.**
 
-## Funciones principales
+:::cards
+### Selección
 
-- Cobertura habitual: activos digitales, acciones, futuros, opciones, Forex y CFD, bonos y renta fija, fondos y ETF.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Busca la acción por código y comprueba su ISIN en tu lista de seguimiento.
 
-## Uso habitual
+### Cartera
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Selecciona la cuenta y compara las acciones en cartera con las órdenes de venta abiertas.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Swissquote, del plan de API y de la cuenta conectada.
+### Entorno de pruebas
+
+Envía una orden de prueba y compara las posiciones y el efectivo antes y después.
+:::

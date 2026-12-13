@@ -1,20 +1,18 @@
 # Tradier Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Tradier connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Explore US options alongside the underlying stock.** Compare contracts in StockSharp, then practice an order in Tradier’s sandbox.
 
-## Key capabilities
+:::cards
+### Options
 
-- Typical coverage: futures, options.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Choose two calls with the same expiry and different strikes. Watch how their bids and offers change as the stock moves.
 
-## Typical use
+### Bid and ask
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare the bid and ask at the open and again a few minutes later. Check what it would cost to enter at each point.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Tradier and by the connected account or API plan.
+### Demo account
+
+[Find your Tradier sandbox token](https://stocksharp.com/s/uKsG4Vln/). Connect in demo mode and try placing and cancelling a limit order.
+:::

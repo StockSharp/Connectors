@@ -1,20 +1,18 @@
 # CEX.IO-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **CEX.IO-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie einen Kauf auf CEX.IO vom Chart bis zum Kontostand.** Wählen Sie in StockSharp ein Paar und prüfen Sie, wie der Abschluss beide Währungsbestände verändert.
 
-## Wichtige Funktionen
+:::cards
+### Vor dem Kauf
 
-- Typische Abdeckung: digitale Vermögenswerte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie im Chart von **Terminal** den letzten Abschluss mit dem aktuellen Briefkurs.
 
-## Typische Verwendung
+### Ordertyp wählen
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Legen Sie mit einer Limitorder den Höchstpreis fest oder kaufen Sie per Marktorder zu den verfügbaren Briefkursen.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von CEX.IO, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Ergebnis prüfen
+
+Kontrollieren Sie Ausführungsmenge und Kurs. Sehen Sie für beide Währungen den freien und den reservierten Betrag.
+:::

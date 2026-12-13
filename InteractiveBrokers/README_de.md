@@ -1,21 +1,18 @@
 # Interactive Brokers-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Interactive Brokers-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verwalten Sie Ihr Depot bei Interactive Brokers in StockSharp.** Verbinden Sie Trader Workstation oder IB Gateway für Kurse, Positionen und Orders.
 
-## Wichtige Funktionen
+:::cards
+### Portfolio
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Forex und CFDs.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher, Kerzen und Finanznachrichten.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Öffnen Sie neben der Position den Aktienchart. Vergleichen Sie vor einer Änderung der Stückzahl den Einstandskurs mit dem aktuellen Kurs.
 
-## Typische Verwendung
+### Ausführungen
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie bei Teilausführungen in **Terminal** Preis und Menge jedes Abschlusses mit der ursprünglichen Order.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Interactive Brokers, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Demokonto
+
+[Testen Sie Trader Workstation](https://stocksharp.com/s/qqB74WvL/) mit virtuellem Guthaben. Prüfen Sie im Paper Trading, wie Ihr Bot auf Ausführungen reagiert.
+:::

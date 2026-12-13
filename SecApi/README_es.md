@@ -1,21 +1,18 @@
 # Conector de SEC API
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de SEC API** conecta StockSharp con un servicio de datos financieros e información de referencia. Traduce los datos específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo con distintas fuentes de datos.
+**Compara con SEC API las posiciones de los fondos y las compras de acciones de los directivos.**
 
-## Funciones principales
+:::cards
+### Cartera del fondo
 
-- Cobertura habitual: acciones y datos de referencia de emisores.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado, empresas, presentaciones, divulgaciones y referencia admitidos por el proveedor.
-- Datos de mercado admitidos por el adaptador: noticias financieras y divulgaciones financieras.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- Este adaptador está destinado al acceso a datos y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Consulta la cobertura del formulario 13F en [SEC API](https://stocksharp.com/s/hzj7AQUB/). Compara las posiciones de un fondo en dos trimestres consecutivos.
 
-## Uso habitual
+### Compras de directivos
 
-Úselo para datos maestros de valores, supervisión de divulgaciones, investigación de emisores, procesos de cumplimiento y análisis histórico.
+Busca compras de acciones por parte de directivos. Comprueba si varios compraron en la misma semana.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de SEC API, del plan de API y de la cuenta conectada.
+### Fecha de publicación
+
+Compara la fecha de la operación con la de publicación. Usa esta última para probar una señal.
+:::

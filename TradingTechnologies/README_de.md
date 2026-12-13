@@ -1,20 +1,18 @@
 # Trading Technologies-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Trading Technologies-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Prüfen Sie mit Trading Technologies die Liquidität am Abrechnungskurs und die Teilausführungen Ihrer Futures-Order.**
 
-## Wichtige Funktionen
+:::cards
+### Abrechnungspreis
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Forex und CFDs, Anleihen und festverzinsliche Instrumente, Fonds und ETFs, Rohstoffe, Indizes.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades und Orderbücher.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Markieren Sie den letzten Abrechnungspreis im Chart und messen Sie den Abstand zum aktuellen Kurs.
 
-## Typische Verwendung
+### Markt einschätzen
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie in **Terminal** Geld- und Briefkurs mit den letzten Abschlüssen. Betrachten Sie das Open Interest neben dem Tagesvolumen.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Trading Technologies, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Orderverwaltung
+
+Vergleichen Sie bei Teilausführungen in **Terminal** Preis und Menge jedes Abschlusses mit der ursprünglichen Order.
+:::

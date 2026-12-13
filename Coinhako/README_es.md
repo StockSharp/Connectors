@@ -1,20 +1,18 @@
 # Conector de Coinhako
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Coinhako** conecta StockSharp con un exchange centralizado de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Compara precios de bitcoin en dólares de Singapur en Coinhako y revisa el coste de la orden.**
 
-## Funciones principales
+:::cards
+### Tipo de cambio
 
-- Cobertura habitual: activos digitales, mercados al contado, derivados.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Compara la compra y venta de BTC/SGD. Multiplica el diferencial por la cantidad para calcular su coste en moneda local.
 
-## Uso habitual
+### Órdenes limitadas
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Coloca una compra por debajo de la mejor venta. Busca la orden activa y cancela el resto sin ejecutar.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Coinhako, del plan de API y de la cuenta conectada.
+### Saldo de la cuenta
+
+Revisa el precio y la cantidad ejecutada. Compara el importe de la operación con la variación del saldo.
+:::

@@ -1,18 +1,17 @@
 # Conector del protocolo FIX
 
-El **conector del protocolo FIX** conecta StockSharp con brókeres, bolsas y sistemas de negociación mediante sesiones configurables de Financial Information eXchange. Asigna los mensajes específicos de cada dialecto al modelo unificado de mensajes de StockSharp.
+**Conecta las sesiones FIX de tu bróker a StockSharp.** Recibe sus cotizaciones en tu pantalla y sigue cada orden desde la confirmación de recepción hasta la última ejecución.
 
-## Funciones principales
+:::cards
+### Datos del bróker
 
-- Dialectos FIX configurables para distintos brókeres, mercados y segmentos.
-- Inicio de sesión, autenticación, latidos, control de secuencias, reenvíos, reconexión y transporte seguro opcional.
-- Búsqueda de instrumentos y datos como nivel 1, operaciones, libros, velas, noticias y eventos del registro de órdenes cuando el dialecto los admite.
-- Envío, modificación y cancelación de órdenes, cancelación masiva, consulta de estado y procesamiento de ejecuciones cuando la contraparte los admite.
-- Actualizaciones de carteras, saldos y posiciones para sesiones transaccionales.
-- Configuración de remitente, destino, cuenta, extremo y sesión mediante el modelo estándar de StockSharp.
+Elige el dialecto FIX de tu bróker y conecta la sesión de datos. Consulta las cotizaciones, operaciones y profundidad de tu suscripción.
 
-## Uso habitual
+### Gestión de órdenes
 
-Úselo para integraciones personalizadas con brókeres, pasarelas bursátiles, estrategias en vivo, servicios de gestión de órdenes y acceso normalizado a datos de mercado.
+Envía una orden limitada por la sesión de negociación. Comprueba en **Terminal** la confirmación, las ejecuciones parciales y la cantidad pendiente.
 
-Los mensajes, campos, tipos de orden, recuperación y permisos dependen del dialecto FIX elegido y de la especificación de sesión de la contraparte.
+### Prueba con el bróker
+
+Solicita una sesión de prueba y contrasta las órdenes del robot con las ejecuciones y posiciones que comunica el bróker.
+:::

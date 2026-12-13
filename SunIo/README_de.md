@@ -1,20 +1,18 @@
 # SUN.io-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **SUN.io-Konnektor** verbindet StockSharp mit einem On-Chain-Handels- und Liquiditätsprotokoll. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie SUN.io-Pools auf TRON und prüfen Sie den erhaltenen Betrag gegen das ursprüngliche Angebot.**
 
-## Wichtige Funktionen
+:::cards
+### Token-Paar
 
-- Typische Abdeckung: On-Chain-Vermögenswerte und Liquiditätspools.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Übermittlung von Swaps oder Blockchain-Transaktionen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Prüfen Sie vor der Kursanfrage beide Token-Adressen und die Tauschrichtung.
 
-## Typische Verwendung
+### Handelsaktivität
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie Anzahl und Volumen der Swaps je Pool für dieselbe Stunde.
 
-Verfügbare Netzwerke, Pools, Instrumente und Transaktionen hängen von SUN.io, den konfigurierten RPC- oder Indexdiensten und den Wallet-Berechtigungen ab.
+### Token-Tausch
+
+Vergleichen Sie die erhaltene Menge mit dem ursprünglichen Angebot und prüfen Sie beide Guthaben.
+:::

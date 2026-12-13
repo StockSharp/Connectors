@@ -1,20 +1,18 @@
 # Twelve Data Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Twelve Data connector** connects StockSharp to a professional market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Zoom in from daily to hourly bars on stocks nearing a 52-week high with Twelve Data.**
 
-## Key capabilities
+:::cards
+### Market data
 
-- Typical coverage: digital assets, equities, FX and CFDs, funds and ETFs, commodities.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Real-time subscriptions through the provider's streaming transport.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+[Check data coverage](https://stocksharp.com/s/g3lG31JL/). Pick an exchange and see which instruments your subscription covers.
 
-## Typical use
+### 52-week range
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Compare each last price with its 52-week high. Express the gap as a percentage to rank stocks of different prices.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Twelve Data and by the connected account or API plan.
+### Time frames
+
+Start with daily bars to find a volatile week. Switch to hourly candles to see which session drove the move.
+:::

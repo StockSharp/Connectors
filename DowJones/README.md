@@ -1,18 +1,18 @@
 # Dow Jones Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Dow Jones connector** connects StockSharp to a financial news and event-data service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Match Dow Jones Newswires headlines to trades on a chart from your market data feed.**
 
-## Key capabilities
+:::cards
+### News
 
-- Typical coverage: equities.
-- Market data supported by the adapter: financial news.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Pin the news feed next to the stock chart. Pick a headline and compare its time with the first unusual move.
 
-## Typical use
+### Volume
 
-Use this connector to bring provider news and event streams into monitoring, analytics, alerting, and event-driven strategies.
+Find the candle that contains the publication time. Compare volume in the five minutes before and after the headline.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Dow Jones and by the connected account or API plan.
+### Data access
+
+[Explore Dow Jones Newswires data](https://stocksharp.com/s/15KbFQXS/). Check which venues, symbols and dates are included in your subscription.
+:::

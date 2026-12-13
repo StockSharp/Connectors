@@ -1,21 +1,18 @@
 # Gemini-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Gemini-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie BTC/USD auf Gemini und üben Sie Limitorders in der Sandbox der Börse.**
 
-## Wichtige Funktionen
+:::cards
+### Handelspaar
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte, Derivate.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Fügen Sie BTC/USD im **Terminal** hinzu. Vergleichen Sie den letzten Abschluss mit den besten Geld- und Briefkursen.
 
-## Typische Verwendung
+### Limitorders
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Nutzen Sie **Post Only**, um mit einer Limitorder Liquidität bereitzustellen. Prüfen Sie den Status, wenn der Preis sofort ausführbar wäre.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Gemini, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Demokonto
+
+[Eröffnen Sie ein Gemini-Testkonto](https://stocksharp.com/s/1BdFXtSe/). Platzieren Sie eine Order abseits des Marktkurses und stornieren Sie sie vor der Ausführung.
+:::

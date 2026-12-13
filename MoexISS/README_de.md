@@ -1,19 +1,18 @@
 # MOEX ISS-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **MOEX ISS-Konnektor** verbindet StockSharp mit einer Quelle für russische Börsen- und Marktdaten. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie Kurse und Dividenden an der Moskauer Börse.** Mit MOEX ISS untersuchen Sie in StockSharp die Kursbewegung rund um den Ex-Tag.
 
-## Wichtige Funktionen
+:::cards
+### Märkte
 
-- Typische Abdeckung: digitale Vermögenswerte, Aktien, Futures, Optionen, Forex und CFDs, Anleihen und festverzinsliche Instrumente, Fonds und ETFs, Rohstoffe, Indizes.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher, Kerzen und Orderlog-Ereignisse.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie das Handelssegment der Aktie. Laden Sie Tageskerzen über mehrere Dividendentermine und vergleichen Sie die Jahre.
 
-## Typische Verwendung
+### Marktereignisse
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Vergleichen Sie die Dividende je Aktie mit dem Kursabschlag am Ex-Tag. Wie viele Tage dauerte es bis zum vorherigen Schlusskurs?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von MOEX ISS, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Tagesspanne
+
+Markieren Sie den Vortagesschluss im Chart. Bei einer Eröffnungslücke prüfen Sie, wann der Kurs diese Marke erstmals wieder erreicht.
+:::

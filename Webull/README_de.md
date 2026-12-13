@@ -1,20 +1,18 @@
 # Webull-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Webull-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Üben Sie im Webull-Demokonto das Aufgeben und Streichen von Orders für US-Aktien.**
 
-## Wichtige Funktionen
+:::cards
+### Demokonto
 
-- Typische Abdeckung: Aktien.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades und Orderbücher.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+[Einstieg in den Demohandel](https://stocksharp.com/s/ePFlyE9l/). Verbinden Sie das Demokonto mit **Terminal**, platzieren Sie eine Limitorder und stornieren Sie die offene Menge.
 
-## Typische Verwendung
+### Preis und Volumen
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Stellen Sie in **Terminal** die ausgeführten Trades neben das Orderbuch. So sehen Sie, zu welchen Kursen häufig gehandelt wird und welches Volumen noch verfügbar ist.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Webull, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Limitorders
+
+Setzen Sie ein Kauflimit unter dem besten Briefkurs. Suchen Sie die Order in der Liste und stornieren Sie die Restmenge.
+:::

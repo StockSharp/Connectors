@@ -1,21 +1,18 @@
 # Conector de FYERS API v3
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de FYERS API v3** conecta StockSharp con un bróker o mercado electrónico de instrumentos financieros. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Fija una condición de precio en FYERS y prueba la misma entrada con velas históricas.**
 
-## Funciones principales
+:::cards
+### Reglas de entrada
 
-- Cobertura habitual: acciones, futuros, opciones, Forex y CFD, fondos y ETF.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+En una orden GTT, define el precio que activa el envío y los datos de la orden que se lanzará.
 
-## Uso habitual
+### Revisa el resultado
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Marca cada cruce de un nivel y comprueba en las operaciones qué señales ejecutó la estrategia.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de FYERS API v3, del plan de API y de la cuenta conectada.
+### Primera conexión
+
+[Consulta cómo obtener una clave de FYERS](https://stocksharp.com/s/5KGnLzps/). Añádela a la conexión y prueba un símbolo de tu lista.
+:::

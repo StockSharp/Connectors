@@ -1,20 +1,18 @@
 # Zaif-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Zaif-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Zu welchem Yen-Kurs können Sie Bitcoin auf Zaif kaufen?** Vergleichen Sie in StockSharp den letzten Abschluss mit den offenen Angeboten.
 
-## Wichtige Funktionen
+:::cards
+### Währungspaare
 
-- Typische Abdeckung: digitale Vermögenswerte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades und Orderbücher.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie BTC/JPY und ein weiteres Yen-Paar. Vergleichen Sie die Spreads zwischen den Abschlüssen.
 
-## Typische Verwendung
+### Orderbuch
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Öffnen Sie in **Terminal** die Handelsliste neben dem Orderbuch. Verschwindet ein Angebot, suchen Sie nach einem Abschluss zu diesem Kurs.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Zaif, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Limitorders
+
+Setzen Sie im Chart von **Terminal** ein Limit. Verfolgen Sie die Ausführungen und stornieren Sie bei Bedarf die Restmenge.
+:::

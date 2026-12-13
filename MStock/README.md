@@ -1,21 +1,18 @@
 # m.Stock Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **m.Stock connector** connects StockSharp to an Indian broker and its supported exchange segments. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Replay the m.Stock order book near the 52-week high of an Indian share.**
 
-## Key capabilities
+:::cards
+### 52-week range
 
-- Typical coverage: Indian equities, indices, futures, options, currency derivatives, funds and bonds.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical candle requests for charting, analysis, and backtesting.
-- Provider-supported order submission, replacement, cancellation, and execution workflows.
-- Portfolio, balance, position, order, and trade updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Compare each last price with its 52-week high. Express the gap as a percentage to rank stocks of different prices.
 
-## Typical use
+### Save the data
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to an m.Stock account.
+Record the book in **Hydra**. Replay the seconds around a price jump to see how quickly the best quotes changed.
 
-Available instruments, exchange segments, data depth, trading permissions, rate limits, and service availability are controlled by m.Stock, the exchanges, and the connected account.
+### Build a bot
+
+Connect a price condition to an order block in **Designer**. Replay a session and check every entry on the chart.
+:::

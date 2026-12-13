@@ -1,21 +1,18 @@
 # Flattrade Pi API Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Flattrade Pi API connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Set a price trigger for an Indian stock or option on Flattrade, then follow the position in StockSharp.**
 
-## Key capabilities
+:::cards
+### Trading hours
 
-- Typical coverage: equities, futures, options, FX and CFDs, commodities.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Mark the first five minutes on the chart. Compare the volume and range with the same period of the previous session.
 
-## Typical use
+### Entry conditions
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Set the trigger on a conditional order. When the price reaches it, check the order status and compare the fill with the trigger price.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Flattrade Pi API and by the connected account or API plan.
+### Open positions
+
+Track the position size, average entry and floating profit or loss in **Terminal** as each trade comes in.
+:::

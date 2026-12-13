@@ -1,20 +1,18 @@
 # Coincheck Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Coincheck connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Follow bitcoin in Japanese yen on Coincheck.** StockSharp puts the BTC/JPY order book, trade tape and your orders on one screen.
 
-## Key capabilities
+:::cards
+### The price in yen
 
-- Typical coverage: digital assets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and order books.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Check the gap between the best bid and ask, then see how much bitcoin is available one level deeper.
 
-## Typical use
+### Trades as they happen
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Save the tape in **Hydra**. Replay a sudden jump in price to see how many trades it took and how large they were.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Coincheck and by the connected account or API plan.
+### Your first limit order
+
+Choose a price in **Terminal**, follow the order and check the yen reserved until it fills or you cancel it.
+:::

@@ -1,21 +1,18 @@
 # Conector InvertirOnline
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector InvertirOnline** conecta o StockSharp a uma corretora ou mercado eletrônico de instrumentos financeiros. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Escolha o preço da ordem limitada no mercado argentino com o livro da InvertirOnline.**
 
-## Principais recursos
+:::cards
+### Faixa do dia
 
-- Cobertura típica: ações, futuros, opções, Forex e commodities.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, livros de ordens e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Marque no gráfico o fechamento anterior. Se houver um gap na abertura, veja quando o preço volta a esse nível pela primeira vez.
 
-## Uso típico
+### Liquidez disponível
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Compare o tamanho da ordem com o volume em vários níveis de preço e estime o preço médio para a quantidade total.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de InvertirOnline, do plano de API e da conta conectada.
+### Ordens limitadas
+
+Coloque uma compra abaixo da melhor venda. Localize a ordem ativa e cancele o saldo pendente.
+:::

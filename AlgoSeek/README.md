@@ -1,19 +1,18 @@
 # AlgoSeek Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **AlgoSeek connector** connects StockSharp to a professional market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Replay a US stock session from your AlgoSeek files.** Compare quotes from individual venues with the best prices across the market in StockSharp.
 
-## Key capabilities
+:::cards
+### Your files
 
-- Typical coverage: equities, futures, options.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Point StockSharp to the data folder. Check the market time zone against the first minute of regular trading.
 
-## Typical use
+### Live quotes
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Enable the NBBO filter to keep only the best bid and ask across US exchanges. Compare the spread with one venue’s quotes.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by AlgoSeek and by the connected account or API plan.
+### Backtest
+
+Run the same strategy on a quiet day and a volatile one in **Designer**. Compare trade counts and maximum drawdown.
+:::

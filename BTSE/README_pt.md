@@ -1,21 +1,18 @@
 # Conector BTSE
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector BTSE** conecta o StockSharp a uma exchange centralizada de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Alterne entre o mercado à vista e os futuros da BTSE.** No StockSharp, confira o tamanho do contrato, acompanhe as execuções e reduza a posição aos poucos.
 
-## Principais recursos
+:::cards
+### Futuros
 
-- Cobertura típica: ativos digitais, mercados à vista, derivativos.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Informe um número inteiro de contratos futuros. Converta em unidades do ativo para comparar com uma ordem à vista.
 
-## Uso típico
+### Gestão de ordens
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Use **Reduce Only** ao encerrar parte da posição em derivativos. A ordem reduz a exposição sem abrir uma posição no sentido oposto.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de BTSE, do plano de API e da conta conectada.
+### Rede de testes
+
+Teste uma ordem de futuros na [plataforma de testes da BTSE](https://stocksharp.com/s/o0vEuE7w/) e confira o saldo da posição após um fechamento parcial.
+:::

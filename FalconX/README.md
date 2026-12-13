@@ -1,21 +1,18 @@
 # FalconX Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **FalconX connector** connects StockSharp to a digital-asset custody, settlement, or institutional service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Plan a FalconX institutional crypto order and compare TWAP execution with the initial quote.**
 
-## Key capabilities
+:::cards
+### Available liquidity
 
-- Typical coverage: digital assets, FX and CFDs.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes and order books.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported account, transfer, and transaction workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Compare the order size with the quantities available at several price levels. Estimate the average price for the full amount.
 
-## Typical use
+### Split orders
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Split a large order over time. Compare the average fill price with the quote at the start of the order.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by FalconX and by the connected account or API plan.
+### Execution details
+
+Find your order in **Terminal**. Compare its submission time with the first and last fills to see how long the trade took.
+:::

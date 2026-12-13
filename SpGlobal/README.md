@@ -1,19 +1,18 @@
 # S&P Global Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **S&P Global connector** connects StockSharp to a professional market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Track the price premium between two crude oil grades with S&P Global Commodity Insights.**
 
-## Key capabilities
+:::cards
+### Price assessments
 
-- Typical coverage: futures, commodities, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Select two grades of the same commodity. Check the currency, unit and delivery location for each price.
 
-## Typical use
+### Matching dates
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Line up the observations by date. Flag any days when only one series has a value.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by S&P Global and by the connected account or API plan.
+### Price difference
+
+Calculate the spread on each date. Find the day when the premium for one grade was highest.
+:::

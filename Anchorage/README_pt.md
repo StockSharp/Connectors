@@ -1,21 +1,18 @@
 # Conector Anchorage Digital
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Anchorage Digital** conecta o StockSharp a um serviço institucional, de custódia ou liquidação de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Gerencie ordens institucionais de cripto pela Anchorage Digital.** Confira a liquidez e os saldos disponíveis no StockSharp antes de operar.
 
-## Principais recursos
+:::cards
+### Liquidez disponível
 
-- Cobertura típica: ativos digitais.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1 e livros de ordens.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de contas, transferências e transações suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Compare o tamanho da ordem com o volume em vários níveis de preço e estime o preço médio para a quantidade total.
 
-## Uso típico
+### Saldo da conta
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Envie uma ordem limitada e confira o saldo reservado. Cancele a parte em aberto e veja quanto ficou disponível.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Anchorage Digital, do plano de API e da conta conectada.
+### Primeira conexão
+
+[Fale com a Anchorage Digital](https://stocksharp.com/s/lbW4eySW/) para confirmar o acesso da instituição e as contas disponíveis para sua equipe.
+:::

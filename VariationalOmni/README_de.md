@@ -1,18 +1,18 @@
 # Variational Omni-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Variational Omni-Konnektor** verbindet StockSharp mit einem Markt- und Analysedienst für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie Markpreis, Umsatz und Open Interest der Perpetuals auf Variational Omni.**
 
-## Wichtige Funktionen
+:::cards
+### Markpreis
 
-- Typische Abdeckung: digitale Vermögenswerte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Halten Sie den Markpreis eines Kontrakts zu zwei Zeitpunkten fest und berechnen Sie die Änderung im Zeitraum.
 
-## Typische Verwendung
+### Handelsumsatz
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Vergleichen Sie die Umsätze mehrerer Perpetuals in derselben Währung. Welcher Markt hatte den höchsten Handelswert?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Variational Omni, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Open Interest
+
+Vergleichen Sie das Open Interest am Anfang und Ende der Bewegung. Stieg oder fiel es bei steigendem Kurs?
+:::

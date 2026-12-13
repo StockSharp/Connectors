@@ -1,21 +1,18 @@
 # Conector Upstox V3
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Upstox V3** conecta o StockSharp a uma corretora ou mercado eletrônico de instrumentos financeiros. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Compare opções indianas por delta e volatilidade implícita e teste uma ordem no simulador da Upstox.**
 
-## Principais recursos
+:::cards
+### Gregas das opções
 
-- Cobertura típica: ações, futuros, opções, Forex e CFDs, fundos e ETFs.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Compare o delta e a volatilidade implícita de vários preços de exercício no mesmo vencimento. Repita após o ativo se mover.
 
-## Uso típico
+### Contratos em aberto
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Compare os contratos em aberto no início e no fim do movimento. O número aumentou ou caiu com a alta do preço?
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Upstox V3, do plano de API e da conta conectada.
+### Ordem de teste
+
+[Configure o ambiente de testes](https://stocksharp.com/s/Ok6HS1Ol/). Envie uma ordem limitada no **Terminal**, verifique o status e cancele o saldo pendente.
+:::

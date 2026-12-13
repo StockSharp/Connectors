@@ -1,20 +1,18 @@
 # Conector de SET Market Data
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de SET Market Data** conecta StockSharp con un servicio profesional de datos y análisis de mercado. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Compara los precios de lotes completos y pequeños en la bolsa de Tailandia.**
 
-## Funciones principales
+:::cards
+### Lotes incompletos
 
-- Cobertura habitual: acciones.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado, empresas, presentaciones, divulgaciones y referencia admitidos por el proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1 y libros de órdenes.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- Este adaptador está destinado al acceso a datos y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Elige una acción en la [web de SET](https://stocksharp.com/s/F0ehpJ43/). Compara las mejores cotizaciones de lotes completos y fraccionados.
 
-## Uso habitual
+### Libro de órdenes
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Observa los primeros niveles de ambos lados del libro y cómo cambia el diferencial al entrar una orden grande.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de SET Market Data, del plan de API y de la cuenta conectada.
+### Importe negociado
+
+Compara el importe diario con las acciones negociadas. ¿Qué día tuvo el precio medio más alto?
+:::

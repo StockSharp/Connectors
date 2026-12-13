@@ -1,21 +1,18 @@
 # Trading Economics Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Trading Economics connector** connects StockSharp to a professional market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Compare corporate earnings announcements with share price moves using Trading Economics.**
 
-## Key capabilities
+:::cards
+### Earnings releases
 
-- Typical coverage: equities.
-- Instrument discovery and provider reference data.
-- Provider-supported market, company, filing, disclosure, and reference data.
-- Market data supported by the adapter: Level 1 quotes, candles, financial news and financial disclosures.
-- Historical data requests for charting, analysis, and backtesting.
-- Real-time subscriptions through the provider's streaming transport.
-- This adapter is intended for data access and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Choose a company covered by [Trading Economics](https://stocksharp.com/s/hW0m7MX0/). Compare revenue for the same quarter in two consecutive years.
 
-## Typical use
+### Publication time
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Compare the timestamps with the exchange's trading hours. Separate overnight news from intraday updates.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Trading Economics and by the connected account or API plan.
+### News
+
+Open the stock's chart next to its headlines. Check how the price and trading volume changed after the announcement.
+:::

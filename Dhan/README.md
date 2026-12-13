@@ -1,21 +1,18 @@
 # DhanHQ v2 Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **DhanHQ v2 connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Compare Indian equities and options with Dhan market depth and live quotes in StockSharp.**
 
-## Key capabilities
+:::cards
+### Order book
 
-- Typical coverage: equities, futures, options, FX and CFDs, funds and ETFs.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Compare the number of shares on the bid and ask near the best prices. Watch how the balance changes after a trade.
 
-## Typical use
+### Options
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Choose a strike and expiry. Compare the call and put premiums for one lot as the underlying price changes.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by DhanHQ v2 and by the connected account or API plan.
+### Getting started
+
+[Check how to get a DhanHQ key](https://stocksharp.com/s/539vxNzR/). Add it to the connection settings and try a ticker from your watchlist.
+:::

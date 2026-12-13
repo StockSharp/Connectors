@@ -1,21 +1,18 @@
 # Conector de Trading Economics
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Trading Economics** conecta StockSharp con un servicio profesional de datos y análisis de mercado. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Compara los anuncios de resultados y la evolución de las acciones con Trading Economics.**
 
-## Funciones principales
+:::cards
+### Resultados empresariales
 
-- Cobertura habitual: acciones.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado, empresas, presentaciones, divulgaciones y referencia admitidos por el proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, velas, noticias financieras y divulgaciones financieras.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- Este adaptador está destinado al acceso a datos y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Elige una empresa en [Trading Economics](https://stocksharp.com/s/hW0m7MX0/). Compara los ingresos del mismo trimestre en dos años consecutivos.
 
-## Uso habitual
+### Hora de publicación
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Contrasta las horas con la sesión bursátil y separa las noticias nocturnas de las intradía.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Trading Economics, del plan de API y de la cuenta conectada.
+### Noticias
+
+Abre el gráfico junto a las noticias de la empresa y revisa cómo cambiaron el precio y el volumen tras el anuncio.
+:::

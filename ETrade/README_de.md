@@ -1,19 +1,18 @@
 # E*TRADE-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **E*TRADE-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Sehen Sie US-Aktienkurse und verfolgen Sie Ihre Orders über das E*TRADE-Konto.**
 
-## Wichtige Funktionen
+:::cards
+### Live-Kurse
 
-- Typische Abdeckung: Aktien.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Fügen Sie AAPL im **Terminal** hinzu. Vergleichen Sie den letzten Abschluss mit den besten Geld- und Briefkursen.
 
-## Typische Verwendung
+### Orderstatus
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Prüfen Sie Stückzahl und Limit in der Bestätigung und verfolgen Sie die Order bis zur Ausführung oder Stornierung.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von E*TRADE, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Demokonto
+
+Testen Sie Orderanfragen mit Beispielantworten in der [E*TRADE-Sandbox](https://stocksharp.com/s/1cKrnmeU/).
+:::

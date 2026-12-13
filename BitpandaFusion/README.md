@@ -1,20 +1,18 @@
 # Bitpanda Fusion Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Bitpanda Fusion connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Check euro liquidity across Bitpanda Fusion’s combined order book before sending a crypto order.**
 
-## Key capabilities
+:::cards
+### Pair selection
 
-- Typical coverage: digital assets, derivatives.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Choose a pair quoted in EUR. Multiply the best ask by your quantity to estimate the cost before fees.
 
-## Typical use
+### Available liquidity
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Add up quantities from the best ask down the book until your order is covered. Compare the average cost with the first quote.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Bitpanda Fusion and by the connected account or API plan.
+### Execution details
+
+If an order fills in parts, compare the price and quantity of each trade with the original order in **Terminal**.
+:::

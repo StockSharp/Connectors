@@ -1,18 +1,18 @@
 # Conector ESMA FIRDS
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector ESMA FIRDS** conecta o StockSharp a um serviço de dados financeiros e informações de referência. Ele traduz dados específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos com diferentes fontes de dados.
+**Identifique ativos europeus por ISIN, classe e mercado com a ESMA FIRDS.**
 
-## Principais recursos
+:::cards
+### Dados do ativo
 
-- Cobertura típica: ações e dados de referência de emissores.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado, empresas, registros, divulgações e referência suportados pelo provedor.
-- Este adaptador é destinado ao acesso a dados e não encaminha ordens.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Busque pelo ISIN e confira o nome completo e o mercado com os dados da carteira.
 
-## Uso típico
+### Classe do ativo
 
-Use-o para dados mestres de valores mobiliários, monitoramento de divulgações, pesquisa de emissores, fluxos de conformidade e análise histórica.
+Escolha a categoria CFI e filtre apenas os instrumentos ativos que correspondem à busca.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de ESMA FIRDS, do plano de API e da conta conectada.
+### Acesso aos dados
+
+Confira o ISIN e o código de mercado no [registro da ESMA](https://stocksharp.com/s/n17nlxcp/).
+:::

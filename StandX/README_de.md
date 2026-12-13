@@ -1,21 +1,18 @@
 # StandX-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **StandX-Konnektor** verbindet StockSharp mit einem On-Chain-Handels- und Liquiditätsprotokoll. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Prüfen Sie vor dem Handel mit Perpetuals auf StandX den Markpreis und die Markttiefe.**
 
-## Wichtige Funktionen
+:::cards
+### Open Interest
 
-- Typische Abdeckung: On-Chain-Vermögenswerte und Liquiditätspools, Derivate.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Übermittlung von Swaps oder Blockchain-Transaktionen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Stellen Sie letzten Kurs, Markpreis und Open Interest nebeneinander. Steigt beim Ausbruch die Zahl offener Kontrakte?
 
-## Typische Verwendung
+### Kontrakt und Index
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie den Kontraktkurs mit dem Index. Wie verändert sich der Abstand bei höherer Aktivität?
 
-Verfügbare Netzwerke, Pools, Instrumente und Transaktionen hängen von StandX, den konfigurierten RPC- oder Indexdiensten und den Wallet-Berechtigungen ab.
+### Verfügbare Liquidität
+
+Vergleichen Sie die Ordergröße mit den Mengen über mehrere Preisstufen und schätzen Sie den mittleren Ausführungspreis für die gesamte Order.
+:::

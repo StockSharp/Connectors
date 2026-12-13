@@ -1,20 +1,18 @@
 # Conector de Tradier
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Tradier** conecta StockSharp con un bróker o mercado electrónico de instrumentos financieros. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Estudia opciones estadounidenses junto a la acción subyacente.** Compara contratos en StockSharp y practica una orden en el entorno de pruebas de Tradier.
 
-## Funciones principales
+:::cards
+### Opciones
 
-- Cobertura habitual: futuros, opciones.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Elige dos opciones call con el mismo vencimiento y distintos precios de ejercicio. Sigue sus cotizaciones mientras se mueve la acción.
 
-## Uso habitual
+### Precios de compra y venta
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Compara el diferencial de compra y venta al abrir y unos minutos después. Calcula el coste de entrar en cada momento.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Tradier, del plan de API y de la cuenta conectada.
+### Cuenta demo
+
+[Consulta tu token de pruebas de Tradier](https://stocksharp.com/s/uKsG4Vln/). Conéctate en modo demo y practica el envío y la cancelación de una orden limitada.
+:::

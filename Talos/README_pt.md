@@ -1,20 +1,18 @@
 # Conector Talos
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Talos** conecta o StockSharp a um serviço institucional, de custódia ou liquidação de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Acompanhe uma ordem grande de ativos digitais na Talos da primeira à última execução.**
 
-## Principais recursos
+:::cards
+### Ordens fracionadas
 
-- Cobertura típica: ativos digitais.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick e livros de ordens.
-- Fluxos de contas, transferências e transações suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Divida uma ordem grande ao longo do tempo e compare o preço médio com a cotação inicial.
 
-## Uso típico
+### Gestão de ordens
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Se a execução for parcial, compare no **Terminal** o preço e a quantidade de cada negócio com a ordem original.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Talos, do plano de API e da conta conectada.
+### Estado da ordem
+
+No **Terminal**, compare o horário de envio da ordem com o da primeira e da última execução para medir a duração.
+:::

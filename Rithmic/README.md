@@ -1,21 +1,18 @@
 # Rithmic Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Rithmic connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Trade futures through Rithmic with the order book in view.** StockSharp puts the queue at each price beside your own fills.
 
-## Key capabilities
+:::cards
+### Order book
 
-- Typical coverage: futures, options.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Choose a futures expiry. Watch the bid size shrink or rebuild as trades go through at that price.
 
-## Typical use
+### Open positions
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Track the position size, average entry and floating profit or loss in **Terminal** as each trade comes in.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Rithmic and by the connected account or API plan.
+### Practice trade
+
+[Request a Rithmic trial](https://stocksharp.com/s/raXPh8Pf/) and use the trading simulator to rehearse opening and closing a position.
+:::

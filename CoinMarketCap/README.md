@@ -1,20 +1,18 @@
 # CoinMarketCap Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **CoinMarketCap connector** connects StockSharp to a digital-asset market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Compare daily moves and volumes for the coins in your CoinMarketCap watchlist in StockSharp.**
 
-## Key capabilities
+:::cards
+### Instrument search
 
-- Typical coverage: digital assets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Real-time subscriptions through the provider's streaming transport.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Check the asset name and trading currency. For tokens with similar tickers, compare their provider IDs before loading history.
 
-## Typical use
+### Watchlist
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Compare the daily change and trading volume of several coins. Check whether activity rose along with the price.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by CoinMarketCap and by the connected account or API plan.
+### Data access
+
+[Check how to get a CoinMarketCap key](https://stocksharp.com/s/5SZinQ68/). Add it to the connection settings and try a ticker from your watchlist.
+:::

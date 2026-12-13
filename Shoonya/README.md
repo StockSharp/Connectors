@@ -1,21 +1,18 @@
 # Shoonya API Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Shoonya API connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Choose an Indian option by strike and see where trades are going through on Shoonya.**
 
-## Key capabilities
+:::cards
+### Account access
 
-- Typical coverage: equities, futures, options, FX and CFDs, commodities.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+[Set up access with your broker](https://stocksharp.com/s/cqR039S0/). Connect your account to **Terminal** and check the available instruments.
 
-## Typical use
+### Contract selection
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Choose an underlying and expiry. Check the strike and lot size before comparing the quotes.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Shoonya API and by the connected account or API plan.
+### How deep is the book?
+
+Place the book beside the tape in **Terminal**. Check how often trades reach the price you have in mind.
+:::

@@ -1,19 +1,18 @@
 # Conector Rakuten RSS
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Rakuten RSS** conecta o StockSharp a uma corretora ou mercado eletrônico de instrumentos financeiros. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Acompanhe a abertura em Tóquio e gerencie ordens de ações japonesas pelo Rakuten MARKETSPEED II RSS.**
 
-## Principais recursos
+:::cards
+### Horário de negociação
 
-- Cobertura típica: ações, futuros, opções.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens e candles.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Marque os cinco primeiros minutos e compare o volume e a amplitude com o mesmo período do pregão anterior.
 
-## Uso típico
+### Preço e volume
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+No **Terminal**, coloque os negócios ao lado do livro. Veja em quais preços há mais negócios e quanto volume ainda está disponível.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Rakuten RSS, do plano de API e da conta conectada.
+### Gestão de ordens
+
+Envie uma ordem limitada pela sessão de negociação. Confira no **Terminal** a confirmação, as execuções parciais e a quantidade restante.
+:::

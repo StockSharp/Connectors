@@ -1,18 +1,17 @@
 # Binance-Konnektor für historische Daten
 
-Der **Binance-Konnektor für historische Daten** importiert öffentliche Binance-Marktdatenarchive in StockSharp. Er wandelt Börsendateien und Referenzdaten in das einheitliche StockSharp-Nachrichtenmodell um und ermöglicht so eine konsistente Speicherung, Analyse und Wiedergabe.
+**Spielen Sie einen Tag an der Binance Börse Trade für Trade nach.** Prüfen Sie mit Spot- und Futures-Daten in StockSharp, wie Ihre Strategie auf einen Kurssprung reagiert hätte.
 
-## Wichtige Funktionen
+:::cards
+### Historische Kurse
 
-- Abdeckung von Spot- und Derivatemärkten für digitale Vermögenswerte.
-- Instrumentensuche und Referenzdaten zu Kontrakten.
-- Historische Level-1-Kurse, Tick-Trades, Orderbücher und Zeitrahmenkerzen.
-- Downloads nach Datumsbereich zum automatisierten Auffüllen von Marktdatenspeichern.
-- Dieser Adapter ist für historische Daten vorgesehen und bietet weder Echtzeitabonnements noch Orderweiterleitung.
-- Archivformate und Kennungen von Binance werden hinter der standardisierten StockSharp-API vereinheitlicht.
+Suchen Sie in den Kerzen die stärkste Bewegung des Monats. Laden Sie für die Detailanalyse nur die Trades dieses Tages.
 
-## Typische Verwendung
+### Handelsverlauf
 
-Geeignet zum Befüllen lokaler Speicher, Schließen von Lücken in historischen Reihen sowie zum Vorbereiten von Daten für Forschung und Strategietests.
+Speichern Sie Einzelabschlüsse in **Hydra**. Spielen Sie die aktivste Minute nach. Kam zuerst das Hoch oder das Tief?
 
-Verfügbare Instrumente, Dateien, Zeiträume und Datengranularität hängen von den durch Binance veröffentlichten Archiven ab.
+### Backtest
+
+Testen Sie in **Designer** zwei Kerzenintervalle im selben Zeitraum. Vergleichen Sie Signalzahl und Zeitpunkt des ersten Trades.
+:::

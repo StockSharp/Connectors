@@ -1,21 +1,18 @@
 # StandX Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **StandX connector** connects StockSharp to an on-chain trading and liquidity protocol. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Check the mark price and available depth before trading perpetual futures on StandX.**
 
-## Key capabilities
+:::cards
+### Open interest
 
-- Typical coverage: on-chain assets and liquidity pools, derivatives.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported swap or blockchain transaction submission.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Put the last trade, mark price and open interest side by side. Watch whether open interest grows during a breakout.
 
-## Typical use
+### Contract and index
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare the contract price with its index. Check how the gap changes as trading picks up.
 
-Available networks, pools, instruments, and transaction functions depend on StandX, the configured RPC or indexer services, and wallet permissions.
+### Available liquidity
+
+Compare the order size with the quantities available at several price levels. Estimate the average price for the full amount.
+:::

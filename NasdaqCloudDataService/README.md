@@ -1,20 +1,18 @@
 # Nasdaq Cloud Data Service Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Nasdaq Cloud Data Service connector** connects StockSharp to a professional market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Compare Nasdaq option quotes, Greeks and open interest across strikes.**
 
-## Key capabilities
+:::cards
+### Contract selection
 
-- Typical coverage: equities, options, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Portfolio, balance, position, and execution-state updates.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Choose an underlying and expiry. Check the strike and lot size before comparing the quotes.
 
-## Typical use
+### Option Greeks
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+For one expiry, compare delta and implied volatility across strikes. Repeat the comparison after the underlying moves.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Nasdaq Cloud Data Service and by the connected account or API plan.
+### Open interest
+
+Compare open interest at the start and end of a price move. Did it rise or fall while the price rose?
+:::

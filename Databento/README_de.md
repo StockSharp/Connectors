@@ -1,20 +1,18 @@
 # Databento-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Databento-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Rekonstruieren Sie das Buch aus Databento-Orderdaten und spielen Sie einzelne Trades in StockSharp nach.**
 
-## Wichtige Funktionen
+:::cards
+### Orderwarteschlange
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Forex und CFDs, Anleihen und festverzinsliche Instrumente, Rohstoffe, Indizes.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher, Kerzen und Orderlog-Ereignisse.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Verfolgen Sie auf einer Preisstufe neue Orders, Löschungen und Ausführungen im Orderprotokoll.
 
-## Typische Verwendung
+### Handelsverlauf
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Speichern Sie Einzelabschlüsse in **Hydra**. Spielen Sie die aktivste Minute nach. Kam zuerst das Hoch oder das Tief?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Databento, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Datenzugang
+
+[So erhalten Sie einen Schlüssel für Databento](https://stocksharp.com/s/mvw6S4mz/). Tragen Sie ihn in die Verbindung ein und testen Sie einen Wert Ihrer Watchlist.
+:::

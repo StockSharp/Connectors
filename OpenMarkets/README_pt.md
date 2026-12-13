@@ -1,20 +1,18 @@
 # Conector OpenMarkets
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector OpenMarkets** conecta o StockSharp a uma corretora ou mercado eletrônico de instrumentos financeiros. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Compare o último negócio de uma ação australiana com a média diária ponderada por volume na OpenMarkets.**
 
-## Principais recursos
+:::cards
+### Último preço
 
-- Cobertura típica: ações, futuros, opções, títulos e renda fixa, fundos e ETFs, índices.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Compare o último negócio com o preço médio ponderado pelo volume. Veja de que lado da média saíram os maiores negócios.
 
-## Uso típico
+### Liquidez disponível
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+No **Terminal**, compare a compra planejada com a quantidade na melhor oferta de venda. Confira os níveis seguintes se precisar de mais.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de OpenMarkets, do plano de API e da conta conectada.
+### Carteira
+
+Selecione a conta e compare as ações em carteira com a quantidade nas ordens de venda abertas.
+:::

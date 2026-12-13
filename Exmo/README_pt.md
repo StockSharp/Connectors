@@ -1,19 +1,18 @@
 # Conector Exmo
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Exmo** conecta o StockSharp a uma exchange centralizada de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**O último negócio na EXMO ficou acima do preço médio ponderado por volume? Confira negócios, ofertas e saldo na mesma tela.**
 
-## Principais recursos
+:::cards
+### Último preço
 
-- Cobertura típica: ativos digitais.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick e livros de ordens.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Compare o último negócio com o preço médio ponderado pelo volume. Veja de que lado da média saíram os maiores negócios.
 
-## Uso típico
+### Preço e volume
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+No **Terminal**, coloque os negócios ao lado do livro. Veja em quais preços há mais negócios e quanto volume ainda está disponível.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Exmo, do plano de API e da conta conectada.
+### Saldo da conta
+
+Envie uma ordem limitada e confira o saldo reservado. Cancele a parte em aberto e veja quanto ficou disponível.
+:::

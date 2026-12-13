@@ -1,19 +1,18 @@
 # MOEX ISS Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **MOEX ISS connector** connects StockSharp to a source of Russian exchange and market data. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Put Moscow Exchange prices and dividends on the same timeline.** Use MOEX ISS data in StockSharp to explore how shares traded around a dividend cutoff.
 
-## Key capabilities
+:::cards
+### Markets
 
-- Typical coverage: digital assets, equities, futures, options, FX and CFDs, bonds and fixed income, funds and ETFs, commodities, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books, candles and order-log events.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Choose the trading board for your stock. Load daily candles covering several dividend payments so you can compare different years.
 
-## Typical use
+### Market events
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Compare the dividend per share with the price drop on the ex-dividend date. Count the sessions it took to regain the previous close.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by MOEX ISS and by the connected account or API plan.
+### Daily range
+
+Mark the previous close on the chart. If the opening price differs, check when the price first returns to that level.
+:::

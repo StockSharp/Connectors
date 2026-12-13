@@ -1,20 +1,18 @@
 # Conector JPX TDnet
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector JPX TDnet** conecta o StockSharp a um serviço de dados financeiros e informações de referência. Ele traduz dados específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos com diferentes fontes de dados.
+**Localize o comunicado de uma empresa japonesa no JPX TDnet e abra o original.**
 
-## Principais recursos
+:::cards
+### Código do emissor
 
-- Cobertura típica: ações e dados de referência de emissores.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado, empresas, registros, divulgações e referência suportados pelo provedor.
-- Dados de mercado suportados pelo adaptador: notícias financeiras e divulgações financeiras.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Este adaptador é destinado ao acesso a dados e não encaminha ordens.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Localize a empresa pelo código da bolsa japonesa na [lista da TDnet](https://stocksharp.com/s/LJScx9Mu/).
 
-## Uso típico
+### Eventos do mercado
 
-Use-o para dados mestres de valores mobiliários, monitoramento de divulgações, pesquisa de emissores, fluxos de conformidade e análise histórica.
+Escolha empresa e período. Ordene as manchetes pelo horário para ver o que já era conhecido a cada momento.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de JPX TDnet, do plano de API e da conta conectada.
+### Original
+
+Abra o PDF completo ou o resumo. Se houver um arquivo XBRL, compare os números do relatório.
+:::

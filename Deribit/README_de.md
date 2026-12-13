@@ -1,20 +1,18 @@
 # Deribit-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Deribit-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie Bitcoin-Optionen auf Deribit vor der Order.** StockSharp zeigt, wie sich Prämie und Open Interest je nach Basispreis und Laufzeit unterscheiden.
 
-## Wichtige Funktionen
+:::cards
+### Kontrakt wählen
 
-- Typische Abdeckung: digitale Vermögenswerte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher, Kerzen und Finanznachrichten.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie Call und Put mit gleichem Verfall und Basispreis. Prüfen Sie Mindestmenge und Tickgröße.
 
-## Typische Verwendung
+### Markt einschätzen
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie in **Terminal** Geld- und Briefkurs mit den letzten Abschlüssen. Betrachten Sie das Open Interest neben dem Tagesvolumen.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Deribit, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Testorder
+
+[Eröffnen Sie ein Deribit-Testkonto](https://stocksharp.com/s/SxT6iT3d/). Verbinden Sie es mit eigenen Testschlüsseln im Demomodus und üben Sie das Platzieren und Stornieren einer Limitorder.
+:::

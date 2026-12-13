@@ -1,20 +1,18 @@
 # DXtrade Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **DXtrade connector** connects StockSharp to an FX/CFD broker or trading platform. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Take a signal from a DXtrade chart to an order and check how long the fill took.**
 
-## Key capabilities
+:::cards
+### Bid and ask
 
-- Typical coverage: FX and CFDs.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and candles.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Compare the bid and ask at the open and again a few minutes later. Check what it would cost to enter at each point.
 
-## Typical use
+### Build a bot
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Connect a price condition to an order block in **Designer**. Replay a session and check every entry on the chart.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by DXtrade and by the connected account or API plan.
+### Order status
+
+Find your order in **Terminal**. Compare its submission time with the first and last fills to see how long the trade took.
+:::

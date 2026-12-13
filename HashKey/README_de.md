@@ -1,21 +1,18 @@
 # HashKey Global-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **HashKey Global-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie bei HashKey Global den Spotkurs mit Einstiegs- und Liquidationspreis des Futures.**
 
-## Wichtige Funktionen
+:::cards
+### Perpetuals
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte, Derivate.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Nehmen Sie Spotpaar und Perpetual in die Watchlist auf. Prüfen Sie Markt und Mengenschritt beider Instrumente vor dem Handel.
 
-## Typische Verwendung
+### Volumen zum besten Kurs
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Prüfen Sie im Orderbuch, welcher Teil Ihrer Order auf die erste Preisstufe passt und wo die nächste liegt.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von HashKey Global, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Offene Position
+
+Verfolgen Sie den mittleren Einstiegskurs, den unrealisierten Gewinn oder Verlust und den Liquidationskurs.
+:::

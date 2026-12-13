@@ -1,21 +1,18 @@
 # Conector TradeStation
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector TradeStation** conecta o StockSharp a uma corretora ou mercado eletrônico de instrumentos financeiros. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Teste o efeito do horário de negociação na estratégia e simule ordens na TradeStation.**
 
-## Principais recursos
+:::cards
+### Ordem de teste
 
-- Cobertura típica: ações, futuros, opções, Forex e CFDs, índices.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1 e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+[Configure o ambiente de testes](https://stocksharp.com/s/vsn1UEX2/). Envie uma ordem limitada no **Terminal**, verifique o status e cancele o saldo pendente.
 
-## Uso típico
+### Preço ponderado
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Compare o último preço com a média do dia ponderada pelo volume. Marque onde o gráfico cruzou esse nível.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de TradeStation, do plano de API e da conta conectada.
+### Horário do robô
+
+Defina uma janela de negociação no **Designer**. Teste a estratégia com e sem esse filtro e compare o número de negócios.
+:::

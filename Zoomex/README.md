@@ -1,21 +1,18 @@
 # Zoomex Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Zoomex connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Track the gap between a Zoomex perpetual and its index alongside your liquidation price.**
 
-## Key capabilities
+:::cards
+### Contract and index
 
-- Typical coverage: digital assets, spot markets, derivatives.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Compare the contract price with its index. Check how the gap changes as trading picks up.
 
-## Typical use
+### Open interest
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare open interest at the start and end of a price move. Did it rise or fall while the price rose?
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Zoomex and by the connected account or API plan.
+### Position details
+
+Follow the average entry price, unrealized profit or loss and liquidation price as the market moves.
+:::

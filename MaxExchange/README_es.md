@@ -1,21 +1,17 @@
 # Conector de MAX Exchange
 
-[English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
+**Sigue compras agresivas en un par con dólar taiwanés en MAX Exchange y comprueba la cantidad disponible.**
 
-El **conector de MAX Exchange** conecta StockSharp con el mercado al contado taiwanés operado por MaiCoin Group. Resulta especialmente útil para mercados de criptomonedas en TWD y USDT.
+:::cards
+### Quién inicia la operación
 
-## Funciones principales
+La cinta indica hora, cantidad y lado iniciador. Sigue una serie de compras hasta que agote las ofertas de un nivel.
 
-- Descubrimiento de instrumentos spot con estado, precisión y mínimos de orden.
-- Cotizaciones Level 1, libros Level 2, operaciones públicas y velas OHLCV.
-- Tickers, libros, operaciones y velas en tiempo real mediante WebSocket.
-- Velas históricas e instantáneas recientes mediante REST API v3.
-- Saldos, órdenes abiertas e históricas y ejecuciones privadas.
-- Órdenes market, limit, stop-market, stop-limit, post-only e IOC limit.
-- Cancelación individual y masiva, con direcciones REST y WebSocket configurables.
+### Volumen al mejor precio
 
-## Uso habitual
+Abre el libro del par elegido. Comprueba qué parte de tu orden cabe en el primer nivel y a qué precio está el siguiente.
 
-Use este conector en robots de trading, terminales, recolectores de datos TWD y sistemas de supervisión y gestión de órdenes.
+### Comprueba el resultado
 
-Los datos públicos no requieren credenciales. Las operaciones de cuenta y trading requieren la clave y el secreto de API de MAX Exchange.
+Revisa el volumen y el precio de ejecución. Consulta el saldo disponible y el reservado en cada moneda.
+:::

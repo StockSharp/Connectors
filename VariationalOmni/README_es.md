@@ -1,18 +1,18 @@
 # Conector de Variational Omni
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Variational Omni** conecta StockSharp con un servicio de datos y análisis de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Compara precio de marca, importe negociado e interés abierto de los perpetuos en Variational Omni.**
 
-## Funciones principales
+:::cards
+### Precio de marca
 
-- Cobertura habitual: activos digitales.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1.
-- Este adaptador está destinado a datos de mercado y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Anota el precio de marca del mismo contrato en dos momentos y calcula cuánto varió en ese intervalo.
 
-## Uso habitual
+### Volumen monetario
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Compara el importe negociado de varios perpetuos en la misma moneda. ¿Cuál movió más dinero?
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Variational Omni, del plan de API y de la cuenta conectada.
+### Interés abierto
+
+Compara el interés abierto al inicio y al final del movimiento. ¿Subió o bajó al subir el precio?
+:::

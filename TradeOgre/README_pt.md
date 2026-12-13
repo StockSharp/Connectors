@@ -1,19 +1,18 @@
 # Conector TradeOgre
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector TradeOgre** conecta o StockSharp a uma exchange centralizada de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Reveja um minuto intenso na TradeOgre com uma gravação anterior do livro de ofertas.**
 
-## Principais recursos
+:::cards
+### Histórico salvo
 
-- Cobertura típica: ativos digitais.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick e livros de ordens.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+A conexão ao vivo foi desativada. Abra os dados salvos no **Hydra** e confira as datas.
 
-## Uso típico
+### Livro histórico
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Escolha um instante no arquivo. Compare o volume no melhor preço com a soma dos três níveis seguintes.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de TradeOgre, do plano de API e da conta conectada.
+### Reprodução
+
+Selecione o minuto mais ativo no **Hydra** e reproduza os eventos na ordem original.
+:::

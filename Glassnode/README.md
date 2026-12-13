@@ -1,19 +1,18 @@
 # Glassnode Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Glassnode connector** connects StockSharp to a digital-asset market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Build a price history in dollars for the assets you follow on Glassnode.**
 
-## Key capabilities
+:::cards
+### Dollar prices
 
-- Typical coverage: digital assets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Choose the asset and interval in **Hydra**. Download its dollar prices for the dates you plan to test.
 
-## Typical use
+### Time frames
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Start with daily bars to find a volatile week. Switch to hourly candles to see which session drove the move.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Glassnode and by the connected account or API plan.
+### Backtest
+
+Run the same strategy on a quiet day and a volatile one in **Designer**. Compare trade counts and maximum drawdown.
+:::

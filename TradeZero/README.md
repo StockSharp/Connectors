@@ -1,21 +1,18 @@
 # TradeZero Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **TradeZero connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Track a US stock against its daily average price and place a limit order through TradeZero.**
 
-## Key capabilities
+:::cards
+### Account access
 
-- Typical coverage: equities, options.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+[Set up access with your broker](https://stocksharp.com/s/soPb5XEo/). Connect your account to **Terminal** and check the available instruments.
 
-## Typical use
+### Volume-weighted price
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare the last price with today’s volume-weighted average price. Mark where the chart crossed that level.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by TradeZero and by the connected account or API plan.
+### Limit orders
+
+Set a limit below the current offer and check that the order appears in the active list. Cancel the remaining quantity from that list.
+:::

@@ -1,21 +1,18 @@
 # Conector de Interactive Brokers
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Interactive Brokers** conecta StockSharp con un bróker o mercado electrónico de instrumentos financieros. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Gestiona tu cartera de Interactive Brokers en StockSharp.** Conecta Trader Workstation o IB Gateway para seguir precios, posiciones y órdenes.
 
-## Funciones principales
+:::cards
+### Cartera
 
-- Cobertura habitual: acciones, futuros, opciones, Forex y CFD.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes, velas y noticias financieras.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Pon el gráfico junto a la posición. Compara el precio medio de compra con la cotización antes de ajustar el número de acciones.
 
-## Uso habitual
+### Detalle de ejecución
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Si la orden se ejecuta por partes, compara en **Terminal** el precio y la cantidad de cada ejecución con la orden original.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Interactive Brokers, del plan de API y de la cuenta conectada.
+### Cuenta demo
+
+[Prueba Trader Workstation](https://stocksharp.com/s/qqB74WvL/) con fondos virtuales y revisa cómo gestiona tu robot las ejecuciones en una sesión simulada.
+:::

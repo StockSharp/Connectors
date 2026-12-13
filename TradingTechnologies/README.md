@@ -1,20 +1,18 @@
 # Trading Technologies Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Trading Technologies connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Follow futures liquidity around settlement and review partial fills with Trading Technologies.**
 
-## Key capabilities
+:::cards
+### Settlement price
 
-- Typical coverage: equities, futures, options, FX and CFDs, bonds and fixed income, funds and ETFs, commodities, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and order books.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Mark the previous settlement on the chart. Measure how far the current price is from that level.
 
-## Typical use
+### Read the market
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+In **Terminal**, compare the bid and ask with the latest trades. Check open interest separately from the day's volume.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Trading Technologies and by the connected account or API plan.
+### Order management
+
+If an order fills in parts, compare the price and quantity of each trade with the original order in **Terminal**.
+:::

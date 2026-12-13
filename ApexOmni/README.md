@@ -1,21 +1,18 @@
 # Apex Omni Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Apex Omni connector** connects StockSharp to an on-chain trading and liquidity protocol. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Track open interest as the price moves on ApeX Omni.** Use StockSharp to compare perpetuals and rehearse orders on the testnet.
 
-## Key capabilities
+:::cards
+### Open interest
 
-- Typical coverage: on-chain assets and liquidity pools, derivatives.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported swap or blockchain transaction submission.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Put the last trade, mark price and open interest side by side. Watch whether open interest grows during a breakout.
 
-## Typical use
+### Order book
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare the quantity at the best ask with the size you want to buy. Check the next price level if you need more.
 
-Available networks, pools, instruments, and transaction functions depend on Apex Omni, the configured RPC or indexer services, and wallet permissions.
+### Test network
+
+[Open the ApeX testnet](https://stocksharp.com/s/FvoJrqLX/). Select the test network in StockSharp and use separate test keys to practice placing orders.
+:::

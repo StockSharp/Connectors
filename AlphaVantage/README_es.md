@@ -1,19 +1,18 @@
 # Conector de AlphaVantage
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de AlphaVantage** conecta StockSharp con un servicio profesional de datos y análisis de mercado. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**¿Qué hicieron una acción, una divisa y el bitcoin en la misma semana?** Compara sus movimientos en StockSharp con las velas históricas de Alpha Vantage.
 
-## Funciones principales
+:::cards
+### Mercados
 
-- Cobertura habitual: acciones, futuros, opciones, Forex y CFD, fondos y ETF.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Este adaptador está destinado a datos de mercado y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Usa cierres de días en que operaron los tres mercados. Compara los cambios en porcentaje para evitar el efecto de las distintas unidades.
 
-## Uso habitual
+### Prueba histórica
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Ajusta la regla en la primera mitad del histórico en **Designer**. Conserva los parámetros y pruébala en la segunda mitad.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de AlphaVantage, del plan de API y de la cuenta conectada.
+### Acceso a los datos
+
+[Obtén una clave de Alpha Vantage](https://stocksharp.com/s/tMEUri5a/) e introdúcela en la conexión. Carga un símbolo y revisa la primera vela.
+:::

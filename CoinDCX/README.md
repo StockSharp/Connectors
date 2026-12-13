@@ -1,21 +1,18 @@
 # CoinDCX Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **CoinDCX connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Check the rupee cost of a CoinDCX spot order before and after the fill.**
 
-## Key capabilities
+:::cards
+### Pair selection
 
-- Typical coverage: digital assets, spot markets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Choose a pair quoted in INR. Multiply the best ask by your quantity to estimate the cost before fees.
 
-## Typical use
+### Available liquidity
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare the quantity at the best ask with the size you want to buy. Check the next price level if you need more.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by CoinDCX and by the connected account or API plan.
+### Execution details
+
+Select a fill and check its price and quantity. Compare the change in your cash balance with the value of the trade.
+:::

@@ -1,19 +1,18 @@
 # Conector AlgoSeek
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector AlgoSeek** conecta o StockSharp a um serviço profissional de dados e análises de mercado. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Reproduza um pregão de ações dos EUA com arquivos da AlgoSeek.** Compare no StockSharp as cotações de cada bolsa com os melhores preços do mercado.
 
-## Principais recursos
+:::cards
+### Seus arquivos
 
-- Cobertura típica: ações, futuros, opções.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Este adaptador é destinado a dados de mercado e não encaminha ordens.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Indique a pasta de dados. Confira o fuso do mercado pelo primeiro minuto do pregão regular.
 
-## Uso típico
+### Cotações ao vivo
 
-Use-o para alimentar gráficos, armazenamento de mercado, análises, pesquisas e testes de estratégias com dados do provedor.
+Ative o filtro NBBO para ver só a melhor compra e venda entre as bolsas americanas. Compare o spread com o de uma bolsa.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de AlgoSeek, do plano de API e da conta conectada.
+### Teste histórico
+
+Teste a mesma estratégia no **Designer** em um dia calmo e outro volátil. Compare o número de negócios e a queda máxima.
+:::

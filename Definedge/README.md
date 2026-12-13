@@ -1,21 +1,18 @@
 # Definedge Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Definedge connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Test Indian options entries with Definedge candles before automating your orders in StockSharp.**
 
-## Key capabilities
+:::cards
+### Options
 
-- Typical coverage: equities, futures, options, FX and commodities.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Choose a strike and expiry. Compare the call and put premiums for one lot as the underlying price changes.
 
-## Typical use
+### Trading hours
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Mark the first five minutes on the chart. Compare the volume and range with the same period of the previous session.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Definedge and by the connected account or API plan.
+### Build a bot
+
+Connect a price condition to an order block in **Designer**. Replay a session and check every entry on the chart.
+:::

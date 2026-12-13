@@ -1,21 +1,18 @@
 # FXCM Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **FXCM connector** connects StockSharp to an FX/CFD broker or trading platform. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Compare FXCM spreads at the London open and see how a trade affects your margin.**
 
-## Key capabilities
+:::cards
+### Currency pairs
 
-- Typical coverage: equities, FX and CFDs, bonds and fixed income, commodities, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Select a pair from your broker's list. Compare the spread on EUR/USD and GBP/USD as the London session begins.
 
-## Typical use
+### Bid and ask
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare the bid and ask at the open and again a few minutes later. Check what it would cost to enter at each point.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by FXCM and by the connected account or API plan.
+### Margin
+
+Compare free margin before and after the fill. Check how much the open position uses.
+:::

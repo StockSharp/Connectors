@@ -1,21 +1,18 @@
 # Mirae Asset Sharekhan Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Mirae Asset Sharekhan connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Monitor the opening range and your futures position at Mirae Asset Sharekhan.**
 
-## Key capabilities
+:::cards
+### Price levels
 
-- Typical coverage: equities, futures, options, FX and CFDs, funds and ETFs, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Mark the high and low of the first 15 minutes. Follow the next few candles to see which boundary the price reaches first.
 
-## Typical use
+### Open interest
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare open interest at the start and end of a price move. Did it rise or fall while the price rose?
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Mirae Asset Sharekhan and by the connected account or API plan.
+### Futures positions
+
+Check the number of contracts, average entry price and unrealized profit or loss while the market moves.
+:::

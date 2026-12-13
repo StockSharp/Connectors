@@ -1,20 +1,18 @@
 # StockData.org Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **StockData.org connector** connects StockSharp to a professional market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Find the news behind a premarket move in US stocks with StockData.org.**
 
-## Key capabilities
+:::cards
+### Market data
 
-- Typical coverage: equities.
-- Instrument discovery and provider reference data.
-- Provider-supported market, company, filing, disclosure, and reference data.
-- Market data supported by the adapter: Level 1 quotes, candles, financial news and financial disclosures.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for data access and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+[Check data coverage](https://stocksharp.com/s/idsFwJEs/). Pick an exchange and see which instruments your subscription covers.
 
-## Typical use
+### Extended hours
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Enable extended hours for the stock. Compare the last premarket price with the opening trade.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by StockData.org and by the connected account or API plan.
+### News
+
+Open the stock's chart next to its headlines. Check how the price and trading volume changed after the announcement.
+:::

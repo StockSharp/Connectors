@@ -1,21 +1,18 @@
 # Anchorage Digital-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Anchorage Digital-Konnektor** verbindet StockSharp mit einem Verwahrungs-, Abwicklungs- oder institutionellen Dienst für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verwalten Sie institutionelle Kryptoorders über Anchorage Digital.** Prüfen Sie Liquidität und verfügbare Kontobestände vor dem Handel in StockSharp.
 
-## Wichtige Funktionen
+:::cards
+### Verfügbare Liquidität
 
-- Typische Abdeckung: digitale Vermögenswerte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse und Orderbücher.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Konto-, Transfer- und Transaktionsabläufe.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie die Ordergröße mit den Mengen über mehrere Preisstufen und schätzen Sie den mittleren Ausführungspreis für die gesamte Order.
 
-## Typische Verwendung
+### Kontostand
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Geben Sie eine Limitorder ein und prüfen Sie den reservierten Betrag. Stornieren Sie den offenen Teil und vergleichen Sie das freie Guthaben.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Anchorage Digital, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Erste Verbindung
+
+[Kontaktieren Sie Anchorage Digital](https://stocksharp.com/s/lbW4eySW/), um den Handelszugang Ihrer Organisation und die verfügbaren Konten zu klären.
+:::

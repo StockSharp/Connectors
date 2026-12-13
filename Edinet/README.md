@@ -1,20 +1,18 @@
 # EDINET Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **EDINET connector** connects StockSharp to a financial-data and reference-information service. It translates provider-specific data into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different data sources.
+**Follow Japanese company filings as news in StockSharp with EDINET.**
 
-## Key capabilities
+:::cards
+### Reports
 
-- Typical coverage: equities and issuer reference data.
-- Instrument discovery and provider reference data.
-- Provider-supported market, company, filing, disclosure, and reference data.
-- Market data supported by the adapter: financial news and financial disclosures.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for data access and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Find the issuer by its EDINET code. Filter the filings to that issuer to separate companies with similar names.
 
-## Typical use
+### Market events
 
-Use this connector for security master data, disclosure monitoring, issuer research, compliance workflows, and historical analysis.
+Choose a company and a date range. Line up the headlines by time to see what the market knew at each point.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by EDINET and by the connected account or API plan.
+### Data access
+
+Use the filing date and issuer to locate the original document in [EDINET](https://stocksharp.com/s/wjPNn3uo/).
+:::

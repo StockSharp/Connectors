@@ -1,21 +1,18 @@
 # Aevo Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Aevo connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Follow crypto options and perpetuals on Aevo in one workspace.** Watch option premiums, your position and the margin left for the next order in StockSharp.
 
-## Key capabilities
+:::cards
+### Options
 
-- Typical coverage: digital assets, spot markets, derivatives.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and order books.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Find a call and a put with the same strike and expiry. Compare their best offers as the perpetual moves.
 
-## Typical use
+### Open positions
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Check available margin before the trade. After the fill, see how much collateral the position uses.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Aevo and by the connected account or API plan.
+### Test network
+
+[Open the Aevo testnet](https://stocksharp.com/s/3PKooDro/). Select the test network in StockSharp and use separate test keys to practice placing orders.
+:::

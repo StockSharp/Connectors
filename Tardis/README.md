@@ -1,20 +1,18 @@
 # Tardis.dev Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Tardis.dev connector** connects StockSharp to a digital-asset market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Reconstruct a minute of crypto trading from historical trades and order book updates on Tardis.dev.**
 
-## Key capabilities
+:::cards
+### Exchange coverage
 
-- Typical coverage: digital assets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Real-time subscriptions through the provider's streaming transport.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Check [available dates on Tardis.dev](https://stocksharp.com/s/jNwGEQ1D/). Pick a venue and a day with both trades and order book updates.
 
-## Typical use
+### Order book replay
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Take a snapshot from your archive. Compare the quantity offered at the best price with the combined quantity at the next three levels.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Tardis.dev and by the connected account or API plan.
+### Market replay
+
+Select the busiest minute of the recording in **Hydra**. Follow the updates in their original order.
+:::

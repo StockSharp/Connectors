@@ -1,20 +1,18 @@
 # Latoken Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Latoken connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Check a LATOKEN pair before your bot places its first order.** StockSharp shows the price and quantity increments alongside the market data you need to choose an order size.
 
-## Key capabilities
+:::cards
+### Trading increments
 
-- Typical coverage: digital assets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and order books.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Look up the pair's smallest price and quantity steps. Match your bot's limits and order sizes to them.
 
-## Typical use
+### How deep is the book?
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Place the book beside the tape in **Terminal**. Check how often trades reach the price you have in mind.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Latoken and by the connected account or API plan.
+### Follow your order
+
+Watch the order status and the amount still reserved on your account. Cancel any unfilled quantity from the same workspace.
+:::

@@ -1,21 +1,18 @@
 # Raydium-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Raydium-Konnektor** verbindet StockSharp mit einem On-Chain-Handels- und Liquiditätsprotokoll. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie Swaps auf Solana und prüfen Sie die über Raydium erhaltene Tokenmenge.**
 
-## Wichtige Funktionen
+:::cards
+### Token-Paar
 
-- Typische Abdeckung: On-Chain-Vermögenswerte und Liquiditätspools.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Übermittlung von Swaps oder Blockchain-Transaktionen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Prüfen Sie vor der Kursanfrage beide Token-Adressen und die Tauschrichtung.
 
-## Typische Verwendung
+### Aktivität
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie für dasselbe Paar Anzahl und mittlere Größe der Swaps in zwei aufeinanderfolgenden Stunden.
 
-Verfügbare Netzwerke, Pools, Instrumente und Transaktionen hängen von Raydium, den konfigurierten RPC- oder Indexdiensten und den Wallet-Berechtigungen ab.
+### Token-Tausch
+
+Vergleichen Sie die erhaltene Menge mit dem ursprünglichen Angebot und prüfen Sie beide Guthaben.
+:::

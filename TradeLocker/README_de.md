@@ -1,20 +1,18 @@
 # TradeLocker-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **TradeLocker-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie Währungsspreads zur Londoner Eröffnung und testen Sie einen Trade in TradeLocker.**
 
-## Wichtige Funktionen
+:::cards
+### Kontoauswahl
 
-- Typische Abdeckung: Aktien, Futures, Forex und CFDs, Fonds und ETFs, Indizes.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+[Erstellen Sie ein TradeLocker-Profil](https://stocksharp.com/s/bR9asH1w/). Wählen Sie in **Terminal** das Demokonto Ihres Brokers und prüfen Sie die Kontowährung.
 
-## Typische Verwendung
+### Währungspaare
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Wählen Sie die Paare aus der Brokerliste und vergleichen Sie die Spreads von EUR/USD und GBP/USD zum Londoner Handelsbeginn.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von TradeLocker, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Margin
+
+Vergleichen Sie die freie Margin vor und nach der Ausführung. Wie viel bindet die offene Position?
+:::

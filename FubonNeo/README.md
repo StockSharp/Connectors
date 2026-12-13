@@ -1,21 +1,18 @@
 # Fubon Neo API Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Fubon Neo API connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Follow Taiwan stocks and switch between day and night futures sessions with Fubon Neo.**
 
-## Key capabilities
+:::cards
+### Trading sessions
 
-- Typical coverage: equities, futures, options, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Select the TAIFEX contract and session. Compare the last daytime price with the first night trade.
 
-## Typical use
+### Order management
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+If an order fills in parts, compare the price and quantity of each trade with the original order in **Terminal**.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Fubon Neo API and by the connected account or API plan.
+### Getting started
+
+[Check how to get a Fubon Neo key](https://stocksharp.com/s/dL18bLwK/). Add it to the connection settings and try a ticker from your watchlist.
+:::

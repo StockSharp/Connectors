@@ -1,21 +1,18 @@
 # Conector Bluefin
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Bluefin** conecta o StockSharp a um protocolo de negociação e liquidez on-chain. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Opere perpétuos da Bluefin na Sui com índice, contratos em aberto e preço de liquidação na mesma tela.**
 
-## Principais recursos
+:::cards
+### Cotações ao vivo
 
-- Cobertura típica: ativos on-chain e pools de liquidez, derivativos.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Envio de swaps ou transações de blockchain suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Veja o último negócio ao lado do índice. Compare a diferença antes e depois de um pico de atividade.
 
-## Uso típico
+### Contratos em aberto
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Compare os contratos em aberto no início e no fim do movimento para ver se a exposição total aumentou ou diminuiu.
 
-Redes, pools, instrumentos e funções de transação disponíveis dependem de Bluefin, dos serviços RPC ou de indexação e das permissões da carteira.
+### Antes de negociar
+
+Veja a alavancagem e o preço de liquidação de cada posição. Confira a distância até o preço atual.
+:::

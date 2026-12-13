@@ -1,20 +1,18 @@
 # TPEx-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **TPEx-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie Bewertung und Handelsaktivität taiwanischer Aktien an der TPEx.**
 
-## Wichtige Funktionen
+:::cards
+### Bewertung
 
-- Typische Abdeckung: Aktien.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Anbieter unterstützte Markt-, Unternehmens-, Einreichungs-, Offenlegungs- und Referenzdaten.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Dieser Adapter ist für den Datenzugriff vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie Kurs-Gewinn-Verhältnis und Kurs-Buchwert-Verhältnis zweier Unternehmen derselben Branche zum gleichen Stichtag.
 
-## Typische Verwendung
+### Durchschnittsgröße
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Teilen Sie das Tagesvolumen durch die Anzahl der Abschlüsse. Stieg mit dem Volumen auch die mittlere Handelsgröße?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von TPEx, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Historische Kurse
+
+Laden Sie Tageskerzen eines Monats. Vergleichen Sie Schlusskurs, Hoch und Tief, um Aktien zu finden, die nahe dem Tageshoch schlossen.
+:::

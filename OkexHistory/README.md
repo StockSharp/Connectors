@@ -1,19 +1,18 @@
 # OkexHistory Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **OkexHistory connector** connects StockSharp to a digital-asset market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Backtest a spread between OKX spot and perpetual markets on matching dates.**
 
-## Key capabilities
+:::cards
+### Historical data
 
-- Typical coverage: digital assets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Check available dates in the [exchange archive](https://stocksharp.com/s/vIg3dHTD/). Choose the market, symbol and data type in **Hydra**.
 
-## Typical use
+### Side by side
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Use the same interval on both charts in **Terminal**. Look for the first candle where the prices start to diverge.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by OkexHistory and by the connected account or API plan.
+### Test a rule
+
+Save both price series in **Hydra**. Try different entry thresholds in **Designer** and compare the trades on the chart.
+:::

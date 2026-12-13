@@ -1,20 +1,18 @@
 # Bitmex-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Bitmex-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Prüfen Sie die frühere Orderwarteschlange bei BitMEX und simulieren Sie die damaligen Gebühren.**
 
-## Wichtige Funktionen
+:::cards
+### Gespeicherte Historie
 
-- Typische Abdeckung: digitale Vermögenswerte, Forex und CFDs.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher, Kerzen und Orderlog-Ereignisse.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Die Live-Anbindung ist nicht mehr verfügbar. Öffnen Sie in **Hydra** eine vorhandene Aufzeichnung und prüfen Sie den Zeitraum.
 
-## Typische Verwendung
+### Orderwarteschlange
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Verfolgen Sie auf einer Preisstufe neue Orders, Löschungen und Ausführungen im Orderprotokoll.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Bitmex, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Kosten im Backtest
+
+Stellen Sie in **Designer** die Provision ein und wiederholen Sie den Test für denselben Zeitraum. Vergleichen Sie das Ergebnis mit dem Lauf ohne Gebühren.
+:::

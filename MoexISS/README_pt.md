@@ -1,19 +1,18 @@
 # Conector MOEX ISS
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector MOEX ISS** conecta o StockSharp a uma fonte de dados de bolsa e de mercado da Rússia. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Compare as cotações e os dividendos da Bolsa de Moscou.** Use dados da MOEX ISS no StockSharp para estudar as ações perto da data ex-dividendo.
 
-## Principais recursos
+:::cards
+### Mercados
 
-- Cobertura típica: ativos digitais, ações, futuros, opções, Forex e CFDs, títulos e renda fixa, fundos e ETFs, commodities, índices.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens, candles e eventos do log de ordens.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Este adaptador é destinado a dados de mercado e não encaminha ordens.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Escolha o segmento de negociação da ação. Carregue candles diários de vários períodos de dividendos para comparar os anos.
 
-## Uso típico
+### Eventos do mercado
 
-Use-o para alimentar gráficos, armazenamento de mercado, análises, pesquisas e testes de estratégias com dados do provedor.
+Compare o dividendo por ação com a queda na data ex. Conte os pregões até a recuperação do fechamento anterior.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de MOEX ISS, do plano de API e da conta conectada.
+### Faixa do dia
+
+Marque no gráfico o fechamento anterior. Se houver um gap na abertura, veja quando o preço volta a esse nível pela primeira vez.
+:::

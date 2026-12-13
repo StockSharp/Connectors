@@ -1,21 +1,18 @@
 # Shoonya API-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Shoonya API-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Wählen Sie bei Shoonya eine indische Option nach Basispreis und prüfen Sie die tatsächlichen Handelspreise.**
 
-## Wichtige Funktionen
+:::cards
+### Kontozugang
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Forex und CFDs, Rohstoffe.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+[Richten Sie den Zugang beim Broker ein](https://stocksharp.com/s/cqR039S0/). Verbinden Sie Ihr Konto mit **Terminal** und prüfen Sie die verfügbaren Instrumente.
 
-## Typische Verwendung
+### Kontraktwahl
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Wählen Sie Basiswert und Verfall. Prüfen Sie Basispreis und Losgröße vor dem Kursvergleich.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Shoonya API, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Tiefe im Orderbuch
+
+Öffnen Sie in **Terminal** das Orderbuch neben der Handelsliste. Wie oft wird zu Ihrem Wunschkurs gehandelt?
+:::

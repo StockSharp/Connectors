@@ -1,21 +1,18 @@
 # Conector de QFEX
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de QFEX** conecta StockSharp con un exchange centralizado de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Compara el interés abierto de QFEX con la cantidad que se puede ejecutar ahora en el libro.**
 
-## Funciones principales
+:::cards
+### Interés abierto
 
-- Cobertura habitual: activos digitales, derivados.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Coloca juntos el último precio, el precio de marca y el interés abierto. Observa si aumenta el interés abierto durante una ruptura.
 
-## Uso habitual
+### Liquidez disponible
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Compara el tamaño de la orden con la cantidad disponible en varios niveles. Estima el precio medio de toda la operación.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de QFEX, del plan de API y de la cuenta conectada.
+### Gestión de órdenes
+
+Si la orden se ejecuta por partes, compara en **Terminal** el precio y la cantidad de cada ejecución con la orden original.
+:::

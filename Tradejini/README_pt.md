@@ -1,20 +1,18 @@
 # Conector Tradejini
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Tradejini** conecta o StockSharp a uma corretora ou mercado eletrônico de instrumentos financeiros. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Teste uma estratégia de faixa de abertura em ações indianas e acompanhe as ordens pela Tradejini.**
 
-## Principais recursos
+:::cards
+### Níveis de preço
 
-- Cobertura típica: ações, futuros, opções, Forex e commodities.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Marque a máxima e a mínima dos primeiros 15 minutos. Acompanhe os candles seguintes e veja qual limite o preço toca primeiro.
 
-## Uso típico
+### Horário do robô
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Defina uma janela de negociação no **Designer**. Teste a estratégia com e sem esse filtro e compare o número de negócios.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Tradejini, do plano de API e da conta conectada.
+### Gestão de ordens
+
+Envie uma ordem limitada pela sessão de negociação. Confira no **Terminal** a confirmação, as execuções parciais e a quantidade restante.
+:::

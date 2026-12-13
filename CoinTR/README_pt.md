@@ -1,21 +1,17 @@
 # Conector CoinTR
 
-[English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
+**Veja os negócios de um candle da CoinTR e escolha o preço limite em liras turcas.**
 
-O **conector CoinTR** liga o StockSharp à CoinTR, uma bolsa de criptomoedas focada no mercado turco. Ele disponibiliza os instrumentos spot da CoinTR por meio do modelo padrão de mensagens do StockSharp.
+:::cards
+### Escolha do par
 
-## Principais recursos
+Escolha um par em TRY. Multiplique a melhor oferta de venda pela quantidade para estimar o custo antes das taxas.
 
-- Descoberta de instrumentos spot com precisão de preço e quantidade e limites de negociação.
-- Cotações de nível 1, snapshots do livro de ofertas de nível 2 e negócios públicos.
-- Tickers, livros, negócios e candles em tempo real via WebSocket.
-- Candles OHLCV históricos nos intervalos suportados pela CoinTR.
-- Saldos da carteira, ordens ativas e notificações privadas de execuções.
-- Envio de ordens a mercado, limitadas e por gatilho e cancelamento de ordens.
-- Endereços REST e WebSocket público e privado configuráveis.
+### Dos negócios aos candles
 
-## Uso típico
+Escolha um candle de um minuto e abra os negócios desse minuto. Identifique abertura, fechamento, máxima e mínima.
 
-Use o conector em robôs de negociação, terminais, coletores de dados, ferramentas de monitoramento e serviços de gestão de ordens nos mercados spot da CoinTR.
+### Gestão de ordens
 
-Os dados públicos não exigem credenciais. A negociação e o acesso à conta exigem chave de API, segredo e frase secreta com as permissões adequadas. Em uma compra a mercado, a CoinTR interpreta o volume como um valor na moeda de cotação; ordens limitadas e vendas a mercado usam a quantidade do ativo-base.
+Escolha o preço no livro do **Terminal**. Digite a quantidade e confira o volume restante a cada execução.
+:::

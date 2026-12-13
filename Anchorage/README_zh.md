@@ -1,21 +1,18 @@
 # Anchorage Digital 连接器
 [English](README.md) | [Русский](README_ru.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Anchorage Digital 连接器**将 StockSharp 接入数字资产托管、结算或机构服务。 它把提供商特有的数据和操作转换为统一的 StockSharp 消息模型，使应用程序能够在不同场所使用相同的订阅和工作流程。
+**通过 Anchorage Digital 管理机构数字资产订单。** 在 StockSharp 下单前同时查看流动性与机构账户可用余额。
 
-## 主要功能
+:::cards
+### 盘口深度
 
-- 典型覆盖范围：数字资产。
-- 发现交易品种并获取提供商参考数据。
-- 适配器支持的市场数据：Level 1 行情、订单簿。
-- 请求历史数据，用于图表、分析和策略回测。
-- 提供商支持的账户、转账和交易流程。
-- 投资组合、余额、持仓和成交状态更新。
-- 通过提供商的流式传输通道进行实时订阅。
-- 提供商特有的传输、会话和数据格式均封装在标准 StockSharp API 之后。
+对比委托量和多个档位的可用数量，估算整笔订单的平均成交价。
 
-## 适用场景
+### 账户余额
 
-适用于需要直接连接提供商的实时策略、交易终端、订单管理服务和监控工具。
+提交限价单，查看冻结金额。撤销未成交部分后，再核对可用余额。
 
-可用交易品种、数据深度、交易权限、请求限制和服务可用性由 Anchorage Digital、API 套餐及所连接账户的权限决定。
+### 首次连接
+
+[联系 Anchorage Digital](https://stocksharp.com/s/lbW4eySW/)，确认贵机构的交易权限及团队可用的账户。
+:::

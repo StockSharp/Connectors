@@ -1,20 +1,18 @@
 # SinoPac Shioaji Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **SinoPac Shioaji connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Rehearse the Taiwan market open with SinoPac Shioaji and test your first stock order.**
 
-## Key capabilities
+:::cards
+### Practice order
 
-- Typical coverage: equities, futures, options, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+[Set up the test environment](https://stocksharp.com/s/XxgrJju3/). Submit a limit order in **Terminal**, check its status and cancel any unfilled quantity.
 
-## Typical use
+### Price and volume
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Put the trade tape next to the book in **Terminal**. See which prices attract the most trades and how much is still on offer.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by SinoPac Shioaji and by the connected account or API plan.
+### Trading hours
+
+Mark the first five minutes on the chart. Compare the volume and range with the same period of the previous session.
+:::

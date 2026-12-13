@@ -1,19 +1,18 @@
 # Cboe DataShop / LiveVol 连接器
 [English](README.md) | [Русский](README_ru.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Cboe DataShop / LiveVol 连接器**将 StockSharp 接入专业市场数据与分析服务。 它把提供商特有的数据和操作转换为统一的 StockSharp 消息模型，使应用程序能够在不同场所使用相同的订阅和工作流程。
+**利用 Cboe DataShop 历史报价、希腊值与隐含波动率研究美国期权交易。**
 
-## 主要功能
+:::cards
+### 期权希腊值
 
-- 典型覆盖范围：股票、期权。
-- 发现交易品种并获取提供商参考数据。
-- 适配器支持的市场数据：Level 1 行情、逐笔成交、K 线。
-- 请求历史数据，用于图表、分析和策略回测。
-- 此适配器用于获取市场数据，不提供订单路由。
-- 提供商特有的传输、会话和数据格式均封装在标准 StockSharp API 之后。
+选取同一到期日，对比不同行权价的 Delta 和隐含波动率。标的变动后再看一次。
 
-## 适用场景
+### 实时报价
 
-适用于使用提供商数据驱动图表、市场数据存储、分析、研究和策略测试。
+核对报价与最新成交的时间。价格差异有时源于报价滞后。
 
-可用交易品种、数据深度、交易权限、请求限制和服务可用性由 Cboe DataShop / LiveVol、API 套餐及所连接账户的权限决定。
+### 历史行情
+
+[了解 Cboe 数据](https://stocksharp.com/s/qfV51RY3/)，确认订阅涵盖的市场、品种和日期。
+:::

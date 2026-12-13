@@ -1,19 +1,18 @@
 # Conector de QuantHouse QuantFEED
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de QuantHouse QuantFEED** conecta StockSharp con un servicio profesional de datos y análisis de mercado. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Reproduce una sesión de QuantHouse QuantFEED y observa cómo cambió el libro entre operaciones.**
 
-## Funciones principales
+:::cards
+### Tus archivos
 
-- Cobertura habitual: acciones, futuros, opciones, Forex y CFD, bonos y renta fija, fondos y ETF, materias primas, índices.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Este adaptador está destinado a datos de mercado y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Indica la carpeta de datos. Comprueba la zona horaria con el primer minuto de la sesión regular.
 
-## Uso habitual
+### Libro histórico
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Elige un momento del archivo. Compara el volumen al mejor precio con la suma de los tres niveles siguientes.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de QuantHouse QuantFEED, del plan de API y de la cuenta conectada.
+### Cada operación cuenta
+
+Guarda las operaciones en **Hydra**. Reproduce un salto de precio y observa cuántas operaciones se cruzaron y de qué tamaño.
+:::

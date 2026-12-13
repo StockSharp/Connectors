@@ -1,20 +1,18 @@
 # CoinEx Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **CoinEx connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Watch a spot alert turn into a futures trade on CoinEx.** In StockSharp, you can build a bot that watches one market and places orders on the other.
 
-## Key capabilities
+:::cards
+### Two markets
 
-- Typical coverage: digital assets, spot markets, derivatives.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and order books.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Select the spot pair and a futures contract for the same asset. Compare their prices and book depth side by side.
 
-## Typical use
+### A two-instrument bot
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+In **Designer**, connect the spot price to your entry condition and choose the futures contract for the order block.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by CoinEx and by the connected account or API plan.
+### Review the outcome
+
+Test the rule on historical data. On a connected account, track the open position and its unrealized profit or loss in **Terminal**.
+:::

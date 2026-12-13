@@ -1,21 +1,18 @@
 # Conector Quiver Quantitative
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Quiver Quantitative** conecta o StockSharp a um serviço profissional de dados e análises de mercado. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Descubra com a Quiver Quantitative quando as operações de congressistas dos EUA e executivos foram divulgadas.**
 
-## Principais recursos
+:::cards
+### Operações de congressistas
 
-- Cobertura típica: ações.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado, empresas, registros, divulgações e referência suportados pelo provedor.
-- Dados de mercado suportados pelo adaptador: notícias financeiras e divulgações financeiras.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Este adaptador é destinado ao acesso a dados e não encaminha ordens.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Escolha uma empresa nos [dados da Quiver](https://stocksharp.com/s/37dSXZJn/) e veja as compras e vendas declaradas por membros do Congresso dos EUA.
 
-## Uso típico
+### Compras de executivos
 
-Use-o para alimentar gráficos, armazenamento de mercado, análises, pesquisas e testes de estratégias com dados do provedor.
+Consulte as compras de ações pela direção da empresa. Veja se vários executivos compraram na mesma semana.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Quiver Quantitative, do plano de API e da conta conectada.
+### Data da divulgação
+
+Compare o dia da operação com o da divulgação. Use a data de divulgação para testar o sinal.
+:::

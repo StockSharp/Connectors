@@ -1,19 +1,18 @@
 # Conector de LSEG Real-Time
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de LSEG Real-Time** conecta StockSharp con un servicio profesional de datos y análisis de mercado. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Sigue un instrumento de LSEG por su RIC y reproduce los cambios de profundidad.**
 
-## Funciones principales
+:::cards
+### Fuente
 
-- Cobertura habitual: acciones, futuros, opciones, Forex y CFD, bonos y renta fija, materias primas, índices.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick y libros de órdenes.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- Este adaptador está destinado a datos de mercado y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Introduce el RIC y verifica el mercado y la divisa del instrumento.
 
-## Uso habitual
+### Último precio
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Compara el último cruce con el precio medio ponderado por volumen. ¿A qué lado de esa media se hicieron las mayores operaciones?
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de LSEG Real-Time, del plan de API y de la cuenta conectada.
+### Guarda los datos
+
+Graba el libro en **Hydra**. Reproduce los segundos cercanos a un salto de precio y observa la velocidad de los cambios en las mejores ofertas.
+:::

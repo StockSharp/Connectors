@@ -1,21 +1,18 @@
 # Conector de Coinbase
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Coinbase** conecta StockSharp con un exchange centralizado de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Compara bitcoin y ether frente al dólar en Coinbase.** Sigue la actividad y gestiona las órdenes al contado en StockSharp.
 
-## Funciones principales
+:::cards
+### Lista de seguimiento
 
-- Cobertura habitual: activos digitales, mercados al contado, derivados.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes, velas y eventos del registro de órdenes.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Coloca BTC/USD y ETH/USD en filas contiguas de **Terminal** para comparar la variación porcentual y el rango diario.
 
-## Uso habitual
+### Últimas operaciones
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Elige un pico de volumen. La cinta muestra si se debió a pocas operaciones grandes o a muchas pequeñas.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Coinbase, del plan de API y de la cuenta conectada.
+### Saldo de la cuenta
+
+Envía una orden limitada y observa el saldo reservado. Cancela la parte pendiente y revisa el saldo disponible.
+:::

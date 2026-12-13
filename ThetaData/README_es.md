@@ -1,20 +1,18 @@
 # Conector de ThetaData
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de ThetaData** conecta StockSharp con un servicio profesional de datos y análisis de mercado. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Reconstruye una vela de opciones de un minuto con las operaciones de ThetaData.**
 
-## Funciones principales
+:::cards
+### Datos de mercado
 
-- Cobertura habitual: acciones, opciones, índices.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- Este adaptador está destinado a datos de mercado y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+[Consulta la cobertura](https://stocksharp.com/s/ayUPnyPA/). Elige una bolsa y comprueba qué instrumentos incluye tu suscripción.
 
-## Uso habitual
+### Elección del contrato
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Elige el subyacente y el vencimiento. Revisa el precio de ejercicio y el tamaño del lote antes de comparar precios.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de ThetaData, del plan de API y de la cuenta conectada.
+### De operaciones a velas
+
+Elige una vela de un minuto y abre sus operaciones. Localiza la apertura, el cierre y los dos extremos.
+:::

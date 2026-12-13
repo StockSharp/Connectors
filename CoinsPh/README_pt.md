@@ -1,21 +1,18 @@
 # Conector Coins.ph
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Coins.ph** conecta o StockSharp a uma exchange centralizada de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Defina o orçamento em pesos filipinos na Coins.ph e confira a quantidade mínima da ordem.**
 
-## Principais recursos
+:::cards
+### Escolha do par
 
-- Cobertura típica: ativos digitais, mercados à vista.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Escolha um par em PHP. Multiplique a melhor oferta de venda pela quantidade para estimar o custo antes das taxas.
 
-## Uso típico
+### Tamanho da ordem
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Confira a quantidade mínima e o incremento do par. Calcule o valor da menor ordem ao preço atual.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Coins.ph, do plano de API e da conta conectada.
+### Ordens stop
+
+Defina o gatilho e o limite. Após o disparo, confira a quantidade executada no seu preço ou em condição melhor.
+:::

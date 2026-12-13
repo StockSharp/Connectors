@@ -1,20 +1,18 @@
 # Open DART Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Open DART connector** connects StockSharp to a financial-data and reference-information service. It translates provider-specific data into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different data sources.
+**Track a Korean issuer's financial disclosures and find the final version with Open DART.**
 
-## Key capabilities
+:::cards
+### Issuer reports
 
-- Typical coverage: equities and issuer reference data.
-- Instrument discovery and provider reference data.
-- Provider-supported market, company, filing, disclosure, and reference data.
-- Market data supported by the adapter: Level 1 quotes, financial news and financial disclosures.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for data access and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Choose a company in [Open DART](https://stocksharp.com/s/WP6bhS54/). Filter filings by report type and fiscal year.
 
-## Typical use
+### Market events
 
-Use this connector for security master data, disclosure monitoring, issuer research, compliance workflows, and historical analysis.
+Choose a company and a date range. Line up the headlines by time to see what the market knew at each point.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Open DART and by the connected account or API plan.
+### Revisions
+
+Compare the full list of filings with the final reports filter. Check the publication date of the latest version.
+:::

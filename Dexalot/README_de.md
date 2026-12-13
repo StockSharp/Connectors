@@ -1,20 +1,18 @@
 # Dexalot-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Dexalot-Konnektor** verbindet StockSharp mit dem zentralen On-Chain-Limit-Orderbuch von Dexalot auf der Avalanche-basierten Dexalot L1. Er kombiniert öffentliche REST- und WebSocket-Daten mit EVM-Vertragsaufrufen für Spothandel und Kontostände.
+**Platzieren Sie eine Limitorder im dezentralen Orderbuch von Dexalot und prüfen Sie die Gebühren je Abschluss.**
 
-## Wichtige Funktionen
+:::cards
+### Verfügbare Liquidität
 
-- Instrumentensuche und Referenzdaten für Dexalot-Spot-Tokenpaare.
-- Level-1- und Orderbuch-Snapshots aus Vertragsabfragen mit anschließenden Live-Aktualisierungen über WebSocket; historische Level-1- und Orderbuchereignisse sind nicht verfügbar.
-- Öffentliche REST-Kerzenhistorie der letzten 500 Intervalle mit Datums- und Mengenfilterung; Live-Trades und Kerzen über WebSocket.
-- Kerzenintervalle von 5, 15 und 30 Minuten, 1 und 4 Stunden sowie 1 Tag.
-- Limit- und Marktaufträge auf der Blockchain einschließlich Post-only-Verhalten und konfigurierbarer Vermeidung von Eigengeschäften.
-- Ändern, einzelnes Stornieren und Sammelstornierung von Aufträgen; Iceberg-Aufträge, absolute Ablauffristen und gruppenweises Schließen von Positionen werden nicht unterstützt.
-- Token-Guthaben des Portfolios, Auftrags- und Ausführungshistorie sowie Abgleich des privaten Zustands über REST, WebSocket und EVM-RPC.
+Vergleichen Sie auf beiden Seiten die ersten drei Stufen. Wie schnell füllt sich das Buch nach einem großen Abschluss wieder?
 
-## Typische Verwendung
+### Limitorders
 
-Verwenden Sie diesen Konnektor für Live-Spotstrategien, Handelsterminals und Order-Management-Dienste, die das Dexalot-Orderbuch und On-Chain-Ausführung benötigen.
+Wählen Sie im Orderbuch von **Terminal** den Preis und geben Sie die Menge ein. Prüfen Sie nach jedem Abschluss die Restmenge.
 
-Für den Handel sind Wallet-Adresse und privater Schlüssel erforderlich; außerdem fallen Gas-Kosten und Bestätigungslatenzen an. Verfügbare Paare, Stream-Rückblick, API-Limits, Vertragsverfügbarkeit und Finalität hängen von Dexalot und den gewählten Netzwerkendpunkten ab.
+### Handelskosten
+
+Vergleichen Sie den Handelswert mit der Saldoänderung und prüfen Sie Höhe und Währung der Gebühr.
+:::

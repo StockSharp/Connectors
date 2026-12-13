@@ -1,20 +1,18 @@
 # dxFeed Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **dxFeed connector** connects StockSharp to a professional market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Combine dxFeed option Greeks and order-level events to study both pricing and liquidity.**
 
-## Key capabilities
+:::cards
+### Option Greeks
 
-- Typical coverage: digital assets, equities, futures, options, FX and CFDs, commodities.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books, candles and order-log events.
-- Historical data requests for charting, analysis, and backtesting.
-- Real-time subscriptions through the provider's streaming transport.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+For one expiry, compare delta and implied volatility across strikes. Repeat the comparison after the underlying moves.
 
-## Typical use
+### Order queue
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Pick one price level. Follow new orders, cancellations and trades to explain each change in the queue.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by dxFeed and by the connected account or API plan.
+### Data access
+
+[Explore dxFeed data](https://stocksharp.com/s/g8s1sdBF/). Check which venues, symbols and dates are included in your subscription.
+:::

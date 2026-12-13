@@ -1,21 +1,18 @@
 # Injective Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Injective connector** connects StockSharp to an on-chain trading and liquidity protocol. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Check the tick size and index price for an Injective derivative before sizing a position.**
 
-## Key capabilities
+:::cards
+### Trading increments
 
-- Typical coverage: on-chain assets and liquidity pools, derivatives.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported swap or blockchain transaction submission.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Look up the pair's smallest price and quantity steps. Match your bot's limits and order sizes to them.
 
-## Typical use
+### Contract and index
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare the contract price with its index. Check how the gap changes as trading picks up.
 
-Available networks, pools, instruments, and transaction functions depend on Injective, the configured RPC or indexer services, and wallet permissions.
+### Position details
+
+Follow the average entry price, unrealized profit or loss and liquidation price as the market moves.
+:::

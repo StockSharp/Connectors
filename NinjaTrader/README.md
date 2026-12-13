@@ -1,21 +1,18 @@
 # NinjaTrader Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **NinjaTrader connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Test a futures opening-range strategy in the NinjaTrader simulator.**
 
-## Key capabilities
+:::cards
+### Price levels
 
-- Typical coverage: futures.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Mark the high and low of the first 15 minutes. Follow the next few candles to see which boundary the price reaches first.
 
-## Typical use
+### Read the market
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+In **Terminal**, compare the bid and ask with the latest trades. Check open interest separately from the day's volume.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by NinjaTrader and by the connected account or API plan.
+### Demo account
+
+[Check how to start a demo](https://stocksharp.com/s/mUzs2c3S/). Connect the demo account to **Terminal**, place a limit order and cancel any unfilled quantity.
+:::

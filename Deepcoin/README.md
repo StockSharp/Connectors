@@ -1,21 +1,18 @@
 # Deepcoin Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Deepcoin connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Manage spot orders and individual futures positions side by side on Deepcoin.**
 
-## Key capabilities
+:::cards
+### Markets
 
-- Typical coverage: digital assets, spot markets, derivatives.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Compare the spread and available quantity for the same asset on spot and futures. Check the contract size before comparing volumes.
 
-## Typical use
+### Order size
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Choose the market and check the quantity units. After the trade, compare your position size with the amount filled.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Deepcoin and by the connected account or API plan.
+### Order management
+
+Use **Reduce Only** when closing part of a derivatives position. The order can cut exposure without opening a position in the opposite direction.
+:::

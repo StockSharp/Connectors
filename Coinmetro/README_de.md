@@ -1,20 +1,18 @@
 # Coinmetro-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Coinmetro-Konnektor** verbindet StockSharp mit der Coinmetro-Spotbörse. Er kombiniert REST-Endpunkte für Instrumente, Konto, Orders und Kerzen mit WebSocket-Aktualisierungen für Markt- und private Aktivitäten und unterstützt getrennte Live- und Demoumgebungen.
+**Testen Sie den Spot-Bot in der Coinmetro-Demo vor der Verbindung zum Livekonto.**
 
-## Wichtige Funktionen
+:::cards
+### Orderbuch
 
-- Coinmetro-Spotinstrumente und deren Handelsregeln suchen.
-- Live-Level-1-Kurse, Markttiefe und Tick-Trades per WebSocket abonnieren.
-- Historische Kerzen für 1, 5 und 30 Minuten, 4 Stunden und einen Tag laden.
-- Limit- und Market-Orders mit unterstützten GTC-, IOC-, FOK- und GTD-Parametern aufgeben.
-- Einzelne Orders oder Gruppen passender offener Orders stornieren.
-- Salden, offene und historische Orders sowie eigene Trades laden.
-- Zwischen konfigurierbaren Live- und Demo-REST- und WebSocket-Endpunkten wechseln.
+Vergleichen Sie auf beiden Seiten die ersten drei Stufen. Wie schnell füllt sich das Buch nach einem großen Abschluss wieder?
 
-## Typische Verwendung
+### Handelsbot
 
-Der Konnektor eignet sich zur Beobachtung des Coinmetro-Spotmarkts, zum Laden von Kerzenhistorien und für automatisierten Handel. Private Live-Vorgänge benötigen ein Zugriffstoken mit passenden Rechten; der Demomodus nutzt separate offene Endpunkte und kann sein Demotoken automatisch beziehen.
+Verbinden Sie in **Designer** eine Kursbedingung mit dem Orderblock. Spielen Sie eine Sitzung nach und prüfen Sie die Einstiege im Chart.
 
-Kerzen sind ausschließlich historisch und werden nicht live fortgesetzt. Atomarer Ersatz sowie bedingte, Iceberg- und Post-only-Orders werden nicht unterstützt; Orderbücher werden als Snapshots statt als StockSharp-Inkremente veröffentlicht. Privates Abgleichintervall und API-Ratenlimits sollten beim Strategiedesign berücksichtigt werden.
+### Demokonto
+
+[Eröffnen Sie ein Demokonto bei Coinmetro](https://stocksharp.com/s/H1rFkewp/). Üben Sie im Demomodus von StockSharp das Öffnen und Schließen einer Position.
+:::

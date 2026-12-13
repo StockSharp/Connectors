@@ -1,20 +1,18 @@
 # IQFeed-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **IQFeed-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Was geschah direkt nach der Meldung?** Vergleichen Sie in StockSharp Nachrichten, Kurse und Trades von IQFeed anhand der Uhrzeit.
 
-## Wichtige Funktionen
+:::cards
+### Nachrichten
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Forex und CFDs, Anleihen und festverzinsliche Instrumente, Fonds und ETFs, Rohstoffe, Indizes.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher, Kerzen, Orderlog-Ereignisse und Finanznachrichten.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Öffnen Sie die Nachrichten neben dem Chart einer US-Aktie. Suchen Sie den ersten Abschluss nach der Veröffentlichung.
 
-## Typische Verwendung
+### Orderbuch
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Öffnen Sie in **Terminal** die Handelsliste neben dem Orderbuch. Verschwindet ein Angebot, suchen Sie nach einem Abschluss zu diesem Kurs.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von IQFeed, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Historische Kurse
+
+Laden Sie in **Hydra** Ticks derselben Uhrzeit eines normalen Tages und vergleichen Sie die Abschlüsse pro Minute.
+:::

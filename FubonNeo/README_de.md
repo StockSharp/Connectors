@@ -1,21 +1,18 @@
 # Fubon Neo API-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Fubon Neo API-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie Aktien aus Taiwan und wechseln Sie mit Fubon Neo zwischen Tag- und Nachthandel der Futures.**
 
-## Wichtige Funktionen
+:::cards
+### Handelssitzungen
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Indizes.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie TAIFEX-Kontrakt und Sitzung. Vergleichen Sie den letzten Tageskurs mit dem ersten Nachtabschluss.
 
-## Typische Verwendung
+### Orderverwaltung
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie bei Teilausführungen in **Terminal** Preis und Menge jedes Abschlusses mit der ursprünglichen Order.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Fubon Neo API, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Erste Verbindung
+
+[So erhalten Sie einen Schlüssel für Fubon Neo](https://stocksharp.com/s/dL18bLwK/). Tragen Sie ihn in die Verbindung ein und testen Sie einen Wert Ihrer Watchlist.
+:::

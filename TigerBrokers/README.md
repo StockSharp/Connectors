@@ -1,20 +1,18 @@
 # Tiger Brokers OpenAPI Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Tiger Brokers OpenAPI connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Track the first five minutes of stock trading alongside open orders at Tiger Brokers.**
 
-## Key capabilities
+:::cards
+### Account access
 
-- Typical coverage: equities, futures, options, FX and CFDs, funds and ETFs.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+[Set up access with your broker](https://stocksharp.com/s/UUzQ4ySw/). Connect your account to **Terminal** and check the available instruments.
 
-## Typical use
+### Trading hours
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Mark the first five minutes on the chart. Compare the volume and range with the same period of the previous session.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Tiger Brokers OpenAPI and by the connected account or API plan.
+### Portfolio
+
+Select the securities account and compare the number of shares held with the quantity in open sell orders.
+:::

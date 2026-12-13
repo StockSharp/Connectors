@@ -1,19 +1,18 @@
 # FactSet Prices Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **FactSet Prices connector** connects StockSharp to a professional market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Compare FactSet prices for equities, bonds and indices in one StockSharp workspace.**
 
-## Key capabilities
+:::cards
+### Markets
 
-- Typical coverage: equities, FX and CFDs, bonds and fixed income, funds and ETFs, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Place a stock, its sector ETF and a market index on the same watchlist. Compare moves at the open.
 
-## Typical use
+### Daily range
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Locate the midpoint between bid and ask within the daily range. Compare it with the most recent close.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by FactSet Prices and by the connected account or API plan.
+### Data access
+
+[Check your FactSet access](https://stocksharp.com/s/y0PA7qTz/) and select the sign-in method configured for your firm.
+:::

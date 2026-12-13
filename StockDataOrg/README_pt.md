@@ -1,20 +1,18 @@
 # Conector StockData.org
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector StockData.org** conecta o StockSharp a um serviço profissional de dados e análises de mercado. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Encontre na StockData.org as notícias que antecederam uma oscilação de ações americanas no pré-mercado.**
 
-## Principais recursos
+:::cards
+### Dados de mercado
 
-- Cobertura típica: ações.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado, empresas, registros, divulgações e referência suportados pelo provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, candles, notícias financeiras e divulgações financeiras.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Este adaptador é destinado ao acesso a dados e não encaminha ordens.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+[Consulte a cobertura](https://stocksharp.com/s/idsFwJEs/). Escolha uma bolsa e veja quais ativos fazem parte da sua assinatura.
 
-## Uso típico
+### Horário estendido
 
-Use-o para alimentar gráficos, armazenamento de mercado, análises, pesquisas e testes de estratégias com dados do provedor.
+Inclua o horário estendido. Compare o último preço do pré-mercado com a abertura.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de StockData.org, do plano de API e da conta conectada.
+### Notícias
+
+Abra o gráfico ao lado das notícias da empresa e veja como preço e volume mudaram após o anúncio.
+:::

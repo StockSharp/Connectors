@@ -1,18 +1,17 @@
 # KuCoin-Konnektor für historische Daten
 
-Der **KuCoin-Konnektor für historische Daten** importiert öffentliche KuCoin-Marktdatenarchive in StockSharp. Er vereinheitlicht herunterladbare Spot- und Futuresdaten im standardisierten StockSharp-Nachrichtenmodell.
+**Ermitteln Sie anhand der KuCoin-Historie, welche Marke innerhalb einer Kerze zuerst erreicht wurde.**
 
-## Wichtige Funktionen
+:::cards
+### Börsenarchiv
 
-- Instrumentensuche und Referenzdaten für Spot- und Futuresmärkte.
-- Historische Tick-Trades, Orderbücher und Zeitrahmenkerzen.
-- Downloads nach Datumsbereich zum reproduzierbaren Auffüllen von Marktdatenspeichern.
-- Börsensymbole und Marktsegmente werden StockSharp-Instrumentenkennungen zugeordnet.
-- Dieser Adapter ist für historische Daten vorgesehen und bietet weder Echtzeitabonnements noch Orderweiterleitung.
-- Archivtransport und Dateiformate von KuCoin werden hinter der standardisierten StockSharp-API verborgen.
+Prüfen Sie die Daten im [Börsenarchiv](https://stocksharp.com/s/PSFGTI01/). Wählen Sie Markt, Symbol und Datentyp in **Hydra**.
 
-## Typische Verwendung
+### Handelsverlauf
 
-Geeignet zum Vorbereiten von KuCoin-Historien für Charts, Analysen, Marktwiedergabe und Strategietests.
+Speichern Sie Einzelabschlüsse in **Hydra**. Spielen Sie die aktivste Minute nach. Kam zuerst das Hoch oder das Tief?
 
-Verfügbare Instrumente, Dateien, Zeiträume, Tiefen und Kerzenintervalle hängen von den durch KuCoin vorgehaltenen öffentlichen Datensätzen ab.
+### Reihenfolge testen
+
+Spielen Sie die Trades in **Designer** nach. Welche Kursbedingung Ihres Bots wäre zuerst erfüllt gewesen?
+:::

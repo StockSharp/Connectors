@@ -1,21 +1,18 @@
 # Phemex Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Phemex connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Watch how a wave of spot buying affects the gap to Phemex perpetuals.**
 
-## Key capabilities
+:::cards
+### Derivatives
 
-- Typical coverage: digital assets, spot markets, derivatives.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+For the same token, compare the best ask on spot with the best bid on the perpetual. Measure the gap again after a burst of trades.
 
-## Typical use
+### Who took the initiative?
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+The trade tape shows the time, size and initiating side of each trade. Follow a run of purchases as it reaches the next price level.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Phemex and by the connected account or API plan.
+### Futures positions
+
+Check the number of contracts, average entry price and unrealized profit or loss while the market moves.
+:::

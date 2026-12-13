@@ -1,21 +1,18 @@
 # Interactive Brokers Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Interactive Brokers connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Manage an Interactive Brokers portfolio in StockSharp.** Connect Trader Workstation or IB Gateway to follow prices, positions and orders together.
 
-## Key capabilities
+:::cards
+### Portfolio
 
-- Typical coverage: equities, futures, options, FX and CFDs.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books, candles and financial news.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Put a stock chart beside your position. Check your average entry and the latest quote before changing the number of shares.
 
-## Typical use
+### Execution details
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+If an order fills in parts, compare the price and quantity of each trade with the original order in **Terminal**.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Interactive Brokers and by the connected account or API plan.
+### Demo account
+
+[Try Trader Workstation](https://stocksharp.com/s/qqB74WvL/) with virtual funds. Use a paper trading session to check how your bot handles fills.
+:::

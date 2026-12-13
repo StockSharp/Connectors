@@ -1,20 +1,18 @@
 # Conector Yobit
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Yobit** conecta o StockSharp a uma exchange centralizada de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Compare pares da YoBit antes de enviar uma ordem pequena.** Consulte no StockSharp a quantidade mínima, o spread e os últimos negócios.
 
-## Principais recursos
+:::cards
+### Quantidade mínima
 
-- Cobertura típica: ativos digitais.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick e livros de ordens.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Confira a menor quantidade aceita pelo mercado e compare com o volume que o robô calculou.
 
-## Uso típico
+### Preço atual
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+No **Terminal**, compare o último negócio com a melhor compra e a melhor venda. Veja se ainda há ofertas naquele preço.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Yobit, do plano de API e da conta conectada.
+### Saldo da ordem
+
+Acompanhe a execução da ordem limitada. Cancele o restante se precisar e veja quanto do saldo ficou livre para o próximo negócio.
+:::

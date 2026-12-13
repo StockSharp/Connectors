@@ -1,21 +1,18 @@
 # Conector de X Open Hub
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de X Open Hub** conecta StockSharp con un bróker o plataforma de Forex/CFD. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Sigue el diferencial de un par de divisas y comprueba el margen de una posición demo en X Open Hub.**
 
-## Funciones principales
+:::cards
+### Pares de divisas
 
-- Cobertura habitual: acciones, futuros, Forex y CFD, materias primas, índices.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1 y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Elige los pares de tu bróker. Compara los diferenciales de EUR/USD y GBP/USD al abrir Londres.
 
-## Uso habitual
+### Punto medio
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Traza el punto medio entre compra y venta. Comprueba si cambió uno o ambos lados.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de X Open Hub, del plan de API y de la cuenta conectada.
+### Posiciones abiertas
+
+Comprueba el margen libre antes de operar. Tras la ejecución, revisa la garantía que usa la posición.
+:::

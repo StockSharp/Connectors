@@ -1,20 +1,18 @@
 # Zaif Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Zaif connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**What price can you get for bitcoin in yen on Zaif?** Compare the last trade with the orders still available in StockSharp.
 
-## Key capabilities
+:::cards
+### Currency pairs
 
-- Typical coverage: digital assets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and order books.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Select BTC/JPY and a second yen pair. Watch how wide the spread gets on each market between trades.
 
-## Typical use
+### Order book
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Put the tape beside the book in **Terminal**. When an offer disappears, look for a trade at that price.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Zaif and by the connected account or API plan.
+### Limit orders
+
+Set a limit on the chart in **Terminal**. Follow the fills and cancel the remaining quantity if the price moves away.
+:::

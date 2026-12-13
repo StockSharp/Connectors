@@ -1,20 +1,18 @@
 # Conector Motilal Oswal MO API
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Motilal Oswal MO API** conecta o StockSharp a uma corretora ou mercado eletrônico de instrumentos financeiros. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Confira o volume disponível na cotação do futuro antes de enviar uma ordem pela Motilal Oswal.**
 
-## Principais recursos
+:::cards
+### Leitura do mercado
 
-- Cobertura típica: ações, futuros, opções, Forex e CFDs, commodities.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick e livros de ordens.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Compare no **Terminal** as melhores ofertas com os últimos negócios. Veja o total de contratos em aberto ao lado do volume do dia.
 
-## Uso típico
+### Liquidez disponível
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+No **Terminal**, compare a compra planejada com a quantidade na melhor oferta de venda. Confira os níveis seguintes se precisar de mais.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Motilal Oswal MO API, do plano de API e da conta conectada.
+### Detalhes da execução
+
+Se a execução for parcial, compare no **Terminal** o preço e a quantidade de cada negócio com a ordem original.
+:::

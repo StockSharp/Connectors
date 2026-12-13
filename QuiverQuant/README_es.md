@@ -1,21 +1,18 @@
 # Conector de Quiver Quantitative
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Quiver Quantitative** conecta StockSharp con un servicio profesional de datos y análisis de mercado. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Averigua con Quiver Quantitative cuándo se hicieron públicas las operaciones de legisladores de EE. UU. y directivos.**
 
-## Funciones principales
+:::cards
+### Operaciones del Congreso
 
-- Cobertura habitual: acciones.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado, empresas, presentaciones, divulgaciones y referencia admitidos por el proveedor.
-- Datos de mercado admitidos por el adaptador: noticias financieras y divulgaciones financieras.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- Este adaptador está destinado al acceso a datos y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Elige una empresa en los [datos de Quiver](https://stocksharp.com/s/37dSXZJn/) y busca las compras y ventas declaradas por miembros del Congreso de EE. UU.
 
-## Uso habitual
+### Compras de directivos
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Busca compras de acciones por parte de directivos. Comprueba si varios compraron en la misma semana.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Quiver Quantitative, del plan de API y de la cuenta conectada.
+### Fecha de publicación
+
+Compara la fecha de la operación con la de publicación. Usa esta última para probar una señal.
+:::

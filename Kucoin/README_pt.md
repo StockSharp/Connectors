@@ -1,20 +1,18 @@
 # Conector Kucoin
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Kucoin** conecta o StockSharp a uma exchange centralizada de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Quanto o preço futuro na KuCoin se afasta do preço à vista?** Acompanhe os dois mercados no StockSharp e veja como a diferença muda durante uma alta.
 
-## Principais recursos
+:::cards
+### Dois gráficos
 
-- Cobertura típica: ativos digitais, mercados à vista, derivativos.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens e eventos do log de ordens.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Abra no **Terminal** o par à vista e o contrato perpétuo do mesmo ativo. Use o mesmo intervalo para comparar as velas.
 
-## Uso típico
+### Posição em futuros
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Confira o número de contratos, o preço médio de entrada e o resultado em aberto enquanto os preços mudam.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Kucoin, do plano de API e da conta conectada.
+### Teste sua ideia
+
+Salve as duas séries no **Hydra**. No **Designer**, varie a diferença de preço exigida para entrar e compare os negócios no gráfico.
+:::

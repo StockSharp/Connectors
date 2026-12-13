@@ -1,17 +1,17 @@
 # NovaDAX Connector
 
-[Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
+**Investigate a surge in buying on NovaDAX and test a volume alert for pairs quoted in reais.**
 
-The **NovaDAX connector** integrates StockSharp with NovaDAX's spot cryptocurrency market. Its focus on Brazilian-real pairs makes it useful for market monitoring, data collection, and automated trading in the Brazilian crypto market.
+:::cards
+### Who took the initiative?
 
-## Key capabilities
+The trade tape shows the time, size and initiating side of each trade. Follow a run of purchases as it reaches the next price level.
 
-- Discovery of spot instruments with trading state, price and amount precision, and minimum-order limits.
-- Level 1 quotes, Level 2 order books, public trades, and OHLCV candle history.
-- Real-time ticker, depth, and trade subscriptions through Socket.IO.
-- REST snapshots, recent trades, and historical candles.
-- Balances, active and historical orders, order status, and private fills.
-- Market, limit, stop-market, and stop-limit orders with individual and symbol-wide cancellation.
-- Configurable REST and Socket.IO addresses, sub-account identifier, and Engine.IO protocol version.
+### Inside a candle
 
-Public market data is available without credentials. Portfolio and trading operations require a NovaDAX API key and secret; a sub-account identifier can be supplied when needed.
+Pick a candle with high volume. Use the trade tape to see whether it came from a few large trades or a steady stream of small ones.
+
+### An alert for your bot
+
+Save candles in **Hydra**. Test a volume threshold in **Designer** and see how often it would have triggered during the day.
+:::

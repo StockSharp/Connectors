@@ -1,19 +1,18 @@
 # Cetus-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Cetus-Konnektor** verbindet StockSharp mit einem On-Chain-Handels- und Liquiditätsprotokoll. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Ermitteln Sie den Tauschkurs in Cetus-Pools auf Sui und prüfen Sie die erhaltene Menge.**
 
-## Wichtige Funktionen
+:::cards
+### Liquiditätspools
 
-- Typische Abdeckung: On-Chain-Vermögenswerte und Liquiditätspools.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse und Tick-Trades.
-- Vom Anbieter unterstützte Übermittlung von Swaps oder Blockchain-Transaktionen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie beide Token und prüfen Sie die Pooladresse. Auch beim selben Paar kann sich die Handelsaktivität je nach Pool deutlich unterscheiden.
 
-## Typische Verwendung
+### Ordergröße
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie zwei Beträge im selben Pool. Teilen Sie jeweils die erwartete Ausgabe durch die Eingabe, um den Kurs zu ermitteln.
 
-Verfügbare Netzwerke, Pools, Instrumente und Transaktionen hängen von Cetus, den konfigurierten RPC- oder Indexdiensten und den Wallet-Berechtigungen ab.
+### Token-Tausch
+
+Vergleichen Sie die erhaltene Menge mit dem ursprünglichen Angebot und prüfen Sie beide Guthaben.
+:::

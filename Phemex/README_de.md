@@ -1,21 +1,18 @@
 # Phemex-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Phemex-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Wie verändert eine Kaufwelle am Spotmarkt den Abstand zum Perpetual bei Phemex?**
 
-## Wichtige Funktionen
+:::cards
+### Derivate
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte, Derivate.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie beim selben Token den besten Spot-Briefkurs mit dem besten Perpetual-Geldkurs. Messen Sie den Abstand nach einer Folge von Trades erneut.
 
-## Typische Verwendung
+### Wer treibt den Kurs?
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Die Handelsliste zeigt Zeit, Menge und auslösende Seite. Verfolgen Sie, wie eine Kaufserie das Angebot auf einer Preisstufe aufbraucht.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Phemex, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Offene Futures-Position
+
+Behalten Sie die Kontraktzahl, den mittleren Einstiegskurs und den unrealisierten Gewinn oder Verlust im Blick.
+:::

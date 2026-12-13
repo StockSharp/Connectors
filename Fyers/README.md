@@ -1,21 +1,18 @@
 # FYERS API v3 Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **FYERS API v3 connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Set a price trigger for a FYERS order and test the same entry rule on historical candles.**
 
-## Key capabilities
+:::cards
+### Entry conditions
 
-- Typical coverage: equities, futures, options, FX and CFDs, funds and ETFs.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+With a GTT order, specify the trigger level and the order to submit when that level is reached.
 
-## Typical use
+### Check the result
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Choose a price level and mark each time it was crossed. Verify on the trade list which signals the strategy acted on.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by FYERS API v3 and by the connected account or API plan.
+### Getting started
+
+[Check how to get a FYERS key](https://stocksharp.com/s/5KGnLzps/). Add it to the connection settings and try a ticker from your watchlist.
+:::

@@ -1,21 +1,17 @@
 # Dukascopy JForex Connector
 
-[Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
+**Replay changes in the forex order book with Dukascopy JForex and practise entries on a demo account.**
 
-The **Dukascopy JForex connector** connects StockSharp to Dukascopy Bank through the official Java JForex SDK. The SDK establishes the secure authenticated session with Dukascopy trading servers; the .NET adapter exchanges commands and events with it through a loopback-only bridge.
+:::cards
+### Currency pairs
 
-## Key capabilities
+Select a pair from your broker's list. Compare the spread on EUR/USD and GBP/USD as the London session begins.
 
-- Discovery of FX, CFD, metal, index, commodity, bond, and other instruments exposed by the account.
-- Level 1 quotes, tick trades, order-book updates, and time-frame candles.
-- Historical tick and candle requests through JForex history services.
-- Market, limit, stop, stop-limit, and JForex-specific order commands.
-- Order registration, replacement, cancellation, execution updates, balances, and positions.
-- Separate demo and live JForex service addresses, both configurable in adapter settings.
-- The bridge can be started from a supplied executable JAR or managed as a separate local process.
+### Save the data
 
-## Runtime model
+Record the book in **Hydra**. Replay the seconds around a price jump to see how quickly the best quotes changed.
 
-Java is required because Dukascopy publishes and supports JForex as a Java API. The included Maven bridge project uses the official `DDS2-jClient-JForex` package. It listens only on the local loopback interface and does not expose account credentials to the network.
+### Demo account
 
-Use the connector for live strategies, terminals, monitoring, and order-management services that need Dukascopy through the standard StockSharp message model. Available instruments, history, market depth, and trading permissions depend on the connected Dukascopy account.
+[Open a Dukascopy demo account](https://stocksharp.com/s/4FbVNw0g/). Select demo mode in StockSharp and practice opening and closing a position.
+:::

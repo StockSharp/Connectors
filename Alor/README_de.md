@@ -1,20 +1,18 @@
 # Alor-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Alor-Konnektor** verbindet StockSharp mit einem Broker oder Handelsdienst für russische Märkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie über Alor eine Moskauer Aktie und den zugehörigen Future.** Vergleichen Sie Kurse in StockSharp und testen Sie Orders im Übungsdepot.
 
-## Wichtige Funktionen
+:::cards
+### Märkte
 
-- Typische Abdeckung: Aktien, Futures, Optionen.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Öffnen Sie beide Orderbücher. Rechnen Sie vor dem Mengenvergleich die Kontrakte in die entsprechende Aktienzahl um.
 
-## Typische Verwendung
+### Orderverwaltung
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie bei Teilausführungen in **Terminal** Preis und Menge jedes Abschlusses mit der ursprünglichen Order.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Alor, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Demokonto
+
+[Nutzen Sie die Testumgebung von Alor](https://stocksharp.com/s/0hrVnHun/). Senden Sie eine Testorder und prüfen Sie danach den Depotbestand.
+:::

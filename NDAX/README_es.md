@@ -1,21 +1,18 @@
 # Conector de NDAX
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de NDAX** conecta StockSharp con un exchange centralizado de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Compara el último precio de bitcoin en NDAX con las ofertas actuales en dólares canadienses.**
 
-## Funciones principales
+:::cards
+### Precio actual
 
-- Cobertura habitual: activos digitales, mercados al contado.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Mira en **Terminal** la última operación junto a la mejor compra y venta. Comprueba si aún hay ofertas al mismo precio.
 
-## Uso habitual
+### Liquidez disponible
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Compara en **Terminal** tu compra prevista con la cantidad al mejor precio de venta. Revisa los niveles siguientes si hace falta.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de NDAX, del plan de API y de la cuenta conectada.
+### Órdenes limitadas
+
+Elige el precio en el gráfico. Si la orden se ejecuta en parte, revisa la cantidad pendiente antes de cancelarla.
+:::

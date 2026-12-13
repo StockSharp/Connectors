@@ -1,21 +1,18 @@
 # Conector FXOpen TickTrader
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector FXOpen TickTrader** conecta o StockSharp a uma corretora ou plataforma de Forex/CFD. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Explore a liquidez de câmbio com a FXOpen TickTrader e pratique na conta demo.**
 
-## Principais recursos
+:::cards
+### Pares de moedas
 
-- Cobertura típica: ações, futuros, Forex e CFDs, commodities, índices.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, livros de ordens e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Compare compra e venda de dois pares no mesmo instante. Meça os spreads em pips.
 
-## Uso típico
+### Liquidez disponível
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Observe os primeiros níveis dos dois lados do livro e veja como o spread muda quando entra uma ordem grande.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de FXOpen TickTrader, do plano de API e da conta conectada.
+### Conta demo
+
+[Veja como abrir uma conta demo da FXOpen](https://stocksharp.com/s/kRfE0IJg/). Envie uma ordem de teste e localize-a no histórico.
+:::

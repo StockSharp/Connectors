@@ -1,20 +1,18 @@
 # Phillip POEMS Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Phillip POEMS connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Connect your Phillip POEMS account and follow a stop-limit stock order through execution.**
 
-## Key capabilities
+:::cards
+### Account access
 
-- Typical coverage: equities, futures, FX and CFDs, funds and ETFs.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and order books.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+[Set up access with your broker](https://stocksharp.com/s/xF2J8z1Z/). Connect your account to **Terminal** and check the available instruments.
 
-## Typical use
+### Stop orders
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Set a stop price and a limit. After the trigger, check how much of the order actually filled at your limit or better.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Phillip POEMS and by the connected account or API plan.
+### Order management
+
+If an order fills in parts, compare the price and quantity of each trade with the original order in **Terminal**.
+:::

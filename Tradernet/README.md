@@ -1,21 +1,18 @@
 # Tradernet Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Tradernet connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Compare bond yields and factor accrued interest into the cost of a purchase with Tradernet.**
 
-## Key capabilities
+:::cards
+### Bonds
 
-- Typical coverage: equities, futures and options.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Find two bonds of one issuer with different maturities. Compare the quoted price and yield for each issue.
 
-## Typical use
+### Accrued interest
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Check the accrued interest per bond. Multiply it by the number of bonds to estimate this part of the purchase cost.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Tradernet and by the connected account or API plan.
+### Available liquidity
+
+Compare the order size with the quantities available at several price levels. Estimate the average price for the full amount.
+:::

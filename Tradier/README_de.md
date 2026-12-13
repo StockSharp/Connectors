@@ -1,20 +1,18 @@
 # Tradier-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Tradier-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie US-Optionen mit der jeweiligen Aktie.** Wählen Sie in StockSharp einen Kontrakt und üben Sie die Orderaufgabe in der Tradier-Sandbox.
 
-## Wichtige Funktionen
+:::cards
+### Optionen
 
-- Typische Abdeckung: Futures, Optionen.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie zwei Calls mit gleichem Verfall und unterschiedlichen Basispreisen. Beobachten Sie die Geld- und Briefkurse, wenn die Aktie sich bewegt.
 
-## Typische Verwendung
+### Geld- und Briefkurs
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie die Geld-Brief-Spanne bei Handelsbeginn und einige Minuten später. Was hätte der Einstieg jeweils gekostet?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Tradier, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Demokonto
+
+[Rufen Sie Ihr Tradier-Sandbox-Token ab](https://stocksharp.com/s/uKsG4Vln/). Verbinden Sie sich im Demomodus und testen Sie Aufgabe und Stornierung einer Limitorder.
+:::

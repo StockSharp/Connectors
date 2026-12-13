@@ -1,21 +1,17 @@
 # BitoPro-Connector
 
-[English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
+**Handeln Sie Bitcoin in Taiwan-Dollar auf BitoPro und sehen Sie die Trades jeder Kerze.**
 
-Der **BitoPro-Connector** verbindet StockSharp mit BitoPro, einer regulierten, auf Taiwan ausgerichteten Kryptobörse mit aktiven TWD-Spotmärkten.
+:::cards
+### Handelspaar
 
-## Hauptfunktionen
+Fügen Sie BTC/TWD im **Terminal** hinzu. Vergleichen Sie den letzten Abschluss mit den besten Geld- und Briefkursen.
 
-- Abruf von Spotinstrumenten, Preis- und Mengenpräzision sowie Handelsgrenzen.
-- Level-1-Daten, Level-2-Orderbuch-Snapshots und öffentliche Trades.
-- Echtzeit-Ticker, Orderbücher und Trades über WebSocket.
-- Historische OHLCV-Kerzen für alle von BitoPro angebotenen Intervalle.
-- Kontostände, offene und historische Orders sowie eigene Trade-Historie.
-- Limit-, Market-, Stop-Limit- und Post-only-Orders sowie Einzel- und Sammelstornierung.
-- Konfigurierbare REST- und WebSocket-Adressen.
+### Vom Trade zur Kerze
 
-## Typische Verwendung
+Wählen Sie eine Minutenkerze und öffnen Sie die Trades dieser Minute. Finden Sie Eröffnung, Schluss, Hoch und Tief.
 
-Geeignet für Handelsroboter, Terminals, TWD-Marktdatensammler, Überwachungs- und Orderverwaltungssysteme.
+### Kontostand
 
-Öffentliche Marktdaten benötigen keine Zugangsdaten. Für Konto- und Handelsfunktionen sind E-Mail, API-Schlüssel und Secret erforderlich. Bei Market-Käufen erwartet BitoPro den Betrag in der Quotierungswährung; der Connector rechnet das StockSharp-Basisvolumen mit dem letzten öffentlichen Preis um.
+Geben Sie eine Limitorder ein und prüfen Sie den reservierten Betrag. Stornieren Sie den offenen Teil und vergleichen Sie das freie Guthaben.
+:::

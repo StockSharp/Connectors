@@ -1,21 +1,18 @@
 # WhiteBIT Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **WhiteBIT connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Compare the same asset on WhiteBIT spot and perpetual markets and review your entry price.**
 
-## Key capabilities
+:::cards
+### Perpetuals
 
-- Typical coverage: digital assets, spot markets, derivatives.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Add the spot pair and its perpetual to your watchlist. Check the market label and order size increment on each before trading.
 
-## Typical use
+### Two charts, one interval
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Open a spot pair and its perpetual contract in **Terminal**. Set the same time frame to compare the moves candle by candle.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by WhiteBIT and by the connected account or API plan.
+### Execution review
+
+Compare your fills with the quotes you saw when you placed the order. The trade tape shows what else traded at the time.
+:::

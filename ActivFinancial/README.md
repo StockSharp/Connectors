@@ -1,19 +1,18 @@
 # ACTIV Financial Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **ACTIV Financial connector** connects StockSharp to a professional market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Trace a quote change back to individual trades.** With the ACTIV feed in StockSharp you can follow live prices and revisit busy minutes using tick history.
 
-## Key capabilities
+:::cards
+### Live quotes
 
-- Typical coverage: equities, futures, options, FX and CFDs, bonds and fixed income, funds and ETFs, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Keep the best bid, best ask and last trade on one row in **Terminal**. See which price updates first as trading picks up.
 
-## Typical use
+### Volume
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Pick a jump in volume. The tape shows whether a handful of large trades or a steady stream of small ones made up the move.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by ACTIV Financial and by the connected account or API plan.
+### Data access
+
+Check [market data coverage with Options](https://stocksharp.com/s/QaJOUpKX/) and confirm which exchanges and historical feeds your firm can access.
+:::

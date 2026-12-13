@@ -1,20 +1,18 @@
 # Finnhub-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Finnhub-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie Finnhub-Meldungen und messen Sie das Handelsvolumen in den ersten Minuten danach.**
 
-## Wichtige Funktionen
+:::cards
+### Nachrichten
 
-- Typische Abdeckung: digitale Vermögenswerte, Aktien, Forex und CFDs, Anleihen und festverzinsliche Instrumente, Fonds und ETFs, Indizes.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Kerzen und Finanznachrichten.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie Unternehmen und Zeitraum. Ordnen Sie die Meldungen zeitlich, um den damaligen Informationsstand zu prüfen.
 
-## Typische Verwendung
+### Handelsvolumen
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Suchen Sie die Kerze zum Zeitpunkt der Meldung. Vergleichen Sie das Volumen in den fünf Minuten davor und danach.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Finnhub, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Datenzugang
+
+[So erhalten Sie einen Schlüssel für Finnhub](https://stocksharp.com/s/iq3GEJoH/). Tragen Sie ihn in die Verbindung ein und testen Sie einen Wert Ihrer Watchlist.
+:::

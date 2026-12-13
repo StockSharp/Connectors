@@ -1,18 +1,17 @@
 # Gate.io-Konnektor für historische Daten
 
-Der **Gate.io-Konnektor für historische Daten** importiert öffentliche Gate.io-Marktdatenarchive in StockSharp. Er wandelt Spot- und Derivatedatensätze zur Speicherung, Analyse und Wiedergabe in das einheitliche StockSharp-Nachrichtenmodell um.
+**Vergleichen Sie Ihre Strategie auf historischen Spot- und Futuresdaten von Gate mit verschiedenen Zeitrahmen.**
 
-## Wichtige Funktionen
+:::cards
+### Historische Kurse
 
-- Instrumentensuche für Spotmärkte sowie unbefristete und lieferbare Futures.
-- Historische Tick-Trades, inkrementelle Orderbücher und Zeitrahmenkerzen.
-- Downloads nach Datumsbereich zum systematischen Auffüllen von Marktdaten.
-- Native Symbole und Marktvarianten werden StockSharp-Instrumentenkennungen zugeordnet.
-- Dieser Adapter ist für historische Daten vorgesehen und bietet weder Echtzeitabonnements noch Orderweiterleitung.
-- Archivformate von Gate.io werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie den Gate-Markt aus. Unterscheiden Sie bei Futures zwischen Abrechnung in BTC und in USDT.
 
-## Typische Verwendung
+### Handelsverlauf
 
-Geeignet zum Vorbereiten von Kryptohistorien für Charts, Analysen, Orderbuchforschung und Strategietests.
+Speichern Sie Einzelabschlüsse in **Hydra**. Spielen Sie die aktivste Minute nach. Kam zuerst das Hoch oder das Tief?
 
-Verfügbare Instrumente, Dateien, Zeiträume, Tiefen und Kerzenintervalle hängen von den durch Gate.io veröffentlichten Datensätzen ab.
+### Strategietest
+
+Testen Sie in **Designer** zwei Kerzenintervalle im selben Zeitraum. Vergleichen Sie Signalzahl und Zeitpunkt des ersten Trades.
+:::

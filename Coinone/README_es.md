@@ -1,21 +1,18 @@
 # Conector de Coinone
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Coinone** conecta StockSharp con un exchange centralizado de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Sigue el libro en wones coreanos de Coinone y coloca órdenes pasivas a tu precio.**
 
-## Funciones principales
+:::cards
+### Elección del par
 
-- Cobertura habitual: activos digitales, mercados al contado.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Añade BTC/KRW a **Terminal** y compara el último cruce con las mejores ofertas de compra y venta para estimar el próximo precio.
 
-## Uso habitual
+### Órdenes limitadas
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Activa **Post Only** para que la orden limitada aporte liquidez. Revisa su estado si el precio permitía un cruce inmediato.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Coinone, del plan de API y de la cuenta conectada.
+### Últimas operaciones
+
+Abre la cinta junto al libro en **Terminal**. Cuando desaparezca una oferta, busca una operación a ese precio.
+:::

@@ -1,20 +1,18 @@
 # DeepBook Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **DeepBook connector** integrates StockSharp with the DeepBook liquidity protocol on Sui. It combines the public DeepBook indexer with a Sui full-node gRPC endpoint for pool data, wallet balances, and locally signed immediate swaps.
+**Inspect the DeepBook order book on Sui to estimate a token swap before it settles.**
 
-## Key capabilities
+:::cards
+### Order book
 
-- Discover DeepBook pools and optionally restrict them by pool name, ID, or security code.
-- Request Level 1 snapshots, order-book depth, and historical or polled tick trades.
-- Download and poll time-frame candles from 1 minute through 7 days.
-- Configure indexer, Sui full-node, package, clock-object, depth, history, and polling settings.
-- Expose Sui token balances as a StockSharp portfolio when a wallet address is configured.
-- Submit a market order as a locally signed DeepBook swap with configurable slippage protection.
-- Track the resulting Sui transaction digest and swap execution.
+Compare the first three levels on each side. Watch how quickly the volume returns after a large trade.
 
-## Typical use
+### Available liquidity
 
-Use this connector to monitor DeepBook pools, collect Sui DEX market data, or execute immediate swaps from a configured wallet. Public data does not require a private key; portfolio data requires a wallet address, and swap execution requires its Ed25519 signing key.
+Add up quantities from the best ask down the book until your order is covered. Compare the average cost with the first quote.
 
-The transaction interface represents immediate swaps, not resting DeepBook orders. Limit, conditional, post-only, and time-in-force orders are not available, and an executed Sui transaction cannot be cancelled, replaced, or bulk-cancelled. Polling latency, indexer coverage, slippage, gas, liquidity, and Sui finality affect results.
+### Token swap
+
+After the swap, compare the tokens received with the original quote and check both balances.
+:::

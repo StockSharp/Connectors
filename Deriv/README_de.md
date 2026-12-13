@@ -1,21 +1,18 @@
 # Deriv-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Deriv-Konnektor** verbindet StockSharp mit einem Forex-/CFD-Broker oder einer Handelsplattform. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Prüfen Sie die Ticks, die das Ergebnis eines befristeten Deriv-Kontrakts bestimmen.**
 
-## Wichtige Funktionen
+:::cards
+### Einstiegsregeln
 
-- Typische Abdeckung: Optionen, Forex und CFDs, Rohstoffe.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie Vertragsart, Betrag und Laufzeit. Markieren Sie bei einem Barrierekontrakt die Schwelle im Chart.
 
-## Typische Verwendung
+### Handelsverlauf
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Speichern Sie Einzelabschlüsse in **Hydra**. Spielen Sie die aktivste Minute nach. Kam zuerst das Hoch oder das Tief?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Deriv, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Demokonto
+
+[Erkunden Sie die Demo von Deriv](https://stocksharp.com/s/SGwMiFUw/) und prüfen Sie die verfügbaren Instrumente im Testkonto.
+:::

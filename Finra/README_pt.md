@@ -1,20 +1,18 @@
 # Conector FINRA
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector FINRA** conecta o StockSharp a um serviço de dados financeiros e informações de referência. Ele traduz dados específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos com diferentes fontes de dados.
+**Estude as vendas a descoberto de ações dos EUA com os relatórios de negócios e posições da FINRA.**
 
-## Principais recursos
+:::cards
+### Vendas a descoberto
 
-- Cobertura típica: ações e dados de referência de emissores.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado, empresas, registros, divulgações e referência suportados pelo provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Este adaptador é destinado ao acesso a dados e não encaminha ordens.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Compare o volume vendido a descoberto com o volume total do mesmo relatório diário Reg SHO.
 
-## Uso típico
+### Posições vendidas em aberto
 
-Use-o para dados mestres de valores mobiliários, monitoramento de divulgações, pesquisa de emissores, fluxos de conformidade e análise histórica.
+Veja em cada data as ações ainda vendidas a descoberto e os dias estimados para cobri-las pelo volume médio.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de FINRA, do plano de API e da conta conectada.
+### Acesso aos dados
+
+[Conheça os dados da FINRA](https://stocksharp.com/s/7hqyg5gk/) e confira os mercados, ativos e períodos da assinatura.
+:::

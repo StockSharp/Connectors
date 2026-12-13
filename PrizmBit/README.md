@@ -1,22 +1,18 @@
 # PrizmBit Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **PrizmBit connector** connects StockSharp to a legacy digital-asset exchange integration. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Reconstruct the order queue at a single price from a PrizmBit recording.**
 
-The upstream service may no longer be available. This integration is retained for compatibility, maintenance of existing systems, and study of a complete connector implementation.
+:::cards
+### Saved history only
 
-## Key capabilities
+The live connection is no longer available. Open a previous recording in **Hydra** and check its dates.
 
-- Typical coverage: digital assets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books, candles and order-log events.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+### Order log
 
-## Typical use
+Watch orders appear, change and disappear. Follow one price level from the moment a large order joins the queue.
 
-Use this connector to support an existing integration or as practical source code for learning how market data, transactions, and protocol details are mapped into StockSharp.
+### Market replay
 
-Before operational use, verify that the upstream API and required endpoints are still available.
+Select the busiest minute of the recording in **Hydra**. Follow the updates in their original order.
+:::

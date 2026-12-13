@@ -1,21 +1,18 @@
 # NDAX Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **NDAX connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Compare the last bitcoin trade with the price you could pay in Canadian dollars on NDAX.**
 
-## Key capabilities
+:::cards
+### Last price versus the book
 
-- Typical coverage: digital assets, spot markets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Look at the last trade alongside the best bid and ask in **Terminal**. Check how far the current offers have moved.
 
-## Typical use
+### Available liquidity
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare the quantity at the best ask with your intended purchase in **Terminal**. Look at the next offers if you need more.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by NDAX and by the connected account or API plan.
+### Your limit order
+
+Set a price on the chart. If only part of the order fills, check the remaining quantity before you cancel it.
+:::

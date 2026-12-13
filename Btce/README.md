@@ -1,23 +1,18 @@
 # BTC-e Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **BTC-e connector** connects StockSharp to a legacy digital-asset exchange integration. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Replay your BTC-e trade history tick by tick. Which price did the market reach first?**
 
-The upstream service may no longer be available. This integration is retained for compatibility, maintenance of existing systems, and study of a complete connector implementation.
+:::cards
+### Saved history only
 
-## Key capabilities
+The live connection is no longer available. Open a previous recording in **Hydra** and check its dates.
 
-- Typical coverage: digital assets, spot markets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and order books.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+### Volume
 
-## Typical use
+Pick a jump in volume. The tape shows whether a handful of large trades or a steady stream of small ones made up the move.
 
-Use this connector to support an existing integration or as practical source code for learning how market data, transactions, and protocol details are mapped into StockSharp.
+### Test the sequence
 
-Before operational use, verify that the upstream API and required endpoints are still available.
+Replay the trades in **Designer** to see which of your bot's price conditions would have fired first.
+:::

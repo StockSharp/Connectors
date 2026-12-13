@@ -1,20 +1,18 @@
 # Conector de LBank
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de LBank** conecta StockSharp con un exchange centralizado de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**¿Qué pares de LBank mueven más dinero hoy?** Compara importe negociado, volumen y variación de precio en StockSharp y explora los mercados más activos.
 
-## Funciones principales
+:::cards
+### Dinero y monedas
 
-- Cobertura habitual: activos digitales.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Filtra en **Terminal** los pares cotizados en USDT. El volumen indica cuántas monedas cambiaron de manos y el importe refleja su valor.
 
-## Uso habitual
+### Dentro de una vela
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Elige una vela de gran volumen. Consulta la cinta para ver si hubo unas pocas operaciones grandes o muchas pequeñas.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de LBank, del plan de API y de la cuenta conectada.
+### Una señal para tu robot
+
+Guarda las velas en **Hydra** y prueba un umbral de volumen en **Designer**. Cuenta las señales de un día.
+:::

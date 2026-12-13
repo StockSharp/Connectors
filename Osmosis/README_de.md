@@ -1,20 +1,18 @@
 # Osmosis-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Osmosis-Konnektor** verbindet StockSharp mit einem On-Chain-Handels- und Liquiditätsprotokoll. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie den angebotenen Kurs bei Osmosis mit jüngsten Swaps desselben Paares.**
 
-## Wichtige Funktionen
+:::cards
+### Kurs nach Menge
 
-- Typische Abdeckung: On-Chain-Vermögenswerte und Liquiditätspools.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse und Tick-Trades.
-- Vom Anbieter unterstützte Übermittlung von Swaps oder Blockchain-Transaktionen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Fragen Sie zwei Mengen ab und teilen Sie jeweils den erwarteten Auszahlungsbetrag durch den Einsatz.
 
-## Typische Verwendung
+### Aktivität
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie für dasselbe Paar Anzahl und mittlere Größe der Swaps in zwei aufeinanderfolgenden Stunden.
 
-Verfügbare Netzwerke, Pools, Instrumente und Transaktionen hängen von Osmosis, den konfigurierten RPC- oder Indexdiensten und den Wallet-Berechtigungen ab.
+### Wallet-Bestand
+
+Vergleichen Sie die verfügbaren Bestände beider Token vor und nach dem Tausch.
+:::

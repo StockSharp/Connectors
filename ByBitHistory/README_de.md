@@ -1,18 +1,17 @@
 # Bybit-Konnektor für historische Daten
 
-Der **Bybit-Konnektor für historische Daten** importiert öffentliche Bybit-Marktdatenarchive in StockSharp. Er vereinheitlicht herunterladbare Börsendaten für Spot- und Derivateinstrumente im standardisierten StockSharp-Nachrichtenmodell.
+**Spielen Sie Bybit-Spot- und Derivatesitzungen mit Trades und Orderbuchänderungen nach.**
 
-## Wichtige Funktionen
+:::cards
+### Historische Kurse
 
-- Instrumentensuche für Spot-, lineare, inverse und Optionsmärkte.
-- Historische Tick-Trades für unterstützte Spot- und Derivateinstrumente.
-- Historische inkrementelle Orderbuchdaten für unterstützte Märkte und Tiefen.
-- Downloads nach Datumsbereich für große Rückfüllungen und reproduzierbare Forschungsdatensätze.
-- Dieser Adapter ist für historische Daten vorgesehen und bietet weder Echtzeitabonnements noch Orderweiterleitung.
-- Archivformate und Marktkennungen von Bybit werden hinter der standardisierten StockSharp-API verborgen.
+Prüfen Sie Symbol und Datum im [Bybit-Archiv](https://stocksharp.com/s/3LYytmO9/). Wählen Sie in **Hydra** den passenden Markt.
 
-## Typische Verwendung
+### Handelsverlauf
 
-Geeignet zum Aufbau von Trade- und Orderbuchhistorien für Analysen, Marktwiedergabe und Strategietests.
+Speichern Sie Einzelabschlüsse in **Hydra**. Spielen Sie die aktivste Minute nach. Kam zuerst das Hoch oder das Tief?
 
-Verfügbare Instrumente, Zeiträume, Orderbuchtiefen und Dateien hängen von den durch Bybit vorgehaltenen öffentlichen Datensätzen ab.
+### Backtest
+
+Testen Sie dieselbe Strategie in **Designer** an einem ruhigen und einem volatilen Tag. Vergleichen Sie Handelszahl und maximalen Drawdown.
+:::

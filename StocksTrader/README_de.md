@@ -1,20 +1,18 @@
 # StocksTrader-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **StocksTrader-Konnektor** verbindet StockSharp mit einem Forex-/CFD-Broker oder einer Handelsplattform. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Eröffnen Sie eine Demoposition in StocksTrader und prüfen Sie die belegte Margin.**
 
-## Wichtige Funktionen
+:::cards
+### Übungskonto
 
-- Typische Abdeckung: Aktien, Forex und CFDs, Rohstoffe.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Richten Sie im [Brokerportal](https://stocksharp.com/s/42dtd6bx/) ein Testkonto ein. Prüfen Sie die erste Order in StockSharp im Demomodus.
 
-## Typische Verwendung
+### Live-Kurse
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Zeigen Sie besten Geld- und Briefkurs sowie letzten Abschluss in einer Zeile im **Terminal**. Welcher Kurs ändert sich bei steigender Aktivität zuerst?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von StocksTrader, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Offene Positionen
+
+Prüfen Sie vor dem Trade die freie Margin. Sehen Sie nach der Ausführung, wie viel Sicherheit die Position bindet.
+:::

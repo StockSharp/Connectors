@@ -1,19 +1,18 @@
 # BMLL Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **BMLL connector** connects StockSharp to a professional market-data and analytics service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Reconstruct the order queue from BMLL Level 3 history, one order at a time.**
 
-## Key capabilities
+:::cards
+### Order queue
 
-- Typical coverage: equities, futures, options.
-- Market data supported by the adapter: tick trades, order books and order-log events.
-- Historical data requests for charting, analysis, and backtesting.
-- Real-time subscriptions through the provider's streaming transport.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Pick one price level. Follow new orders, cancellations and trades to explain each change in the queue.
 
-## Typical use
+### Time and sales
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Find the biggest trade of the hour. Did it move the next few prices, or did the market keep trading at the same level?
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by BMLL and by the connected account or API plan.
+### Data access
+
+[Explore BMLL data](https://stocksharp.com/s/DEsLAxaH/). Check which venues, symbols and dates are included in your subscription.
+:::

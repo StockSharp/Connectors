@@ -1,20 +1,18 @@
 # Alpaca Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Alpaca connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Take a US stock strategy from an idea to a paper order with Alpaca.** Build and test the rules in StockSharp without writing code.
 
-## Key capabilities
+:::cards
+### News
 
-- Typical coverage: equities, futures, options.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books, candles and financial news.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Open the stock's chart next to its headlines. Check how the price and trading volume changed after the announcement.
 
-## Typical use
+### Build a bot
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Connect a price condition to an order block in **Designer**. Replay a session and check every entry on the chart.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Alpaca and by the connected account or API plan.
+### Practice trade
+
+[Set up Alpaca paper trading](https://stocksharp.com/s/3yWA3YGm/). Connect the demo keys in StockSharp and check the orders your bot sends.
+:::

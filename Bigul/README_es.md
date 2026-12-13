@@ -1,20 +1,18 @@
 # Conector de Bigul
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Bigul** conecta StockSharp con un bróker o mercado electrónico de instrumentos financieros. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Sigue futuros y opciones de la India con Bigul.** Usa cotizaciones en directo, el libro y órdenes condicionales de StockSharp para planificar la entrada.
 
-## Funciones principales
+:::cards
+### Opciones
 
-- Cobertura habitual: acciones, futuros y opciones.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick y libros de órdenes.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Revisa el precio de ejercicio, vencimiento y tamaño del lote. Calcula la prima por lote y mira cuántos lotes se ofrecen al mejor precio.
 
-## Uso habitual
+### Gestión de órdenes
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Fija el disparador de una orden condicional. Al alcanzarlo, comprueba su estado y compara la ejecución con el precio de activación.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Bigul, del plan de API y de la cuenta conectada.
+### Libro de órdenes
+
+Abre la cinta junto al libro en **Terminal**. Cuando desaparezca una oferta, busca una operación a ese precio.
+:::

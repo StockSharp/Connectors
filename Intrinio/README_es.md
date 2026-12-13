@@ -1,20 +1,18 @@
 # Conector de Intrinio
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Intrinio** conecta StockSharp con un servicio profesional de datos y análisis de mercado. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Compara noticias, cotizaciones y volatilidad de opciones con Intrinio.**
 
-## Funciones principales
+:::cards
+### Noticias
 
-- Cobertura habitual: acciones, opciones, Forex y CFD, bonos y renta fija, fondos y ETF, materias primas, índices.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, velas y noticias financieras.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- Este adaptador está destinado a datos de mercado y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Abre el gráfico junto a las noticias de la empresa y revisa cómo cambiaron el precio y el volumen tras el anuncio.
 
-## Uso habitual
+### Rango de 52 semanas
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Calcula en porcentaje la distancia al máximo de 52 semanas para comparar acciones de distintos precios.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Intrinio, del plan de API y de la cuenta conectada.
+### Griegas de opciones
+
+Compara delta y volatilidad implícita entre precios de ejercicio de un vencimiento. Repite al moverse el subyacente.
+:::

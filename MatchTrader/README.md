@@ -1,20 +1,18 @@
 # Match-Trader Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Match-Trader connector** connects StockSharp to an FX/CFD broker or trading platform. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Test two time frames on a Match-Trader currency pair and check the margin on your account.**
 
-## Key capabilities
+:::cards
+### Currency pairs
 
-- Typical coverage: equities, futures, FX and CFDs, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Select a pair from your broker's list. Compare the spread on EUR/USD and GBP/USD as the London session begins.
 
-## Typical use
+### Strategy test
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Test two candle intervals over the same dates in **Designer**. Compare the number of signals and the timing of the first trade.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Match-Trader and by the connected account or API plan.
+### Margin
+
+Compare free margin before and after the fill. Check how much the open position uses.
+:::

@@ -1,21 +1,18 @@
 # LCX Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **LCX connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**From the last LCX spot trade to your own limit order, see what is still available at each price.**
 
-## Key capabilities
+:::cards
+### Plan a purchase
 
-- Typical coverage: digital assets, spot markets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Open the chart in **Terminal**. Compare the last trade with the price sellers are asking right now.
 
-## Typical use
+### Available liquidity
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare the quantity at the best ask with your intended purchase in **Terminal**. Look at the next offers if you need more.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by LCX and by the connected account or API plan.
+### Manage the remainder
+
+Follow your limit order as it fills. Cancel the outstanding quantity and check the balance available for the next order.
+:::

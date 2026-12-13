@@ -1,19 +1,18 @@
 # Conector de Exegy
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Exegy** conecta StockSharp con un servicio profesional de datos y análisis de mercado. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Reconstruye operaciones y eventos del libro en StockSharp con archivos CSV locales de Exegy.**
 
-## Funciones principales
+:::cards
+### Tus archivos
 
-- Cobertura habitual: acciones, futuros, opciones, Forex y CFD, bonos y renta fija, fondos y ETF, materias primas, índices.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes, velas y eventos del registro de órdenes.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Este adaptador está destinado a datos de mercado y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Indica la carpeta de datos. Comprueba la zona horaria con el primer minuto de la sesión regular.
 
-## Uso habitual
+### Cola de órdenes
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Elige un nivel y sigue las altas, cancelaciones y cruces que modificaron su cola de órdenes.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Exegy, del plan de API y de la cuenta conectada.
+### Acceso a los datos
+
+[Consulta los datos de Exegy](https://stocksharp.com/s/ZpK8k66n/) y revisa qué mercados, símbolos y fechas cubre tu suscripción.
+:::

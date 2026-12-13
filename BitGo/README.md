@@ -1,21 +1,18 @@
 # BitGo Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **BitGo connector** connects StockSharp to a digital-asset custody, settlement, or institutional service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Plan large crypto orders with BitGo Prime and track how the fills change your available balance in StockSharp.**
 
-## Key capabilities
+:::cards
+### Available liquidity
 
-- Typical coverage: digital assets, FX and CFDs.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes and order books.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported account, transfer, and transaction workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Add up quantities from the best ask down the book until your order is covered. Compare the average cost with the first quote.
 
-## Typical use
+### Split orders
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Split a large order over time. Compare the average fill price with the quote at the start of the order.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by BitGo and by the connected account or API plan.
+### Account balance
+
+Select a fill and check its price and quantity. Compare the change in your cash balance with the value of the trade.
+:::

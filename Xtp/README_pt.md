@@ -1,19 +1,18 @@
 # Conector XTP
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector XTP** conecta o StockSharp a uma corretora ou mercado eletrônico de instrumentos financeiros. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Acompanhe as ofertas de ações em Xangai e Shenzhen e confira as execuções pela XTP.**
 
-## Principais recursos
+:::cards
+### Limites de preço
 
-- Cobertura típica: ações, opções, títulos e renda fixa, fundos e ETFs, índices.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick e livros de ordens.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Confira os limites de preço da ação para o dia. Quanto falta para a melhor oferta de venda atingir o teto?
 
-## Uso típico
+### Preço e volume
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+No **Terminal**, coloque os negócios ao lado do livro. Veja em quais preços há mais negócios e quanto volume ainda está disponível.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de XTP, do plano de API e da conta conectada.
+### Confira a execução
+
+Compare seus negócios com as cotações no momento do envio. Veja também as demais negociações daquele instante.
+:::

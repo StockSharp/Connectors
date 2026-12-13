@@ -1,21 +1,18 @@
 # Conector Rithmic
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Rithmic** conecta o StockSharp a uma corretora ou mercado eletrônico de instrumentos financeiros. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Negocie futuros via Rithmic pelo livro de ofertas.** No StockSharp, veja as quantidades por nível ao lado das suas execuções.
 
-## Principais recursos
+:::cards
+### Livro de ofertas
 
-- Cobertura típica: futuros, opções.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Escolha o vencimento do futuro e observe a fila de compra diminuir ou se recompor após os negócios naquele preço.
 
-## Uso típico
+### Posições abertas
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Após cada negócio, confira no **Terminal** o tamanho da posição, o preço médio e o resultado em aberto.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Rithmic, do plano de API e da conta conectada.
+### Operação de teste
+
+[Solicite um teste da Rithmic](https://stocksharp.com/s/raXPh8Pf/) e pratique a abertura e o fechamento de uma posição no simulador.
+:::

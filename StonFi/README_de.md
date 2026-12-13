@@ -1,21 +1,18 @@
 # STON.fi-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **STON.fi-Konnektor** verbindet StockSharp mit STON.fi-Liquiditätspools und der TON-Blockchain. Konfigurierte oder gefundene Pools werden als Instrumente dargestellt; Swap-Kurse, Poolereignisse, Wallet-Salden und gesendete Swaps werden in StockSharp-Nachrichten übersetzt.
+**Vergleichen Sie die Swap-Aktivität auf TON und prüfen Sie Ihre Wallet nach einem Tausch bei STON.fi.**
 
-## Wichtige Funktionen
+:::cards
+### Liquiditätspools
 
-- Erkennung konfigurierter Pools oder einer begrenzten Auswahl beliebter STON.fi-Pools samt Tokenmetadaten.
-- Per Abfrage aktualisierte Level-1-Geld- und Briefkurse aus ausführbaren Swap-Simulationen.
-- Historische und aktuelle Tick-Trades aus TON-Poolereignissen sowie daraus erzeugte Zeitrahmenkerzen.
-- Sofortige Market-Swaps mit TON-Wallet-V4-Mnemonik, konfigurierbarer Slippage und TON-Center-Übertragung.
-- Wallet-Tokensalden sowie verfolgte Order- und Ausführungszustände von Swaps.
-- Historie ist durch den konfigurierten TON-Blockbereich begrenzt; Live-Daten beruhen auf Abfragen.
-- Kein zentrales Orderbuch, keine ruhenden Limit-Orders, Ersetzung oder Stornierung.
-- REST-Daten, TON-Einheiten, Wallet-Signierung und Blockchain-Ereignisse werden hinter der StockSharp-API verborgen.
+Wählen Sie beide Token und prüfen Sie die Pooladresse. Auch beim selben Paar kann sich die Handelsaktivität je nach Pool deutlich unterscheiden.
 
-## Typische Verwendung
+### Aktivität
 
-Geeignet für TON-DEX-Kursüberwachung, Poolanalyse, Swap-Strategien, Wallet-Tracking und direkte STON.fi-Ausführung.
+Vergleichen Sie für dasselbe Paar Anzahl und mittlere Größe der Swaps in zwei aufeinanderfolgenden Stunden.
 
-Poolabdeckung, Kurse, Ereignishistorie, Routing, Gebühren, Finalität und Verfügbarkeit hängen von STON.fi, TON Center, Endpunkten und Blockchainzustand ab.
+### Wallet-Bestand
+
+Vergleichen Sie die verfügbaren Bestände beider Token vor und nach dem Tausch.
+:::

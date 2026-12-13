@@ -1,20 +1,18 @@
 # Conector Alpaca
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Alpaca** conecta o StockSharp a uma corretora ou mercado eletrônico de instrumentos financeiros. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Leve uma ideia sobre ações dos EUA até uma ordem simulada na Alpaca.** Monte e teste as regras no StockSharp sem programar.
 
-## Principais recursos
+:::cards
+### Notícias
 
-- Cobertura típica: ações, futuros, opções.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens, candles e notícias financeiras.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Abra o gráfico ao lado das notícias da empresa e veja como preço e volume mudaram após o anúncio.
 
-## Uso típico
+### Robô de negociação
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Ligue uma condição de preço ao bloco de ordens no **Designer**. Reproduza uma sessão e confira as entradas no gráfico.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Alpaca, do plano de API e da conta conectada.
+### Operação de teste
+
+[Configure o simulador da Alpaca](https://stocksharp.com/s/3yWA3YGm/). Use as chaves de teste no StockSharp e confira as ordens enviadas pelo robô.
+:::

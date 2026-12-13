@@ -1,18 +1,17 @@
 # Transaq-Konnektor
 
-Der **Transaq-Konnektor** verbindet StockSharp mit einem von russischen Brokern verwendeten Transaq-Handelsserver. Er wandelt XML-Befehle und asynchrone Serveraktualisierungen in das einheitliche StockSharp-Nachrichtenmodell um.
+**Verbinden Sie Ihr TRANSAQ-Konto mit StockSharp.** Sehen Sie russische Aktien, Anleihen und offene Orders auf einem Bildschirm.
 
-## Wichtige Funktionen
+:::cards
+### Portfolio
 
-- Instrumenten-, Handelsplatz-, Markt- und Datentypsuche für Aktien, Futures und Optionen.
-- Echtzeit-Level-1-Kurse, Tick-Trades, inkrementelle Orderbücher, Kerzen und Nachrichten.
-- Vom Server unterstützte historische Tick- und Kerzenabfragen.
-- Standard-, bedingte, Stop-, Repo- und ausgehandelte Orders einschließlich Änderung und Stornierung.
-- Aktualisierungen von Portfolios, Limits, Hebel, Bargeld, Positionen, Orders und eigenen Trades.
-- Produktions- und Demoendpunkte, Proxy, Passwortänderung, Heartbeat und sequenzielle Befehlsverarbeitung.
+Blenden Sie bei Anleihen die Stückzinsen neben dem Kurs ein. Berücksichtigen Sie beide Werte für die Kosten eines Loses.
 
-## Typische Verwendung
+### Orderverwaltung
 
-Geeignet für Brokerterminals, Live-Strategien des russischen Marktes, Ordermanagement, Kontoüberwachung, Charts und historische Analysen.
+Setzen Sie im Chart von **Terminal** ein Limit. Verfolgen Sie die Ausführungen und stornieren Sie bei Bedarf die Restmenge.
 
-Verfügbare Instrumente, Historien, Ordertypen, Kontofelder und Handelsrechte hängen vom Transaq-Server, Broker und verbundenen Konto ab.
+### Demokonto
+
+[Beantragen Sie einen TRANSAQ-Testzugang](https://stocksharp.com/s/hwEJpJTc/) bei Finam. Üben Sie auf dem Demoserver das Stornieren einer offenen Order.
+:::

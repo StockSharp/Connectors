@@ -1,20 +1,18 @@
 # SnapTrade-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **SnapTrade-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Ermitteln Sie mit SnapTrade, wie viele Aktien eines Unternehmens Sie über alle verbundenen Depots hinweg halten.**
 
-## Wichtige Funktionen
+:::cards
+### Depots
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Anleihen und festverzinsliche Instrumente, Fonds und ETFs.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+[Verbinden Sie Ihre Broker in SnapTrade](https://stocksharp.com/s/zqZDQYbb/). Prüfen Sie in **Terminal**, welche Positionen zu welchem Depot gehören.
 
-## Typische Verwendung
+### Gesamtbestand
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Wählen Sie eine Aktie oder einen ETF. Addieren Sie die Stückzahlen aller Depots und vergleichen Sie die Anteile je Broker.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von SnapTrade, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Portfolio
+
+Wählen Sie das Depot und vergleichen Sie den Aktienbestand mit den offenen Verkaufsorders.
+:::

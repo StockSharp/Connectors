@@ -1,20 +1,18 @@
 # Tradejini-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Tradejini-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Testen Sie für indische Aktien eine Strategie für die Eröffnungsspanne und verfolgen Sie Orders über Tradejini.**
 
-## Wichtige Funktionen
+:::cards
+### Preisstufen
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Forex und Rohstoffe.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Markieren Sie Hoch und Tief der ersten 15 Minuten. Welche Grenze erreicht der Kurs in den nächsten Kerzen zuerst?
 
-## Typische Verwendung
+### Handelszeiten testen
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Legen Sie in **Designer** ein Zeitfenster fest. Testen Sie dieselbe Strategie mit und ohne Zeitfilter und vergleichen Sie die Zahl der Abschlüsse.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Tradejini, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Orderverwaltung
+
+Senden Sie eine Limitorder über die Handelssitzung. Prüfen Sie in **Terminal** die Bestätigung, Teilausführungen und Restmenge.
+:::

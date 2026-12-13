@@ -1,20 +1,18 @@
 # Conector de Alor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Alor** conecta StockSharp con un bróker o servicio de negociación para los mercados rusos. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Sigue una acción de la Bolsa de Moscú y su futuro a través de Alor.** Compara precios en StockSharp y prueba las órdenes con una cartera simulada.
 
-## Funciones principales
+:::cards
+### Mercados
 
-- Cobertura habitual: acciones, futuros, opciones.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Abre los dos libros. Comprueba cuántas acciones representa un contrato antes de comparar los volúmenes.
 
-## Uso habitual
+### Gestión de órdenes
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Si la orden se ejecuta por partes, compara en **Terminal** el precio y la cantidad de cada ejecución con la orden original.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Alor, del plan de API y de la cuenta conectada.
+### Cuenta demo
+
+[Accede al entorno de pruebas de Alor](https://stocksharp.com/s/0hrVnHun/). Envía una orden y revisa cómo cambia la cartera tras la ejecución.
+:::

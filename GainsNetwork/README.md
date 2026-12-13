@@ -1,21 +1,18 @@
 # Gains Network gTrade Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Gains Network gTrade connector** connects StockSharp to an on-chain trading and liquidity protocol. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Set leverage and entry conditions for a Gains Network trade, then monitor the open result.**
 
-## Key capabilities
+:::cards
+### Before you trade
 
-- Typical coverage: on-chain assets and liquidity pools, derivatives, FX and CFDs.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported swap or blockchain transaction submission.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Choose the pair and check whether its market is open. Review the leverage and total exposure before sending an order.
 
-## Typical use
+### Order management
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Set the trigger on a conditional order. When the price reaches it, check the order status and compare the fill with the trigger price.
 
-Available networks, pools, instruments, and transaction functions depend on Gains Network gTrade, the configured RPC or indexer services, and wallet permissions.
+### Open positions
+
+Track the position size, average entry and floating profit or loss in **Terminal** as each trade comes in.
+:::

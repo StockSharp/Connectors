@@ -1,18 +1,17 @@
 # Conector de datos históricos de Bybit
 
-El **conector de datos históricos de Bybit** importa en StockSharp los archivos públicos de datos de mercado de Bybit. Normaliza los datos descargables de instrumentos al contado y derivados en el modelo estándar de mensajes de StockSharp.
+**Reproduce sesiones de contado y derivados de Bybit con el historial de operaciones y del libro.**
 
-## Funciones principales
+:::cards
+### Histórico de mercado
 
-- Búsqueda de instrumentos de mercados al contado, lineales, inversos y de opciones.
-- Operaciones históricas tick a tick para los instrumentos al contado y derivados admitidos.
-- Datos históricos incrementales del libro de órdenes para los mercados y profundidades admitidos.
-- Descargas por rango de fechas para cargas masivas y conjuntos de investigación reproducibles.
-- Este adaptador está destinado a datos históricos y no ofrece suscripciones en tiempo real ni enrutamiento de órdenes.
-- Los formatos de archivo y los identificadores de mercado de Bybit quedan ocultos tras la API estándar de StockSharp.
+Comprueba símbolo y fecha en el [archivo de Bybit](https://stocksharp.com/s/3LYytmO9/). Elige el mercado en **Hydra**.
 
-## Uso habitual
+### Repetición del mercado
 
-Úselo para crear historiales de operaciones y libros de órdenes destinados a análisis, reproducción de mercado y pruebas retrospectivas de estrategias.
+Guarda las operaciones en **Hydra**. Reproduce el minuto más activo y comprueba si el precio tocó primero el máximo o el mínimo.
 
-Los instrumentos, fechas, profundidades de libro y archivos disponibles dependen de los conjuntos de datos públicos conservados por Bybit.
+### Prueba histórica
+
+Prueba la misma estrategia en **Designer** en un día tranquilo y otro volátil. Compara el número de operaciones y la caída máxima.
+:::

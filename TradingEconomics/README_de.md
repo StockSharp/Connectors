@@ -1,21 +1,18 @@
 # Trading Economics-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Trading Economics-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie mit Trading Economics die Veröffentlichung der Quartalszahlen mit dem Aktienkursverlauf.**
 
-## Wichtige Funktionen
+:::cards
+### Quartalszahlen
 
-- Typische Abdeckung: Aktien.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Anbieter unterstützte Markt-, Unternehmens-, Einreichungs-, Offenlegungs- und Referenzdaten.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Kerzen, Finanznachrichten und Finanzveröffentlichungen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Dieser Adapter ist für den Datenzugriff vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie bei [Trading Economics](https://stocksharp.com/s/hW0m7MX0/) ein Unternehmen. Vergleichen Sie den Umsatz mit dem Vorjahresquartal.
 
-## Typische Verwendung
+### Zeitpunkt
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Gleichen Sie die Zeitstempel mit den Börsenzeiten ab. Trennen Sie Meldungen über Nacht von Nachrichten im Handel.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Trading Economics, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Nachrichten
+
+Öffnen Sie neben dem Aktienchart die Unternehmensmeldungen. Prüfen Sie Kurs- und Volumenänderungen nach der Meldung.
+:::

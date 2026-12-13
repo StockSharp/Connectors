@@ -1,20 +1,18 @@
 # Ligther-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Ligther-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Spielen Sie das Lighter-Orderbuch ab und testen Sie eine Limitorder im Testnetz.**
 
-## Wichtige Funktionen
+:::cards
+### Daten speichern
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades und Orderbücher.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Zeichnen Sie das Orderbuch in **Hydra** auf. Verfolgen Sie in den Sekunden um einen Kurssprung, wie schnell die besten Kurse wechselten.
 
-## Typische Verwendung
+### Limit im Chart
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Wählen Sie Ihren Preis direkt im Chart. Bei einer Teilausführung sehen Sie die Restmenge und können diese stornieren.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Ligther, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Testnetz
+
+[Testnetz öffnen](https://stocksharp.com/s/SX0OHaEZ/). Verbinden Sie das Testkonto mit StockSharp und testen Sie die Eingabe und Stornierung einer Order.
+:::

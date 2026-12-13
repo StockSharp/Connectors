@@ -1,21 +1,18 @@
 # Firstock Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Firstock connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Follow Indian futures through Firstock and see how each fill changes the average entry price.**
 
-## Key capabilities
+:::cards
+### Futures
 
-- Typical coverage: equities, futures and options.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Select two expiries of the same future. Check which month has more open contracts and which has the tighter spread.
 
-## Typical use
+### Order book
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare the number of shares on the bid and ask near the best prices. Watch how the balance changes after a trade.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Firstock and by the connected account or API plan.
+### Open positions
+
+Track the position size, average entry and floating profit or loss in **Terminal** as each trade comes in.
+:::

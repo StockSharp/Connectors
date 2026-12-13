@@ -1,20 +1,18 @@
 # Mastertrust-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Mastertrust-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie bei Mastertrust indische Optionen mit verschiedenen Basispreisen nach Liquidität.**
 
-## Wichtige Funktionen
+:::cards
+### Kontraktwahl
 
-- Typische Abdeckung: Aktien, Futures, Optionen, Forex und Rohstoffe.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades und Orderbücher.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie Basiswert und Verfall. Prüfen Sie Basispreis und Losgröße vor dem Kursvergleich.
 
-## Typische Verwendung
+### Open Interest
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie das Open Interest am Anfang und Ende der Bewegung. Stieg oder fiel es bei steigendem Kurs?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Mastertrust, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Verfügbare Liquidität
+
+Vergleichen Sie die Ordergröße mit den Mengen über mehrere Preisstufen und schätzen Sie den mittleren Ausführungspreis für die gesamte Order.
+:::

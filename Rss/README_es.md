@@ -1,17 +1,18 @@
 # Conector de RSS
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de RSS** conecta StockSharp con un servicio de noticias financieras y datos de eventos. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Descubre qué titulares coincidieron con un salto de precio.** Conecta tu fuente RSS financiera a StockSharp y compara la hora de publicación con el gráfico.
 
-## Funciones principales
+:::cards
+### Primera conexión
 
-- Datos de mercado admitidos por el adaptador: noticias financieras.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Este adaptador está destinado a datos de mercado y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Pega la dirección del canal de un medio, una bolsa o una empresa. Elige un periodo para ver los artículos aún disponibles.
 
-## Uso habitual
+### Noticias
 
-Úselo para incorporar noticias y eventos del proveedor a sistemas de supervisión, análisis, alertas y estrategias basadas en eventos.
+Revisa los titulares en orden cronológico. Lee el resumen o sigue el enlace al original cuando esté disponible.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de RSS, del plan de API y de la cuenta conectada.
+### Gráfico de precios
+
+Localiza la vela de la publicación y compara el volumen de los cinco minutos anteriores y posteriores a la noticia.
+:::

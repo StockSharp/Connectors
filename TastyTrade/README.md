@@ -1,21 +1,18 @@
 # tastytrade Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **tastytrade connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Try an options order in the tastytrade sandbox and track its status in Terminal.**
 
-## Key capabilities
+:::cards
+### Practice order
 
-- Typical coverage: digital assets, equities, futures, options.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+[Set up the test environment](https://stocksharp.com/s/Ab4an8Um/). Submit a limit order in **Terminal**, check its status and cancel any unfilled quantity.
 
-## Typical use
+### Contract selection
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Choose an underlying and expiry. Check the strike and lot size before comparing the quotes.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by tastytrade and by the connected account or API plan.
+### Live quotes
+
+Keep the best bid, best ask and last trade on one row in **Terminal**. See which price updates first as trading picks up.
+:::

@@ -1,21 +1,18 @@
 # Conector de Toss Securities
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Toss Securities** conecta StockSharp con un bróker o mercado electrónico de instrumentos financieros. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Consulta los límites diarios de una acción coreana y sigue tu orden en Toss Securities.**
 
-## Funciones principales
+:::cards
+### Acceso a la cuenta
 
-- Cobertura habitual: acciones.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+[Solicita acceso al bróker](https://stocksharp.com/s/gNuABL0H/). Conecta tu cuenta en **Terminal** y comprueba los instrumentos disponibles.
 
-## Uso habitual
+### Límites de precio
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Consulta los límites diarios de la acción. ¿A qué distancia está la mejor oferta de venta del límite superior?
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Toss Securities, del plan de API y de la cuenta conectada.
+### Gestión de órdenes
+
+Envía una orden limitada por la sesión de negociación. Comprueba en **Terminal** la confirmación, las ejecuciones parciales y la cantidad pendiente.
+:::

@@ -1,20 +1,18 @@
 # Ligther Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Ligther connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Replay a Lighter order book and test your limit order on the test network.**
 
-## Key capabilities
+:::cards
+### Save the data
 
-- Typical coverage: digital assets, spot markets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and order books.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Record the book in **Hydra**. Replay the seconds around a price jump to see how quickly the best quotes changed.
 
-## Typical use
+### Your limit order
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Set a price on the chart. If only part of the order fills, check the remaining quantity before you cancel it.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Ligther and by the connected account or API plan.
+### Test network
+
+[Switch to the test network](https://stocksharp.com/s/SX0OHaEZ/). Use a test account in StockSharp to check order placement and cancellation.
+:::

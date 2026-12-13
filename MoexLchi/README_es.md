@@ -1,17 +1,18 @@
 # Conector de MOEX LCHI
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de MOEX LCHI** conecta StockSharp con una fuente de datos bursátiles y de mercado de Rusia. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Reconstruye operación a operación una jornada de un participante del concurso de la Bolsa de Moscú.**
 
-## Funciones principales
+:::cards
+### Edición
 
-- Datos de mercado admitidos por el adaptador: eventos del registro de órdenes.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Este adaptador está destinado a datos de mercado y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Elige una edición entre 2013 y 2023 y selecciona a un participante de ese año.
 
-## Uso habitual
+### Secuencia
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Selecciona fecha e instrumento. Ordena las operaciones por hora para ver cómo cambiaron las cantidades.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de MOEX LCHI, del plan de API y de la cuenta conectada.
+### Dos participantes
+
+Compara sus primeras y últimas operaciones en el mismo instrumento. ¿Quién operó más veces?
+:::

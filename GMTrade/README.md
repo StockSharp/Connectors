@@ -1,21 +1,18 @@
 # GMTrade Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **GMTrade connector** connects StockSharp to an on-chain trading and liquidity protocol. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Keep GMTrade perpetual prices, their index and your Solana position on the same screen.**
 
-## Key capabilities
+:::cards
+### Live quotes
 
-- Typical coverage: on-chain assets and liquidity pools, derivatives.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Watch the last trade alongside the index. Compare the gap before and after a burst of trading.
 
-## Typical use
+### From trades to candles
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Pick a one-minute candle and open the trades for that minute. Find the first trade, the last one and the two extremes.
 
-Available networks, pools, instruments, and data depth depend on GMTrade and the configured RPC or indexer services.
+### Open positions
+
+Track the position size, average entry and floating profit or loss in **Terminal** as each trade comes in.
+:::

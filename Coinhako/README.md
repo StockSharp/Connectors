@@ -1,20 +1,18 @@
 # Coinhako Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Coinhako connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Compare bitcoin buy and sell quotes in Singapore dollars on Coinhako and track the cash used by your order.**
 
-## Key capabilities
+:::cards
+### Exchange rate
 
-- Typical coverage: digital assets, spot markets, derivatives.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Compare the buy and sell quotes for BTC/SGD. Multiply the spread by your planned quantity to see its cost in local currency.
 
-## Typical use
+### Limit orders
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Set a limit below the current offer and check that the order appears in the active list. Cancel the remaining quantity from that list.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Coinhako and by the connected account or API plan.
+### Account balance
+
+Select a fill and check its price and quantity. Compare the change in your cash balance with the value of the trade.
+:::

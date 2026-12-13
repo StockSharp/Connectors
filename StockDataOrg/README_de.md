@@ -1,20 +1,18 @@
 # StockData.org-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **StockData.org-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Finden Sie mit StockData.org die Meldungen vor einer vorbörslichen Kursbewegung von US-Aktien.**
 
-## Wichtige Funktionen
+:::cards
+### Marktdaten
 
-- Typische Abdeckung: Aktien.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Anbieter unterstützte Markt-, Unternehmens-, Einreichungs-, Offenlegungs- und Referenzdaten.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Kerzen, Finanznachrichten und Finanzveröffentlichungen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Dieser Adapter ist für den Datenzugriff vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+[Prüfen Sie die Marktabdeckung](https://stocksharp.com/s/idsFwJEs/). Wählen Sie eine Börse und sehen Sie nach, welche Instrumente Ihr Abo umfasst.
 
-## Typische Verwendung
+### Erweiterte Zeiten
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Aktivieren Sie den vorbörslichen Handel in den Daten. Vergleichen Sie den letzten Kurs mit der Eröffnung.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von StockData.org, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Nachrichten
+
+Öffnen Sie neben dem Aktienchart die Unternehmensmeldungen. Prüfen Sie Kurs- und Volumenänderungen nach der Meldung.
+:::

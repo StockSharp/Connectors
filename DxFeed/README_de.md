@@ -1,20 +1,18 @@
 # dxFeed-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **dxFeed-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Analysieren Sie Preise und Liquidität mit Optionsgriechen und Orderereignissen von dxFeed.**
 
-## Wichtige Funktionen
+:::cards
+### Optionsgriechen
 
-- Typische Abdeckung: digitale Vermögenswerte, Aktien, Futures, Optionen, Forex und CFDs, Rohstoffe.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher, Kerzen und Orderlog-Ereignisse.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie Delta und implizite Volatilität mehrerer Basispreise mit gleichem Verfall vor und nach einer Kursbewegung.
 
-## Typische Verwendung
+### Orderwarteschlange
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Verfolgen Sie auf einer Preisstufe neue Orders, Löschungen und Ausführungen im Orderprotokoll.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von dxFeed, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Datenzugang
+
+[Prüfen Sie das Datenangebot von dxFeed](https://stocksharp.com/s/g8s1sdBF/). Welche Märkte, Instrumente und Zeiträume umfasst Ihr Abo?
+:::

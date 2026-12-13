@@ -1,20 +1,18 @@
 # Conector de Databento
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Databento** conecta StockSharp con un servicio profesional de datos y análisis de mercado. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Reconstruye el libro con eventos de órdenes de Databento y reproduce cada operación en StockSharp.**
 
-## Funciones principales
+:::cards
+### Cola de órdenes
 
-- Cobertura habitual: acciones, futuros, opciones, Forex y CFD, bonos y renta fija, materias primas, índices.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes, velas y eventos del registro de órdenes.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- Este adaptador está destinado a datos de mercado y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Elige un nivel y sigue las altas, cancelaciones y cruces que modificaron su cola de órdenes.
 
-## Uso habitual
+### Repetición del mercado
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Guarda las operaciones en **Hydra**. Reproduce el minuto más activo y comprueba si el precio tocó primero el máximo o el mínimo.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Databento, del plan de API y de la cuenta conectada.
+### Acceso a los datos
+
+[Consulta cómo obtener una clave de Databento](https://stocksharp.com/s/mvw6S4mz/). Añádela a la conexión y prueba un símbolo de tu lista.
+:::

@@ -1,19 +1,18 @@
 # Conector de FactSet Prices
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de FactSet Prices** conecta StockSharp con un servicio profesional de datos y análisis de mercado. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Compara acciones, bonos e índices de FactSet en una vista de StockSharp.**
 
-## Funciones principales
+:::cards
+### Mercados
 
-- Cobertura habitual: acciones, Forex y CFD, bonos y renta fija, fondos y ETF, índices.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1 y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Este adaptador está destinado a datos de mercado y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Añade una acción, su ETF sectorial y el índice a una lista. Compara los movimientos de apertura.
 
-## Uso habitual
+### Rango diario
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Sitúa el punto medio entre compra y venta en el rango diario y compáralo con el último cierre.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de FactSet Prices, del plan de API y de la cuenta conectada.
+### Acceso a los datos
+
+[Comprueba tu acceso a FactSet](https://stocksharp.com/s/y0PA7qTz/) y selecciona el método de inicio de sesión de tu empresa.
+:::

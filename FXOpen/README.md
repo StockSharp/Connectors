@@ -1,21 +1,18 @@
 # FXOpen TickTrader Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **FXOpen TickTrader connector** connects StockSharp to an FX/CFD broker or trading platform. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Explore forex liquidity through FXOpen TickTrader and practise orders with demo funds.**
 
-## Key capabilities
+:::cards
+### Currency pairs
 
-- Typical coverage: equities, futures, FX and CFDs, commodities, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Compare bid and ask on two currency pairs at the same time. Measure each spread in pips.
 
-## Typical use
+### Available liquidity
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Watch the first few levels on both sides of the book. See how the spread changes when a large order arrives.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by FXOpen TickTrader and by the connected account or API plan.
+### Demo account
+
+[See how to open a FXOpen practice account](https://stocksharp.com/s/kRfE0IJg/). Try placing an order and finding it in your order history.
+:::

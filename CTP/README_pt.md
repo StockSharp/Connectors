@@ -1,19 +1,18 @@
 # Conector CTP
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector CTP** conecta o StockSharp a uma corretora ou mercado eletrônico de instrumentos financeiros. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Opere futuros de commodities da China pela CTP e diferencie posições de hoje das anteriores.**
 
-## Principais recursos
+:::cards
+### Futuros
 
-- Cobertura típica: futuros, opções, commodities.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick e livros de ordens.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Escolha dois vencimentos do mesmo futuro e compare os contratos em aberto e o spread de cada um.
 
-## Uso típico
+### Gestão de ordens
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Onde a bolsa permitir, escolha fechar os lotes de hoje ou os anteriores e confira o restante.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de CTP, do plano de API e da conta conectada.
+### Contratos em aberto
+
+Compare o volume do dia com a variação dos contratos em aberto. Quantos ficaram abertos no fechamento?
+:::

@@ -1,17 +1,17 @@
 # Conector NovaDAX
 
-[English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
+**Investigue um pico de compras na NovaDAX e teste um sinal de volume em pares com o real.**
 
-O **conector NovaDAX** integra o StockSharp ao mercado spot de criptomoedas da NovaDAX. O foco da corretora em pares com o real brasileiro torna o conector útil para monitoramento, coleta de dados e negociação automatizada no mercado cripto do Brasil.
+:::cards
+### Quem tomou a iniciativa?
 
-## Principais recursos
+O histórico mostra horário, quantidade e lado agressor. Acompanhe uma sequência de compras até esgotar as ofertas de um nível.
 
-- Descoberta de instrumentos spot com estado de negociação, precisão de preço e quantidade e limites mínimos de ordem.
-- Cotações Level 1, livros Level 2, negociações públicas e histórico de candles OHLCV.
-- Ticker, profundidade e negociações em tempo real via Socket.IO.
-- Snapshots de mercado, negociações recentes e candles históricos via REST.
-- Saldos, ordens ativas e históricas, estado das ordens e execuções privadas.
-- Ordens a mercado, limite, stop-market e stop-limit com cancelamento individual e por instrumento.
-- Endereços REST e Socket.IO, identificador de subconta e versão do Engine.IO configuráveis.
+### Por dentro da vela
 
-Os dados públicos estão disponíveis sem credenciais. As funções de carteira e negociação exigem chave de API e segredo da NovaDAX; uma subconta pode ser informada quando necessário.
+Escolha uma vela de alto volume. Confira se ele veio de poucos negócios grandes ou de uma sequência de negócios pequenos.
+
+### Sinal para o robô
+
+Salve as velas no **Hydra** e teste um limite de volume no **Designer**. Conte quantos sinais ele geraria em um dia.
+:::

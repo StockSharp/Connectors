@@ -1,21 +1,18 @@
 # TradeStation Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **TradeStation connector** connects StockSharp to a broker or electronic venue for financial markets. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Test how trading hours affect a strategy and try the orders in TradeStation simulation.**
 
-## Key capabilities
+:::cards
+### Practice order
 
-- Typical coverage: equities, futures, options, FX and CFDs, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+[Set up the test environment](https://stocksharp.com/s/vsn1UEX2/). Submit a limit order in **Terminal**, check its status and cancel any unfilled quantity.
 
-## Typical use
+### Volume-weighted price
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare the last price with today’s volume-weighted average price. Mark where the chart crossed that level.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by TradeStation and by the connected account or API plan.
+### Trading by time of day
+
+Set a trading window in **Designer**. Run the same strategy with and without that filter and compare the number of fills.
+:::

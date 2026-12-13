@@ -1,20 +1,18 @@
 # Kucoin Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Kucoin connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**How far does the KuCoin futures price move away from spot?** Watch both markets in StockSharp and see how the gap changes during a rally.
 
-## Key capabilities
+:::cards
+### Two charts, one interval
 
-- Typical coverage: digital assets, spot markets, derivatives.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and order-log events.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Open a spot pair and its perpetual contract in **Terminal**. Set the same time frame to compare the moves candle by candle.
 
-## Typical use
+### Futures positions
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Check the number of contracts, average entry price and unrealized profit or loss while the market moves.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Kucoin and by the connected account or API plan.
+### Test a rule
+
+Save both price series in **Hydra**. Try different entry thresholds in **Designer** and compare the trades on the chart.
+:::

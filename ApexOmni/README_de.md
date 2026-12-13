@@ -1,21 +1,18 @@
 # Apex Omni-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Apex Omni-Konnektor** verbindet StockSharp mit einem On-Chain-Handels- und Liquiditätsprotokoll. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie auf ApeX Omni Kurs und Open Interest.** Vergleichen Sie Perpetuals in StockSharp und üben Sie die Orderaufgabe im Testnetz.
 
-## Wichtige Funktionen
+:::cards
+### Open Interest
 
-- Typische Abdeckung: On-Chain-Vermögenswerte und Liquiditätspools, Derivate.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Übermittlung von Swaps oder Blockchain-Transaktionen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Stellen Sie letzten Kurs, Markpreis und Open Interest nebeneinander. Steigt beim Ausbruch die Zahl offener Kontrakte?
 
-## Typische Verwendung
+### Orderbuch
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie die gewünschte Menge mit dem Angebot zum besten Briefkurs. Prüfen Sie bei Bedarf die nächste Preisstufe.
 
-Verfügbare Netzwerke, Pools, Instrumente und Transaktionen hängen von Apex Omni, den konfigurierten RPC- oder Indexdiensten und den Wallet-Berechtigungen ab.
+### Testnetz
+
+[Öffnen Sie das ApeX-Testnetz](https://stocksharp.com/s/FvoJrqLX/). Wählen Sie es in StockSharp aus und üben Sie die Orderaufgabe mit separaten Testschlüsseln.
+:::

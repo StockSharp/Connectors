@@ -1,19 +1,18 @@
 # Exmo Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Exmo connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Is EXMO trading above its volume-weighted average? Check the tape and the available balance in one place.**
 
-## Key capabilities
+:::cards
+### Latest price
 
-- Typical coverage: digital assets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades and order books.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Compare the last trade with the volume-weighted average price. Check where the largest trades took place relative to that average.
 
-## Typical use
+### Price and volume
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Put the trade tape next to the book in **Terminal**. See which prices attract the most trades and how much is still on offer.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Exmo and by the connected account or API plan.
+### Account balance
+
+Place a limit order and watch how much of your balance is reserved. Cancel the unfilled part and check the available amount again.
+:::

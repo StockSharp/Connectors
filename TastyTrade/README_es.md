@@ -1,21 +1,18 @@
 # Conector de tastytrade
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de tastytrade** conecta StockSharp con un bróker o mercado electrónico de instrumentos financieros. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Prueba una orden de opciones en el entorno de ensayo de tastytrade y sigue su estado en Terminal.**
 
-## Funciones principales
+:::cards
+### Orden de prueba
 
-- Cobertura habitual: activos digitales, acciones, futuros, opciones.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+[Configura el entorno de pruebas](https://stocksharp.com/s/Ab4an8Um/). Envía una orden limitada en **Terminal**, comprueba su estado y cancela el resto sin ejecutar.
 
-## Uso habitual
+### Elección del contrato
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Elige el subyacente y el vencimiento. Revisa el precio de ejercicio y el tamaño del lote antes de comparar precios.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de tastytrade, del plan de API y de la cuenta conectada.
+### Cotizaciones en vivo
+
+Coloca la mejor compra, la mejor venta y el último cruce en una fila de **Terminal**. Observa qué precio cambia primero al aumentar la actividad.
+:::

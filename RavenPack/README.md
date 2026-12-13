@@ -1,19 +1,18 @@
 # RavenPack Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **RavenPack connector** connects StockSharp to a financial news and event-data service. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Trace a shift in news sentiment back to the first headlines about a company with RavenPack.**
 
-## Key capabilities
+:::cards
+### News sentiment
 
-- Typical coverage: equities, FX and CFDs, commodities, indices.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: financial news.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Choose an event in [RavenPack](https://stocksharp.com/s/zhIjRh25/). Review the headlines behind the biggest change in sentiment for the company.
 
-## Typical use
+### Original coverage
 
-Use this connector to bring provider news and event streams into monitoring, analytics, alerting, and event-driven strategies.
+Group similar articles. Open the source of the first story to see which details were available at the time.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by RavenPack and by the connected account or API plan.
+### Publication time
+
+Compare the timestamps with the exchange's trading hours. Separate overnight news from intraday updates.
+:::

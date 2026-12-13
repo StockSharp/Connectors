@@ -1,21 +1,18 @@
 # Bitvavo Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **Bitvavo connector** connects StockSharp to a centralized digital-asset exchange. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Manage euro spot trades on Bitvavo, from the first quote to a stop-limit order.**
 
-## Key capabilities
+:::cards
+### Pair selection
 
-- Typical coverage: digital assets, spot markets.
-- Instrument discovery and provider reference data.
-- Market data supported by the adapter: Level 1 quotes, tick trades, order books and candles.
-- Historical data requests for charting, analysis, and backtesting.
-- Provider-supported order submission and execution workflows.
-- Portfolio, balance, position, and execution-state updates.
-- Real-time subscriptions through the provider's streaming transport.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Add BTC/EUR to **Terminal**. Keep the last trade and the best bid and ask in view to see where the next order could fill.
 
-## Typical use
+### Order book
 
-Use this connector for live strategies, trading terminals, order-management services, and monitoring tools that need direct access to the provider.
+Compare the quantity at the best ask with the size you want to buy. Check the next price level if you need more.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by Bitvavo and by the connected account or API plan.
+### Stop orders
+
+Set a stop price and a limit. After the trigger, check how much of the order actually filled at your limit or better.
+:::

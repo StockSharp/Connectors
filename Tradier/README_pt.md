@@ -1,20 +1,18 @@
 # Conector Tradier
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Tradier** conecta o StockSharp a uma corretora ou mercado eletrônico de instrumentos financeiros. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Acompanhe opções dos EUA junto com a ação de referência.** Compare contratos no StockSharp e pratique o envio de ordens no ambiente de testes da Tradier.
 
-## Principais recursos
+:::cards
+### Opções
 
-- Cobertura típica: futuros, opções.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens e candles.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Escolha duas calls com o mesmo vencimento e preços de exercício diferentes. Observe as ofertas conforme a ação se move.
 
-## Uso típico
+### Compra e venda
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Compare a diferença entre compra e venda na abertura e alguns minutos depois. Calcule o custo de entrar em cada momento.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Tradier, do plano de API e da conta conectada.
+### Conta demo
+
+[Localize seu token de teste da Tradier](https://stocksharp.com/s/uKsG4Vln/). Conecte no modo demo e teste o envio e o cancelamento de uma ordem limitada.
+:::

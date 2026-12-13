@@ -1,20 +1,18 @@
 # Okex-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Okex-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Spot, Futures und Swaps von OKX auf einem Bildschirm.** Stellen Sie in StockSharp einen Perpetual-Kontrakt seinem Basiswert gegenüber und verfolgen Sie den Preisabstand.
 
-## Wichtige Funktionen
+:::cards
+### Spot und Perpetuals
 
-- Typische Abdeckung: digitale Vermögenswerte, Spotmärkte, Derivate.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Vergleichen Sie in **Terminal** beide Orderbücher. Prüfen Sie die Kurse für den Kauf auf einem Markt und den Verkauf derselben Menge auf dem anderen.
 
-## Typische Verwendung
+### Offene Position
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Verfolgen Sie den mittleren Einstiegskurs, den unrealisierten Gewinn oder Verlust und den Liquidationskurs.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Okex, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Demohandel
+
+[Öffnen Sie die Anleitung von OKX](https://stocksharp.com/s/yMxxVYtY/). Erstellen Sie einen Demo-API-Schlüssel und aktivieren Sie vor der ersten Testorder den Demomodus im Konnektor.
+:::

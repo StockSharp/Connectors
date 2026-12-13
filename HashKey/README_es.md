@@ -1,21 +1,18 @@
 # Conector de HashKey Global
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de HashKey Global** conecta StockSharp con un exchange centralizado de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Compara las cotizaciones al contado de HashKey Global con los precios de entrada y liquidación del futuro.**
 
-## Funciones principales
+:::cards
+### Contratos perpetuos
 
-- Cobertura habitual: activos digitales, mercados al contado, derivados.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Añade el par al contado y su perpetuo a la lista. Revisa el mercado y el incremento de cantidad de cada instrumento antes de operar.
 
-## Uso habitual
+### Volumen al mejor precio
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Abre el libro del par elegido. Comprueba qué parte de tu orden cabe en el primer nivel y a qué precio está el siguiente.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de HashKey Global, del plan de API y de la cuenta conectada.
+### Posición abierta
+
+Sigue el precio medio de entrada, las ganancias o pérdidas latentes y el precio de liquidación.
+:::

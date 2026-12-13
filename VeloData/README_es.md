@@ -1,20 +1,18 @@
 # Conector de Velo Data
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Velo Data** conecta StockSharp con un servicio de datos y análisis de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Comprueba en Velo Data si aumentó el interés abierto al ampliarse la diferencia entre contado y futuros.**
 
-## Funciones principales
+:::cards
+### Selección de mercado
 
-- Cobertura habitual: activos digitales.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, velas y noticias financieras.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- Este adaptador está destinado a datos de mercado y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Elige un activo en [Velo Data](https://stocksharp.com/s/b5TwYsU7/). Compara los precios al contado y de futuros durante el mismo periodo.
 
-## Uso habitual
+### Contrato e índice
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Compara el precio del contrato con el índice. Observa cómo cambia la diferencia al aumentar la actividad.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Velo Data, del plan de API y de la cuenta conectada.
+### Interés abierto
+
+Compara el interés abierto al inicio y al final del movimiento. ¿Subió o bajó al subir el precio?
+:::

@@ -1,19 +1,18 @@
 # Conector de Gopax
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Gopax** conecta StockSharp con un exchange centralizado de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**¿Cuántos wones costaría comprar bitcoin en GOPAX?** Compara las ofertas de venta en StockSharp antes de elegir el precio.
 
-## Funciones principales
+:::cards
+### Mercado al contado
 
-- Cobertura habitual: activos digitales.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Abre BTC/KRW y compara la última operación con el máximo y el mínimo del día. ¿A qué extremo se acerca más?
 
-## Uso habitual
+### Liquidez disponible
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Compara la cantidad que buscas con la mejor oferta de venta. Si no alcanza, consulta el siguiente nivel.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Gopax, del plan de API y de la cuenta conectada.
+### Órdenes limitadas
+
+Fija un límite en el gráfico de **Terminal**. Sigue las ejecuciones y cancela el resto si el precio se aleja.
+:::

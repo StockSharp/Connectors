@@ -1,21 +1,17 @@
 # MAX Exchange Connector
 
-[Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
+**Follow aggressive buys in a Taiwan dollar pair on MAX Exchange and check the available quantity.**
 
-The **MAX Exchange connector** connects StockSharp to the Taiwan-focused spot exchange operated by MaiCoin Group. It is especially useful for TWD and USDT cryptocurrency markets.
+:::cards
+### Who took the initiative?
 
-## Key capabilities
+The trade tape shows the time, size and initiating side of each trade. Follow a run of purchases as it reaches the next price level.
 
-- Spot instrument discovery with trading state, precision, and minimum order metadata.
-- Level 1 quotes, Level 2 order books, public trades, and OHLCV candles.
-- Real-time ticker, order-book, trade, and candle streams over WebSocket.
-- Historical candles and recent market snapshots through REST API v3.
-- Portfolio balances, open and historical orders, and private executions.
-- Market, limit, stop-market, stop-limit, post-only, and IOC limit orders.
-- Individual and bulk cancellation, with configurable REST and WebSocket addresses.
+### Depth behind the quote
 
-## Typical use
+Open the book for a pair. Compare the size at the best price with the amount you want to trade.
 
-Use this connector in trading robots, terminals, TWD market-data collectors, monitoring services, and order-management systems.
+### Check the result
 
-Public market data does not require credentials. Account and trading operations require a MAX Exchange API key and secret.
+Review the filled quantity and execution price. See how much of each currency is available and how much is reserved.
+:::

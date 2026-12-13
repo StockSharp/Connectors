@@ -1,21 +1,18 @@
 # X Open Hub-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **X Open Hub-Konnektor** verbindet StockSharp mit einem Forex-/CFD-Broker oder einer Handelsplattform. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Verfolgen Sie einen Devisenspread und prüfen Sie die Margin einer Demoposition bei X Open Hub.**
 
-## Wichtige Funktionen
+:::cards
+### Währungspaare
 
-- Typische Abdeckung: Aktien, Futures, Forex und CFDs, Rohstoffe, Indizes.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie die Paare aus der Brokerliste und vergleichen Sie die Spreads von EUR/USD und GBP/USD zum Londoner Handelsbeginn.
 
-## Typische Verwendung
+### Mittelkurs
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Zeichnen Sie den Mittelkurs ein. Prüfen Sie, ob sich eine oder beide Seiten bewegt haben.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von X Open Hub, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Offene Positionen
+
+Prüfen Sie vor dem Trade die freie Margin. Sehen Sie nach der Ausführung, wie viel Sicherheit die Position bindet.
+:::

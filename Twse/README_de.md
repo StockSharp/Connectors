@@ -1,20 +1,18 @@
 # TWSE-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **TWSE-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie Bewertung und Tagesumsatz von Aktien an der Börse Taiwan.**
 
-## Wichtige Funktionen
+:::cards
+### Historische Kurse
 
-- Typische Abdeckung: Aktien.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Anbieter unterstützte Markt-, Unternehmens-, Einreichungs-, Offenlegungs- und Referenzdaten.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Dieser Adapter ist für den Datenzugriff vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Laden Sie Tageskerzen eines Monats. Vergleichen Sie Schlusskurs, Hoch und Tief, um Aktien zu finden, die nahe dem Tageshoch schlossen.
 
-## Typische Verwendung
+### Bewertung
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Vergleichen Sie Kurs-Gewinn-Verhältnis und Kurs-Buchwert-Verhältnis zweier Unternehmen derselben Branche zum gleichen Stichtag.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von TWSE, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Tagesumsatz
+
+Teilen Sie den Umsatz durch die gehandelte Stückzahl. An welchem Tag war der Durchschnittskurs am höchsten?
+:::

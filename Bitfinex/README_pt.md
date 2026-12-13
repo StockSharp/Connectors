@@ -1,20 +1,18 @@
 # Conector Bitfinex
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Bitfinex** conecta o StockSharp a uma exchange centralizada de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Acompanhe uma ordem na Bitfinex da primeira cotação até a última execução.** O StockSharp reúne gráfico, livro de ofertas e ordens abertas na mesma tela.
 
-## Principais recursos
+:::cards
+### Preço e volume
 
-- Cobertura típica: ativos digitais.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens, candles e eventos do log de ordens.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+No **Terminal**, coloque os negócios ao lado do livro. Veja em quais preços há mais negócios e quanto volume ainda está disponível.
 
-## Uso típico
+### Ordens limitadas
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Defina o preço no gráfico. Se a execução for parcial, confira o saldo da ordem antes de cancelá-lo.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Bitfinex, do plano de API e da conta conectada.
+### Treino na Bitfinex
+
+[Ative a negociação simulada](https://stocksharp.com/s/U12YjBAB/) em uma subconta separada e pratique o envio e o cancelamento de ordens nos pares de teste.
+:::

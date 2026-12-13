@@ -1,21 +1,18 @@
 # Conector LCX
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector LCX** conecta o StockSharp a uma exchange centralizada de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Quanto ainda dá para comprar pelo preço do último negócio na LCX? Compare o gráfico e o livro.**
 
-## Principais recursos
+:::cards
+### Antes da compra
 
-- Cobertura típica: ativos digitais, mercados à vista.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Dados de mercado suportados pelo adaptador: cotações de nível 1, negócios tick a tick, livros de ordens e candles.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de envio de ordens e execuções suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Assinaturas em tempo real pelo transporte de streaming do provedor.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Abra o gráfico no **Terminal**. Compare o preço do último negócio com a melhor oferta de venda atual.
 
-## Uso típico
+### Liquidez disponível
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+No **Terminal**, compare a compra planejada com a quantidade na melhor oferta de venda. Confira os níveis seguintes se precisar de mais.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de LCX, do plano de API e da conta conectada.
+### Saldo da ordem
+
+Acompanhe a execução da ordem limitada. Cancele o restante se precisar e veja quanto do saldo ficou livre para o próximo negócio.
+:::

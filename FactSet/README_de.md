@@ -1,19 +1,18 @@
 # FactSet Prices-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **FactSet Prices-Konnektor** verbindet StockSharp mit einem professionellen Markt- und Analysedienst. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie FactSet-Kurse für Aktien, Anleihen und Indizes in einer StockSharp-Ansicht.**
 
-## Wichtige Funktionen
+:::cards
+### Märkte
 
-- Typische Abdeckung: Aktien, Forex und CFDs, Anleihen und festverzinsliche Instrumente, Fonds und ETFs, Indizes.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Dieser Adapter ist für Marktdaten vorgesehen und leitet keine Orders weiter.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Nehmen Sie Aktie, Branchen-ETF und Marktindex in dieselbe Liste auf. Vergleichen Sie die Eröffnung.
 
-## Typische Verwendung
+### Tagesspanne
 
-Geeignet für Charts, Marktdatenspeicher, Analysen, Forschung und Strategietests mit Daten des Anbieters.
+Ordnen Sie den Mittelkurs in die Tagesspanne ein und vergleichen Sie ihn mit dem letzten Schlusskurs.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von FactSet Prices, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Datenzugang
+
+[Prüfen Sie Ihren FactSet-Zugang](https://stocksharp.com/s/y0PA7qTz/) und wählen Sie die Anmeldemethode Ihrer Firma.
+:::

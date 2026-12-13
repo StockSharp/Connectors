@@ -1,21 +1,18 @@
 # Primary-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Primary-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie Futures-Kurs und Abrechnungspreis und üben Sie eine Order in REMARKETS von Primary.**
 
-## Wichtige Funktionen
+:::cards
+### Abrechnungspreis
 
-- Typische Abdeckung: Aktien, Futures, Optionen und Rohstoffe.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades und Orderbücher.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Markieren Sie den letzten Abrechnungspreis im Chart und messen Sie den Abstand zum aktuellen Kurs.
 
-## Typische Verwendung
+### Open Interest
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie das Open Interest am Anfang und Ende der Bewegung. Stieg oder fiel es bei steigendem Kurs?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Primary, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Übung
+
+Wählen Sie reMarkets im [Primary-Portal](https://stocksharp.com/s/NznWbIKq/). Verbinden Sie das Testkonto und üben Sie, eine Limitorder einzugeben und zu stornieren.
+:::

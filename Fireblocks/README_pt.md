@@ -1,19 +1,18 @@
 # Conector Fireblocks
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-O **conector Fireblocks** conecta o StockSharp a um serviço institucional, de custódia ou liquidação de ativos digitais. Ele traduz dados e operações específicos do provedor para o modelo unificado de mensagens do StockSharp, permitindo usar as mesmas assinaturas e fluxos em diferentes mercados.
+**Acompanhe saldos e transferências entre contas de custódia da Fireblocks.**
 
-## Principais recursos
+:::cards
+### Carteiras
 
-- Cobertura típica: ativos digitais, Forex e CFDs.
-- Pesquisa de instrumentos e dados de referência do provedor.
-- Solicitações de dados históricos para gráficos, análises e backtests.
-- Fluxos de contas, transferências e transações suportados pelo provedor.
-- Atualizações de carteiras, saldos, posições e estado das execuções.
-- Transportes, sessões e formatos específicos do provedor ficam ocultos atrás da API padrão do StockSharp.
+Compare os valores livres e reservados por moeda e veja em quais contas está o ativo antes da transferência.
 
-## Uso típico
+### Transferências
 
-Use-o em estratégias ao vivo, terminais, serviços de gestão de ordens e ferramentas de monitoramento que precisem de acesso direto ao provedor.
+Encontre a transferência pelo ID. Confira ativo, destino e estado final com a mudança no saldo.
 
-Instrumentos, profundidade de dados, permissões de negociação, limites e disponibilidade dependem de Fireblocks, do plano de API e da conta conectada.
+### Rede de testes
+
+[Conheça o sandbox da Fireblocks](https://stocksharp.com/s/abtSHQ4e/) e acompanhe uma transferência de teste antes de usar contas reais.
+:::

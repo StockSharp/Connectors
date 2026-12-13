@@ -1,20 +1,18 @@
 # Conector de TPEx
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de TPEx** conecta StockSharp con un servicio profesional de datos y análisis de mercado. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Compara la valoración y la actividad de las acciones taiwanesas que cotizan en TPEx.**
 
-## Funciones principales
+:::cards
+### Valoración
 
-- Cobertura habitual: acciones.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado, empresas, presentaciones, divulgaciones y referencia admitidos por el proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1 y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Este adaptador está destinado al acceso a datos y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Compara el PER y la relación precio/valor contable de dos empresas del mismo sector en una misma fecha.
 
-## Uso habitual
+### Tamaño medio
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Divide el volumen diario por el número de operaciones. Comprueba si también creció el tamaño medio al aumentar el volumen.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de TPEx, del plan de API y de la cuenta conectada.
+### Histórico de mercado
+
+Carga un mes de velas diarias. Compara el cierre con el máximo y el mínimo de cada día para detectar acciones que cerraron cerca de sus máximos.
+:::

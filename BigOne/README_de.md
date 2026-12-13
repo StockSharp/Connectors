@@ -1,22 +1,17 @@
 # BigONE-Konnektor
 
-[English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
+**Planen Sie einen Spottrade auf BigONE mit Auslösekurs oder Limitorder im Buch.** Verfolgen Sie das Kursniveau im Orderbuch und in der Umsatzliste von StockSharp.
 
-Der **BigONE-Konnektor** verbindet StockSharp mit den Spot- und Kontraktmärkten von BigONE. Ein Adapter deckt normale Kryptopaare sowie coin- und USDT-besicherte unbefristete Kontrakte ab.
+:::cards
+### Spotmarkt
 
-## Hauptfunktionen
+Setzen Sie bei einer Spot-Stop-Limit-Order Auslösekurs und Limit getrennt. Prüfen Sie nach dem Auslösen, ob die Order noch im Buch steht.
 
-- Ermittlung von Spotpaaren und verfügbaren unbefristeten Kontrakten.
-- Level-1-Kurse, Orderbücher, öffentliche Trades und OHLCV-Kerzen.
-- Spot-Streams über JSON WebSocket und eigene URL-Streams für Kontrakte.
-- Historische Spot-Kerzen und aktuelle REST-Snapshots beider Marktarten.
-- Spot- und Kontraktsalden, Kontraktpositionen, Orders und eigene Trades.
-- Market-, Limit-, IOC-, FOK-, Post-only-, Spot-Stop- und Reduce-only-Kontraktorders.
-- Stornierung einzelner Orders und Ordergruppen.
-- Konfigurierbare Adressen für Spot-/Kontrakt-REST sowie öffentliche und private WebSockets.
+### Limitorders
 
-## Einsatz
+Nutzen Sie **Post Only**, um mit einer Limitorder Liquidität bereitzustellen. Prüfen Sie den Status, wenn der Preis sofort ausführbar wäre.
 
-Der Konnektor eignet sich für Handelsroboter, Terminals, Marktdatensammler, Überwachung und Ordermanagement mit BigONE-Spotliquidität und Derivaten.
+### Einzelabschlüsse
 
-Öffentliche Marktdaten benötigen keine Zugangsdaten. Konto- und Handelsfunktionen erfordern einen BigONE-API-Schlüssel und ein Secret.
+Beobachten Sie beim Ausbruch die Abschlüsse. Folgten weitere Trades jenseits der Marke oder kehrte der Kurs sofort zurück?
+:::

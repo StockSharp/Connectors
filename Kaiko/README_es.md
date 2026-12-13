@@ -1,19 +1,18 @@
 # Conector de Kaiko
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de Kaiko** conecta StockSharp con un servicio de datos y análisis de activos digitales. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**¿Qué mercado se movió antes? Reproduce el mismo minuto en dos plataformas con Kaiko.**
 
-## Funciones principales
+:::cards
+### Elige el mercado
 
-- Cobertura habitual: activos digitales.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick y velas.
-- Solicitudes de datos históricos para gráficos, análisis y pruebas retrospectivas.
-- Este adaptador está destinado a datos de mercado y no enruta órdenes.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Busca el par por símbolo y selecciona la plataforma de origen de cada gráfico.
 
-## Uso habitual
+### Compara los precios
 
-Úselo para alimentar gráficos, almacenamiento de mercado, análisis, investigación y pruebas de estrategias con datos del proveedor.
+Descarga en **Hydra** las velas de dos mercados para las mismas fechas e intervalo. Localiza los momentos en que los precios se separaron.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de Kaiko, del plan de API y de la cuenta conectada.
+### Cada operación cuenta
+
+Guarda las operaciones en **Hydra**. Reproduce un salto de precio y observa cuántas operaciones se cruzaron y de qué tamaño.
+:::

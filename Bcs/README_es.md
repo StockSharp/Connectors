@@ -1,20 +1,18 @@
 # Conector de BCS
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-El **conector de BCS** conecta StockSharp con un bróker o mercado electrónico de instrumentos financieros. Traduce los datos y las operaciones específicos del proveedor al modelo unificado de mensajes de StockSharp, permitiendo usar las mismas suscripciones y flujos de trabajo en distintos mercados.
+**Gestiona tu cartera de BCS en StockSharp con rendimientos de bonos, precios de acciones y órdenes limitadas.**
 
-## Funciones principales
+:::cards
+### Bonos
 
-- Cobertura habitual: acciones, futuros, opciones, Forex y materias primas.
-- Búsqueda de instrumentos y datos de referencia del proveedor.
-- Datos de mercado admitidos por el adaptador: cotizaciones de nivel 1, operaciones tick a tick, libros de órdenes y velas.
-- Flujos de envío de órdenes y ejecuciones admitidos por el proveedor.
-- Actualizaciones de carteras, saldos, posiciones y estado de ejecuciones.
-- Suscripciones en tiempo real mediante el transporte de streaming del proveedor.
-- El transporte, las sesiones y los formatos del proveedor quedan ocultos tras la API estándar de StockSharp.
+Busca dos bonos del mismo emisor con distintos vencimientos. Compara los precios y rendimientos.
 
-## Uso habitual
+### Acciones
 
-Úselo para estrategias en vivo, terminales, servicios de gestión de órdenes y herramientas de supervisión que necesiten acceso directo al proveedor.
+Elige una acción y comprueba las unidades por lote. Compara el importe del lote con el saldo libre.
 
-Los instrumentos, la profundidad de datos, los permisos de negociación, los límites y la disponibilidad dependen de BCS, del plan de API y de la cuenta conectada.
+### Órdenes limitadas
+
+Coloca una compra por debajo de la mejor venta. Busca la orden activa y cancela el resto sin ejecutar.
+:::

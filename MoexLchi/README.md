@@ -1,17 +1,18 @@
 # MOEX LCHI Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-The **MOEX LCHI connector** connects StockSharp to a source of Russian exchange and market data. It translates provider-specific data and operations into the unified StockSharp message model, so applications can use the same subscriptions and workflows across different venues.
+**Replay a MOEX trading contest participant's day, trade by trade.**
 
-## Key capabilities
+:::cards
+### Contest year
 
-- Market data supported by the adapter: order-log events.
-- Historical data requests for charting, analysis, and backtesting.
-- This adapter is intended for market data and does not route orders.
-- Provider-specific transport, sessions, and data formats are hidden behind the standard StockSharp API.
+Select a competition from 2013 to 2023 and choose a participant from that year's list.
 
-## Typical use
+### Trade sequence
 
-Use this connector to feed charts, market-data storage, analytics, research workflows, and strategy testing with provider data.
+Pick a day and an instrument. Sort the trades by time to follow each change in quantity.
 
-Available instruments, data depth, trading permissions, rate limits, and service availability are controlled by MOEX LCHI and by the connected account or API plan.
+### Two participants
+
+Compare their first and last trades in the same instrument. Who traded more often that day?
+:::

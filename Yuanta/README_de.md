@@ -1,20 +1,18 @@
 # Yuanta SPARK API-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Yuanta SPARK API-Konnektor** verbindet StockSharp mit einem Broker oder elektronischen Handelsplatz für Finanzmärkte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Vergleichen Sie taiwanische Futures mit dem letzten Abrechnungspreis und verfolgen Sie die Position über Yuanta SPARK.**
 
-## Wichtige Funktionen
+:::cards
+### Abrechnungspreis
 
-- Typische Abdeckung: Aktien, Futures, Optionen.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher und Kerzen.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Markieren Sie den letzten Abrechnungspreis im Chart und messen Sie den Abstand zum aktuellen Kurs.
 
-## Typische Verwendung
+### Open Interest
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Vergleichen Sie das Open Interest am Anfang und Ende der Bewegung. Stieg oder fiel es bei steigendem Kurs?
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Yuanta SPARK API, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Offene Futures-Position
+
+Behalten Sie die Kontraktzahl, den mittleren Einstiegskurs und den unrealisierten Gewinn oder Verlust im Blick.
+:::

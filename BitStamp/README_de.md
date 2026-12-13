@@ -1,21 +1,18 @@
 # Bitstamp-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Der **Bitstamp-Konnektor** verbindet StockSharp mit einer zentralisierten Börse für digitale Vermögenswerte. Er übersetzt anbieterspezifische Daten und Vorgänge in das einheitliche StockSharp-Nachrichtenmodell, sodass Anwendungen dieselben Abonnements und Abläufe für verschiedene Handelsplätze verwenden können.
+**Eine große Order verschwindet aus dem Bitstamp-Orderbuch. Ausgeführt oder storniert?** Vergleichen Sie in StockSharp die Orderereignisse mit den Trades zum selben Kurs.
 
-## Wichtige Funktionen
+:::cards
+### Orderprotokoll
 
-- Typische Abdeckung: digitale Vermögenswerte, Forex und CFDs.
-- Instrumentensuche und Referenzdaten des Anbieters.
-- Vom Adapter unterstützte Marktdaten: Level-1-Kurse, Tick-Trades, Orderbücher, Kerzen und Orderlog-Ereignisse.
-- Historische Datenabfragen für Charts, Analysen und Backtests.
-- Vom Anbieter unterstützte Abläufe für Orderübermittlung und Ausführungen.
-- Aktualisierungen von Portfolios, Salden, Positionen und Ausführungsstatus.
-- Echtzeitabonnements über den Streaming-Transport des Anbieters.
-- Anbieterspezifische Transporte, Sitzungen und Datenformate werden hinter der standardisierten StockSharp-API verborgen.
+Wählen Sie eine Preisstufe und verfolgen Sie, wann eine Order hinzukommt, ihre Menge ändert oder verschwindet.
 
-## Typische Verwendung
+### Ausgeführte Trades
 
-Geeignet für Live-Strategien, Handelsterminals, Ordermanagement-Dienste und Überwachungswerkzeuge mit direktem Anbieterzugang.
+Öffnen Sie in **Terminal** die Handelsliste neben dem Orderbuch. Vergleichen Sie den Rückgang der Menge mit dem gehandelten Volumen.
 
-Instrumente, Datentiefe, Handelsrechte, Limits und Verfügbarkeit werden von Bitstamp, dem API-Tarif und den Berechtigungen des verbundenen Kontos bestimmt.
+### Ablauf nachverfolgen
+
+Zeichnen Sie das Orderprotokoll in **Hydra** auf und sehen Sie sich die Sekunden vor der Kursbewegung noch einmal an.
+:::
