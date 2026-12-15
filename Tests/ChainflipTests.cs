@@ -378,7 +378,9 @@ public class ChainflipTests : LiveMarketDataTestBase
 	[Timeout(120000, CooperativeCancellation = true)]
 	public override async Task Ticks()
 	{
-		// Mainnet block 15785003 contains USDT/USDC fills from 2026-11-21 01:43:24 UTC.
+		// Only the archive node retains the state required to replay USDT/USDC
+		// fills from mainnet block 15785003 (2026-11-21 01:43:24 UTC).
+		const string archiveRpc = "https://archive.mainnet.chainflip.io";
 		const string blockHash = "0xf14d63a8ef35f286776c17cfdfc00d91818c84251277fea6c7237476e3b6b382";
 		using var upstream = new HttpClient();
 		HistoryHttpServer rpc = null;
@@ -389,7 +391,7 @@ public class ChainflipTests : LiveMarketDataTestBase
 				request["params"] = new JArray(blockHash);
 
 			using var content = new StringContent(request.ToString(Formatting.None), Encoding.UTF8, "application/json");
-			using var response = await upstream.PostAsync(_mainnetStateRpc, content, cancellationToken);
+			using var response = await upstream.PostAsync(archiveRpc, content, cancellationToken);
 			return new HttpResponseMessage(response.StatusCode)
 			{
 				Content = new ByteArrayContent(await response.Content.ReadAsByteArrayAsync(cancellationToken)),
