@@ -69,23 +69,7 @@ public partial class cTraderMessageAdapter
 			if (!_secNameMap.TryGetValue(symbol.SymbolId, out var t1))
 				continue;
 
-			var secMsg = new SecurityMessage
-			{
-				SecurityId = new()
-				{
-					SecurityCode = t1.name,
-					BoardCode = BoardCodes.cTrader,
-					NativeAsInt = symbol.SymbolId,
-				},
-				Name = t1.desc,
-				OriginalTransactionId = transId,
-				Multiplier = symbol.HasLotSize ? symbol.LotSize.FromMonetary() : null,
-				MaxVolume = symbol.HasMaxVolume ? symbol.MaxVolume.FromMonetary() : null,
-				MinVolume = symbol.HasMinVolume ? symbol.MinVolume.FromMonetary() : null,
-				PriceStep = symbol.HasStepVolume ? symbol.StepVolume.FromMonetary() : null,
-				Decimals = symbol.HasDigits ? symbol.Digits : null,
-				Shortable = symbol.HasEnableShortSelling ? symbol.EnableShortSelling : null,
-			};
+			var secMsg = symbol.ToSecurity(transId, t1.name, t1.desc);
 
 			if (!secMsg.IsMatch(lookupMsg, secTypes))
 				continue;
@@ -131,61 +115,7 @@ public partial class cTraderMessageAdapter
 		if (t.isFirstTime)
 			_quotes[(long)msg.SymbolId] = new(false, quotes);
 
-		var bids = new List<QuoteChange>();
-		var asks = new List<QuoteChange>();
-
-		var prices = new HashSet<ulong>();
-
-		foreach (var quote in msg.NewQuotes)
-		{
-			if (quote.HasBid)
-			{
-				prices.Add(quote.Bid);
-
-				var qc = new QuoteChange(quote.Bid.FromMonetary(), quote.Size.FromMonetary());
-
-				if (quote.HasId)
-					quotes[quote.Id] = (Sides.Buy, quote.Bid);
-
-				bids.Add(qc);
-			}
-			else if (quote.HasAsk)
-			{
-				prices.Add(quote.Ask);
-
-				var qc = new QuoteChange(quote.Ask.FromMonetary(), quote.Size.FromMonetary());
-
-				if (quote.HasId)
-					quotes[quote.Id] = (Sides.Sell, quote.Ask);
-
-				asks.Add(qc);
-			}
-		}
-
-		foreach (var q in msg.DeletedQuotes)
-		{
-			if (quotes.TryGetAndRemove(q, out var quote))
-			{
-				var price = quote.price;
-
-				if (prices.Contains(price))
-					continue;
-
-				if (quote.side == Sides.Buy)
-					bids.Add(new(price, 0));
-				else
-					asks.Add(new(price, 0));
-			}
-		}
-
-		await SendOutMessageAsync(new QuoteChangeMessage
-		{
-			SecurityId = new() { NativeAsInt = (long)msg.SymbolId },
-			State = t.isFirstTime ? QuoteChangeStates.SnapshotComplete : QuoteChangeStates.Increment,
-			ServerTime = DateTime.UtcNow,
-			Bids = bids.OrderByDescending(q => q.Price).ToArray(),
-			Asks = asks.OrderBy(q => q.Price).ToArray(),
-		}, CancellationToken.None);
+		await SendOutMessageAsync(msg.ToOrderBook(quotes, t.isFirstTime), CancellationToken.None);
 	}
 
 	private async Task OnSubscribeDepthQuotesResponse(long transId, ProtoOASubscribeDepthQuotesRes msg)
@@ -218,15 +148,7 @@ public partial class cTraderMessageAdapter
 
 	private async Task OnSpotEvent(ProtoOASpotEvent msg)
 	{
-		await SendOutMessageAsync(new Level1ChangeMessage
-		{
-			SecurityId = new() { NativeAsInt = msg.SymbolId },
-			ServerTime = msg.HasTimestamp ? msg.Timestamp.FromUnix(false) : DateTime.UtcNow,
-		}
-		.TryAdd(Level1Fields.BestBidPrice, msg.Bid.FromMonetary())
-		.TryAdd(Level1Fields.BestAskPrice, msg.Ask.FromMonetary())
-		.TryAdd(Level1Fields.ClosePrice, msg.SessionClose.FromMonetary())
-		, CancellationToken.None);
+		await SendOutMessageAsync(msg.ToLevel1(), CancellationToken.None);
 
 		if (_symbolSubscriptions.TryGetValue(msg.SymbolId, out var candlesSubId))
 		{
@@ -235,17 +157,7 @@ public partial class cTraderMessageAdapter
 				if (!bar.HasPeriod || !candlesSubId.TryGetValue(bar.Period.FromNative().TimeFrame(), out var transId))
 					continue;
 
-				await SendOutMessageAsync(new TimeFrameCandleMessage
-				{
-					OpenTime = DateTime.UnixEpoch.AddMinutes(bar.UtcTimestampInMinutes),
-					TotalVolume = bar.Volume.FromMonetary(),
-					OpenPrice = (bar.Low + (long)bar.DeltaOpen).FromMonetary(),
-					HighPrice = (bar.Low + (long)bar.DeltaHigh).FromMonetary(),
-					LowPrice = bar.Low.FromMonetary(),
-					ClosePrice = (bar.Low + (long)bar.DeltaClose).FromMonetary(),
-					OriginalTransactionId = transId,
-					State = CandleStates.Active,
-				}, CancellationToken.None);
+				await SendOutMessageAsync(bar.ToCandle(transId, CandleStates.Active), CancellationToken.None);
 			}
 		}
 	}
@@ -267,17 +179,7 @@ public partial class cTraderMessageAdapter
 
 		foreach (var bar in msg.Trendbar)
 		{
-			await SendOutMessageAsync(new TimeFrameCandleMessage
-			{
-				OpenTime = DateTime.UnixEpoch.AddMinutes(bar.UtcTimestampInMinutes),
-				TotalVolume = bar.Volume.FromMonetary(),
-				OpenPrice = (bar.Low + (long)bar.DeltaOpen).FromMonetary(),
-				HighPrice = (bar.Low + (long)bar.DeltaHigh).FromMonetary(),
-				LowPrice = bar.Low.FromMonetary(),
-				ClosePrice = (bar.Low + (long)bar.DeltaClose).FromMonetary(),
-				OriginalTransactionId = transId,
-				State = CandleStates.Finished,
-			}, CancellationToken.None);
+			await SendOutMessageAsync(bar.ToCandle(transId, CandleStates.Finished), CancellationToken.None);
 
 			if (--left <= 0)
 				break;
@@ -355,7 +257,7 @@ public partial class cTraderMessageAdapter
 				OriginalTransactionId = transId,
 				ServerTime = time.FromUnix(false),
 			}
-			.TryAdd(field, price.FromMonetary()), CancellationToken.None);
+			.TryAdd(field, price.FromRelativePrice()), CancellationToken.None);
 		}
 
 		if (mdMsg.IsHistoryOnly())

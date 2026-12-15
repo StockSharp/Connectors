@@ -2,7 +2,7 @@ namespace StockSharp.cTrader;
 
 public partial class cTraderMessageAdapter
 {
-	private readonly SynchronizedDictionary<long, long> _posValues = new();
+	private readonly SynchronizedDictionary<(long account, long symbol), Dictionary<long, ProtoOAPosition>> _positions = new();
 
 	/// <inheritdoc />
 	protected override async ValueTask RegisterOrderAsync(OrderRegisterMessage regMsg, CancellationToken cancellationToken)
@@ -15,7 +15,7 @@ public partial class cTraderMessageAdapter
 			ClientOrderId = regMsg.TransactionId.To<string>(),
 			TradeSide = regMsg.Side.ToNative(),
 			OrderType = regMsg.OrderType.ToNative(condition),
-			Volume = regMsg.Volume.ToMonetary(),
+			Volume = regMsg.Volume.ToOrderVolume(),
 			SymbolId = regMsg.SecurityId.NativeAsInt,
 		};
 
@@ -55,7 +55,7 @@ public partial class cTraderMessageAdapter
 		{
 			CtidTraderAccountId = replaceMsg.PortfolioName.ToAccountId(),
 			OrderId = replaceMsg.OldOrderId.Value,
-			Volume = replaceMsg.Volume.ToMonetary(),
+			Volume = replaceMsg.Volume.ToOrderVolume(),
 		};
 
 		if (replaceMsg.Price > 0)
@@ -170,8 +170,8 @@ public partial class cTraderMessageAdapter
 				PortfolioName = pfName,
 				HasOrderInfo = true,
 				OrderId = order.OrderId,
-				Balance = order.HasExecutedVolume && order.TradeData.HasVolume ? (order.TradeData.Volume - order.ExecutedVolume).FromMonetary() : null,
-				OrderVolume = order.TradeData.HasVolume ? order.TradeData.Volume.FromMonetary() : null,
+				Balance = order.HasExecutedVolume && order.TradeData.HasVolume ? (order.TradeData.Volume - order.ExecutedVolume).FromVolume() : null,
+				OrderVolume = order.TradeData.HasVolume ? order.TradeData.Volume.FromVolume() : null,
 				Side = order.TradeData.TradeSide.FromNative(),
 				OrderType = order.HasOrderType ? order.OrderType.FromNative() : null,
 				OrderPrice = order.HasLimitPrice ? (decimal)order.LimitPrice : 0,
@@ -217,23 +217,7 @@ public partial class cTraderMessageAdapter
 	private async Task OnExecutionEvent(long transId, ProtoOAExecutionEvent msg)
 	{
 		if (msg.Deal is ProtoOADeal deal)
-		{
-			await SendOutMessageAsync(new ExecutionMessage
-			{
-				DataTypeEx = DataType.Transactions,
-				OriginalTransactionId = transId,
-				SecurityId = new() { NativeAsInt = deal.SymbolId },
-				ServerTime = deal.HasCreateTimestamp ? deal.CreateTimestamp.FromUnix(false) : deal.UtcLastUpdateTimestamp.FromUnix(false),
-				HasOrderInfo = true,
-				OrderId = deal.OrderId.DefaultAsNull(),
-				OrderState = deal.HasDealStatus ? deal.DealStatus.FromNative() : null,
-				Balance = deal.HasVolume && deal.HasFilledVolume ? (deal.Volume - deal.FilledVolume).FromMonetary() : null,
-				TradeId = deal.DealId.DefaultAsNull(),
-				Commission = deal.HasCommission ? deal.Commission.FromMonetary() : null,
-				TradePrice = deal.HasExecutionPrice ? (decimal)deal.ExecutionPrice : null,
-				TradeVolume = deal.HasVolume ? deal.Volume.FromMonetary() : null,
-			}, CancellationToken.None);
-		}
+			await SendOutMessageAsync(deal.ToExecution(transId), CancellationToken.None);
 
 		if (msg.Order is ProtoOAOrder order)
 		{
@@ -246,7 +230,7 @@ public partial class cTraderMessageAdapter
 				HasOrderInfo = true,
 				OrderId = order.HasOrderId ? order.OrderId : null,
 				OrderState = order.HasOrderStatus ? order.OrderStatus.FromNative() : null,
-				Balance = order.TradeData.HasVolume && order.HasExecutedVolume ? (order.TradeData.Volume - order.ExecutedVolume).FromMonetary() : null,
+				Balance = order.TradeData.HasVolume && order.HasExecutedVolume ? (order.TradeData.Volume - order.ExecutedVolume).FromVolume() : null,
 				OrderType = order.HasOrderType ? order.OrderType.FromNative() : null,
 				Side = order.TradeData.HasTradeSide ? order.TradeData.TradeSide.FromNative() : default,
 				TimeInForce = order.HasTimeInForce ? order.TimeInForce.FromNative() : null,
@@ -255,23 +239,7 @@ public partial class cTraderMessageAdapter
 		}
 
 		if (msg.Position is ProtoOAPosition pos)
-		{
-			var symbol = pos.TradeData.SymbolId;
-
-			var currValue = _posValues.TryGetValue(symbol) + pos.GetPosSize();
-			_posValues[symbol] = currValue;
-
-			await SendOutMessageAsync(new PositionChangeMessage
-			{
-				PortfolioName = msg.CtidTraderAccountId.ToPortfolioName(),
-				SecurityId = new SecurityId { NativeAsInt = symbol },
-				ServerTime = pos.UtcLastUpdateTimestamp.DefaultAsNull()?.FromUnix(false) ?? DateTime.UtcNow,
-			}
-			.TryAdd(PositionChangeTypes.CurrentValue, currValue.FromMonetary())
-			.TryAdd(PositionChangeTypes.Commission, pos.Commission.FromMonetary())
-			.TryAdd(PositionChangeTypes.AveragePrice, pos.Price.ToDecimal())
-			, CancellationToken.None);
-		}
+			await SendOutMessageAsync(ApplyPosition(msg.CtidTraderAccountId, pos), CancellationToken.None);
 
 		if (msg.HasErrorCode)
 		{
@@ -299,7 +267,7 @@ public partial class cTraderMessageAdapter
 				OriginalTransactionId = transId,
 				ServerTime = now,
 			}
-			.TryAdd(PositionChangeTypes.UnrealizedPnL, pnl.NetUnrealizedPnL.FromMonetary())
+			.TryAdd(PositionChangeTypes.UnrealizedPnL, Native.Extensions.FromMoney(pnl.NetUnrealizedPnL, msg.HasMoneyDigits ? msg.MoneyDigits : null))
 			, CancellationToken.None);
 		}
 	}
@@ -308,33 +276,81 @@ public partial class cTraderMessageAdapter
 	{
 		await SendSubscriptionReplyAsync(transId, CancellationToken.None);
 
-		var pfName = msg.CtidTraderAccountId.ToPortfolioName();
-
-		foreach (var g in msg.Position
-			.Where(p => p.PositionStatus == ProtoOAPositionStatus.PositionStatusOpen)
-			.GroupBy(p => p.TradeData.SymbolId))
-		{
-			var lastTime = g.Select(p => p.UtcLastUpdateTimestamp).Where(t => t != 0).OrderByDescending().FirstOr();
-
-			var volume = g.Sum(p => p.GetPosSize());
-
-			_posValues[g.Key] = volume;
-
-			await SendOutMessageAsync(new PositionChangeMessage
-			{
-				PortfolioName = pfName,
-				SecurityId = new() { NativeAsInt = g.Key },
-				OriginalTransactionId = transId,
-				ServerTime = lastTime?.FromUnix(false) ?? DateTime.UtcNow,
-			}
-			.TryAdd(PositionChangeTypes.CurrentValue, volume.FromMonetary(), true)
-			.TryAdd(PositionChangeTypes.Commission, g.Sum(p => p.Commission).FromMonetary())
-			.TryAdd(PositionChangeTypes.AveragePrice, volume == 0 ? null : (g.Average(p => p.Price * p.TradeData.Volume) / volume).ToDecimal())
-			.TryAdd(PositionChangeTypes.OrdersMargin, g.Sum(p => (long)p.UsedMargin).FromMonetary())
-			, CancellationToken.None);
-		}
+		foreach (var change in ReconcilePositions(transId, msg))
+			await SendOutMessageAsync(change, CancellationToken.None);
 
 		await SendSubscriptionOnlineAsync(transId, CancellationToken.None);
+	}
+
+	internal PositionChangeMessage ApplyPosition(long accountId, ProtoOAPosition pos)
+	{
+		var key = (accountId, pos.TradeData.SymbolId);
+
+		lock (_positions.SyncRoot)
+		{
+			var positions = _positions.SafeAdd(key);
+
+			// Execution events carry the current position, including on partial closes.
+			if (pos.PositionStatus == ProtoOAPositionStatus.PositionStatusOpen)
+				positions[pos.PositionId] = pos;
+			else
+				positions.Remove(pos.PositionId);
+
+			if (positions.Count == 0)
+				_positions.Remove(key);
+
+			return CreatePositionChange(key, positions.Values, pos.UtcLastUpdateTimestamp, 0);
+		}
+	}
+
+	internal PositionChangeMessage[] ReconcilePositions(long transId, ProtoOAReconcileRes msg)
+	{
+		var account = msg.CtidTraderAccountId;
+
+		lock (_positions.SyncRoot)
+		{
+			var symbols = _positions.Keys.Where(k => k.account == account).Select(k => k.symbol).ToHashSet();
+
+			foreach (var symbol in symbols)
+				_positions.Remove((account, symbol));
+
+			foreach (var pos in msg.Position)
+			{
+				if (pos.PositionStatus != ProtoOAPositionStatus.PositionStatusOpen)
+					continue;
+
+				symbols.Add(pos.TradeData.SymbolId);
+				_positions.SafeAdd((account, pos.TradeData.SymbolId))[pos.PositionId] = pos;
+			}
+
+			return symbols.Select(symbol =>
+			{
+				var key = (account, symbol);
+				IEnumerable<ProtoOAPosition> open = _positions.TryGetValue(key, out var positions) ? positions.Values : [];
+				return CreatePositionChange(key, open, open.Select(p => p.UtcLastUpdateTimestamp).DefaultIfEmpty().Max(), transId);
+			}).ToArray();
+		}
+	}
+
+	private static PositionChangeMessage CreatePositionChange((long account, long symbol) key, IEnumerable<ProtoOAPosition> positions, long timestamp, long transId)
+	{
+		var volume = positions.Sum(p => p.GetPosSize().FromVolume());
+		var side = volume > 0 ? ProtoOATradeSide.Buy : ProtoOATradeSide.Sell;
+		var sameSide = positions.Where(p => p.TradeData.TradeSide == side);
+		var quantity = sameSide.Sum(p => p.TradeData.Volume.FromVolume());
+
+		return new PositionChangeMessage
+		{
+			PortfolioName = key.account.ToPortfolioName(),
+			SecurityId = new() { NativeAsInt = key.symbol },
+			OriginalTransactionId = transId,
+			ServerTime = timestamp.DefaultAsNull()?.FromUnix(false) ?? DateTime.UtcNow,
+		}
+		.TryAdd(PositionChangeTypes.CurrentValue, volume, true)
+		.TryAdd(PositionChangeTypes.Commission, positions.Sum(p => Native.Extensions.FromMoney(p.Commission, p.HasMoneyDigits ? p.MoneyDigits : null)), true)
+		.TryAdd(PositionChangeTypes.AveragePrice, volume == 0 || quantity == 0 ? 0m
+			: sameSide.Sum(p => p.Price.ToDecimal() * p.TradeData.Volume.FromVolume()) / quantity, true)
+		.TryAdd(PositionChangeTypes.OrdersMargin, positions.Sum(p => Native.Extensions.FromMoney(p.UsedMargin, p.HasMoneyDigits ? p.MoneyDigits : null)), true);
 	}
 
 	private void OnDealOffsetListResponse(ProtoOADealOffsetListRes msg) { }

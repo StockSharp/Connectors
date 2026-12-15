@@ -126,7 +126,7 @@ public partial class cTraderMessageAdapter
 
 		_quotes.Clear();
 		_subscriptions.Clear();
-		_posValues.Clear();
+		_positions.Clear();
 		_symbolSubscriptions.Clear();
 		_histLevel1.Clear();
 		_pendingInstruments.Clear();

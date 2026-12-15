@@ -138,10 +138,142 @@ static class Extensions
 		return timeFrame;
 	}
 
-	public static decimal FromMonetary(this long monetary) => monetary / 100.0m;
-	public static decimal FromMonetary(this ulong monetary) => monetary / 100.0m;
+	public static decimal FromVolume(this long volume) => volume / 100m;
+	public static decimal FromVolume(this ulong volume) => volume / 100m;
 
-	public static long ToMonetary(this decimal amount) => (amount * 100).To<long>();
+	public static decimal FromMoney(decimal value, uint? digits)
+		=> value * checked((int)(digits ?? 2)).GetPriceStep();
+
+	public static long ToOrderVolume(this decimal amount)
+	{
+		if (amount <= 0 || amount > long.MaxValue / 100m || amount % 0.01m != 0)
+			throw new ArgumentOutOfRangeException(nameof(amount), amount, "Order volume must be a positive whole number of hundredths.");
+
+		return (long)(amount * 100m);
+	}
+
+	public static decimal FromRelativePrice(this long price) => price / 100_000m;
+	public static decimal FromRelativePrice(this ulong price) => price / 100_000m;
+
+	public static SecurityMessage ToSecurity(this ProtoOASymbol symbol, long transId, string name, string description)
+		=> new()
+		{
+			SecurityId = new()
+			{
+				SecurityCode = name,
+				BoardCode = BoardCodes.cTrader,
+				NativeAsInt = symbol.SymbolId,
+			},
+			Name = description,
+			OriginalTransactionId = transId,
+			Multiplier = symbol.HasLotSize ? symbol.LotSize.FromVolume() : null,
+			MaxVolume = symbol.HasMaxVolume ? symbol.MaxVolume.FromVolume() : null,
+			MinVolume = symbol.HasMinVolume ? symbol.MinVolume.FromVolume() : null,
+			PriceStep = symbol.HasDigits ? symbol.Digits.GetPriceStep() : null,
+			VolumeStep = symbol.HasStepVolume ? symbol.StepVolume.FromVolume() : null,
+			Decimals = symbol.HasDigits ? symbol.Digits : null,
+			Shortable = symbol.HasEnableShortSelling ? symbol.EnableShortSelling : null,
+		};
+
+	public static QuoteChangeMessage ToOrderBook(this ProtoOADepthEvent msg, Dictionary<ulong, (Sides side, ulong price)> quotes, bool snapshot)
+	{
+		var bids = new List<QuoteChange>();
+		var asks = new List<QuoteChange>();
+
+		var prices = new HashSet<(Sides side, ulong price)>();
+
+		foreach (var quote in msg.NewQuotes)
+		{
+			if (quote.HasBid)
+			{
+				prices.Add((Sides.Buy, quote.Bid));
+
+				var qc = new QuoteChange(quote.Bid.FromRelativePrice(), quote.Size.FromVolume());
+
+				if (quote.HasId)
+					quotes[quote.Id] = (Sides.Buy, quote.Bid);
+
+				bids.Add(qc);
+			}
+			else if (quote.HasAsk)
+			{
+				prices.Add((Sides.Sell, quote.Ask));
+
+				var qc = new QuoteChange(quote.Ask.FromRelativePrice(), quote.Size.FromVolume());
+
+				if (quote.HasId)
+					quotes[quote.Id] = (Sides.Sell, quote.Ask);
+
+				asks.Add(qc);
+			}
+		}
+
+		foreach (var q in msg.DeletedQuotes)
+		{
+			if (quotes.TryGetAndRemove(q, out var quote))
+			{
+				var price = quote.price;
+
+				if (prices.Contains(quote))
+					continue;
+
+				if (quote.side == Sides.Buy)
+					bids.Add(new(price.FromRelativePrice(), 0));
+				else
+					asks.Add(new(price.FromRelativePrice(), 0));
+			}
+		}
+
+		return new()
+		{
+			SecurityId = new() { NativeAsInt = (long)msg.SymbolId },
+			State = snapshot ? QuoteChangeStates.SnapshotComplete : QuoteChangeStates.Increment,
+			ServerTime = DateTime.UtcNow,
+			Bids = bids.OrderByDescending(q => q.Price).ToArray(),
+			Asks = asks.OrderBy(q => q.Price).ToArray(),
+		};
+	}
+
+	public static Level1ChangeMessage ToLevel1(this ProtoOASpotEvent msg)
+		=> new Level1ChangeMessage
+		{
+			SecurityId = new() { NativeAsInt = msg.SymbolId },
+			ServerTime = msg.HasTimestamp ? msg.Timestamp.FromUnix(false) : DateTime.UtcNow,
+		}
+		.TryAdd(Level1Fields.BestBidPrice, msg.HasBid ? msg.Bid.FromRelativePrice() : (decimal?)null)
+		.TryAdd(Level1Fields.BestAskPrice, msg.HasAsk ? msg.Ask.FromRelativePrice() : (decimal?)null)
+		.TryAdd(Level1Fields.ClosePrice, msg.HasSessionClose ? msg.SessionClose.FromRelativePrice() : (decimal?)null);
+
+	public static TimeFrameCandleMessage ToCandle(this ProtoOATrendbar bar, long transId, CandleStates state)
+		=> new()
+		{
+			OpenTime = DateTime.UnixEpoch.AddMinutes(bar.UtcTimestampInMinutes),
+			TotalVolume = bar.Volume,
+			TotalTicks = bar.Volume is >= 0 and <= int.MaxValue ? (int)bar.Volume : null,
+			OpenPrice = (bar.Low + (long)bar.DeltaOpen).FromRelativePrice(),
+			HighPrice = (bar.Low + (long)bar.DeltaHigh).FromRelativePrice(),
+			LowPrice = bar.Low.FromRelativePrice(),
+			ClosePrice = (bar.Low + (long)bar.DeltaClose).FromRelativePrice(),
+			OriginalTransactionId = transId,
+			State = state,
+		};
+
+	public static ExecutionMessage ToExecution(this ProtoOADeal deal, long transId)
+		=> new()
+		{
+			DataTypeEx = DataType.Transactions,
+			OriginalTransactionId = transId,
+			SecurityId = new() { NativeAsInt = deal.SymbolId },
+			ServerTime = deal.HasCreateTimestamp ? deal.CreateTimestamp.FromUnix(false) : deal.UtcLastUpdateTimestamp.FromUnix(false),
+			HasOrderInfo = true,
+			OrderId = deal.OrderId.DefaultAsNull(),
+			OrderState = deal.HasDealStatus ? deal.DealStatus.FromNative() : null,
+			Balance = deal.HasVolume && deal.HasFilledVolume ? (deal.Volume - deal.FilledVolume).FromVolume() : null,
+			TradeId = deal.DealId.DefaultAsNull(),
+			Commission = deal.HasCommission ? FromMoney(deal.Commission, deal.HasMoneyDigits ? deal.MoneyDigits : null) : null,
+			TradePrice = deal.HasExecutionPrice ? (decimal)deal.ExecutionPrice : null,
+			TradeVolume = deal.HasFilledVolume ? deal.FilledVolume.FromVolume() : null,
+		};
 
 	public static long GetPosSize(this ProtoOAPosition pos)
 	{
