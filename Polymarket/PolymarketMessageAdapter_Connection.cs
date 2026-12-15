@@ -144,11 +144,10 @@ public partial class PolymarketMessageAdapter
 	private async ValueTask RefreshMarketsAsync(
 		CancellationToken cancellationToken)
 	{
-		var definitions = await RestClient.GetMarketsAsync(cancellationToken);
 		var markets = new List<PolymarketMarket>();
 		var usedCodes = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-		foreach (var definition in definitions ?? [])
+		await foreach (var definition in RestClient.GetMarketsAsync(cancellationToken))
 		{
 			if (definition?.ConditionId.IsEmpty() != false ||
 				definition.Tokens is null)

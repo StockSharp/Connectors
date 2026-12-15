@@ -1,5 +1,7 @@
 namespace StockSharp.Polymarket.Native;
 
+using System.Runtime.CompilerServices;
+
 using Ecng.Net;
 
 sealed class PolymarketApiException : InvalidOperationException
@@ -53,23 +55,26 @@ sealed class PolymarketRestClient : BaseLogReceiver
 		=> SendClobAsync<long>(HttpMethod.Get, "time", false, true,
 			cancellationToken);
 
-	public async ValueTask<PolymarketMarketDefinition[]> GetMarketsAsync(
-		CancellationToken cancellationToken)
+	public async IAsyncEnumerable<PolymarketMarketDefinition> GetMarketsAsync(
+		[EnumeratorCancellation] CancellationToken cancellationToken)
 	{
-		var markets = new List<PolymarketMarketDefinition>();
 		var cursor = _initialCursor;
 		for (var page = 0; page < 1000 && cursor != _endCursor; page++)
 		{
 			var response = await SendClobAsync<PolymarketMarketsPage>(
 				HttpMethod.Get, "sampling-markets?next_cursor=" + Escape(cursor),
 				false, true, cancellationToken);
-			markets.AddRange(response?.Data ?? []);
-			var next = response?.NextCursor;
-			if (next.IsEmpty() || next == cursor || (response.Data?.Length ?? 0) == 0)
-				break;
+			if (response?.Data is not { Length: > 0 } markets)
+				yield break;
+
+			foreach (var market in markets)
+				yield return market;
+
+			var next = response.NextCursor;
+			if (next.IsEmpty() || next == cursor)
+				yield break;
 			cursor = next;
 		}
-		return [.. markets];
 	}
 
 	public ValueTask<PolymarketOrderBook> GetBookAsync(string tokenId,
@@ -324,6 +329,8 @@ sealed class PolymarketRestClient : BaseLogReceiver
 			length > _maximumResponseLength)
 			throw new InvalidDataException(
 				"Polymarket response exceeds the maximum supported size.");
+		// Compressed responses may not have a decoded Content-Length.
+		await response.Content.LoadIntoBufferAsync(_maximumResponseLength, cancellationToken);
 		var payload = await response.Content.ReadAsStringAsync(cancellationToken);
 		if (Encoding.UTF8.GetByteCount(payload) > _maximumResponseLength)
 			throw new InvalidDataException(
@@ -352,7 +359,10 @@ sealed class PolymarketRestClient : BaseLogReceiver
 
 	private static HttpClient CreateClient(string endpoint, string name)
 	{
-		var client = new HttpClient(new HttpRateLimitHandler(new HttpClientHandler()))
+		var client = new HttpClient(new HttpRateLimitHandler(new HttpClientHandler
+		{
+			AutomaticDecompression = DecompressionMethods.All,
+		}))
 		{
 			BaseAddress = new(endpoint.NormalizeHttpEndpoint(name),
 				UriKind.Absolute),

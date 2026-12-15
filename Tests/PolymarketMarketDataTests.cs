@@ -1,8 +1,13 @@
 namespace StockSharp.Connectors.Tests;
 
 using System;
+using System.IO;
+using System.IO.Compression;
+using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Reflection;
+using System.Text;
 using System.Threading.Tasks;
 using System.Web;
 
@@ -20,6 +25,80 @@ using StockSharp.Polymarket.Native;
 [TestClass]
 public class PolymarketMarketDataTests : LiveMarketDataTestBase
 {
+	private string _candleSecurityCode;
+
+	/// <summary>Choose an active outcome with recent observations in the Data API.</summary>
+	[TestInitialize]
+	public async Task SelectOutcomeWithRecentPricesAsync()
+	{
+		if (TestContext.TestName != nameof(Candles))
+			return;
+
+		// An active order book does not imply that this outcome has recent price history.
+		using var adapter = (PolymarketMessageAdapter)CreateAdapter();
+		using var client = new PolymarketRestClient(adapter.ClobEndpoint, adapter.DataEndpoint, new(null, null, null, null));
+		var candidates = client.GetMarketsAsync(CancellationToken)
+			.Where(m => m is
+			{
+				IsActive: true, IsClosed: false, IsArchived: false,
+				IsAcceptingOrders: true, IsOrderBookEnabled: true,
+				Tokens: [{ Price: > 0 and < 1 }, ..],
+			})
+			.Take(5);
+		var to = DateTime.UtcNow;
+		var from = to - CandleTimeFrame.Multiply(CandlesDepth);
+
+		await foreach (var market in candidates)
+		{
+			var token = market.Tokens[0];
+			var prices = await client.GetPriceHistoryAsync(token.TokenId, from, to, CandleTimeFrame, CancellationToken);
+			if (prices.Length == 0)
+				continue;
+
+			_candleSecurityCode = PolymarketExtensions.ToSecurityCode(market.MarketSlug, token.Outcome, token.TokenId);
+			TestContext.WriteLine($"Selected {_candleSecurityCode} with {prices.Length} recent price observations.");
+			return;
+		}
+
+		Fail($"No Polymarket price history for the sampled outcomes between {from:O} and {to:O}.");
+	}
+
+	[TestMethod]
+	[DataRow(1)]
+	[DataRow(2)]
+	[Timeout(10000, CooperativeCancellation = true)]
+	public async Task MarketLookupReadsOnlyRequiredCompressedPages(int count)
+	{
+		var requests = 0;
+		await using var server = new HistoryHttpServer(() =>
+		{
+			var json = ++requests == 1
+				? """{"data":[{"market_slug":"first"}],"next_cursor":"page+2="}"""
+				: """{"data":[{"market_slug":"last"}],"next_cursor":"LTE="}""";
+			using var body = new MemoryStream();
+			using (var gzip = new GZipStream(body, CompressionMode.Compress, true))
+				gzip.Write(Encoding.UTF8.GetBytes(json));
+			var content = new ByteArrayContent(body.ToArray());
+			content.Headers.ContentEncoding.Add("gzip");
+			return new HttpResponseMessage(HttpStatusCode.OK) { Content = content };
+		}, CancellationToken);
+
+		using var client = new PolymarketRestClient("https://clob.test", "https://data.test", new(null, null, null, null));
+		var field = typeof(PolymarketRestClient).GetField("_clobClient", BindingFlags.Instance | BindingFlags.NonPublic);
+		((HttpClient)field.GetValue(client)).BaseAddress = server.Address;
+		var markets = await client.GetMarketsAsync(CancellationToken).Take(count).ToArrayAsync(CancellationToken);
+
+		AreEqual(count, requests);
+		AreEqual(count, markets.Length);
+		AreEqual("first", markets[0].MarketSlug);
+		if (count == 2)
+		{
+			AreEqual("last", markets[1].MarketSlug);
+			AreEqual("/sampling-markets?next_cursor=page%2B2%3D", server.RequestTarget);
+		}
+		IsTrue(server.RequestHeaders["Accept-Encoding"].Contains("gzip"));
+	}
+
 	/// <summary>Verify the Data API request, continuation and inclusive boundary across two windows.</summary>
 	[TestMethod]
 	[Timeout(10000, CooperativeCancellation = true)]
@@ -68,7 +147,7 @@ public class PolymarketMarketDataTests : LiveMarketDataTestBase
 	/// <inheritdoc />
 	protected override SecurityId TestSecurityId => new()
 	{
-		SecurityCode = "will-the-democrats-win-the-2028-us-presidential-election:yes",
+		SecurityCode = _candleSecurityCode ?? "will-the-democrats-win-the-2028-us-presidential-election:yes",
 		BoardCode = BoardCodes.Polymarket,
 	};
 
