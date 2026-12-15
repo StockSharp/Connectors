@@ -555,24 +555,52 @@ sealed class FluidDexRpcClient : BaseLogReceiver
 		return low;
 	}
 
-	public ValueTask<FluidDexRpcLog[]> GetLogsAsync(FluidDexMarket market,
+	public async ValueTask<FluidDexRpcLog[]> GetLogsAsync(FluidDexMarket market,
 		BigInteger fromBlock, BigInteger toBlock,
 		CancellationToken cancellationToken)
 	{
 		ArgumentNullException.ThrowIfNull(market);
 		if (fromBlock < 0 || toBlock < fromBlock)
 			throw new ArgumentOutOfRangeException(nameof(fromBlock));
-		return SendAsync<FluidDexRpcLogsParameters, FluidDexRpcLog[]>(
-			"eth_getLogs", new()
+
+		var size = toBlock - fromBlock + 1;
+		List<FluidDexRpcLog> logs = null;
+		while (true)
+		{
+			var end = BigInteger.Min(fromBlock + size - 1, toBlock);
+			FluidDexRpcLog[] page;
+			try
 			{
-				Filter = new()
-				{
-					FromBlock = fromBlock.ToRpcHex(),
-					ToBlock = toBlock.ToRpcHex(),
-					Address = market.PoolId,
-					Topics = [FluidDexExtensions.SwapTopic],
-				},
-			}, true, cancellationToken);
+				page = await SendAsync<FluidDexRpcLogsParameters, FluidDexRpcLog[]>(
+					"eth_getLogs", new()
+					{
+						Filter = new()
+						{
+							FromBlock = fromBlock.ToRpcHex(),
+							ToBlock = end.ToRpcHex(),
+							Address = market.PoolId,
+							Topics = [FluidDexExtensions.SwapTopic],
+						},
+					}, true, cancellationToken);
+			}
+			catch (RpcException ex) when (fromBlock < end && ex.IsBlockRangeTooLarge)
+			{
+				// Gateways have different limits. Retry from the first unread block
+				// and keep the smaller page size for the rest of this query.
+				size = (end - fromBlock + 1) / 2;
+				logs ??= [];
+				continue;
+			}
+
+			if (logs is null)
+				return page;
+
+			logs.AddRange(page);
+			if (end == toBlock)
+				return [.. logs];
+
+			fromBlock = end + 1;
+		}
 	}
 
 	public async ValueTask<FluidDexRpcReceipt> WaitForReceiptAsync(
@@ -657,6 +685,15 @@ sealed class FluidDexRpcClient : BaseLogReceiver
 		}
 	}
 
+	private sealed class RpcException(FluidDexRpcError error)
+		: InvalidOperationException($"JSON-RPC {error.Code}: {error.Message ?? "request rejected"}")
+	{
+		// Some gateways only put the reason for "invalid params" in error.data.
+		public bool IsBlockRangeTooLarge => error.Code == -32602 &&
+			(error.Message?.ContainsIgnoreCase("block range too large") == true ||
+				error.Data is string details && details.ContainsIgnoreCase("block range too large"));
+	}
+
 	private async ValueTask<TResult> SendAsync<TParameters, TResult>(
 		string method, TParameters parameters, bool isRead,
 		CancellationToken cancellationToken)
@@ -719,9 +756,7 @@ sealed class FluidDexRpcClient : BaseLogReceiver
 				continue;
 			}
 			if (rpc.Error is not null)
-				throw new InvalidOperationException(
-					$"JSON-RPC {rpc.Error.Code}: " +
-					(rpc.Error.Message ?? "request rejected"));
+				throw new RpcException(rpc.Error);
 			return rpc.Result;
 		}
 	}

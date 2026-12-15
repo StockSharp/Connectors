@@ -140,10 +140,44 @@ public class FluidDexTests : LiveMarketDataTestBase
 	}
 
 	[TestMethod]
-	[DataRow("block range extends beyond current head block", 4)]
-	[DataRow("invalid address", 1)]
 	[Timeout(10000, CooperativeCancellation = true)]
-	public async Task LogRetryIsBoundedAndDoesNotHideInvalidParameters(string message, int expectedAttempts)
+	public async Task LogQueriesCoverEveryBlockWhenTheNodeLimitsTheRange()
+	{
+		var attempts = 0;
+		using var client = CreateLogClient(payload =>
+		{
+			var filter = payload["params"][0];
+			var from = filter.Value<string>("fromBlock").ParseInteger();
+			var to = filter.Value<string>("toBlock").ParseInteger();
+			var response = new JObject { ["jsonrpc"] = "2.0", ["id"] = payload["id"] };
+
+			attempts++;
+			if (to - from + 1 > 3)
+				response["error"] = new JObject
+				{
+					["code"] = -32602,
+					["message"] = "invalid params",
+					["data"] = "Block range too large: maximum 3 blocks without an access key.",
+				};
+			else
+				response["result"] = new JArray(Enumerable.Range((int)from, (int)(to - from + 1))
+					.Select(block => new JObject { ["blockNumber"] = $"0x{block:x}" }));
+
+			return response;
+		});
+
+		var logs = await client.GetLogsAsync(new FluidDexMarket { PoolId = _livePools[0].Address }, 90, 100, CancellationToken);
+		IsTrue(logs.Select(log => (int)log.BlockNumber.ParseInteger()).SequenceEqual(Enumerable.Range(90, 11)));
+		IsTrue(attempts < 11, "Do not fall back to a separate request per block.");
+	}
+
+	[TestMethod]
+	[DataRow("block range extends beyond current head block", 100, 4)]
+	[DataRow("invalid address", 100, 1)]
+	[DataRow("invalid params", 100, 1)]
+	[DataRow("Block range too large", 90, 1)]
+	[Timeout(10000, CooperativeCancellation = true)]
+	public async Task LogRetryIsBoundedAndDoesNotHideInvalidParameters(string message, int toBlock, int expectedAttempts)
 	{
 		var attempts = 0;
 		using var client = CreateLogClient(payload =>
@@ -157,7 +191,7 @@ public class FluidDexTests : LiveMarketDataTestBase
 		});
 
 		await ThrowsAsync<InvalidOperationException>(async () =>
-			await client.GetLogsAsync(new FluidDexMarket { PoolId = "0x667701e51b4d1ca244f17c78f7ab8744b4c99f9b" }, 90, 100, CancellationToken));
+			await client.GetLogsAsync(new FluidDexMarket { PoolId = _livePools[0].Address }, 90, toBlock, CancellationToken));
 
 		AreEqual(expectedAttempts, attempts);
 	}

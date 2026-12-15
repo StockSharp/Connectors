@@ -30,6 +30,8 @@ sealed class FluidDexRpcError
 	public int Code { get; init; }
 	[JsonProperty("message")]
 	public string Message { get; init; }
+	[JsonProperty("data")]
+	public object Data { get; init; }
 }
 
 [JsonConverter(typeof(FluidDexRpcParametersConverter))]
