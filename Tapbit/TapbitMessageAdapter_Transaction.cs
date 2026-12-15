@@ -118,11 +118,12 @@ public partial class TapbitMessageAdapter
 		OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, stop: true);
+
 		EnsurePrivateReady();
 		ValidatePortfolio(cancelMsg.PortfolioName);
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"Tapbit Spot has no derivative positions to close.");
+		if (cancelMsg.IsStop == true)
+			throw new NotSupportedException("Tapbit Spot does not expose group cancellation for stop orders.");
 
 		var symbols = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 		if (!cancelMsg.SecurityId.SecurityCode.IsEmpty())
@@ -152,7 +153,6 @@ public partial class TapbitMessageAdapter
 				cancellationToken);
 			var ids = orders.Where(order => cancelMsg.Side is null ||
 					order.Direction.ToStockSharp() == cancelMsg.Side)
-				.Where(order => cancelMsg.IsStop is not true)
 				.Select(static order => order.OrderId)
 				.Where(static id => !id.IsEmpty()).Distinct(
 					StringComparer.OrdinalIgnoreCase).ToArray();

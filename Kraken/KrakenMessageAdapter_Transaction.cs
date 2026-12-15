@@ -24,7 +24,8 @@ public partial class KrakenMessageAdapter
 				if (!condition.IsWithdraw)
 					break;
 
-				var withdrawId = await _spotHttpClient.Withdraw(regMsg.SecurityId.SecurityCode, regMsg.Volume, condition.WithdrawInfo, cancellationToken);
+				var withdrawId = await _spotHttpClient.Withdraw(regMsg.SecurityId.SecurityCode, regMsg.Volume, condition.WithdrawInfo, cancellationToken,
+					condition.WithdrawalAddressId, condition.WithdrawalMethodId);
 
 				await SendOutMessageAsync(new ExecutionMessage
 				{

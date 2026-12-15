@@ -849,6 +849,26 @@ message AccountSummaryStatus
 
   // Total outstanding margin calls in the account from the last statement.
   optional double yesterday_total_outstanding_margin_calls = 37;
+
+  // Growth (positive value) or drawdown (negative value) of the account.
+  // Sum of profit_loss, ote, and unrealized_profit_loss.
+  // This field is absent for non-derivative FCM accounts.
+  optional double growth_drawdown = 38;
+
+  // Growth (positive value) or drawdown (negative value) of the account,
+  // expressed as a percentage of value, defined as:
+  //
+  // abs(yesterday_balance + yesterday_collateral + margin_credit +
+  // option premium for long confirmed positions -
+  // option premium for short confirmed positions).
+  //
+  // This field is absent for non-derivative FCM accounts or when denominator equals zero.
+  optional double growth_drawdown_pc = 39;
+
+  // Cash reserve used in pre-trade risk checks. Clients should consider this
+  // value to avoid placing orders that may be rejected due to insufficient funds.
+  // May include reserves from other accounts in the same margin group.
+  optional double cash_reserve = 40;
 }
 
 // Exchange position status.

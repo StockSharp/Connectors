@@ -22,7 +22,7 @@ public partial class BYDFiMessageAdapter : MessageAdapter, IKeySecretAdapter
 	private const string _defaultRestEndpoint =
 		"https://api.bydfi.com/api";
 	private const string _defaultWebSocketEndpoint =
-		"wss://stream.bydfi.com/v1/public/fapi";
+		"wss://futures.bydfi.com/edge";
 
 	/// <summary>
 	/// Supported historical and realtime candle time frames.
@@ -145,6 +145,8 @@ public partial class BYDFiMessageAdapter : MessageAdapter, IKeySecretAdapter
 		WebSocketEndpoint = NormalizeEndpoint(storage.GetValue(
 			nameof(WebSocketEndpoint), WebSocketEndpoint),
 			_defaultWebSocketEndpoint, "wss");
+		if (WebSocketEndpoint.EqualsIgnoreCase("wss://stream.bydfi.com/v1/public/fapi"))
+			WebSocketEndpoint = _defaultWebSocketEndpoint;
 	}
 
 	private static string NormalizeEndpoint(string endpoint, string fallback,

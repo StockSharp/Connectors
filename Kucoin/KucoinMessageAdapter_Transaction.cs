@@ -13,6 +13,14 @@ public partial class KucoinMessageAdapter
 	/// <inheritdoc />
 	protected override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true, stop: true);
+
+		if (cancelMsg.SecurityId != default)
+		{
+			await GetAdapter(cancelMsg).CancelOrderGroupAsync(cancelMsg, cancellationToken);
+			return;
+		}
+
 		if (_spotAdapter is INativeAdapter spot)
 			await spot.CancelOrderGroupAsync(cancelMsg, cancellationToken);
 

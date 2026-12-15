@@ -144,14 +144,11 @@ public partial class GrvtMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(
 		OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true, portfolio: true);
+
 		EnsurePrivateReady(false);
 		ValidatePortfolio(cancelMsg.PortfolioName);
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"GRVT bulk cancellation does not close positions.");
-		if (cancelMsg.Side is not null)
-			throw new NotSupportedException(
-				"GRVT bulk cancellation cannot be filtered by order side.");
+
 		GrvtInstrument instrument = null;
 		if (!cancelMsg.SecurityId.SecurityCode.IsEmpty())
 			instrument = GetInstrument(GetInstrumentCode(cancelMsg.SecurityId));

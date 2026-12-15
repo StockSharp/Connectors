@@ -1,12 +1,12 @@
-# Bitmex Connector
+# BitMEX Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Revisit a BitMEX order queue and model fees on your archived trades.**
+**Replay saved BitMEX data and compare historical sessions.**
 
 :::cards
-### Saved history only
+### Archived connection
 
-The live connection is no longer available. Open a previous recording in **Hydra** and check its dates.
+As of 23 September 2026, trading on BitMEX has ended. Use your own recordings for historical analysis.
 
 ### Order queue
 

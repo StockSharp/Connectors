@@ -141,7 +141,10 @@ public partial class GmoCoinMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(
 		OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, positions: true, stop: true);
+
 		EnsurePrivateReady();
+		cancelMsg.ValidatePortfolio(GetPortfolioName());
 		var markets = GetSelectedMarkets(cancelMsg.SecurityId);
 		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
 		{
@@ -173,6 +176,9 @@ public partial class GmoCoinMessageAdapter
 				}
 			}
 		}
+
+		if (!cancelMsg.Mode.HasFlag(OrderGroupCancelModes.CancelOrders))
+			return;
 
 		if (cancelMsg.IsStop is null)
 		{

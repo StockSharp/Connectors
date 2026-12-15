@@ -153,13 +153,13 @@ public partial class IndodaxMessageAdapter
 		OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, stop: true);
+
 		EnsurePrivateReady();
 		ValidatePortfolio(cancelMsg.PortfolioName);
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"Indodax spot cancellation cannot close positions.");
+
 		if (cancelMsg.IsStop == true)
-			return;
+			throw new NotSupportedException("Indodax does not expose group cancellation for stop orders.");
 
 		var requestedMarket = cancelMsg.SecurityId.SecurityCode.IsEmpty()
 			? null

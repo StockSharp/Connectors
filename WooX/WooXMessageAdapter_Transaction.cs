@@ -172,10 +172,11 @@ public partial class WooXMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true, side: true, portfolio: true);
+
 		EnsurePrivateReady();
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"WOO X order cancellation does not close open positions.");
+		cancelMsg.ValidatePortfolio(GetPortfolioName());
+
 		if (cancelMsg.Side is not null)
 		{
 			var orders = await LoadOrdersAsync(cancelMsg.SecurityId.SecurityCode.IsEmpty()

@@ -14,5 +14,5 @@
 
 ### 获取数据
 
-[查看如何获取 CoinGecko 密钥](https://stocksharp.com/s/bsDTSA60/)。在连接设置中填写密钥，然后选择自选列表中的一只股票试用。
+Demo 模式下无需密钥即可通过 REST 获取公开报价。如需提高额度或使用 Pro，请[获取 CoinGecko 密钥](https://stocksharp.com/s/bsDTSA60/)并选择相应套餐。
 :::

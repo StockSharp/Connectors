@@ -122,16 +122,8 @@ public partial class DirectaMessageAdapter
         OrderGroupCancelMessage message,
         CancellationToken cancellationToken)
     {
-        if (message.Mode.HasFlag(
-            OrderGroupCancelModes.ClosePositions))
-        {
-            await base.CancelOrderGroupAsync(
-                message, cancellationToken);
-            return;
-        }
-        if (!message.Mode.HasFlag(
-            OrderGroupCancelModes.CancelOrders))
-            return;
+        message.ValidateScope(security: true, portfolio: true);
+        message.ValidatePortfolio(_portfolioName);
         if (message.SecurityId == default)
         {
             throw new NotSupportedException(

@@ -153,7 +153,12 @@ public partial class WhiteBitMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, positions: true, stop: true);
+		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions) && cancelMsg.Side != null)
+			throw new NotSupportedException("WhiteBit does not support position closing by side.");
+
 		EnsurePrivateReady();
+		cancelMsg.ValidatePortfolio(_portfolioName);
 		var symbol = cancelMsg.SecurityId.SecurityCode;
 		var boardCode = cancelMsg.SecurityId == default
 			? BoardCodes.WhiteBit
@@ -171,6 +176,9 @@ public partial class WhiteBitMessageAdapter
 				await SendPositionAsync(position, cancelMsg.TransactionId, cancellationToken, 0m);
 			}
 		}
+
+		if (!cancelMsg.Mode.HasFlag(OrderGroupCancelModes.CancelOrders))
+			return;
 
 		var orders = new List<WhiteBitOrder>();
 		if (cancelMsg.IsStop is not true)

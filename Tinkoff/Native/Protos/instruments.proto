@@ -550,12 +550,16 @@ message Bond {
   bool blocked_tca_flag = 54; //Флаг заблокированного ТКС.
   bool subordinated_flag = 55; //Признак субординированной облигации.
   bool liquidity_flag = 56; //Флаг достаточной ликвидности.
+  bool indexed_nominal_flag = 57; //Признак облигации с индексируемым номиналом.
   google.protobuf.Timestamp first_1min_candle_date = 61; //Дата первой минутной свечи.
   google.protobuf.Timestamp first_1day_candle_date = 62; //Дата первой дневной свечи.
   RiskLevel risk_level = 63; //Уровень риска.
   BrandData brand = 64; // Информация о бренде.
   BondType bond_type = 65; // Тип облигации.
   google.protobuf.Timestamp call_date = 69;  // Дата оферты.
+  string base_type_name = 70;//Название базового индикатора для облигаций с индексируемым номиналом.
+
+  Quotation rate_spread_pct = 80; //Спред актуального купона к базовому индикатору, в процентах.
 
   Quotation dlong_client = 90; //Ставка риска в лонг с учетом текущего уровня риска портфеля клиента. [Подробнее про ставки риска](https://www.tbank.ru/invest/help/brokerage/account/margin/about/#q5).
   Quotation dshort_client = 91; //Ставка риска в шорт с учетом текущего уровня риска портфеля клиента. [Подробнее про ставки риска](https://www.tbank.ru/invest/help/brokerage/account/margin/about/#q5).
@@ -569,6 +573,7 @@ message Rating {
   google.protobuf.Timestamp rating_date = 3; //Дата выставления рейтинга.
   string forecast = 4; //Прогноз.
   bool is_under_watch = 5; //Признак нахождения под наблюдением.
+  string press_release_link = 6; //Ссылка на пресс-релиз рейтингового агентства.
 }
 
 //Объект передачи информации о валюте.
@@ -1381,6 +1386,8 @@ message IndicativeResponse {
 message IndexInstrument {
   string uid = 1; // Идентификатор инструмента.
   Quotation weight = 2; // Вес инструмента в составе индекса в %.
+  string ticker = 3; // Тикер инструмента.
+  string class_code = 4; // Класс-код инструмента.
 }
 
 //Данные о стране.
@@ -1633,6 +1640,8 @@ message RiskRatesResponse {
     repeated RiskRate short_risk_rates = 5; //Доступные ставки риска в шорт
     repeated RiskRate long_risk_rates = 6; //Доступные ставки риска в лонг
     optional string error = 9; // Ошибка.
+    string ticker = 10; // Тикер инструмента.
+    string class_code = 11; // Класс-код инструмента.
   }
   message RiskRate {
     string risk_level_code = 2; // Категория риска.
@@ -1691,7 +1700,7 @@ message GetInsiderDealsResponse {
 
 //Запрос цифровых активов
 message DfasRequest {
-
+  optional InstrumentStatus instrument_status = 1; //Статус запрашиваемых ЦФА. [Возможные значения](#instrumentstatus).
 }
 
 //Цифровой актив
@@ -1722,6 +1731,8 @@ message DfaResponse {
   int32 coupon_payment_frequency = 24; // Количество выплат в год.
   google.protobuf.Timestamp coupon_payment_date = 25; // Дата выплаты купона.
   Quotation aci_value = 26; // Значение НКД (накопленного купонного дохода) на дату.
+  string class_code = 27; // Класс-код инструмента.
+  SecurityTradingStatus trading_status = 28; // Текущий режим торгов инструмента.
 
   // Базовый актив.
   message BasicAsset {

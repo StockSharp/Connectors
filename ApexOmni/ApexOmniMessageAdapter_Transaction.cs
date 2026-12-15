@@ -169,14 +169,11 @@ public partial class ApexOmniMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(
 		OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true, portfolio: true);
+
 		EnsurePrivateReady(false);
 		ValidatePortfolio(cancelMsg.PortfolioName);
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"ApeX Omni bulk cancellation does not close positions.");
-		if (cancelMsg.Side is not null || cancelMsg.IsStop is not null)
-			throw new NotSupportedException(
-				"ApeX Omni bulk cancellation supports only an optional symbol filter.");
+
 		var symbol = cancelMsg.SecurityId.SecurityCode.IsEmpty()
 			? null
 			: GetInstrument(cancelMsg.SecurityId).Symbol;

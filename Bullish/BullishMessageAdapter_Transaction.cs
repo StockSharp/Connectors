@@ -186,10 +186,12 @@ public partial class BullishMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, securityTypes: true);
+		if (cancelMsg.SecurityId == default && cancelMsg.SecurityTypes is { Length: > 0 })
+			throw new NotSupportedException("Bullish account-wide cancellation cannot be filtered by security type.");
+
 		EnsurePrivateReady();
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"Bullish Trading API does not expose a close-all-positions command.");
+
 		var tradingAccountId = ResolveTradingAccount(cancelMsg.PortfolioName);
 		var hasSecurity = !cancelMsg.SecurityId.SecurityCode.IsEmpty();
 		var symbol = hasSecurity ? GetSymbol(cancelMsg.SecurityId) : null;

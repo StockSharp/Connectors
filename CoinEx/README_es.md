@@ -1,18 +1,18 @@
 # Conector de CoinEx
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Una señal al contado, una orden de futuros en CoinEx.** Con StockSharp puedes crear un robot que observa un mercado y opera en otro.
+**Prueba estrategias con los datos guardados de CoinEx.**
 
 :::cards
-### Dos instrumentos
+### Conexión archivada
 
-Selecciona un par al contado y un futuro del mismo activo. Compara precios y profundidad en ambos libros.
+La negociación en CoinEx ya había cesado el 29/09/2026. No hay nuevas cotizaciones ni envío de órdenes.
 
-### Diseña el robot
+### Datos disponibles
 
-En **Designer**, conecta el precio al contado a la condición de entrada y selecciona el futuro en el bloque de órdenes.
+Comprueba en **Hydra** los instrumentos, las fechas y los tipos de datos guardados.
 
-### Revisa los resultados
+### Reproducción
 
-Prueba la regla con datos históricos. Al conectar tu cuenta, sigue la posición y las ganancias o pérdidas latentes en **Terminal**.
+Elige una sesión en **Designer** y compara las ejecuciones simuladas con las operaciones guardadas.
 :::

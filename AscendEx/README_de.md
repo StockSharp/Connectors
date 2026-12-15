@@ -1,17 +1,18 @@
 # AscendEX-Konnektor
+[English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Planen Sie einen Spotkauf auf AscendEX am Orderbuch.** In StockSharp sehen Sie die Menge bis zu Ihrem Limit und das freie Guthaben.
+**Vergleichen Sie aufgezeichnete Handelstage von AscendEX.**
 
 :::cards
-### Spotmarkt
+### Archivierte Verbindung
 
-Wählen Sie eine Kursmarke im Chart. Addieren Sie die Verkaufsmengen vom besten Briefkurs bis zu dieser Marke.
+Der Handel auf AscendEX wurde bis zum 01.07.2026 eingestellt. Neue Kurse und Orders sind nicht verfügbar.
 
-### Kontostand
+### Datenbestand
 
-Geben Sie eine Limitorder ein und prüfen Sie den reservierten Betrag. Stornieren Sie den offenen Teil und vergleichen Sie das freie Guthaben.
+Prüfen Sie in **Hydra**, welche Instrumente, Zeiträume und Datentypen lokal vorliegen.
 
-### Einzelabschlüsse
+### Wiedergabe
 
-Beobachten Sie beim Ausbruch die Abschlüsse. Folgten weitere Trades jenseits der Marke oder kehrte der Kurs sofort zurück?
+Wählen Sie in **Designer** eine gespeicherte Sitzung und vergleichen Sie simulierte Ausführungen mit den aufgezeichneten Trades.
 :::

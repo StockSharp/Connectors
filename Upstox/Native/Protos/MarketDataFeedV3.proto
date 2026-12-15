@@ -1,13 +1,15 @@
 syntax = "proto3";
-
 package com.upstox.marketdatafeederv3udapi.rpc.proto;
 option csharp_namespace = "StockSharp.Upstox.Native.Protocol";
+import "google/protobuf/wrappers.proto";
 
 message LTPC {
   double ltp = 1;
   int64 ltt = 2;
   int64 ltq = 3;
   double cp = 4;
+  google.protobuf.DoubleValue iep = 5;
+  google.protobuf.DoubleValue ctsVwap = 6;
 }
 
 message MarketLevel {
@@ -43,13 +45,13 @@ message OHLC {
   int64 ts = 7;
 }
 
-enum Type {
+enum Type{
   initial_feed = 0;
   live_feed = 1;
   market_info = 2;
 }
 
-message MarketFullFeed {
+message MarketFullFeed{
   LTPC ltpc = 1;
   MarketLevel marketLevel = 2;
   OptionGreeks optionGreeks = 3;
@@ -58,14 +60,21 @@ message MarketFullFeed {
   int64 vtt = 6;
   double oi = 7;
   double iv = 8;
-  double tbq = 9;
+  double tbq =9;
   double tsq = 10;
+  double iep = 11;
+  double rp = 12;
+  int64 ieq = 13;
+  int64 iiqTotal = 14;
+  int64 iiqM = 15;
+  bool casEligible = 16;
 }
 
-message IndexFullFeed {
+message IndexFullFeed{
   LTPC ltpc = 1;
   MarketOHLC marketOHLC = 2;
 }
+
 
 message FullFeed {
   oneof FullFeedUnion {
@@ -74,7 +83,7 @@ message FullFeed {
   }
 }
 
-message FirstLevelWithGreeks {
+message FirstLevelWithGreeks{
   LTPC ltpc = 1;
   Quote firstDepth = 2;
   OptionGreeks optionGreeks = 3;
@@ -108,11 +117,20 @@ enum MarketStatus {
   CLOSING_END = 5;
 }
 
-message MarketInfo {
-  map<string, MarketStatus> segmentStatus = 1;
+
+message StatusInfo {
+  string status = 1;
+  int64 updatedTime = 2;
 }
 
-message FeedResponse {
+message MarketInfo {
+  map<string, MarketStatus> segmentStatus = 1;
+  map<string, StatusInfo> casMarketStatus = 2;
+  map<string, StatusInfo> preOpenSessionStatus = 3;
+  map<string, StatusInfo> expiringIndexStatus = 4;
+}
+
+message FeedResponse{
   Type type = 1;
   map<string, Feed> feeds = 2;
   int64 currentTs = 3;

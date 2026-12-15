@@ -24,8 +24,8 @@ import "WebAPI/user_session_2.proto";
 
 import "cqg_api/cqg_request.proto";
 
-// Last changes were made on 26 June 2026
-// Version 2.296 - (version number is constructed as 'MAJOR.MINOR' from the following enums)
+// Last changes were made on 4 November 2026
+// Version 2.303 - (version number is constructed as 'MAJOR.MINOR' from the following enums)
 
 enum ProtocolVersionMajor
 {
@@ -39,7 +39,7 @@ enum ProtocolVersionMinor
 {
   // Minor number is increased for binary backward compatible protocol versions when new messages and / or fields are
   // added without removing / changing any existing messages and fields (new 'proto' file is not created)
-  PROTOCOL_VERSION_MINOR = 296;
+  PROTOCOL_VERSION_MINOR = 303;
 }
 
 // Top level client-to-server message, must include at least one field.
@@ -370,6 +370,10 @@ message InformationRequest
   // Subscription is not supported for this request.
   optional metadata_2.DialectMetadataRequest dialect_metadata_request = 47;
 
+  // Request event metadata.
+  // Subscription is not supported for this request.
+  optional symbol_browsing_2.EventMetadataPageRequest event_metadata_page_request = 48;
+
   // Reserved for internal use.
   extensions 24, 200 to 249;
 }
@@ -573,6 +577,9 @@ message InformationReport
 
   // Result with metadata about the requested dialect.
   optional metadata_2.DialectMetadataResult dialect_metadata_result = 49;
+
+  // Result with event metadata.
+  optional symbol_browsing_2.EventMetadataPageReport event_metadata_page_report = 50;
 
   // Reserved for internal use.
   extensions 26, 200 to 249;

@@ -4,6 +4,7 @@ public partial class CexMessageAdapter
 {
 	private readonly Dictionary<SecurityId, long?> _tradesSubscriptions = [];
 	private readonly Dictionary<Tuple<SecurityId, TimeSpan>, long> _candleTransactionIds = [];
+	private readonly CachedSynchronizedDictionary<long, (SecurityId Id, int? Depth)> _publicBooks = new();
 	private readonly SynchronizedSet<string> _orderBooks = new(StringComparer.InvariantCultureIgnoreCase);
 
 	/// <inheritdoc />
@@ -43,7 +44,23 @@ public partial class CexMessageAdapter
 
 		await SendSubscriptionReplyAsync(mdMsg.TransactionId, cancellationToken);
 
-		_msgsByTransId.Add(mdMsg.TransactionId, Tuple.Create(mdMsg.Type, secId));
+		// The socket requires a login for depth. Public REST provides full snapshots.
+		if (!this.IsTransactional())
+		{
+			if (mdMsg.IsSubscribe)
+			{
+				await SendBookSnapshotAsync(mdMsg.TransactionId, secId, mdMsg.MaxDepth, cancellationToken);
+
+				if (!mdMsg.IsHistoryOnly())
+					_publicBooks.Add(mdMsg.TransactionId, (secId, mdMsg.MaxDepth));
+
+				await SendSubscriptionResultAsync(mdMsg, cancellationToken);
+			}
+			else
+				_publicBooks.Remove(mdMsg.OriginalTransactionId);
+
+			return;
+		}
 
 		if (mdMsg.IsSubscribe)
 		{
@@ -115,8 +132,6 @@ public partial class CexMessageAdapter
 
 		await SendSubscriptionReplyAsync(mdMsg.TransactionId, cancellationToken);
 
-		_msgsByTransId.Add(mdMsg.TransactionId, Tuple.Create(mdMsg.Type, secId));
-
 		var tf = mdMsg.GetTimeFrame();
 		var tfName = tf.ToNative();
 
@@ -126,40 +141,29 @@ public partial class CexMessageAdapter
 			// subscription falls back to the stream
 			if (mdMsg.From != null || mdMsg.To != null)
 			{
-				var date = (mdMsg.From ?? mdMsg.To.Value).Date;
+				var end = (mdMsg.To ?? CurrentTime).Date.Min(CurrentTime.Date);
+				var start = mdMsg.From?.Date ?? end.AddDays(-2);
+				var left = mdMsg.Count ?? long.MaxValue;
 
-				if (mdMsg.From == null)
-					date = date.AddDays(-2);
-
-				var end = DateTime.UtcNow.Date;
-
-				while (date <= end)
+				for (var date = start; date <= end && left > 0; date = date.AddDays(1))
 				{
-					var dict = await _httpClient.GetCandlesAsync(currency, date, cancellationToken);
+					var page = await _httpClient.GetCandlesAsync(currency, date, cancellationToken);
 
-					if (!dict.TryGetValue("data" + tfName, out var candles))
-					{
-						date = date.AddDays(1);
+					if (!page.TryGetValue("data" + tfName, out var candles))
 						continue;
-					}
 
-					var needBreak = false;
-
-					foreach (var candle in candles)
+					// Hourly and daily pages also contain candles from earlier UTC days.
+					foreach (var candle in candles.OrderBy(c => c.Time).DistinctBy(c => c.Time))
 					{
-						if (mdMsg.To != null && candle.Time.FromUnix() > mdMsg.To)
-						{
-							needBreak = true;
+						var open = candle.Time.FromUnix();
+						if (open.Date != date || open < mdMsg.From || open > mdMsg.To || open + tf > CurrentTime)
+							continue;
+
+						await ProcessCandleAsync(candle, secId, tf, mdMsg.TransactionId, cancellationToken);
+
+						if (--left == 0)
 							break;
-						}
-
-						await ProcessCandleAsync(candle, mdMsg.SecurityId, tf, mdMsg.TransactionId, cancellationToken);
 					}
-
-					if (needBreak)
-						break;
-
-					date = date.AddDays(1);
 				}
 
 				await SendSubscriptionFinishedAsync(mdMsg.TransactionId, cancellationToken);
@@ -194,8 +198,28 @@ public partial class CexMessageAdapter
 		}, cancellationToken);
 	}
 
+	private async ValueTask SendBookSnapshotAsync(long id, SecurityId secId, int? depth, CancellationToken cancellationToken)
+	{
+		var book = await _httpClient.GetOrderBookAsync(secId.ToCcy(), depth, cancellationToken);
+
+		static QuoteChange ToChange(OrderBookEntry entry) => new(entry.Price, entry.Size);
+
+		await SendOutMessageAsync(new QuoteChangeMessage
+		{
+			OriginalTransactionId = id,
+			SecurityId = secId,
+			ServerTime = book.Timestamp ?? CurrentTime,
+			Bids = [.. book.Bids?.Select(ToChange) ?? []],
+			Asks = [.. book.Asks?.Select(ToChange) ?? []],
+			State = QuoteChangeStates.SnapshotComplete,
+		}, cancellationToken);
+	}
+
 	private async ValueTask ProcessSubscriptionsAsync(CancellationToken cancellationToken)
 	{
+		foreach (var (id, sub) in _publicBooks.CachedPairs)
+			await SendBookSnapshotAsync(id, sub.Id, sub.Depth, cancellationToken);
+
 		foreach (var pair in _tradesSubscriptions.ToArray())
 		{
 			_tradesSubscriptions[pair.Key] = await ProcessTicksSubscriptionAsync(pair.Key, pair.Value, cancellationToken);

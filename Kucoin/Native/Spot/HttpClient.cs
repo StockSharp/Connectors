@@ -62,44 +62,53 @@ class HttpClient : BaseLogReceiver
 		return MakeRequest<IEnumerable<Position>>(url, request, true, null, cancellationToken);
 	}
 
-	public async Task<IEnumerable<Order>> GetOrders(bool stop, CancellationToken cancellationToken, string status = "active", string symbol = null, string side = null, string type = null, long? startAt = null, long? endAt = null)
+	public async Task<IEnumerable<Order>> GetOrders(bool stop, CancellationToken cancellationToken, string symbol = null)
 	{
-		var url = CreateUrl(stop ? "stop-order" : "orders");
-		var request = CreateRequest(Method.Get);
+		if (stop)
+		{
+			var url = CreateUrl("stop-order");
+			url.QueryString.Append("status", "active");
+			if (!symbol.IsEmpty())
+				url.QueryString.Append("symbol", symbol);
 
-		if (!status.IsEmpty())
-			url.QueryString.Append("status", status);
+			var response = await MakeRequest<JObject>(url, CreateRequest(Method.Get), true, null, cancellationToken);
+			return response["items"].DeserializeObject<Order[]>();
+		}
 
-		if (!symbol.IsEmpty())
-			url.QueryString.Append("symbol", symbol);
+		string[] symbols;
+		if (symbol.IsEmpty())
+		{
+			var active = await MakeRequest<JObject>(CreateUrl("hf/orders/active/symbols"), CreateRequest(Method.Get), true, null, cancellationToken);
+			symbols = active["symbols"].DeserializeObject<string[]>();
+		}
+		else
+			symbols = [symbol];
 
-		if (!side.IsEmpty())
-			url.QueryString.Append("side", side);
+		var result = new List<Order>();
+		foreach (var pair in symbols.Distinct(StringComparer.OrdinalIgnoreCase))
+		{
+			cancellationToken.ThrowIfCancellationRequested();
+			var url = CreateUrl("hf/orders/active");
+			url.QueryString.Append("symbol", pair);
+			result.AddRange(await MakeRequest<Order[]>(url, CreateRequest(Method.Get), true, null, cancellationToken));
+		}
 
-		if (!type.IsEmpty())
-			url.QueryString.Append("type", type);
-
-		if (startAt != null)
-			url.QueryString.Append("startAt", startAt.Value);
-
-		if (endAt != null)
-			url.QueryString.Append("endAt", endAt.Value);
-
-		dynamic response = await MakeRequest<object>(url, request, true, null, cancellationToken);
-
-		return ((JToken)response.items).DeserializeObject<IEnumerable<Order>>();
+		return result;
 	}
 
 	public async Task<string> RegisterOrder(string clientOid, string side, string symbol, string type, string comment,
 		decimal? price, decimal volume, string timeInForce, long? cancelAfter,
 		bool? postOnly, decimal? visibleVolume, MarginModes? isMargin, CancellationToken cancellationToken)
 	{
-		var prefix = isMargin is not null ? "margin/" : string.Empty;
-		var url = CreateUrl($"{prefix}{(_isDemo ? "orders/test" : "orders")}");
+		var path = isMargin is null ? "hf/orders" : "hf/margin/order";
+		var url = CreateUrl(_isDemo ? path + "/test" : path, isMargin is null ? 1 : 3);
 
 		var request = CreateRequest(Method.Post);
 
 		dynamic body = new ExpandoObject();
+
+		if (isMargin != null)
+			body.isIsolated = isMargin != MarginModes.Cross;
 
 		body.clientOid = clientOid;
 		body.side = side;
@@ -204,9 +213,11 @@ class HttpClient : BaseLogReceiver
 		return (string)response.orderId;
 	}
 
-	public Task CancelOrder(string clientOid, CancellationToken cancellationToken)
+	public Task CancelOrder(string clientOid, string symbol, bool margin, CancellationToken cancellationToken)
 	{
-		var url = CreateUrl($"order/client-order/{clientOid}");
+		var path = margin ? "hf/margin/orders" : "hf/orders";
+		var url = CreateUrl($"{path}/client-order/{clientOid.DataEscape()}", margin ? 3 : 1);
+		url.QueryString.Append("symbol", symbol.ThrowIfEmpty(nameof(symbol)));
 		return MakeRequest<object>(url, CreateRequest(Method.Delete), true, null, cancellationToken);
 	}
 
@@ -218,11 +229,11 @@ class HttpClient : BaseLogReceiver
 
 	public Task CancelAllOrders(string symbol, CancellationToken cancellationToken)
 	{
-		var url = CreateUrl("orders");
+		var url = CreateUrl(symbol.IsEmpty() ? "hf/orders/cancelAll" : "hf/orders");
 		var request = CreateRequest(Method.Delete);
 
 		if (!symbol.IsEmpty())
-			request.AddParameter("symbol", symbol);
+			url.QueryString.Append("symbol", symbol);
 
 		return MakeRequest<object>(url, request, true, null, cancellationToken);
 	}
@@ -233,12 +244,12 @@ class HttpClient : BaseLogReceiver
 		var request = CreateRequest(Method.Delete);
 
 		if (!symbol.IsEmpty())
-			request.AddParameter("symbol", symbol);
+			url.QueryString.Append("symbol", symbol);
 
 		return MakeRequest<object>(url, request, true, null, cancellationToken);
 	}
 
-	public async Task<string> Withdraw(string symbol, decimal volume, WithdrawInfo info, CancellationToken cancellationToken)
+	public async Task<string> Withdraw(string symbol, decimal volume, WithdrawInfo info, CancellationToken cancellationToken, string chain = null)
 	{
 		if (info == null)
 			throw new ArgumentNullException(nameof(info));
@@ -246,14 +257,19 @@ class HttpClient : BaseLogReceiver
 		if (info.Type != WithdrawTypes.Crypto)
 			throw new NotSupportedException(LocalizedStrings.WithdrawTypeNotSupported.Put(info.Type));
 
-		var url = CreateUrl("withdrawals");
+		var url = CreateUrl("withdrawals", 3);
 		var request = CreateRequest(Method.Post);
 
 		dynamic body = new ExpandoObject();
 
 		body.currency = symbol;
-		body.address = info.CryptoAddress;
-		body.amount = volume;
+		body.withdrawType = "ADDRESS";
+		body.toAddress = info.CryptoAddress.ThrowIfEmpty(nameof(info.CryptoAddress));
+		body.amount = volume.ToString(System.Globalization.CultureInfo.InvariantCulture);
+		if (!chain.IsEmpty())
+			body.chain = chain;
+		if (!info.PaymentId.IsEmpty())
+			body.memo = info.PaymentId;
 
 		if (!info.Comment.IsEmpty())
 			body.remark = info.Comment;

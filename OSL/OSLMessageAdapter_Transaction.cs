@@ -159,11 +159,11 @@ public partial class OSLMessageAdapter
 		OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true, side: true, portfolio: true);
+
 		EnsurePrivateReady();
 		ValidatePortfolio(cancelMsg.PortfolioName);
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"OSL SPOT cancellation cannot close positions.");
+
 		var symbol = cancelMsg.SecurityId.SecurityCode.IsEmpty()
 			? null
 			: GetSymbol(cancelMsg.SecurityId).Symbol;

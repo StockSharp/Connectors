@@ -163,10 +163,10 @@ public partial class BitFlyerMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(
 		OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true, side: true, portfolio: true);
+
 		EnsurePrivateReady();
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"bitFlyer bulk cancellation cannot close positions.");
+		cancelMsg.ValidatePortfolio(GetPortfolioName());
 
 		MarketDefinition[] markets;
 		if (!cancelMsg.SecurityId.SecurityCode.IsEmpty())

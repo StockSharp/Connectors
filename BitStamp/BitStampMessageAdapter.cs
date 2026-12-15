@@ -25,7 +25,7 @@ public partial class BitStampMessageAdapter : MessageAdapter
 
 		this.AddSupportedMarketDataType(DataType.Ticks);
 		this.AddSupportedMarketDataType(DataType.MarketDepth);
-		//this.AddSupportedMarketDataType(DataType.Level1);
+		this.AddSupportedMarketDataType(DataType.Level1);
 		this.AddSupportedMarketDataType(DataType.OrderLog);
 		this.AddSupportedCandleTimeFrames(AllTimeFrames);
 	}
@@ -109,6 +109,8 @@ public partial class BitStampMessageAdapter : MessageAdapter
 		if (_pusherClient == null)
 			throw new InvalidOperationException(LocalizedStrings.ConnectionNotOk);
 
+		_level1.Clear();
+		_marketIds.Clear();
 		_httpClient.Dispose();
 		_httpClient = null;
 
@@ -120,6 +122,8 @@ public partial class BitStampMessageAdapter : MessageAdapter
 	{
 		_lastMyTradeId = 0;
 		_lastTimeBalanceCheck = null;
+		_level1.Clear();
+		_marketIds.Clear();
 
 		if (_httpClient != null)
 		{
@@ -169,5 +173,7 @@ public partial class BitStampMessageAdapter : MessageAdapter
 
 		if (_pusherClient is not null)
 			await _pusherClient.ProcessPing(cancellationToken);
+
+		await RefreshTickersAsync(cancellationToken);
 	}
 }

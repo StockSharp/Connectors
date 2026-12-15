@@ -149,10 +149,10 @@ public partial class BitkubMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(
 		OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true, side: true, portfolio: true);
+
 		EnsurePrivateReady();
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"Bitkub spot bulk cancellation cannot close positions.");
+		cancelMsg.ValidatePortfolio(GetPortfolioName());
 
 		var orders = new List<(string id, string symbol, Sides side)>();
 		if (!cancelMsg.SecurityId.SecurityCode.IsEmpty())

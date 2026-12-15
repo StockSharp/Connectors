@@ -1010,6 +1010,8 @@ partial class InteractiveBrokersMessageAdapter
 	/// <inheritdoc />
 	protected override ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope();
+
 		return Session
 			.SendMessage(RequestMessages.RequestGlobalCancel)
 			.SendVersion(ServerVersions.V1)

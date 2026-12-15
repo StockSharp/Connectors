@@ -1,12 +1,12 @@
-# Conector Bitmex
+# Conector BitMEX
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-**Reveja a fila de ordens da BitMEX e simule as taxas das operações salvas.**
+**Teste estratégias com os dados salvos da BitMEX.**
 
 :::cards
-### Histórico salvo
+### Conexão arquivada
 
-A conexão ao vivo foi desativada. Abra os dados salvos no **Hydra** e confira as datas.
+As negociações na BitMEX já estavam encerradas em 23/09/2026. Novas cotações e ordens estão indisponíveis.
 
 ### Fila de ordens
 

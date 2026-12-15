@@ -17,6 +17,8 @@ public partial class LigtherMessageAdapter
 	/// <inheritdoc />
 	protected override ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope();
+
 		if (cancelMsg.SecurityId != default)
 			return EnsureGetAdapter(cancelMsg.SecurityId).CancelOrderGroupAsync(cancelMsg, cancellationToken);
 

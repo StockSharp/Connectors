@@ -89,7 +89,7 @@ sealed class CoinhakoRestClient : BaseLogReceiver
 
 	public ValueTask<CoinhakoSpotPrice[]> GetSpotsAsync(string baseCurrency,
 		string counterCurrency, CancellationToken cancellationToken)
-		=> SendGetAsync<CoinhakoSpotPrice[]>("/public_api/v1/price/spots",
+		=> SendGetAsync<CoinhakoSpotPrice[]>("/v1/price/spots",
 			new CoinhakoSpotsQuery
 			{
 				BaseCurrency = baseCurrency,
@@ -99,38 +99,38 @@ sealed class CoinhakoRestClient : BaseLogReceiver
 	public ValueTask<CoinhakoBalance[]> GetBalancesAsync(string currency,
 		CancellationToken cancellationToken)
 		=> SendGetAsync<CoinhakoBalance[]>(
-			"/public_api/v1/accounts/balances",
+			"/v1/accounts/balances",
 			new CoinhakoBalanceQuery { Currency = currency }, true,
 			cancellationToken);
 
 	public ValueTask<CoinhakoOrder[]> GetOrdersAsync(
 		CoinhakoOrdersQuery parameters,
 		CancellationToken cancellationToken)
-		=> SendGetAsync<CoinhakoOrder[]>("/public_api/v1/orders", parameters,
+		=> SendGetAsync<CoinhakoOrder[]>("/v1/orders", parameters,
 			true, cancellationToken);
 
 	public ValueTask<CoinhakoOrder> GetOrderAsync(long orderId,
 		CancellationToken cancellationToken)
 		=> SendGetAsync<CoinhakoOrder>(
-			$"/public_api/v1/orders/{orderId.ToString(CultureInfo.InvariantCulture)}",
+			$"/v1/orders/{orderId.ToString(CultureInfo.InvariantCulture)}",
 			null, true, cancellationToken);
 
 	public ValueTask<CoinhakoOrderQuote> CreateQuoteAsync(
 		CoinhakoOrderQuoteRequest request,
 		CancellationToken cancellationToken)
 		=> SendPostAsync<CoinhakoOrderQuoteRequest, CoinhakoOrderQuote>(
-			"/public_api/v1/order_quotes", request, false,
+			"/v1/order_quotes", request, false,
 			cancellationToken);
 
 	public ValueTask<CoinhakoOrder> CreateOrderAsync(
 		CoinhakoOrderRequest request, CancellationToken cancellationToken)
 		=> SendPostAsync<CoinhakoOrderRequest, CoinhakoOrder>(
-			"/public_api/v1/orders", request, false, cancellationToken);
+			"/v1/orders", request, false, cancellationToken);
 
 	public ValueTask<CoinhakoOrder> CancelOrderAsync(long orderId,
 		CancellationToken cancellationToken)
 		=> SendDeleteAsync<CoinhakoOrder>(
-			$"/public_api/v1/orders/{orderId.ToString(CultureInfo.InvariantCulture)}",
+			$"/v1/orders/{orderId.ToString(CultureInfo.InvariantCulture)}",
 			cancellationToken);
 
 	private async ValueTask<TResponse> SendGetAsync<TResponse>(string path,
@@ -276,6 +276,7 @@ sealed class CoinhakoRestClient : BaseLogReceiver
 			CoinhakoApiException api =>
 				api.StatusCode == HttpStatusCode.TooManyRequests ||
 				(int)api.StatusCode >= 500,
+			HttpRequestException { InnerException: System.Security.Authentication.AuthenticationException } => false,
 			HttpRequestException => true,
 			TaskCanceledException => true,
 			_ => false,

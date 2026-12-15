@@ -80,9 +80,10 @@ public partial class CryptoComMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, stop: true, securityTypes: true);
+
 		EnsurePrivateReady();
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException("Closing positions through group cancellation is not supported.");
+		cancelMsg.ValidatePortfolio(_portfolioName);
 
 		var symbol = cancelMsg.SecurityId.SecurityCode;
 		var hasLocalFilters = cancelMsg.Side is not null || cancelMsg.SecurityTypes is { Length: > 0 };

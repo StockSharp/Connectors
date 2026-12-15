@@ -35,6 +35,9 @@ service OrdersService {/* Сервис предназначен для рабо�
   //CancelOrder — отменить заявку
   rpc CancelOrder(CancelOrderRequest) returns (CancelOrderResponse);
 
+  //CancelOrders — массовая отмена заявок
+  rpc CancelOrders(CancelOrdersRequest) returns (CancelOrdersResponse);
+
   //GetOrderState — получить статус торгового поручения
   rpc GetOrderState(GetOrderStateRequest) returns (OrderState);
 
@@ -54,7 +57,7 @@ service OrdersService {/* Сервис предназначен для рабо�
 //Запрос установки соединения.
 message TradesStreamRequest {
   repeated string accounts = 1; //Идентификаторы счетов.
-  optional int32 ping_delay_ms = 15; //Задержка (пинг) сообщений: 5000–180 000 миллисекунд. Значение по умолчанию — 120 000.
+  optional int32 ping_delay_ms = 15; //Задержка (пинг) сообщений: 5000–60 000 миллисекунд. Значение по умолчанию — 60 000.
 }
 
 //Информация о торговых поручениях.
@@ -98,6 +101,7 @@ message PostOrderRequest {
   TimeInForceType time_in_force = 9; //Алгоритм исполнения поручения, применяется только к лимитной заявке.
   PriceType price_type = 10; //Тип цены.
   bool confirm_margin_trade = 11; // Согласие на выставление заявки, которая может привести к непокрытой позиции, по умолчанию false.
+  optional string client_info = 12; //Информация о заявке.
 }
 
 //Прочитайте  про ключ идемпотентности [здесь](./head-orders/)
@@ -141,6 +145,7 @@ message PostOrderAsyncRequest {
   optional TimeInForceType time_in_force = 8; //Алгоритм исполнения поручения, применяется только к лимитной заявке.
   optional PriceType price_type = 9; //Тип цены.
   bool confirm_margin_trade = 10; // Согласие на выставление заявки, которая может привести к непокрытой позиции, по умолчанию false.
+  optional string client_info = 11; //Информация о заявке.
 }
 
 //Результат выставления асинхронного торгового поручения.
@@ -169,6 +174,7 @@ message GetOrderStateRequest {
   string order_id = 2 [(google.api.field_behavior) = REQUIRED]; //Идентификатор заявки.
   PriceType price_type = 3; //Тип цены.
   optional OrderIdType order_id_type = 4; //Тип идентификатора заявки.
+  optional google.protobuf.Timestamp order_date = 5; //Дата выставления заявки в часовом поясе UTC.
 }
 
 //Запрос получения списка активных торговых поручений.
@@ -212,6 +218,7 @@ message OrderState {
   string order_request_id = 20; //Идентификатор ключа идемпотентности, переданный клиентом, в формате UID. Максимальная длина 36 символов.
   string ticker = 21; //Тикер инструмента.
   string class_code = 22; //Класс-код (секция торгов).
+  optional string client_info = 23; //Информация о заявке.
 }
 
 //Сделки в рамках торгового поручения.
@@ -297,7 +304,7 @@ message GetOrderPriceResponse {
 //Запрос установки стрим-соединения торговых поручений
 message OrderStateStreamRequest {
   repeated string accounts = 1; //Идентификаторы счетов.
-  optional int32 ping_delay_millis = 15; //Задержка (пинг) сообщений:  1000-120 000 миллисекунд. Значение по умолчанию — 120 000.
+  optional int32 ping_delay_millis = 15; //Задержка (пинг) сообщений:  5000-60 000 миллисекунд. Значение по умолчанию — 60 000.
 }
 
 //Информация по подпискам
@@ -391,6 +398,19 @@ message OrderStateStreamResponse {
   }
 
 
+}
+
+message CancelOrdersRequest {
+  string account_id = 1 [(google.api.field_behavior) = REQUIRED]; //Номер счета.
+  string idempotency_key = 2 [(google.api.field_behavior) = REQUIRED]; //Идентификатор запроса выставления поручения для целей идемпотентности в формате UID. Максимальная длина 36 символов.
+  repeated string instrument_ids = 3; //Идентификатор инструментов. Принимает значение `figi`, `instrument_uid` или `ticker + '_' + class_code`. Не более 10 элементов в массиве.
+  optional OrderDirection direction = 4; //Направление операции.
+  repeated string order_id = 5; //Идентификатор заявки в формате UID. Не более 10 элементов в массиве.
+  optional OrderIdType order_id_type = 6; //Тип идентификатора заявки.
+}
+
+message CancelOrdersResponse {
+  string order_request_id = 1; //Идентификатор ключа идемпотентности, переданный клиентом, в формате UID. Максимальная длина 36 символов.
 }
 
 //Направление операции.

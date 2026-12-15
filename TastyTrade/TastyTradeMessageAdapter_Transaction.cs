@@ -111,7 +111,7 @@ partial class TastyTradeMessageAdapter
 		var accounts = message.PortfolioName.IsEmpty() ? _accounts : [ResolveAccount(message.PortfolioName)];
 
 		foreach (var account in accounts)
-			foreach (var order in await _client.GetOrders(account.AccountNumber, cancellationToken))
+			foreach (var order in await _client.GetOrders(account.AccountNumber, message.From, cancellationToken))
 				await ProcessOrder(order, cancellationToken, message.TransactionId);
 
 		await SendSubscriptionResultAsync(message, cancellationToken);

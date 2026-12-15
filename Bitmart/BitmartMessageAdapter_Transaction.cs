@@ -12,7 +12,10 @@ public partial class BitmartMessageAdapter
 
 	/// <inheritdoc />
 	protected override ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
-		=> _nativeAdapter.CancelOrderGroupAsync(cancelMsg, cancellationToken);
+	{
+		cancelMsg.ValidateScope(security: true, side: Section == BitmartSections.Spot);
+		return _nativeAdapter.CancelOrderGroupAsync(cancelMsg, cancellationToken);
+	}
 
 	/// <inheritdoc />
 	protected override ValueTask PortfolioLookupAsync(PortfolioLookupMessage lookupMsg, CancellationToken cancellationToken)

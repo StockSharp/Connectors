@@ -21,6 +21,8 @@ public partial class ToobitMessageAdapter
 	protected override ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, stop: true);
+
 		if (cancelMsg.SecurityId != default)
 			return GetAdapter(cancelMsg.SecurityId).CancelOrderGroupAsync(cancelMsg, cancellationToken);
 

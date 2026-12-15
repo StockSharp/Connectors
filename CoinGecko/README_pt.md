@@ -14,5 +14,5 @@ Veja dois ativos na mesma moeda e compare as variações percentuais desde a mes
 
 ### Acesso aos dados
 
-[Veja como obter uma chave da CoinGecko](https://stocksharp.com/s/bsDTSA60/). Informe a chave nas configurações de conexão e teste um ativo da sua lista.
+No modo Demo, consulte cotações públicas via REST sem chave. Para aumentar os limites ou usar o Pro, [obtenha uma chave da CoinGecko](https://stocksharp.com/s/bsDTSA60/) e selecione o plano correspondente.
 :::

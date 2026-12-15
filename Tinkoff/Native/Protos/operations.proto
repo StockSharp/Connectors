@@ -523,6 +523,7 @@ message OperationItem {
   OperationItemTrades trades_info = 61; //Массив сделок.
   string asset_uid = 64;	//Идентификатор актива.
   repeated ChildOperationItem child_operations = 65; //Массив дочерних операций.
+  optional string client_info = 66; //Информация о заявке.
 }
 
 //Массив с информацией о сделках.

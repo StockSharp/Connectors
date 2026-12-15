@@ -94,25 +94,32 @@ class RestClient : RestBaseApiClient
 
 	public async IAsyncEnumerable<Dividend> GetDividends(TimeSpan delay, string ticker, DateTime? payDate, string order, long limit, string apiKey, [EnumeratorCancellation]CancellationToken cancellationToken)
 	{
-		var url = new Url(BaseAddress, "/v3/reference/dividends");
-
-		var qs = url.QueryString;
-
-		qs
+		var url = new Url(BaseAddress, "/stocks/v1/dividends");
+		url.QueryString
 			.Append(nameof(ticker), ticker)
-			.Append(nameof(order), order)
-			.Append("sort", "pay_date")
+			.Append("sort", $"ex_dividend_date.{order}")
 			.Append(nameof(limit), limit)
-			.Append(nameof(apiKey), apiKey)
-		;
+			.Append(nameof(apiKey), apiKey);
 
-		if (payDate is not null)
-			qs.Append("pay_date.gte", payDate.Value.ToString(_dateFormat));
-
+		// Massive filters by ex-dividend date, but the subscription is based on payment dates.
+		// A payment can fall inside the requested range even if the ex-date is earlier.
 		var response = await Do<Dividend>(delay, url, cancellationToken);
+		var payments = new List<Dividend>();
+		var from = payDate?.ToString(_dateFormat, System.Globalization.CultureInfo.InvariantCulture);
 
 		await foreach (var item in ProcessResponse(delay, response, apiKey, cancellationToken).WithEnforcedCancellation(cancellationToken))
+		{
+			if (!item.PayDate.IsEmpty() && string.CompareOrdinal(item.PayDate, from) >= 0)
+				payments.Add(item);
+		}
+
+		foreach (var item in order == "desc"
+			? payments.OrderByDescending(d => d.PayDate, StringComparer.Ordinal)
+			: payments.OrderBy(d => d.PayDate, StringComparer.Ordinal))
+		{
+			cancellationToken.ThrowIfCancellationRequested();
 			yield return item;
+		}
 	}
 
 	public async IAsyncEnumerable<Bar> GetBars(TimeSpan delay, string ticker, string timespan, int multiplier, DateTime from, DateTime to, bool adjusted, string order, long limit, string apiKey, [EnumeratorCancellation]CancellationToken cancellationToken)

@@ -25,83 +25,106 @@ namespace StockSharp.Upstox.Native.Protocol {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
             "ChZNYXJrZXREYXRhRmVlZFYzLnByb3RvEixjb20udXBzdG94Lm1hcmtldGRh",
-            "dGFmZWVkZXJ2M3VkYXBpLnJwYy5wcm90byI5CgRMVFBDEgsKA2x0cBgBIAEo",
-            "ARILCgNsdHQYAiABKAMSCwoDbHRxGAMgASgDEgoKAmNwGAQgASgBIlcKC01h",
-            "cmtldExldmVsEkgKC2JpZEFza1F1b3RlGAEgAygLMjMuY29tLnVwc3RveC5t",
-            "YXJrZXRkYXRhZmVlZGVydjN1ZGFwaS5ycGMucHJvdG8uUXVvdGUiTgoKTWFy",
-            "a2V0T0hMQxJACgRvaGxjGAEgAygLMjIuY29tLnVwc3RveC5tYXJrZXRkYXRh",
-            "ZmVlZGVydjN1ZGFwaS5ycGMucHJvdG8uT0hMQyI/CgVRdW90ZRIMCgRiaWRR",
-            "GAEgASgDEgwKBGJpZFAYAiABKAESDAoEYXNrURgDIAEoAxIMCgRhc2tQGAQg",
-            "ASgBIlYKDE9wdGlvbkdyZWVrcxINCgVkZWx0YRgBIAEoARINCgV0aGV0YRgC",
-            "IAEoARINCgVnYW1tYRgDIAEoARIMCgR2ZWdhGAQgASgBEgsKA3JobxgFIAEo",
-            "ASJpCgRPSExDEhAKCGludGVydmFsGAEgASgJEgwKBG9wZW4YAiABKAESDAoE",
-            "aGlnaBgDIAEoARILCgNsb3cYBCABKAESDQoFY2xvc2UYBSABKAESCwoDdm9s",
-            "GAYgASgDEgoKAnRzGAcgASgDIo4DCg5NYXJrZXRGdWxsRmVlZBJACgRsdHBj",
-            "GAEgASgLMjIuY29tLnVwc3RveC5tYXJrZXRkYXRhZmVlZGVydjN1ZGFwaS5y",
-            "cGMucHJvdG8uTFRQQxJOCgttYXJrZXRMZXZlbBgCIAEoCzI5LmNvbS51cHN0",
-            "b3gubWFya2V0ZGF0YWZlZWRlcnYzdWRhcGkucnBjLnByb3RvLk1hcmtldExl",
-            "dmVsElAKDG9wdGlvbkdyZWVrcxgDIAEoCzI6LmNvbS51cHN0b3gubWFya2V0",
-            "ZGF0YWZlZWRlcnYzdWRhcGkucnBjLnByb3RvLk9wdGlvbkdyZWVrcxJMCgpt",
-            "YXJrZXRPSExDGAQgASgLMjguY29tLnVwc3RveC5tYXJrZXRkYXRhZmVlZGVy",
-            "djN1ZGFwaS5ycGMucHJvdG8uTWFya2V0T0hMQxILCgNhdHAYBSABKAESCwoD",
-            "dnR0GAYgASgDEgoKAm9pGAcgASgBEgoKAml2GAggASgBEgsKA3RicRgJIAEo",
-            "ARILCgN0c3EYCiABKAEinwEKDUluZGV4RnVsbEZlZWQSQAoEbHRwYxgBIAEo",
-            "CzIyLmNvbS51cHN0b3gubWFya2V0ZGF0YWZlZWRlcnYzdWRhcGkucnBjLnBy",
-            "b3RvLkxUUEMSTAoKbWFya2V0T0hMQxgCIAEoCzI4LmNvbS51cHN0b3gubWFy",
-            "a2V0ZGF0YWZlZWRlcnYzdWRhcGkucnBjLnByb3RvLk1hcmtldE9ITEMivQEK",
-            "CEZ1bGxGZWVkElAKCG1hcmtldEZGGAEgASgLMjwuY29tLnVwc3RveC5tYXJr",
-            "ZXRkYXRhZmVlZGVydjN1ZGFwaS5ycGMucHJvdG8uTWFya2V0RnVsbEZlZWRI",
-            "ABJOCgdpbmRleEZGGAIgASgLMjsuY29tLnVwc3RveC5tYXJrZXRkYXRhZmVl",
-            "ZGVydjN1ZGFwaS5ycGMucHJvdG8uSW5kZXhGdWxsRmVlZEgAQg8KDUZ1bGxG",
-            "ZWVkVW5pb24imAIKFEZpcnN0TGV2ZWxXaXRoR3JlZWtzEkAKBGx0cGMYASAB",
-            "KAsyMi5jb20udXBzdG94Lm1hcmtldGRhdGFmZWVkZXJ2M3VkYXBpLnJwYy5w",
-            "cm90by5MVFBDEkcKCmZpcnN0RGVwdGgYAiABKAsyMy5jb20udXBzdG94Lm1h",
-            "cmtldGRhdGFmZWVkZXJ2M3VkYXBpLnJwYy5wcm90by5RdW90ZRJQCgxvcHRp",
-            "b25HcmVla3MYAyABKAsyOi5jb20udXBzdG94Lm1hcmtldGRhdGFmZWVkZXJ2",
-            "M3VkYXBpLnJwYy5wcm90by5PcHRpb25HcmVla3MSCwoDdnR0GAQgASgDEgoK",
-            "Am9pGAUgASgBEgoKAml2GAYgASgBItcCCgRGZWVkEkIKBGx0cGMYASABKAsy",
-            "Mi5jb20udXBzdG94Lm1hcmtldGRhdGFmZWVkZXJ2M3VkYXBpLnJwYy5wcm90",
-            "by5MVFBDSAASSgoIZnVsbEZlZWQYAiABKAsyNi5jb20udXBzdG94Lm1hcmtl",
-            "dGRhdGFmZWVkZXJ2M3VkYXBpLnJwYy5wcm90by5GdWxsRmVlZEgAEmIKFGZp",
-            "cnN0TGV2ZWxXaXRoR3JlZWtzGAMgASgLMkIuY29tLnVwc3RveC5tYXJrZXRk",
-            "YXRhZmVlZGVydjN1ZGFwaS5ycGMucHJvdG8uRmlyc3RMZXZlbFdpdGhHcmVl",
-            "a3NIABJOCgtyZXF1ZXN0TW9kZRgEIAEoDjI5LmNvbS51cHN0b3gubWFya2V0",
-            "ZGF0YWZlZWRlcnYzdWRhcGkucnBjLnByb3RvLlJlcXVlc3RNb2RlQgsKCUZl",
-            "ZWRVbmlvbiLiAQoKTWFya2V0SW5mbxJiCg1zZWdtZW50U3RhdHVzGAEgAygL",
-            "MksuY29tLnVwc3RveC5tYXJrZXRkYXRhZmVlZGVydjN1ZGFwaS5ycGMucHJv",
-            "dG8uTWFya2V0SW5mby5TZWdtZW50U3RhdHVzRW50cnkacAoSU2VnbWVudFN0",
-            "YXR1c0VudHJ5EgsKA2tleRgBIAEoCRJJCgV2YWx1ZRgCIAEoDjI6LmNvbS51",
-            "cHN0b3gubWFya2V0ZGF0YWZlZWRlcnYzdWRhcGkucnBjLnByb3RvLk1hcmtl",
-            "dFN0YXR1czoCOAEi6QIKDEZlZWRSZXNwb25zZRJACgR0eXBlGAEgASgOMjIu",
-            "Y29tLnVwc3RveC5tYXJrZXRkYXRhZmVlZGVydjN1ZGFwaS5ycGMucHJvdG8u",
-            "VHlwZRJUCgVmZWVkcxgCIAMoCzJFLmNvbS51cHN0b3gubWFya2V0ZGF0YWZl",
-            "ZWRlcnYzdWRhcGkucnBjLnByb3RvLkZlZWRSZXNwb25zZS5GZWVkc0VudHJ5",
-            "EhEKCWN1cnJlbnRUcxgDIAEoAxJMCgptYXJrZXRJbmZvGAQgASgLMjguY29t",
-            "LnVwc3RveC5tYXJrZXRkYXRhZmVlZGVydjN1ZGFwaS5ycGMucHJvdG8uTWFy",
-            "a2V0SW5mbxpgCgpGZWVkc0VudHJ5EgsKA2tleRgBIAEoCRJBCgV2YWx1ZRgC",
-            "IAEoCzIyLmNvbS51cHN0b3gubWFya2V0ZGF0YWZlZWRlcnYzdWRhcGkucnBj",
-            "LnByb3RvLkZlZWQ6AjgBKjgKBFR5cGUSEAoMaW5pdGlhbF9mZWVkEAASDQoJ",
-            "bGl2ZV9mZWVkEAESDwoLbWFya2V0X2luZm8QAipFCgtSZXF1ZXN0TW9kZRII",
-            "CgRsdHBjEAASCwoHZnVsbF9kNRABEhEKDW9wdGlvbl9ncmVla3MQAhIMCghm",
-            "dWxsX2QzMBADKnsKDE1hcmtldFN0YXR1cxISCg5QUkVfT1BFTl9TVEFSVBAA",
-            "EhAKDFBSRV9PUEVOX0VORBABEg8KC05PUk1BTF9PUEVOEAISEAoMTk9STUFM",
-            "X0NMT1NFEAMSEQoNQ0xPU0lOR19TVEFSVBAEEg8KC0NMT1NJTkdfRU5EEAVC",
-            "JKoCIVN0b2NrU2hhcnAuVXBzdG94Lk5hdGl2ZS5Qcm90b2NvbGIGcHJvdG8z"));
+            "dGFmZWVkZXJ2M3VkYXBpLnJwYy5wcm90bxoeZ29vZ2xlL3Byb3RvYnVmL3dy",
+            "YXBwZXJzLnByb3RvIpMBCgRMVFBDEgsKA2x0cBgBIAEoARILCgNsdHQYAiAB",
+            "KAMSCwoDbHRxGAMgASgDEgoKAmNwGAQgASgBEikKA2llcBgFIAEoCzIcLmdv",
+            "b2dsZS5wcm90b2J1Zi5Eb3VibGVWYWx1ZRItCgdjdHNWd2FwGAYgASgLMhwu",
+            "Z29vZ2xlLnByb3RvYnVmLkRvdWJsZVZhbHVlIlcKC01hcmtldExldmVsEkgK",
+            "C2JpZEFza1F1b3RlGAEgAygLMjMuY29tLnVwc3RveC5tYXJrZXRkYXRhZmVl",
+            "ZGVydjN1ZGFwaS5ycGMucHJvdG8uUXVvdGUiTgoKTWFya2V0T0hMQxJACgRv",
+            "aGxjGAEgAygLMjIuY29tLnVwc3RveC5tYXJrZXRkYXRhZmVlZGVydjN1ZGFw",
+            "aS5ycGMucHJvdG8uT0hMQyI/CgVRdW90ZRIMCgRiaWRRGAEgASgDEgwKBGJp",
+            "ZFAYAiABKAESDAoEYXNrURgDIAEoAxIMCgRhc2tQGAQgASgBIlYKDE9wdGlv",
+            "bkdyZWVrcxINCgVkZWx0YRgBIAEoARINCgV0aGV0YRgCIAEoARINCgVnYW1t",
+            "YRgDIAEoARIMCgR2ZWdhGAQgASgBEgsKA3JobxgFIAEoASJpCgRPSExDEhAK",
+            "CGludGVydmFsGAEgASgJEgwKBG9wZW4YAiABKAESDAoEaGlnaBgDIAEoARIL",
+            "CgNsb3cYBCABKAESDQoFY2xvc2UYBSABKAESCwoDdm9sGAYgASgDEgoKAnRz",
+            "GAcgASgDIukDCg5NYXJrZXRGdWxsRmVlZBJACgRsdHBjGAEgASgLMjIuY29t",
+            "LnVwc3RveC5tYXJrZXRkYXRhZmVlZGVydjN1ZGFwaS5ycGMucHJvdG8uTFRQ",
+            "QxJOCgttYXJrZXRMZXZlbBgCIAEoCzI5LmNvbS51cHN0b3gubWFya2V0ZGF0",
+            "YWZlZWRlcnYzdWRhcGkucnBjLnByb3RvLk1hcmtldExldmVsElAKDG9wdGlv",
+            "bkdyZWVrcxgDIAEoCzI6LmNvbS51cHN0b3gubWFya2V0ZGF0YWZlZWRlcnYz",
+            "dWRhcGkucnBjLnByb3RvLk9wdGlvbkdyZWVrcxJMCgptYXJrZXRPSExDGAQg",
+            "ASgLMjguY29tLnVwc3RveC5tYXJrZXRkYXRhZmVlZGVydjN1ZGFwaS5ycGMu",
+            "cHJvdG8uTWFya2V0T0hMQxILCgNhdHAYBSABKAESCwoDdnR0GAYgASgDEgoK",
+            "Am9pGAcgASgBEgoKAml2GAggASgBEgsKA3RicRgJIAEoARILCgN0c3EYCiAB",
+            "KAESCwoDaWVwGAsgASgBEgoKAnJwGAwgASgBEgsKA2llcRgNIAEoAxIQCghp",
+            "aXFUb3RhbBgOIAEoAxIMCgRpaXFNGA8gASgDEhMKC2Nhc0VsaWdpYmxlGBAg",
+            "ASgIIp8BCg1JbmRleEZ1bGxGZWVkEkAKBGx0cGMYASABKAsyMi5jb20udXBz",
+            "dG94Lm1hcmtldGRhdGFmZWVkZXJ2M3VkYXBpLnJwYy5wcm90by5MVFBDEkwK",
+            "Cm1hcmtldE9ITEMYAiABKAsyOC5jb20udXBzdG94Lm1hcmtldGRhdGFmZWVk",
+            "ZXJ2M3VkYXBpLnJwYy5wcm90by5NYXJrZXRPSExDIr0BCghGdWxsRmVlZBJQ",
+            "CghtYXJrZXRGRhgBIAEoCzI8LmNvbS51cHN0b3gubWFya2V0ZGF0YWZlZWRl",
+            "cnYzdWRhcGkucnBjLnByb3RvLk1hcmtldEZ1bGxGZWVkSAASTgoHaW5kZXhG",
+            "RhgCIAEoCzI7LmNvbS51cHN0b3gubWFya2V0ZGF0YWZlZWRlcnYzdWRhcGku",
+            "cnBjLnByb3RvLkluZGV4RnVsbEZlZWRIAEIPCg1GdWxsRmVlZFVuaW9uIpgC",
+            "ChRGaXJzdExldmVsV2l0aEdyZWVrcxJACgRsdHBjGAEgASgLMjIuY29tLnVw",
+            "c3RveC5tYXJrZXRkYXRhZmVlZGVydjN1ZGFwaS5ycGMucHJvdG8uTFRQQxJH",
+            "CgpmaXJzdERlcHRoGAIgASgLMjMuY29tLnVwc3RveC5tYXJrZXRkYXRhZmVl",
+            "ZGVydjN1ZGFwaS5ycGMucHJvdG8uUXVvdGUSUAoMb3B0aW9uR3JlZWtzGAMg",
+            "ASgLMjouY29tLnVwc3RveC5tYXJrZXRkYXRhZmVlZGVydjN1ZGFwaS5ycGMu",
+            "cHJvdG8uT3B0aW9uR3JlZWtzEgsKA3Z0dBgEIAEoAxIKCgJvaRgFIAEoARIK",
+            "CgJpdhgGIAEoASLXAgoERmVlZBJCCgRsdHBjGAEgASgLMjIuY29tLnVwc3Rv",
+            "eC5tYXJrZXRkYXRhZmVlZGVydjN1ZGFwaS5ycGMucHJvdG8uTFRQQ0gAEkoK",
+            "CGZ1bGxGZWVkGAIgASgLMjYuY29tLnVwc3RveC5tYXJrZXRkYXRhZmVlZGVy",
+            "djN1ZGFwaS5ycGMucHJvdG8uRnVsbEZlZWRIABJiChRmaXJzdExldmVsV2l0",
+            "aEdyZWVrcxgDIAEoCzJCLmNvbS51cHN0b3gubWFya2V0ZGF0YWZlZWRlcnYz",
+            "dWRhcGkucnBjLnByb3RvLkZpcnN0TGV2ZWxXaXRoR3JlZWtzSAASTgoLcmVx",
+            "dWVzdE1vZGUYBCABKA4yOS5jb20udXBzdG94Lm1hcmtldGRhdGFmZWVkZXJ2",
+            "M3VkYXBpLnJwYy5wcm90by5SZXF1ZXN0TW9kZUILCglGZWVkVW5pb24iMQoK",
+            "U3RhdHVzSW5mbxIOCgZzdGF0dXMYASABKAkSEwoLdXBkYXRlZFRpbWUYAiAB",
+            "KAMiiwcKCk1hcmtldEluZm8SYgoNc2VnbWVudFN0YXR1cxgBIAMoCzJLLmNv",
+            "bS51cHN0b3gubWFya2V0ZGF0YWZlZWRlcnYzdWRhcGkucnBjLnByb3RvLk1h",
+            "cmtldEluZm8uU2VnbWVudFN0YXR1c0VudHJ5EmYKD2Nhc01hcmtldFN0YXR1",
+            "cxgCIAMoCzJNLmNvbS51cHN0b3gubWFya2V0ZGF0YWZlZWRlcnYzdWRhcGku",
+            "cnBjLnByb3RvLk1hcmtldEluZm8uQ2FzTWFya2V0U3RhdHVzRW50cnkScAoU",
+            "cHJlT3BlblNlc3Npb25TdGF0dXMYAyADKAsyUi5jb20udXBzdG94Lm1hcmtl",
+            "dGRhdGFmZWVkZXJ2M3VkYXBpLnJwYy5wcm90by5NYXJrZXRJbmZvLlByZU9w",
+            "ZW5TZXNzaW9uU3RhdHVzRW50cnkSbgoTZXhwaXJpbmdJbmRleFN0YXR1cxgE",
+            "IAMoCzJRLmNvbS51cHN0b3gubWFya2V0ZGF0YWZlZWRlcnYzdWRhcGkucnBj",
+            "LnByb3RvLk1hcmtldEluZm8uRXhwaXJpbmdJbmRleFN0YXR1c0VudHJ5GnAK",
+            "ElNlZ21lbnRTdGF0dXNFbnRyeRILCgNrZXkYASABKAkSSQoFdmFsdWUYAiAB",
+            "KA4yOi5jb20udXBzdG94Lm1hcmtldGRhdGFmZWVkZXJ2M3VkYXBpLnJwYy5w",
+            "cm90by5NYXJrZXRTdGF0dXM6AjgBGnAKFENhc01hcmtldFN0YXR1c0VudHJ5",
+            "EgsKA2tleRgBIAEoCRJHCgV2YWx1ZRgCIAEoCzI4LmNvbS51cHN0b3gubWFy",
+            "a2V0ZGF0YWZlZWRlcnYzdWRhcGkucnBjLnByb3RvLlN0YXR1c0luZm86AjgB",
+            "GnUKGVByZU9wZW5TZXNzaW9uU3RhdHVzRW50cnkSCwoDa2V5GAEgASgJEkcK",
+            "BXZhbHVlGAIgASgLMjguY29tLnVwc3RveC5tYXJrZXRkYXRhZmVlZGVydjN1",
+            "ZGFwaS5ycGMucHJvdG8uU3RhdHVzSW5mbzoCOAEadAoYRXhwaXJpbmdJbmRl",
+            "eFN0YXR1c0VudHJ5EgsKA2tleRgBIAEoCRJHCgV2YWx1ZRgCIAEoCzI4LmNv",
+            "bS51cHN0b3gubWFya2V0ZGF0YWZlZWRlcnYzdWRhcGkucnBjLnByb3RvLlN0",
+            "YXR1c0luZm86AjgBIukCCgxGZWVkUmVzcG9uc2USQAoEdHlwZRgBIAEoDjIy",
+            "LmNvbS51cHN0b3gubWFya2V0ZGF0YWZlZWRlcnYzdWRhcGkucnBjLnByb3Rv",
+            "LlR5cGUSVAoFZmVlZHMYAiADKAsyRS5jb20udXBzdG94Lm1hcmtldGRhdGFm",
+            "ZWVkZXJ2M3VkYXBpLnJwYy5wcm90by5GZWVkUmVzcG9uc2UuRmVlZHNFbnRy",
+            "eRIRCgljdXJyZW50VHMYAyABKAMSTAoKbWFya2V0SW5mbxgEIAEoCzI4LmNv",
+            "bS51cHN0b3gubWFya2V0ZGF0YWZlZWRlcnYzdWRhcGkucnBjLnByb3RvLk1h",
+            "cmtldEluZm8aYAoKRmVlZHNFbnRyeRILCgNrZXkYASABKAkSQQoFdmFsdWUY",
+            "AiABKAsyMi5jb20udXBzdG94Lm1hcmtldGRhdGFmZWVkZXJ2M3VkYXBpLnJw",
+            "Yy5wcm90by5GZWVkOgI4ASo4CgRUeXBlEhAKDGluaXRpYWxfZmVlZBAAEg0K",
+            "CWxpdmVfZmVlZBABEg8KC21hcmtldF9pbmZvEAIqRQoLUmVxdWVzdE1vZGUS",
+            "CAoEbHRwYxAAEgsKB2Z1bGxfZDUQARIRCg1vcHRpb25fZ3JlZWtzEAISDAoI",
+            "ZnVsbF9kMzAQAyp7CgxNYXJrZXRTdGF0dXMSEgoOUFJFX09QRU5fU1RBUlQQ",
+            "ABIQCgxQUkVfT1BFTl9FTkQQARIPCgtOT1JNQUxfT1BFThACEhAKDE5PUk1B",
+            "TF9DTE9TRRADEhEKDUNMT1NJTkdfU1RBUlQQBBIPCgtDTE9TSU5HX0VORBAF",
+            "QiSqAiFTdG9ja1NoYXJwLlVwc3RveC5OYXRpdmUuUHJvdG9jb2xiBnByb3Rv",
+            "Mw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
-          new pbr::FileDescriptor[] { },
+          new pbr::FileDescriptor[] { global::Google.Protobuf.WellKnownTypes.WrappersReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::StockSharp.Upstox.Native.Protocol.Type), typeof(global::StockSharp.Upstox.Native.Protocol.RequestMode), typeof(global::StockSharp.Upstox.Native.Protocol.MarketStatus), }, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::StockSharp.Upstox.Native.Protocol.LTPC), global::StockSharp.Upstox.Native.Protocol.LTPC.Parser, new[]{ "Ltp", "Ltt", "Ltq", "Cp" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::StockSharp.Upstox.Native.Protocol.LTPC), global::StockSharp.Upstox.Native.Protocol.LTPC.Parser, new[]{ "Ltp", "Ltt", "Ltq", "Cp", "Iep", "CtsVwap" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::StockSharp.Upstox.Native.Protocol.MarketLevel), global::StockSharp.Upstox.Native.Protocol.MarketLevel.Parser, new[]{ "BidAskQuote" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::StockSharp.Upstox.Native.Protocol.MarketOHLC), global::StockSharp.Upstox.Native.Protocol.MarketOHLC.Parser, new[]{ "Ohlc" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::StockSharp.Upstox.Native.Protocol.Quote), global::StockSharp.Upstox.Native.Protocol.Quote.Parser, new[]{ "BidQ", "BidP", "AskQ", "AskP" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::StockSharp.Upstox.Native.Protocol.OptionGreeks), global::StockSharp.Upstox.Native.Protocol.OptionGreeks.Parser, new[]{ "Delta", "Theta", "Gamma", "Vega", "Rho" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::StockSharp.Upstox.Native.Protocol.OHLC), global::StockSharp.Upstox.Native.Protocol.OHLC.Parser, new[]{ "Interval", "Open", "High", "Low", "Close", "Vol", "Ts" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::StockSharp.Upstox.Native.Protocol.MarketFullFeed), global::StockSharp.Upstox.Native.Protocol.MarketFullFeed.Parser, new[]{ "Ltpc", "MarketLevel", "OptionGreeks", "MarketOHLC", "Atp", "Vtt", "Oi", "Iv", "Tbq", "Tsq" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::StockSharp.Upstox.Native.Protocol.MarketFullFeed), global::StockSharp.Upstox.Native.Protocol.MarketFullFeed.Parser, new[]{ "Ltpc", "MarketLevel", "OptionGreeks", "MarketOHLC", "Atp", "Vtt", "Oi", "Iv", "Tbq", "Tsq", "Iep", "Rp", "Ieq", "IiqTotal", "IiqM", "CasEligible" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::StockSharp.Upstox.Native.Protocol.IndexFullFeed), global::StockSharp.Upstox.Native.Protocol.IndexFullFeed.Parser, new[]{ "Ltpc", "MarketOHLC" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::StockSharp.Upstox.Native.Protocol.FullFeed), global::StockSharp.Upstox.Native.Protocol.FullFeed.Parser, new[]{ "MarketFF", "IndexFF" }, new[]{ "FullFeedUnion" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::StockSharp.Upstox.Native.Protocol.FirstLevelWithGreeks), global::StockSharp.Upstox.Native.Protocol.FirstLevelWithGreeks.Parser, new[]{ "Ltpc", "FirstDepth", "OptionGreeks", "Vtt", "Oi", "Iv" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::StockSharp.Upstox.Native.Protocol.Feed), global::StockSharp.Upstox.Native.Protocol.Feed.Parser, new[]{ "Ltpc", "FullFeed", "FirstLevelWithGreeks", "RequestMode" }, new[]{ "FeedUnion" }, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::StockSharp.Upstox.Native.Protocol.MarketInfo), global::StockSharp.Upstox.Native.Protocol.MarketInfo.Parser, new[]{ "SegmentStatus" }, null, null, null, new pbr::GeneratedClrTypeInfo[] { null, }),
+            new pbr::GeneratedClrTypeInfo(typeof(global::StockSharp.Upstox.Native.Protocol.StatusInfo), global::StockSharp.Upstox.Native.Protocol.StatusInfo.Parser, new[]{ "Status", "UpdatedTime" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::StockSharp.Upstox.Native.Protocol.MarketInfo), global::StockSharp.Upstox.Native.Protocol.MarketInfo.Parser, new[]{ "SegmentStatus", "CasMarketStatus", "PreOpenSessionStatus", "ExpiringIndexStatus" }, null, null, null, new pbr::GeneratedClrTypeInfo[] { null, null, null, null, }),
             new pbr::GeneratedClrTypeInfo(typeof(global::StockSharp.Upstox.Native.Protocol.FeedResponse), global::StockSharp.Upstox.Native.Protocol.FeedResponse.Parser, new[]{ "Type", "Feeds", "CurrentTs", "MarketInfo" }, null, null, null, new pbr::GeneratedClrTypeInfo[] { null, })
           }));
     }
@@ -173,6 +196,8 @@ namespace StockSharp.Upstox.Native.Protocol {
       ltt_ = other.ltt_;
       ltq_ = other.ltq_;
       cp_ = other.cp_;
+      Iep = other.Iep;
+      CtsVwap = other.CtsVwap;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -230,6 +255,34 @@ namespace StockSharp.Upstox.Native.Protocol {
       }
     }
 
+    /// <summary>Field number for the "iep" field.</summary>
+    public const int IepFieldNumber = 5;
+    private static readonly pb::FieldCodec<double?> _single_iep_codec = pb::FieldCodec.ForStructWrapper<double>(42);
+    private double? iep_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public double? Iep {
+      get { return iep_; }
+      set {
+        iep_ = value;
+      }
+    }
+
+
+    /// <summary>Field number for the "ctsVwap" field.</summary>
+    public const int CtsVwapFieldNumber = 6;
+    private static readonly pb::FieldCodec<double?> _single_ctsVwap_codec = pb::FieldCodec.ForStructWrapper<double>(50);
+    private double? ctsVwap_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public double? CtsVwap {
+      get { return ctsVwap_; }
+      set {
+        ctsVwap_ = value;
+      }
+    }
+
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -249,6 +302,8 @@ namespace StockSharp.Upstox.Native.Protocol {
       if (Ltt != other.Ltt) return false;
       if (Ltq != other.Ltq) return false;
       if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(Cp, other.Cp)) return false;
+      if (!pbc::ProtobufEqualityComparers.BitwiseNullableDoubleEqualityComparer.Equals(Iep, other.Iep)) return false;
+      if (!pbc::ProtobufEqualityComparers.BitwiseNullableDoubleEqualityComparer.Equals(CtsVwap, other.CtsVwap)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -260,6 +315,8 @@ namespace StockSharp.Upstox.Native.Protocol {
       if (Ltt != 0L) hash ^= Ltt.GetHashCode();
       if (Ltq != 0L) hash ^= Ltq.GetHashCode();
       if (Cp != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(Cp);
+      if (iep_ != null) hash ^= pbc::ProtobufEqualityComparers.BitwiseNullableDoubleEqualityComparer.GetHashCode(Iep);
+      if (ctsVwap_ != null) hash ^= pbc::ProtobufEqualityComparers.BitwiseNullableDoubleEqualityComparer.GetHashCode(CtsVwap);
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -294,6 +351,12 @@ namespace StockSharp.Upstox.Native.Protocol {
         output.WriteRawTag(33);
         output.WriteDouble(Cp);
       }
+      if (iep_ != null) {
+        _single_iep_codec.WriteTagAndValue(output, Iep);
+      }
+      if (ctsVwap_ != null) {
+        _single_ctsVwap_codec.WriteTagAndValue(output, CtsVwap);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -320,6 +383,12 @@ namespace StockSharp.Upstox.Native.Protocol {
         output.WriteRawTag(33);
         output.WriteDouble(Cp);
       }
+      if (iep_ != null) {
+        _single_iep_codec.WriteTagAndValue(ref output, Iep);
+      }
+      if (ctsVwap_ != null) {
+        _single_ctsVwap_codec.WriteTagAndValue(ref output, CtsVwap);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -341,6 +410,12 @@ namespace StockSharp.Upstox.Native.Protocol {
       }
       if (Cp != 0D) {
         size += 1 + 8;
+      }
+      if (iep_ != null) {
+        size += _single_iep_codec.CalculateSizeWithTag(Iep);
+      }
+      if (ctsVwap_ != null) {
+        size += _single_ctsVwap_codec.CalculateSizeWithTag(CtsVwap);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -365,6 +440,16 @@ namespace StockSharp.Upstox.Native.Protocol {
       }
       if (other.Cp != 0D) {
         Cp = other.Cp;
+      }
+      if (other.iep_ != null) {
+        if (iep_ == null || other.Iep != 0D) {
+          Iep = other.Iep;
+        }
+      }
+      if (other.ctsVwap_ != null) {
+        if (ctsVwap_ == null || other.CtsVwap != 0D) {
+          CtsVwap = other.CtsVwap;
+        }
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -401,6 +486,20 @@ namespace StockSharp.Upstox.Native.Protocol {
             Cp = input.ReadDouble();
             break;
           }
+          case 42: {
+            double? value = _single_iep_codec.Read(input);
+            if (iep_ == null || value != 0D) {
+              Iep = value;
+            }
+            break;
+          }
+          case 50: {
+            double? value = _single_ctsVwap_codec.Read(input);
+            if (ctsVwap_ == null || value != 0D) {
+              CtsVwap = value;
+            }
+            break;
+          }
         }
       }
     #endif
@@ -434,6 +533,20 @@ namespace StockSharp.Upstox.Native.Protocol {
           }
           case 33: {
             Cp = input.ReadDouble();
+            break;
+          }
+          case 42: {
+            double? value = _single_iep_codec.Read(ref input);
+            if (iep_ == null || value != 0D) {
+              Iep = value;
+            }
+            break;
+          }
+          case 50: {
+            double? value = _single_ctsVwap_codec.Read(ref input);
+            if (ctsVwap_ == null || value != 0D) {
+              CtsVwap = value;
+            }
             break;
           }
         }
@@ -1937,6 +2050,12 @@ namespace StockSharp.Upstox.Native.Protocol {
       iv_ = other.iv_;
       tbq_ = other.tbq_;
       tsq_ = other.tsq_;
+      iep_ = other.iep_;
+      rp_ = other.rp_;
+      ieq_ = other.ieq_;
+      iiqTotal_ = other.iiqTotal_;
+      iiqM_ = other.iiqM_;
+      casEligible_ = other.casEligible_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -2066,6 +2185,78 @@ namespace StockSharp.Upstox.Native.Protocol {
       }
     }
 
+    /// <summary>Field number for the "iep" field.</summary>
+    public const int IepFieldNumber = 11;
+    private double iep_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public double Iep {
+      get { return iep_; }
+      set {
+        iep_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "rp" field.</summary>
+    public const int RpFieldNumber = 12;
+    private double rp_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public double Rp {
+      get { return rp_; }
+      set {
+        rp_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "ieq" field.</summary>
+    public const int IeqFieldNumber = 13;
+    private long ieq_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public long Ieq {
+      get { return ieq_; }
+      set {
+        ieq_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "iiqTotal" field.</summary>
+    public const int IiqTotalFieldNumber = 14;
+    private long iiqTotal_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public long IiqTotal {
+      get { return iiqTotal_; }
+      set {
+        iiqTotal_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "iiqM" field.</summary>
+    public const int IiqMFieldNumber = 15;
+    private long iiqM_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public long IiqM {
+      get { return iiqM_; }
+      set {
+        iiqM_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "casEligible" field.</summary>
+    public const int CasEligibleFieldNumber = 16;
+    private bool casEligible_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool CasEligible {
+      get { return casEligible_; }
+      set {
+        casEligible_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -2091,6 +2282,12 @@ namespace StockSharp.Upstox.Native.Protocol {
       if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(Iv, other.Iv)) return false;
       if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(Tbq, other.Tbq)) return false;
       if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(Tsq, other.Tsq)) return false;
+      if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(Iep, other.Iep)) return false;
+      if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(Rp, other.Rp)) return false;
+      if (Ieq != other.Ieq) return false;
+      if (IiqTotal != other.IiqTotal) return false;
+      if (IiqM != other.IiqM) return false;
+      if (CasEligible != other.CasEligible) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -2108,6 +2305,12 @@ namespace StockSharp.Upstox.Native.Protocol {
       if (Iv != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(Iv);
       if (Tbq != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(Tbq);
       if (Tsq != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(Tsq);
+      if (Iep != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(Iep);
+      if (Rp != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(Rp);
+      if (Ieq != 0L) hash ^= Ieq.GetHashCode();
+      if (IiqTotal != 0L) hash ^= IiqTotal.GetHashCode();
+      if (IiqM != 0L) hash ^= IiqM.GetHashCode();
+      if (CasEligible != false) hash ^= CasEligible.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -2166,6 +2369,30 @@ namespace StockSharp.Upstox.Native.Protocol {
         output.WriteRawTag(81);
         output.WriteDouble(Tsq);
       }
+      if (Iep != 0D) {
+        output.WriteRawTag(89);
+        output.WriteDouble(Iep);
+      }
+      if (Rp != 0D) {
+        output.WriteRawTag(97);
+        output.WriteDouble(Rp);
+      }
+      if (Ieq != 0L) {
+        output.WriteRawTag(104);
+        output.WriteInt64(Ieq);
+      }
+      if (IiqTotal != 0L) {
+        output.WriteRawTag(112);
+        output.WriteInt64(IiqTotal);
+      }
+      if (IiqM != 0L) {
+        output.WriteRawTag(120);
+        output.WriteInt64(IiqM);
+      }
+      if (CasEligible != false) {
+        output.WriteRawTag(128, 1);
+        output.WriteBool(CasEligible);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -2216,6 +2443,30 @@ namespace StockSharp.Upstox.Native.Protocol {
         output.WriteRawTag(81);
         output.WriteDouble(Tsq);
       }
+      if (Iep != 0D) {
+        output.WriteRawTag(89);
+        output.WriteDouble(Iep);
+      }
+      if (Rp != 0D) {
+        output.WriteRawTag(97);
+        output.WriteDouble(Rp);
+      }
+      if (Ieq != 0L) {
+        output.WriteRawTag(104);
+        output.WriteInt64(Ieq);
+      }
+      if (IiqTotal != 0L) {
+        output.WriteRawTag(112);
+        output.WriteInt64(IiqTotal);
+      }
+      if (IiqM != 0L) {
+        output.WriteRawTag(120);
+        output.WriteInt64(IiqM);
+      }
+      if (CasEligible != false) {
+        output.WriteRawTag(128, 1);
+        output.WriteBool(CasEligible);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -2255,6 +2506,24 @@ namespace StockSharp.Upstox.Native.Protocol {
       }
       if (Tsq != 0D) {
         size += 1 + 8;
+      }
+      if (Iep != 0D) {
+        size += 1 + 8;
+      }
+      if (Rp != 0D) {
+        size += 1 + 8;
+      }
+      if (Ieq != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(Ieq);
+      }
+      if (IiqTotal != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(IiqTotal);
+      }
+      if (IiqM != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(IiqM);
+      }
+      if (CasEligible != false) {
+        size += 2 + 1;
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -2309,6 +2578,24 @@ namespace StockSharp.Upstox.Native.Protocol {
       }
       if (other.Tsq != 0D) {
         Tsq = other.Tsq;
+      }
+      if (other.Iep != 0D) {
+        Iep = other.Iep;
+      }
+      if (other.Rp != 0D) {
+        Rp = other.Rp;
+      }
+      if (other.Ieq != 0L) {
+        Ieq = other.Ieq;
+      }
+      if (other.IiqTotal != 0L) {
+        IiqTotal = other.IiqTotal;
+      }
+      if (other.IiqM != 0L) {
+        IiqM = other.IiqM;
+      }
+      if (other.CasEligible != false) {
+        CasEligible = other.CasEligible;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -2381,6 +2668,30 @@ namespace StockSharp.Upstox.Native.Protocol {
             Tsq = input.ReadDouble();
             break;
           }
+          case 89: {
+            Iep = input.ReadDouble();
+            break;
+          }
+          case 97: {
+            Rp = input.ReadDouble();
+            break;
+          }
+          case 104: {
+            Ieq = input.ReadInt64();
+            break;
+          }
+          case 112: {
+            IiqTotal = input.ReadInt64();
+            break;
+          }
+          case 120: {
+            IiqM = input.ReadInt64();
+            break;
+          }
+          case 128: {
+            CasEligible = input.ReadBool();
+            break;
+          }
         }
       }
     #endif
@@ -2450,6 +2761,30 @@ namespace StockSharp.Upstox.Native.Protocol {
           }
           case 81: {
             Tsq = input.ReadDouble();
+            break;
+          }
+          case 89: {
+            Iep = input.ReadDouble();
+            break;
+          }
+          case 97: {
+            Rp = input.ReadDouble();
+            break;
+          }
+          case 104: {
+            Ieq = input.ReadInt64();
+            break;
+          }
+          case 112: {
+            IiqTotal = input.ReadInt64();
+            break;
+          }
+          case 120: {
+            IiqM = input.ReadInt64();
+            break;
+          }
+          case 128: {
+            CasEligible = input.ReadBool();
             break;
           }
         }
@@ -3801,6 +4136,241 @@ namespace StockSharp.Upstox.Native.Protocol {
   }
 
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class StatusInfo : pb::IMessage<StatusInfo>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<StatusInfo> _parser = new pb::MessageParser<StatusInfo>(() => new StatusInfo());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<StatusInfo> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::StockSharp.Upstox.Native.Protocol.MarketDataFeedV3Reflection.Descriptor.MessageTypes[11]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public StatusInfo() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public StatusInfo(StatusInfo other) : this() {
+      status_ = other.status_;
+      updatedTime_ = other.updatedTime_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public StatusInfo Clone() {
+      return new StatusInfo(this);
+    }
+
+    /// <summary>Field number for the "status" field.</summary>
+    public const int StatusFieldNumber = 1;
+    private string status_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string Status {
+      get { return status_; }
+      set {
+        status_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "updatedTime" field.</summary>
+    public const int UpdatedTimeFieldNumber = 2;
+    private long updatedTime_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public long UpdatedTime {
+      get { return updatedTime_; }
+      set {
+        updatedTime_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as StatusInfo);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(StatusInfo other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (Status != other.Status) return false;
+      if (UpdatedTime != other.UpdatedTime) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (Status.Length != 0) hash ^= Status.GetHashCode();
+      if (UpdatedTime != 0L) hash ^= UpdatedTime.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (Status.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(Status);
+      }
+      if (UpdatedTime != 0L) {
+        output.WriteRawTag(16);
+        output.WriteInt64(UpdatedTime);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (Status.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(Status);
+      }
+      if (UpdatedTime != 0L) {
+        output.WriteRawTag(16);
+        output.WriteInt64(UpdatedTime);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (Status.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Status);
+      }
+      if (UpdatedTime != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(UpdatedTime);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(StatusInfo other) {
+      if (other == null) {
+        return;
+      }
+      if (other.Status.Length != 0) {
+        Status = other.Status;
+      }
+      if (other.UpdatedTime != 0L) {
+        UpdatedTime = other.UpdatedTime;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            Status = input.ReadString();
+            break;
+          }
+          case 16: {
+            UpdatedTime = input.ReadInt64();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 10: {
+            Status = input.ReadString();
+            break;
+          }
+          case 16: {
+            UpdatedTime = input.ReadInt64();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class MarketInfo : pb::IMessage<MarketInfo>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -3815,7 +4385,7 @@ namespace StockSharp.Upstox.Native.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::StockSharp.Upstox.Native.Protocol.MarketDataFeedV3Reflection.Descriptor.MessageTypes[11]; }
+      get { return global::StockSharp.Upstox.Native.Protocol.MarketDataFeedV3Reflection.Descriptor.MessageTypes[12]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3836,6 +4406,9 @@ namespace StockSharp.Upstox.Native.Protocol {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public MarketInfo(MarketInfo other) : this() {
       segmentStatus_ = other.segmentStatus_.Clone();
+      casMarketStatus_ = other.casMarketStatus_.Clone();
+      preOpenSessionStatus_ = other.preOpenSessionStatus_.Clone();
+      expiringIndexStatus_ = other.expiringIndexStatus_.Clone();
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -3856,6 +4429,39 @@ namespace StockSharp.Upstox.Native.Protocol {
       get { return segmentStatus_; }
     }
 
+    /// <summary>Field number for the "casMarketStatus" field.</summary>
+    public const int CasMarketStatusFieldNumber = 2;
+    private static readonly pbc::MapField<string, global::StockSharp.Upstox.Native.Protocol.StatusInfo>.Codec _map_casMarketStatus_codec
+        = new pbc::MapField<string, global::StockSharp.Upstox.Native.Protocol.StatusInfo>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForMessage(18, global::StockSharp.Upstox.Native.Protocol.StatusInfo.Parser), 18);
+    private readonly pbc::MapField<string, global::StockSharp.Upstox.Native.Protocol.StatusInfo> casMarketStatus_ = new pbc::MapField<string, global::StockSharp.Upstox.Native.Protocol.StatusInfo>();
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public pbc::MapField<string, global::StockSharp.Upstox.Native.Protocol.StatusInfo> CasMarketStatus {
+      get { return casMarketStatus_; }
+    }
+
+    /// <summary>Field number for the "preOpenSessionStatus" field.</summary>
+    public const int PreOpenSessionStatusFieldNumber = 3;
+    private static readonly pbc::MapField<string, global::StockSharp.Upstox.Native.Protocol.StatusInfo>.Codec _map_preOpenSessionStatus_codec
+        = new pbc::MapField<string, global::StockSharp.Upstox.Native.Protocol.StatusInfo>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForMessage(18, global::StockSharp.Upstox.Native.Protocol.StatusInfo.Parser), 26);
+    private readonly pbc::MapField<string, global::StockSharp.Upstox.Native.Protocol.StatusInfo> preOpenSessionStatus_ = new pbc::MapField<string, global::StockSharp.Upstox.Native.Protocol.StatusInfo>();
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public pbc::MapField<string, global::StockSharp.Upstox.Native.Protocol.StatusInfo> PreOpenSessionStatus {
+      get { return preOpenSessionStatus_; }
+    }
+
+    /// <summary>Field number for the "expiringIndexStatus" field.</summary>
+    public const int ExpiringIndexStatusFieldNumber = 4;
+    private static readonly pbc::MapField<string, global::StockSharp.Upstox.Native.Protocol.StatusInfo>.Codec _map_expiringIndexStatus_codec
+        = new pbc::MapField<string, global::StockSharp.Upstox.Native.Protocol.StatusInfo>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForMessage(18, global::StockSharp.Upstox.Native.Protocol.StatusInfo.Parser), 34);
+    private readonly pbc::MapField<string, global::StockSharp.Upstox.Native.Protocol.StatusInfo> expiringIndexStatus_ = new pbc::MapField<string, global::StockSharp.Upstox.Native.Protocol.StatusInfo>();
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public pbc::MapField<string, global::StockSharp.Upstox.Native.Protocol.StatusInfo> ExpiringIndexStatus {
+      get { return expiringIndexStatus_; }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -3872,6 +4478,9 @@ namespace StockSharp.Upstox.Native.Protocol {
         return true;
       }
       if (!SegmentStatus.Equals(other.SegmentStatus)) return false;
+      if (!CasMarketStatus.Equals(other.CasMarketStatus)) return false;
+      if (!PreOpenSessionStatus.Equals(other.PreOpenSessionStatus)) return false;
+      if (!ExpiringIndexStatus.Equals(other.ExpiringIndexStatus)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -3880,6 +4489,9 @@ namespace StockSharp.Upstox.Native.Protocol {
     public override int GetHashCode() {
       int hash = 1;
       hash ^= SegmentStatus.GetHashCode();
+      hash ^= CasMarketStatus.GetHashCode();
+      hash ^= PreOpenSessionStatus.GetHashCode();
+      hash ^= ExpiringIndexStatus.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -3899,6 +4511,9 @@ namespace StockSharp.Upstox.Native.Protocol {
       output.WriteRawMessage(this);
     #else
       segmentStatus_.WriteTo(output, _map_segmentStatus_codec);
+      casMarketStatus_.WriteTo(output, _map_casMarketStatus_codec);
+      preOpenSessionStatus_.WriteTo(output, _map_preOpenSessionStatus_codec);
+      expiringIndexStatus_.WriteTo(output, _map_expiringIndexStatus_codec);
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -3910,6 +4525,9 @@ namespace StockSharp.Upstox.Native.Protocol {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
       segmentStatus_.WriteTo(ref output, _map_segmentStatus_codec);
+      casMarketStatus_.WriteTo(ref output, _map_casMarketStatus_codec);
+      preOpenSessionStatus_.WriteTo(ref output, _map_preOpenSessionStatus_codec);
+      expiringIndexStatus_.WriteTo(ref output, _map_expiringIndexStatus_codec);
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -3921,6 +4539,9 @@ namespace StockSharp.Upstox.Native.Protocol {
     public int CalculateSize() {
       int size = 0;
       size += segmentStatus_.CalculateSize(_map_segmentStatus_codec);
+      size += casMarketStatus_.CalculateSize(_map_casMarketStatus_codec);
+      size += preOpenSessionStatus_.CalculateSize(_map_preOpenSessionStatus_codec);
+      size += expiringIndexStatus_.CalculateSize(_map_expiringIndexStatus_codec);
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
       }
@@ -3934,6 +4555,9 @@ namespace StockSharp.Upstox.Native.Protocol {
         return;
       }
       segmentStatus_.MergeFrom(other.segmentStatus_);
+      casMarketStatus_.MergeFrom(other.casMarketStatus_);
+      preOpenSessionStatus_.MergeFrom(other.preOpenSessionStatus_);
+      expiringIndexStatus_.MergeFrom(other.expiringIndexStatus_);
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
 
@@ -3955,6 +4579,18 @@ namespace StockSharp.Upstox.Native.Protocol {
             break;
           case 10: {
             segmentStatus_.AddEntriesFrom(input, _map_segmentStatus_codec);
+            break;
+          }
+          case 18: {
+            casMarketStatus_.AddEntriesFrom(input, _map_casMarketStatus_codec);
+            break;
+          }
+          case 26: {
+            preOpenSessionStatus_.AddEntriesFrom(input, _map_preOpenSessionStatus_codec);
+            break;
+          }
+          case 34: {
+            expiringIndexStatus_.AddEntriesFrom(input, _map_expiringIndexStatus_codec);
             break;
           }
         }
@@ -3980,6 +4616,18 @@ namespace StockSharp.Upstox.Native.Protocol {
             segmentStatus_.AddEntriesFrom(ref input, _map_segmentStatus_codec);
             break;
           }
+          case 18: {
+            casMarketStatus_.AddEntriesFrom(ref input, _map_casMarketStatus_codec);
+            break;
+          }
+          case 26: {
+            preOpenSessionStatus_.AddEntriesFrom(ref input, _map_preOpenSessionStatus_codec);
+            break;
+          }
+          case 34: {
+            expiringIndexStatus_.AddEntriesFrom(ref input, _map_expiringIndexStatus_codec);
+            break;
+          }
         }
       }
     }
@@ -4002,7 +4650,7 @@ namespace StockSharp.Upstox.Native.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::StockSharp.Upstox.Native.Protocol.MarketDataFeedV3Reflection.Descriptor.MessageTypes[12]; }
+      get { return global::StockSharp.Upstox.Native.Protocol.MarketDataFeedV3Reflection.Descriptor.MessageTypes[13]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]

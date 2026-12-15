@@ -83,6 +83,8 @@ public partial class BinanceMessageAdapter
 		_pusherClient.AccountUpdated -= SessionOnAccountUpdated;
 	}
 
+	private IEnumerable<BinanceSections> AccountSections => Sections.Where(s => s != BinanceSections.Margin || !IsDemo);
+
 	private IEnumerable<BinanceSections> NonMarginSections => Sections.Where(s => s != BinanceSections.Margin);
 
 	private async Task<string> EnsureListenKey(BinanceSections section, string isolatedSymbol, CancellationToken cancellationToken)
@@ -96,14 +98,14 @@ public partial class BinanceMessageAdapter
 			if ((DateTime.UtcNow - lk.keyTime) > _listenKeyUpdateInterval)
 			{
 				this.AddDebugLog("refreshing listen key ({0}, {1})", section, isolatedSymbol);
-				await _httpClient.PingListenKey(section, lk.key, isolatedSymbol, cancellationToken);
+				await _httpClient.PingListenKey(section, cancellationToken);
 				_listenKeys[key] = (lk.key, DateTime.UtcNow);
 			}
 		}
 		else
 		{
 			this.AddInfoLog("creating listen key ({0}, {1})", section, isolatedSymbol);
-			var listenerKey = await _httpClient.CreateListenKey(section, isolatedSymbol, cancellationToken);
+			var listenerKey = await _httpClient.CreateListenKey(section, cancellationToken);
 			lk = (listenerKey, DateTime.UtcNow);
 			_listenKeys[key] = lk;
 		}
@@ -117,6 +119,12 @@ public partial class BinanceMessageAdapter
 
 		if(_pusherClient.IsAccountSubscribed(section, isolatedSymbol))
 			return;
+
+		if (section == BinanceSections.Margin)
+		{
+			await _pusherClient.SubscribeSpotAccountAsync(_httpClient, cancellationToken, section, isolatedSymbol);
+			return;
+		}
 
 		var listenKey = await EnsureListenKey(section, isolatedSymbol, cancellationToken);
 
@@ -178,11 +186,27 @@ public partial class BinanceMessageAdapter
 		try
 		{
 			await httpClient.RefreshTimeDiff(cancellationToken);
-			if (isTransactional && Sections.Contains(BinanceSections.Spot))
-				await _pusherClient.SubscribeSpotAccountAsync(httpClient, cancellationToken);
+			if (isTransactional)
+			{
+				if (Sections.Contains(BinanceSections.Spot))
+					await _pusherClient.SubscribeSpotAccountAsync(httpClient, cancellationToken);
+
+				foreach (var section in AccountSections.Where(s => s != BinanceSections.Spot))
+				{
+					try
+					{
+						await SubscribeAccount(section, null, cancellationToken);
+					}
+					catch (Exception ex) when (!cancellationToken.IsCancellationRequested && Sections.Count() > 1)
+					{
+						this.AddErrorLog(ex);
+					}
+				}
+			}
 		}
 		catch
 		{
+			await _pusherClient.DisconnectAllAsync(CancellationToken.None);
 			httpClient.Dispose();
 			if (ReferenceEquals(_httpClient, httpClient))
 			{
@@ -201,22 +225,6 @@ public partial class BinanceMessageAdapter
 		});
 
 		_ = StartSnapshotsThread(cancellationToken);
-
-		if (isTransactional)
-		{
-			foreach (var section in NonMarginSections.Where(s => s != BinanceSections.Spot))
-			{
-				try
-				{
-					await SubscribeAccount(section, null, cancellationToken);
-				}
-				catch (Exception ex)
-				{
-					if (!cancellationToken.IsCancellationRequested)
-						this.AddErrorLog(ex);
-				}
-			}
-		}
 
 		await SendOutMessageAsync(new ConnectMessage(), cancellationToken);
 	}
@@ -246,7 +254,7 @@ public partial class BinanceMessageAdapter
 				{
 					try
 					{
-						await httpClient.DeleteListenKey(pair.Key.section, pair.Value.key, pair.Key.symbol, cancellationToken);
+						await httpClient.DeleteListenKey(pair.Key.section, cancellationToken);
 					}
 					catch (Exception ex)
 					{
@@ -298,6 +306,7 @@ public partial class BinanceMessageAdapter
 				_httpClient = null;
 		}
 
+		_algoOrders.Clear();
 		_listenKeys.Clear();
 
 		_orderBooks.Clear();
@@ -324,6 +333,8 @@ public partial class BinanceMessageAdapter
 	/// <inheritdoc />
 	protected override async ValueTask TimeAsync(TimeMessage timeMsg, CancellationToken cancellationToken)
 	{
+		await _pusherClient.RefreshMarginTokensAsync(cancellationToken);
+
 		if (_listenKeys.Count > 0)
 		{
 			foreach (var ((section, isolatedSymbol), _) in _listenKeys)
@@ -343,7 +354,7 @@ public partial class BinanceMessageAdapter
 						try
 						{
 							this.AddInfoLog("creating listen key ({0}, {1})", section, isolatedSymbol);
-							var listenKey = await _httpClient.CreateListenKey(section, isolatedSymbol, cancellationToken);
+							var listenKey = await _httpClient.CreateListenKey(section, cancellationToken);
 							_listenKeys[(section, isolatedSymbol)] = (listenKey, DateTime.UtcNow);
 
 							await SubscribeAccount(section, isolatedSymbol, listenKey, cancellationToken);

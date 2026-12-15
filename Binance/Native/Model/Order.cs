@@ -54,4 +54,32 @@ class Order
 
 	//[JsonProperty("fills")]
 	//public Fill[] Fills { get; set; }
+
+	[JsonProperty("algoId")]
+	private long AlgoId { set => Id = value; }
+
+	[JsonProperty("clientAlgoId")]
+	private string ClientAlgoId { set => ClientId = value; }
+
+	[JsonProperty("orderType")]
+	private string OrderType { set => Type = value; }
+
+	[JsonProperty("algoStatus")]
+	private string AlgoStatus { set => Status = value; }
+
+	[JsonProperty("triggerPrice")]
+	private double TriggerPrice { set => StopPrice = value; }
+
+	[JsonProperty("quantity")]
+	private double Quantity { set => OrigQuantity = value; }
+
+	[JsonProperty("createTime")]
+	[JsonConverter(typeof(JsonDateTimeMlsConverter))]
+	private DateTime CreateTime { set => Time = value; }
+
+	[JsonProperty("activatePrice")]
+	public decimal? ActivationPrice { get; set; }
+
+	[JsonProperty("callbackRate")]
+	public decimal? CallbackRate { get; set; }
 }

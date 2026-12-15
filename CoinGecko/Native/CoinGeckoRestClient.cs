@@ -37,7 +37,7 @@ sealed class CoinGeckoRestClient : BaseLogReceiver
 		SecureString apiKey, TimeSpan requestInterval)
 	{
 		var root = ValidateEndpoint(endpoint, nameof(endpoint));
-		if (apiKey.IsEmpty())
+		if (tier != CoinGeckoApiTiers.Demo && apiKey.IsEmpty())
 			throw new ArgumentNullException(nameof(apiKey));
 		if (requestInterval < TimeSpan.Zero || requestInterval > TimeSpan.FromMinutes(1))
 			throw new ArgumentOutOfRangeException(nameof(requestInterval));
@@ -49,8 +49,11 @@ sealed class CoinGeckoRestClient : BaseLogReceiver
 		};
 		_client.DefaultRequestHeaders.Accept.ParseAdd("application/json");
 		_client.DefaultRequestHeaders.UserAgent.ParseAdd("StockSharp-CoinGecko/1.0");
-		_client.DefaultRequestHeaders.TryAddWithoutValidation(
-			tier.GetApiKeyHeader(), apiKey.UnSecure().Trim());
+		if (!apiKey.IsEmpty())
+		{
+			_client.DefaultRequestHeaders.TryAddWithoutValidation(
+				tier.GetApiKeyHeader(), apiKey.UnSecure().Trim());
+		}
 	}
 
 	public override string Name => "CoinGecko_REST";

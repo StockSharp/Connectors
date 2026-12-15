@@ -47,6 +47,13 @@ class HttpClient : BaseLogReceiver
 		=> SendPublicAsync<Transaction[]>(HttpMethod.Get, "v1/trades/ticks",
 			[Pair("market", symbol), Pair("count", "200")], cancellationToken);
 
+	internal static string CandleTime(DateTime utc)
+		=> TimeZoneInfo.ConvertTimeFromUtc(utc.UtcKind(), TimeHelper.Korea).ToString("yyyy-MM-dd'T'HH:mm:ss", CultureInfo.InvariantCulture);
+
+	public Task<Ohlc[]> GetCandlesAsync(string symbol, string path, DateTime before, int count, CancellationToken cancellationToken)
+		=> SendPublicAsync<Ohlc[]>(HttpMethod.Get, $"v1/candles/{path}",
+			[Pair("market", symbol), Pair("to", CandleTime(before)), Pair("count", count.ToString(CultureInfo.InvariantCulture))], cancellationToken);
+
 	public Task<Balance[]> GetBalancesAsync(CancellationToken cancellationToken)
 		=> SendPrivateAsync<Balance[]>(HttpMethod.Get, "v1/accounts", _noParameters, null,
 			cancellationToken);

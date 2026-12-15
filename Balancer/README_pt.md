@@ -1,18 +1,18 @@
 # Conector Balancer
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-**Compare os pools da Balancer para o mesmo par antes da troca.**
+**Compare a atividade histórica dos pools da Balancer com os registros de trocas salvos.**
 
 :::cards
-### Pools de liquidez
+### Status dos pools
 
-Escolha os dois tokens e confira o endereço do pool. A atividade pode variar bastante entre pools do mesmo par.
+Nos pools da Balancer que podem ser pausados, só estão disponíveis saques. Alguns contratos continuam ativos. Este conector foi arquivado.
 
-### Atividade
+### Seleção do pool
 
-Compare a quantidade e o volume das trocas em cada pool na mesma hora.
+Confira o par de tokens e o endereço do pool nos dados salvos.
 
-### Troca de tokens
+### Histórico de trocas
 
-Após a troca, compare os tokens recebidos com a cotação original e confira os dois saldos.
+Compare a quantidade e o volume de trocas de vários pools na mesma hora.
 :::

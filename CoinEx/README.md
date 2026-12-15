@@ -1,18 +1,18 @@
 # CoinEx Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Watch a spot alert turn into a futures trade on CoinEx.** In StockSharp, you can build a bot that watches one market and places orders on the other.
+**Replay saved CoinEx data and compare historical sessions.**
 
 :::cards
-### Two markets
+### Archived connection
 
-Select the spot pair and a futures contract for the same asset. Compare their prices and book depth side by side.
+As of 29 September 2026, trading on CoinEx has ended. Use your own recordings for historical analysis.
 
-### A two-instrument bot
+### Data coverage
 
-In **Designer**, connect the spot price to your entry condition and choose the futures contract for the order block.
+In **Hydra**, check which instruments, dates and data types your local archive contains.
 
-### Review the outcome
+### Replay
 
-Test the rule on historical data. On a connected account, track the open position and its unrealized profit or loss in **Terminal**.
+Choose a recorded session in **Designer** and compare simulated fills with the saved trades.
 :::

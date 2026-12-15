@@ -249,10 +249,11 @@ public partial class ManifestTradeMessageAdapter
 		OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true, side: true, portfolio: true);
+
 		EnsureTradingReady();
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"Manifest Trade group cancellation does not close positions.");
+		cancelMsg.ValidatePortfolio(GetPortfolioName());
+
 		TrackedOrder[] orders;
 		using (_sync.EnterScope())
 			orders = [.. _trackedOrders.Values.Where(order =>

@@ -20,7 +20,7 @@ partial class BitStampMessageAdapter
 				if (!condition.IsWithdraw)
 					break;
 
-				var withdrawId = await _httpClient.Withdraw(regMsg.SecurityId.SecurityCode, regMsg.Volume, condition.WithdrawInfo, cancellationToken);
+				var withdrawId = await _httpClient.Withdraw(regMsg.SecurityId.SecurityCode, regMsg.Volume, condition.WithdrawInfo, condition.WireType, cancellationToken);
 
 				await SendOutMessageAsync(new ExecutionMessage
 				{
@@ -71,29 +71,22 @@ partial class BitStampMessageAdapter
 	/// <inheritdoc />
 	protected override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
-		// Handle CancelOrders mode
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.CancelOrders))
+		cancelMsg.ValidateScope(security: true, portfolio: true);
+		cancelMsg.ValidatePortfolio(PortfolioName);
+
+		var symbol = cancelMsg.SecurityId == default ? null : cancelMsg.SecurityId.ToCurrency();
+		await _httpClient.CancelAllOrders(symbol, cancellationToken);
+
+		await SendOutMessageAsync(new ExecutionMessage
 		{
-			await _httpClient.CancelAllOrders(cancellationToken);
+			ServerTime = CurrentTime,
+			DataTypeEx = DataType.Transactions,
+			OriginalTransactionId = cancelMsg.TransactionId,
+			HasOrderInfo = true,
+		}, cancellationToken);
 
-			await SendOutMessageAsync(new ExecutionMessage
-			{
-				ServerTime = CurrentTime,
-				DataTypeEx = DataType.Transactions,
-				OriginalTransactionId = cancelMsg.TransactionId,
-				HasOrderInfo = true,
-			}, cancellationToken);
-
-			await OrderStatusAsync(null, cancellationToken);
-			await PortfolioLookupAsync(null, cancellationToken);
-		}
-
-		// Handle ClosePositions mode
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-		{
-			// Delegate to base adapter for ClosePositions
-			await base.CancelOrderGroupAsync(cancelMsg, cancellationToken);
-		}
+		await OrderStatusAsync(null, cancellationToken);
+		await PortfolioLookupAsync(null, cancellationToken);
 	}
 
 	private ValueTask ProcessOrder(UserOrder order, decimal balance, long transId, long origTransId, CancellationToken cancellationToken)
@@ -108,7 +101,7 @@ partial class BitStampMessageAdapter
 			Balance = balance,
 			OrderVolume = (decimal)order.Amount,
 			Side = order.Type.ToSide(),
-			SecurityId = order.CurrencyPair.ToStockSharp(),
+			SecurityId = ResolveMarket(order.CurrencyPair),
 			ServerTime = transId != 0 ? order.Time : CurrentTime,
 			PortfolioName = PortfolioName,
 			OrderState = OrderStates.Active,
@@ -127,98 +120,7 @@ partial class BitStampMessageAdapter
 		if (info == null/* || info.Second <= 0*/)
 			return;
 
-		string pair;
-		decimal price;
-		decimal volume;
-
-		if (transaction.BtcUsd != null)
-		{
-			pair = "btcusd";
-			price = (decimal)transaction.BtcUsd.Value;
-			volume = (decimal)transaction.BtcAmount.Value;
-		}
-		else if (transaction.BtcEur != null)
-		{
-			pair = "btceur";
-			price = (decimal)transaction.BtcEur.Value;
-			volume = (decimal)transaction.BtcAmount.Value;
-		}
-		else if (transaction.BchBtc != null)
-		{
-			pair = "bchbtc";
-			price = (decimal)transaction.BchBtc.Value;
-			volume = (decimal)transaction.BchAmount.Value;
-		}
-		else if (transaction.BchUsd != null)
-		{
-			pair = "bchusd";
-			price = (decimal)transaction.BchUsd.Value;
-			volume = (decimal)transaction.BchAmount.Value;
-		}
-		else if (transaction.BchEur != null)
-		{
-			pair = "btceur";
-			price = (decimal)transaction.BchEur.Value;
-			volume = (decimal)transaction.BchAmount.Value;
-		}
-		else if (transaction.EthBtc != null)
-		{
-			pair = "ethbtc";
-			price = (decimal)transaction.EthBtc.Value;
-			volume = (decimal)transaction.EthAmount.Value;
-		}
-		else if (transaction.EthUsd != null)
-		{
-			pair = "ethusd";
-			price = (decimal)transaction.EthUsd.Value;
-			volume = (decimal)transaction.EthAmount.Value;
-		}
-		else if (transaction.EthEur != null)
-		{
-			pair = "etheur";
-			price = (decimal)transaction.EthEur.Value;
-			volume = (decimal)transaction.EthAmount.Value;
-		}
-		else if (transaction.LtcBtc != null)
-		{
-			pair = "ltcbtc";
-			price = (decimal)transaction.LtcBtc.Value;
-			volume = (decimal)transaction.LtcAmount.Value;
-		}
-		else if (transaction.LtcUsd != null)
-		{
-			pair = "ltcusd";
-			price = (decimal)transaction.LtcUsd.Value;
-			volume = (decimal)transaction.LtcAmount.Value;
-		}
-		else if (transaction.LtcEur != null)
-		{
-			pair = "ltceur";
-			price = (decimal)transaction.LtcEur.Value;
-			volume = (decimal)transaction.LtcAmount.Value;
-		}
-		else if (transaction.XrpBtc != null)
-		{
-			pair = "xrpbtc";
-			price = (decimal)transaction.XrpBtc.Value;
-			volume = (decimal)transaction.XrpAmount.Value;
-		}
-		else if (transaction.XrpUsd != null)
-		{
-			pair = "xrpusd";
-			price = (decimal)transaction.XrpUsd.Value;
-			volume = (decimal)transaction.XrpAmount.Value;
-		}
-		else if (transaction.XrpEur != null)
-		{
-			pair = "xrpeur";
-			price = (decimal)transaction.XrpEur.Value;
-			volume = (decimal)transaction.XrpAmount.Value;
-		}
-		else
-			throw new InvalidOperationException("Unknown pair.");
-
-		volume = volume.Abs();
+		var (security, price, volume) = transaction.GetTrade();
 
 		await SendOutMessageAsync(new ExecutionMessage
 		{
@@ -227,10 +129,10 @@ partial class BitStampMessageAdapter
 			TradeId = transaction.Id,
 			TradePrice = price,
 			TradeVolume = volume,
-			SecurityId = pair.ToStockSharp(),
-			ServerTime = transaction.Time.ToDto(),
+			SecurityId = security,
+			ServerTime = transaction.Time.UtcKind(),
 			PortfolioName = PortfolioName,
-			Commission = (decimal)transaction.Fee,
+			Commission = transaction.Fee,
 			OriginalTransactionId = info.First,
 		}, cancellationToken);
 
@@ -246,8 +148,8 @@ partial class BitStampMessageAdapter
 			Balance = info.Second,
 			OrderState = info.Second > 0 ? OrderStates.Active : OrderStates.Done,
 			HasOrderInfo = true,
-			SecurityId = pair.ToStockSharp(),
-			ServerTime = transaction.Time.ToDto(),
+			SecurityId = security,
+			ServerTime = transaction.Time.UtcKind(),
 			PortfolioName = PortfolioName,
 			OriginalTransactionId = info.First,
 		}, cancellationToken);
@@ -358,7 +260,7 @@ partial class BitStampMessageAdapter
 
 		while (true)
 		{
-			var batch = await _httpClient.RequestUserTransactions(null, offset, offset + pageSize, cancellationToken);
+			var batch = await _httpClient.RequestUserTransactions(null, offset, pageSize, cancellationToken);
 
 			var hasLess = false;
 			trades.AddRange(batch.Where(t => t.Type == 2).Where(t =>
@@ -423,7 +325,7 @@ partial class BitStampMessageAdapter
 			if (currValue == null && currPrice == null && blockValue == null)
 				continue;
 
-			var msg = this.CreatePositionChangeMessage(pfName, pair.Key.ToUpperInvariant().ToStockSharp(false));
+			var msg = this.CreatePositionChangeMessage(pfName, pair.Key.ToStockSharp());
 
 			msg.TryAdd(PositionChangeTypes.CurrentValue, currValue, true);
 			msg.TryAdd(PositionChangeTypes.CurrentPrice, currPrice, true);
@@ -436,7 +338,7 @@ partial class BitStampMessageAdapter
 		{
 			await SendOutMessageAsync(new Level1ChangeMessage
 			{
-				SecurityId = pair.Key.ToStockSharp(),
+				SecurityId = ResolveMarket(pair.Key),
 				ServerTime = CurrentTime
 			}.TryAdd(Level1Fields.CommissionTaker, pair.Value), cancellationToken);
 		}

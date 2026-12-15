@@ -183,9 +183,8 @@ public partial class BitrueMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"Bitrue group cancellation does not close open futures positions.");
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, securityTypes: true);
+
 		if (cancelMsg.SecurityTypes is { Length: > 0 } &&
 			!cancelMsg.SecurityTypes.Any(static type =>
 				type is SecurityTypes.CryptoCurrency or SecurityTypes.Future))
@@ -202,9 +201,19 @@ public partial class BitrueMessageAdapter
 			: GetSymbol(cancelMsg.SecurityId, requestedSection.Value);
 		var cancellationCount = 0;
 
-		foreach (var section in Sections.Distinct().Where(section =>
-			requestedSection is null || requestedSection == section))
+		var sections = Sections.Distinct()
+			.Where(section => requestedSection is null || requestedSection == section)
+			.Where(section => cancelMsg.PortfolioName.IsEmpty() || cancelMsg.PortfolioName.EqualsIgnoreCase(GetPortfolioName(section)))
+			.ToArray();
+		if (sections.Length == 0 && !cancelMsg.PortfolioName.IsEmpty())
+			throw new NotSupportedException(nameof(cancelMsg.PortfolioName));
+
+		foreach (var section in sections)
 		{
+			if (cancelMsg.SecurityTypes is { Length: > 0 } && !cancelMsg.SecurityTypes.Contains(
+				section == BitrueSections.Spot ? SecurityTypes.CryptoCurrency : SecurityTypes.Future))
+				continue;
+
 			EnsurePrivateReady(section);
 			string[] symbols;
 			using (_sync.EnterScope())

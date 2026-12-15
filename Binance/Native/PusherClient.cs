@@ -522,6 +522,13 @@ partial class PusherClient : BaseLogReceiver
 					break;
 				}
 
+				case "algo_update":
+				{
+					if (Client.NewExecutionReport is { } handler)
+						await handler.InvokeAsync(Section, _isolatedSymbol, ExecutionReport.FromAlgoUpdate(obj), cancellationToken);
+					break;
+				}
+
 				case "order_trade_update":
 				{
 					if (Client.NewExecutionReport is { } handler)
@@ -671,7 +678,8 @@ partial class PusherClient : BaseLogReceiver
 
 			ValueTask createClient(IEnumerable<string> streams)
 			{
-				var client = new MarketDataPusherClient(_parent, _parent._workingTime, _section, $"stream?streams={streams.Join("/")}");
+				var path = GetStreamPath(_section, _oneSymbolStream, streams);
+				var client = new MarketDataPusherClient(_parent, _parent._workingTime, _section, path);
 				_clients.Add(client);
 				return client.Connect(cancellationToken);
 			}
@@ -729,6 +737,20 @@ partial class PusherClient : BaseLogReceiver
 				.Select(section => DisconnectAuthAsync(section.section, section.symbol, cancellationToken))
 				.WhenAll();
 		}
+	}
+
+	internal static string GetStreamPath(BinanceSections section, string stream, IEnumerable<string> streams)
+	{
+		var route = string.Empty;
+
+		if (section == BinanceSections.Futures)
+		{
+			route = stream is OneSymbolStreams.Trades or OneSymbolStreams.BookTicker || stream.StartsWith(OneSymbolStreams.OrderBook, StringComparison.Ordinal)
+				? "public/"
+				: "market/";
+		}
+
+		return $"{route}stream?streams={streams.Join("/")}";
 	}
 
 	private static class OneSymbolStreams
@@ -796,7 +818,8 @@ partial class PusherClient : BaseLogReceiver
 		if (_authClients.ContainsKey((section, isolatedSymbol)))
 			throw new InvalidOperationException($"connection ({section}, {isolatedSymbol}) was not disconnected");
 
-		var client = new AuthPusherClient(this, section, isolatedSymbol, "ws/" + listenKey);
+		var path = section == BinanceSections.Futures ? "private/ws/" : "ws/";
+		var client = new AuthPusherClient(this, section, isolatedSymbol, path + listenKey);
 		await client.Connect(cancellationToken);
 		_authClients.Add((section, isolatedSymbol), client);
 	}

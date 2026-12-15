@@ -14,5 +14,5 @@ Zeigen Sie zwei Werte in derselben Währung und vergleichen Sie die prozentuale 
 
 ### Datenzugang
 
-[So erhalten Sie einen Schlüssel für CoinGecko](https://stocksharp.com/s/bsDTSA60/). Tragen Sie ihn in die Verbindung ein und testen Sie einen Wert Ihrer Watchlist.
+Im Demo-Modus sind öffentliche REST-Kurse ohne Schlüssel verfügbar. Für höhere Limits oder Pro-Zugriff [holen Sie sich einen CoinGecko-Schlüssel](https://stocksharp.com/s/bsDTSA60/) und wählen Sie den passenden Tarif.
 :::

@@ -148,7 +148,10 @@ partial class HuobiMessageAdapter
 
 	/// <inheritdoc />
 	protected override ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
-		=> _underlying.CancelOrderGroupAsync(cancelMsg, cancellationToken);
+	{
+		cancelMsg.ValidateScope(security: true, side: true, portfolio: Section == HuobiSections.Spot);
+		return _underlying.CancelOrderGroupAsync(cancelMsg, cancellationToken);
+	}
 
 	/// <inheritdoc />
 	protected override ValueTask SecurityLookupAsync(SecurityLookupMessage lookupMsg, CancellationToken cancellationToken)

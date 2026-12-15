@@ -65,9 +65,21 @@ public partial class TapbitMessageAdapter
 			};
 			_socketClient.TickerReceived += OnSocketTickerAsync;
 			_socketClient.BookReceived += OnSocketBookAsync;
-			_socketClient.Error += OnSocketErrorAsync;
-			_socketClient.StateChanged += OnSocketStateAsync;
-			await _socketClient.ConnectAsync(cancellationToken);
+			try
+			{
+				await _socketClient.ConnectAsync(cancellationToken);
+				_socketClient.Error += OnSocketErrorAsync;
+				_socketClient.StateChanged += OnSocketStateAsync;
+			}
+			catch (System.Net.WebSockets.WebSocketException error) when (!cancellationToken.IsCancellationRequested)
+			{
+				// Discovery, trades and candles already use REST. Keep the session usable
+				// and deliver periodic quote snapshots when streaming is unavailable.
+				_socketClient.Dispose();
+				_socketClient = null;
+				this.AddWarningLog("Tapbit streaming is unavailable. Polling REST snapshots every {0}. {1}",
+					PollingInterval, error.Message);
+			}
 
 			connectMsg.SessionId = RestClient.IsPrivateAvailable
 				? $"Tapbit {Key.ToId()} {Sections}"
@@ -115,7 +127,8 @@ public partial class TapbitMessageAdapter
 		{
 			if (_restClient is not null &&
 				(_tickSubscriptions.Count > 0 ||
-					_candleSubscriptions.Count > 0) &&
+					_candleSubscriptions.Count > 0 ||
+					_socketClient == null && (_level1Subscriptions.Count > 0 || _depthSubscriptions.Count > 0)) &&
 				CurrentTime >= _nextMarketPoll)
 			{
 				_nextMarketPoll = CurrentTime + PollingInterval;

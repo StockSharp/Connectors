@@ -134,40 +134,39 @@ class CompetitionYear
 
 		foreach (var file in files)
 		{
-			var stream = await DownloadFileAsync(client, file.FullName, cancellationToken);
-
-			var trades = Do.Invariant(() =>
-				stream
-					.Unzip()
-					.SelectMany(t => t.body.EnumerateLines().Select(l =>
-					{
-						var parts = l.SplitByDotComma();
-
-						var volume = parts[2].To<decimal>();
-						var price = parts[3].To<decimal>();
-
-						return new ExecutionMessage
-						{
-							DataTypeEx = DataType.OrderLog,
-							TradeId = 1,
-							OrderId = 1,
-							PortfolioName = member,
-							ServerTime = parts[0].ToDateTime("yyyy-MM-dd HH:mm:ss.fff").ApplyMoscow().UtcDateTime,
-							SecurityId = GetSecurityId(parts[1].Trim()),
-							OrderVolume = volume.Abs(),
-							TradePrice = price,
-							OrderPrice = price,
-							Side = (volume > 0) ? Sides.Buy : Sides.Sell,
-							OrderState = OrderStates.Done,
-						};
-					}).ToArray())
-				.ToArray());
-
-			results.AddRange(trades);
+			using var stream = await DownloadFileAsync(client, file.FullName, cancellationToken);
+			results.AddRange(ReadTrades(stream, member));
 		}
 
 		return [.. results];
 	}
+
+	internal static ExecutionMessage[] ReadTrades(Stream stream, string member)
+		=> Do.Invariant(() =>
+			stream
+				.Unzip()
+				.SelectMany(t => t.body.EnumerateLines().Select(l =>
+				{
+					var parts = l.SplitByDotComma();
+
+					var volume = parts[2].To<decimal>();
+					var price = parts[3].To<decimal>();
+
+					return new ExecutionMessage
+					{
+						DataTypeEx = DataType.OrderLog,
+						TradeVolume = volume.Abs(),
+						PortfolioName = member,
+						ServerTime = parts[0].ToDateTime("yyyy-MM-dd HH:mm:ss.fff").ApplyMoscow().UtcDateTime,
+						SecurityId = GetSecurityId(parts[1].Trim()),
+						OrderVolume = volume.Abs(),
+						TradePrice = price,
+						OrderPrice = price,
+						Side = (volume > 0) ? Sides.Buy : Sides.Sell,
+						OrderState = OrderStates.Done,
+					};
+				}).ToArray())
+			.ToArray());
 
 	private static SecurityId GetSecurityId(string code)
 	{

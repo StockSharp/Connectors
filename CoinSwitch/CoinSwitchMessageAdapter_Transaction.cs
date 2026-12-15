@@ -129,11 +129,11 @@ public partial class CoinSwitchMessageAdapter
 		OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true, side: true, portfolio: true);
+
 		EnsurePrivateReady();
-		if (cancelMsg.Mode.HasFlag(
-			OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"CoinSwitch bulk cancellation cannot close positions.");
+		cancelMsg.ValidatePortfolio(GetPortfolioName());
+
 		var market = cancelMsg.SecurityId == default
 			? null
 			: GetMarket(cancelMsg.SecurityId);

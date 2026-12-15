@@ -157,10 +157,10 @@ public partial class MercadoBitcoinMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(
 		OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, stop: true);
+
 		EnsurePrivateReady();
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"Mercado Bitcoin spot accounts do not expose leveraged positions.");
+
 		var accounts = GetSelectedAccounts(cancelMsg.PortfolioName);
 		var symbol = cancelMsg.SecurityId.SecurityCode.IsEmpty()
 			? null

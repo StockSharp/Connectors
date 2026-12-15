@@ -67,7 +67,7 @@ static class Extensions
 						isTif = price != 0;
 
 						if (isFutures)
-							return price == 0 ? "TAKE_MARKET_MARKET" : "TAKE_PROFIT";
+							return price == 0 ? "TAKE_PROFIT_MARKET" : "TAKE_PROFIT";
 						else
 							return price == 0 ? "TAKE_PROFIT" : "TAKE_PROFIT_LIMIT";
 					}
@@ -96,6 +96,9 @@ static class Extensions
 				return OrderTypes.Limit;
 			case "MARKET":
 				return OrderTypes.Market;
+			case "TRAILING_STOP_MARKET":
+				condition = new BinanceOrderCondition { Type = BinanceOrderConditionTypes.StopLoss, IsTrailing = true };
+				return OrderTypes.Conditional;
 			case "STOP_LOSS":
 			case "STOP_MARKET":
 				condition = new BinanceOrderCondition { Type = BinanceOrderConditionTypes.StopLoss };
@@ -255,7 +258,7 @@ static class Extensions
 		return (ordType?.ToUpperInvariant()) switch
 		{
 			"STOP_LOSS" or "STOP_MARKET" or "STOP_LOSS_LIMIT" or "STOP" or
-			"TAKE_PROFIT" or "TAKE_PROFIT_MARKET" or "TAKE_PROFIT_LIMIT"
+			"TAKE_PROFIT" or "TAKE_PROFIT_MARKET" or "TAKE_PROFIT_LIMIT" or "TRAILING_STOP_MARKET"
 				=> true,
 
 			_ => false,
@@ -276,10 +279,10 @@ static class Extensions
 	{
 		return status switch
 		{
-			"NEW" or "PARTIALLY_FILLED" or "PENDING_CANCEL" or "NEW_INSURANCE" or "NEW_ADL"
+			"NEW" or "TRIGGERING" or "TRIGGERED" or "PARTIALLY_FILLED" or "PENDING_CANCEL" or "NEW_INSURANCE" or "NEW_ADL"
 				=> OrderStates.Active,
 
-			"FILLED" or "CANCELED" or "EXPIRED" or "REPLACED" or "STOPPED"
+			"FILLED" or "FINISHED" or "CANCELED" or "EXPIRED" or "REPLACED" or "STOPPED"
 				=> OrderStates.Done,
 
 			"REJECTED" => OrderStates.Failed,

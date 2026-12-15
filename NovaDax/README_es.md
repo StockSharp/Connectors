@@ -1,17 +1,18 @@
 # Conector NovaDAX
+[English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Analiza una oleada de compras en NovaDAX y prueba una señal de volumen en pares con el real.**
+**Prueba estrategias con los datos guardados de NovaDAX.**
 
 :::cards
-### Quién inicia la operación
+### Conexión archivada
 
-La cinta indica hora, cantidad y lado iniciador. Sigue una serie de compras hasta que agote las ofertas de un nivel.
+NovaDAX anunció el cierre de sus servicios de negociación en Brasil. Use los datos guardados para el análisis histórico.
 
-### Dentro de una vela
+### Datos disponibles
 
-Elige una vela de gran volumen. Consulta la cinta para ver si hubo unas pocas operaciones grandes o muchas pequeñas.
+Comprueba en **Hydra** los instrumentos, las fechas y los tipos de datos guardados.
 
-### Una señal para tu robot
+### Reproducción
 
-Guarda las velas en **Hydra** y prueba un umbral de volumen en **Designer**. Cuenta las señales de un día.
+Elige una sesión en **Designer** y compara las ejecuciones simuladas con las operaciones guardadas.
 :::

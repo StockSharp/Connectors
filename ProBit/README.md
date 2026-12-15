@@ -1,18 +1,18 @@
 # ProBit Global Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**One large trade or hundreds of small ones? Break down a ProBit Global volume spike.**
+**Replay saved ProBit Global data and compare historical sessions.**
 
 :::cards
-### Inside a candle
+### Archived connection
 
-Pick a candle with high volume. Use the trade tape to see whether it came from a few large trades or a steady stream of small ones.
+As of 28 January 2026, trading on ProBit Global has ended. Use your own recordings for historical analysis.
 
-### Trades as they happen
+### Data coverage
 
-Save the tape in **Hydra**. Replay a sudden jump in price to see how many trades it took and how large they were.
+In **Hydra**, check which instruments, dates and data types your local archive contains.
 
-### An alert for your bot
+### Replay
 
-Save candles in **Hydra**. Test a volume threshold in **Designer** and see how often it would have triggered during the day.
+Choose a recorded session in **Designer** and compare simulated fills with the saved trades.
 :::

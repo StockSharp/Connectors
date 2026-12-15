@@ -1,16 +1,16 @@
 # CoinCap 连接器
 [English](README.md) | [Русский](README_ru.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**用 CoinCap 比较同一交易对在不同交易所的行情。** 无需在每家交易所开户，就能在 StockSharp 获取绘图和回测所需的数据。
+**跟踪以美元计价的加密资产价格。** CoinCap 汇总多家交易所的数据，为每种资产计算一个价格。
 
 :::cards
-### 选择市场
+### 选择资产
 
-按代码搜索交易对，为每张图表选择交易所，明确数据来源。
+按代码搜索并选择 CoinCap 下的交易对，例如 BTC/USD。
 
-### 比较图表
+### 下载蜡烛图数据
 
-用 **Hydra** 下载两家交易所相同日期和周期的 K 线，找出价格出现偏离的时段。
+在 **Hydra** 中设置周期和日期范围。接收实时价格需要支持 WebSocket 的套餐。
 
 ### 获取数据
 

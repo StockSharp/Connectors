@@ -76,196 +76,203 @@ enum BYDFiWorkingTypes
 
 sealed class BYDFiPlaceOrderRequest
 {
-	[JsonProperty("wallet")]
+	public int Leverage { get; init; } = 1;
+
+	public int OpenType { get; init; } = 1;
+
+	public long? PositionId { get; init; }
+
 	public string Wallet { get; init; }
 
-	[JsonProperty("symbol")]
 	public string Symbol { get; init; }
 
-	[JsonProperty("side")]
 	public BYDFiSides Side { get; init; }
 
-	[JsonProperty("positionSide")]
 	public BYDFiPositionSides PositionSide { get; init; }
 
-	[JsonProperty("type")]
 	public BYDFiOrderTypes Type { get; init; }
 
-	[JsonProperty("reduceOnly")]
 	public bool? IsReduceOnly { get; init; }
 
-	[JsonProperty("closePosition")]
 	public bool? IsClosePosition { get; init; }
 
-	[JsonProperty("quantity")]
 	public decimal? Quantity { get; init; }
 
-	[JsonProperty("price")]
 	public decimal? Price { get; init; }
 
-	[JsonProperty("clientOrderId")]
 	public string ClientOrderId { get; init; }
 
-	[JsonProperty("stopPrice")]
 	public decimal? StopPrice { get; init; }
 
-	[JsonProperty("activationPrice")]
 	public decimal? ActivationPrice { get; init; }
 
-	[JsonProperty("callbackRate")]
 	public decimal? CallbackRate { get; init; }
 
-	[JsonProperty("timeInForce")]
 	public BYDFiTimeInForce? TimeInForce { get; init; }
 
-	[JsonProperty("workingType")]
 	public BYDFiWorkingTypes? WorkingType { get; init; }
 }
 
 sealed class BYDFiEditOrderRequest
 {
-	[JsonProperty("wallet")]
 	public string Wallet { get; init; }
 
-	[JsonProperty("orderId")]
 	public long? OrderId { get; init; }
 
-	[JsonProperty("clientOrderId")]
 	public string ClientOrderId { get; init; }
 
-	[JsonProperty("symbol")]
 	public string Symbol { get; init; }
 
-	[JsonProperty("side")]
 	public BYDFiSides Side { get; init; }
 
-	[JsonProperty("quantity")]
 	public decimal Quantity { get; init; }
 
-	[JsonProperty("price")]
 	public decimal Price { get; init; }
 }
 
 sealed class BYDFiCancelOrderRequest
 {
-	[JsonProperty("wallet")]
+	public BYDFiOrder Existing { get; init; }
+
 	public string Wallet { get; init; }
 
-	[JsonProperty("orderId")]
 	public long? OrderId { get; init; }
 
-	[JsonProperty("clientOrderId")]
 	public string ClientOrderId { get; init; }
 
-	[JsonProperty("symbol")]
 	public string Symbol { get; init; }
 }
 
-sealed class BYDFiOrderScopeRequest
+enum BYDFiOrderSource
 {
-	[JsonProperty("wallet")]
-	public string Wallet { get; init; }
-
-	[JsonProperty("symbol")]
-	public string Symbol { get; init; }
+	Regular,
+	Plan,
+	Trailing,
 }
 
 sealed class BYDFiOrder
 {
-	[JsonProperty("wallet")]
-	public string Wallet { get; init; }
-
 	[JsonProperty("symbol")]
-	public string Symbol { get; init; }
+	public string Contract { get; init; }
+
+	[JsonIgnore]
+	public string Symbol => Contract?.NormalizeSymbol();
+
+	[JsonProperty("id")]
+	public string TriggerId { get; init; }
 
 	[JsonProperty("orderId")]
-	public string OrderId { get; init; }
+	public string ExchangeId { get; init; }
 
-	[JsonProperty("clientOrderId")]
+	[JsonIgnore]
+	public BYDFiOrderSource Source { get; set; }
+
+	[JsonIgnore]
+	public string OrderId => Source == BYDFiOrderSource.Regular ? ExchangeId : TriggerId;
+
+	[JsonProperty("externalOid")]
 	public string ClientOrderId { get; init; }
 
 	[JsonProperty("price")]
 	public string Price { get; init; }
 
-	[JsonProperty("quantity")]
+	[JsonProperty("vol")]
 	public string Quantity { get; init; }
 
-	[JsonProperty("avgPrice")]
+	[JsonProperty("dealAvgPrice")]
 	public string AveragePrice { get; init; }
 
-	[JsonProperty("dealQuantity")]
+	[JsonProperty("dealVol")]
 	public string FilledQuantity { get; init; }
 
 	[JsonProperty("orderType")]
-	public string OrderType { get; init; }
+	public int Type { get; init; }
 
-	[JsonProperty("type")]
-	public string LegacyOrderType { get; init; }
+	[JsonIgnore]
+	public string OrderType => Source switch
+	{
+		BYDFiOrderSource.Trailing => "TRAILING_STOP_MARKET",
+		BYDFiOrderSource.Plan => "STOP",
+		_ => Type == 5 ? "MARKET" : "LIMIT",
+	};
+
+	[JsonIgnore]
+	public string TimeInForce => Type switch
+	{
+		1 => "GTC",
+		2 => "POST_ONLY",
+		3 => "IOC",
+		4 => "FOK",
+		_ => null,
+	};
 
 	[JsonProperty("side")]
-	public string Side { get; init; }
+	public int Direction { get; init; }
 
-	[JsonProperty("status")]
-	public string Status { get; init; }
+	[JsonIgnore]
+	public string Side => Direction.ToOrderSide();
 
-	[JsonProperty("stopPrice")]
-	public string StopPrice { get; init; }
+	[JsonProperty("state")]
+	public int State { get; set; }
 
-	[JsonProperty("triggerPrice")]
-	public string TriggerPrice { get; init; }
-
-	[JsonProperty("activationPrice")]
-	public string ActivationPrice { get; init; }
-
-	[JsonProperty("callbackRate")]
-	public string CallbackRate { get; init; }
-
-	[JsonProperty("timeInForce")]
-	public string TimeInForce { get; init; }
-
-	[JsonProperty("workingType")]
-	public string WorkingType { get; init; }
-
-	[JsonProperty("positionSide")]
-	public string PositionSide { get; init; }
+	[JsonIgnore]
+	public string Status => (Source, State) switch
+	{
+		(BYDFiOrderSource.Regular, 1) => "PENDING",
+		(BYDFiOrderSource.Regular, 2) => FilledQuantity.ToDecimal() > 0 ? "PARTIALLY_FILLED" : "NEW",
+		(BYDFiOrderSource.Regular, 3) => "FILLED",
+		(BYDFiOrderSource.Regular, 4) => "CANCELED",
+		(BYDFiOrderSource.Regular, 5) => "REJECTED",
+		(BYDFiOrderSource.Plan, 1) or (BYDFiOrderSource.Trailing, 0 or 1) => "NEW",
+		(BYDFiOrderSource.Plan, 2) or (BYDFiOrderSource.Trailing, 4) => "CANCELED",
+		(BYDFiOrderSource.Plan, 3) or (BYDFiOrderSource.Trailing, 2) => "FILLED",
+		(BYDFiOrderSource.Plan, 4) => "EXPIRED",
+		(BYDFiOrderSource.Plan, 5) or (BYDFiOrderSource.Trailing, 3) => "REJECTED",
+		_ => throw new InvalidDataException($"Unknown BYDFi {Source} order state '{State}'."),
+	};
 
 	[JsonProperty("reduceOnly")]
-	public bool IsReduceOnly { get; init; }
+	public bool ReduceOnly { get; init; }
 
-	[JsonProperty("closePosition")]
-	public bool IsClosePosition { get; init; }
-
-	[JsonProperty("leverageLevel")]
-	public int Leverage { get; init; }
-
-	[JsonProperty("marginType")]
-	public string MarginType { get; init; }
+	public bool IsReduceOnly => ReduceOnly || Direction is 2 or 4;
 
 	[JsonProperty("updateTime")]
-	public long UpdateTime { get; init; }
+	public long UpdateTime { get; set; }
 
 	[JsonProperty("createTime")]
 	public long CreateTime { get; init; }
+}
 
-	[JsonProperty("mtime")]
-	public long LegacyUpdateTime { get; init; }
+sealed class BYDFiOrderReceipt
+{
+	[JsonProperty("orderId")]
+	public string OrderId { get; init; }
 
-	[JsonProperty("ctime")]
-	public long LegacyCreateTime { get; init; }
+	[JsonProperty("ts")]
+	public long Timestamp { get; init; }
+}
+
+sealed class BYDFiCancelResult
+{
+	[JsonProperty("orderId")]
+	public string OrderId { get; init; }
+
+	[JsonProperty("errorCode", Required = Required.Always)]
+	public int ErrorCode { get; init; }
+
+	[JsonProperty("errorMsg")]
+	public string ErrorMessage { get; init; }
 }
 
 sealed class BYDFiBalance
 {
-	[JsonProperty("wallet")]
-	public string Wallet { get; init; }
-
-	[JsonProperty("asset")]
+	[JsonProperty("currency")]
 	public string Asset { get; init; }
 
-	[JsonProperty("balance")]
+	[JsonProperty("cashBalance")]
 	public string Balance { get; init; }
 
-	[JsonProperty("frozen")]
+	[JsonProperty("frozenBalance")]
 	public string Frozen { get; init; }
 
 	[JsonProperty("positionMargin")]
@@ -273,88 +280,84 @@ sealed class BYDFiBalance
 
 	[JsonProperty("availableBalance")]
 	public string AvailableBalance { get; init; }
-
-	[JsonProperty("canWithdrawAmount")]
-	public string CanWithdrawAmount { get; init; }
-
-	[JsonProperty("bonusAmount")]
-	public string BonusAmount { get; init; }
 }
 
 sealed class BYDFiPosition
 {
-	[JsonProperty("wallet")]
-	public string Wallet { get; init; }
-
 	[JsonProperty("symbol")]
-	public string Symbol { get; init; }
+	public string Contract { get; init; }
 
-	[JsonProperty("side")]
-	public string Side { get; init; }
+	[JsonIgnore]
+	public string Symbol => Contract?.NormalizeSymbol();
 
-	[JsonProperty("quantity")]
+	[JsonProperty("positionType")]
+	public int PositionType { get; init; }
+
+	[JsonIgnore]
+	public string Side => PositionType switch
+	{
+		1 => "BUY",
+		2 => "SELL",
+		_ => throw new InvalidDataException($"Unknown BYDFi position type '{PositionType}'."),
+	};
+
+	[JsonProperty("holdVol")]
 	public string Quantity { get; init; }
 
-	[JsonProperty("avgPrice")]
+	[JsonProperty("holdAvgPrice")]
 	public string AveragePrice { get; init; }
-
-	[JsonProperty("liqPrice")]
-	public string LiquidationPrice { get; init; }
 
 	[JsonProperty("markPrice")]
 	public string MarkPrice { get; init; }
 
-	[JsonProperty("unPnl")]
+	[JsonProperty("liquidatePrice")]
+	public string LiquidationPrice { get; init; }
+
+	[JsonProperty("unRealizedPnl")]
 	public string UnrealizedPnl { get; init; }
 
-	[JsonProperty("positionMargin")]
-	public string PositionMargin { get; init; }
+	[JsonProperty("openType")]
+	public int OpenType { get; init; }
 
-	[JsonProperty("settleCoin")]
-	public string SettlementCoin { get; init; }
+	[JsonProperty("leverage")]
+	public int Leverage { get; init; }
 
-	[JsonProperty("im")]
-	public string InitialMargin { get; init; }
-
-	[JsonProperty("mm")]
-	public string MaintenanceMargin { get; init; }
+	[JsonProperty("positionId")]
+	public long Id { get; init; }
 }
 
 sealed class BYDFiUserTrade
 {
+	[JsonProperty("id")]
+	public string Id { get; init; }
+
 	[JsonProperty("orderId")]
 	public string OrderId { get; init; }
 
-	[JsonProperty("wallet")]
-	public string Wallet { get; init; }
-
 	[JsonProperty("symbol")]
-	public string Symbol { get; init; }
+	public string Contract { get; init; }
 
-	[JsonProperty("time")]
+	[JsonIgnore]
+	public string Symbol => Contract?.NormalizeSymbol();
+
+	[JsonProperty("timestamp")]
 	public long Time { get; init; }
 
-	[JsonProperty("dealPrice")]
+	[JsonProperty("price")]
 	public string Price { get; init; }
 
-	[JsonProperty("dealQuantity")]
+	[JsonProperty("vol")]
 	public string Quantity { get; init; }
 
 	[JsonProperty("fee")]
 	public string Fee { get; init; }
 
+	[JsonProperty("feeCurrency")]
+	public string FeeCurrency { get; init; }
+
 	[JsonProperty("side")]
-	public string Side { get; init; }
+	public int Direction { get; init; }
 
-	[JsonProperty("type")]
-	public string OrderType { get; init; }
-
-	[JsonProperty("tradePnl")]
-	public string Pnl { get; init; }
-
-	[JsonProperty("marginType")]
-	public string MarginType { get; init; }
-
-	[JsonProperty("leverageLevel")]
-	public int Leverage { get; init; }
+	[JsonIgnore]
+	public string Side => Direction.ToOrderSide();
 }

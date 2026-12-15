@@ -234,11 +234,11 @@ public partial class AvantisMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(
 		OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, stop: true);
+
 		EnsureTradingReady();
 		ValidatePortfolio(cancelMsg.PortfolioName);
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"Avantis group cancellation does not close positions.");
+
 		var data = await ApiClient.GetUserDataAsync(RpcClient.WalletAddress,
 			cancellationToken) ?? throw new InvalidDataException(
 				"Avantis returned no account data.");

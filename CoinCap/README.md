@@ -1,16 +1,16 @@
 # CoinCap Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Compare the same crypto pair across exchanges with CoinCap.** Bring market data into StockSharp for charts and backtests without opening a trading account at each venue.
+**Track crypto prices in USD.** CoinCap combines prices across exchanges into one market price for each asset.
 
 :::cards
-### Choose a market
+### Choose an asset
 
-Find a pair by symbol. Pick the exchange you want so that each chart shows where its data comes from.
+Search by ticker and select an instrument such as BTC/USD on the CoinCap board.
 
-### Compare the charts
+### Download candles
 
-Download candles in **Hydra** for the same dates and interval on both venues. Look for periods when the prices moved apart.
+Choose the interval and dates in **Hydra**. Live price updates require a plan with WebSocket access.
 
 ### Access the data
 

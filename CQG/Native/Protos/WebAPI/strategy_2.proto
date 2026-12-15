@@ -131,21 +131,21 @@ message SyntheticHang
   repeated string order_ids = 3;
 }
 
-// Synthetic strategy order's outright properties.
+// Synthetic/algo/child order properties.
 message SyntheticStrategyProperties
 {
-  // Synthetic strategy trading parameters.
+  // Trading parameters for orders on synthetic strategies.
   optional StrategyTradingParameters strategy_trading_parameters = 1;
 
-  // Parent synthetic order ID that led to this order's (automatic) placement;
-  // allows client to show the link to user.
+  // ID of the root synthetic/algo order that was originally placed by trader.
   //
-  // Note: This is the original synthetic order's ID (OrderStatus.order_id), not affected by any modifications.
-  optional string origin_order_id = 2;
-
-  // ID of the originally placed by trader root synthetic strategy order
-  // (The same as origin_order_id for the root immediate legs).
+  // Note: This is the original ID (OrderStatus.order_id), not affected by order modifications.
   optional string root_order_id = 3;
+
+  // ID of a parent synthetic/algo order that spawned this child order.
+  //
+  // Note: This is the same as root_order_id for immediate leg/child orders of the root order.
+  optional string origin_order_id = 2;
 
   // Node number of the synthetic order (specified by origin_order_id);
   // allows client to associate the order which the message belongs to
@@ -153,8 +153,8 @@ message SyntheticStrategyProperties
   // This is either LegDefinition.node_number or StrategyDefinition.node_number value.
   optional sint32 origin_node_number = 6;
 
-  // When released is set to true, it indicates that the synthetic strategy leg has been released for manual control.
-  // I.e. it is no longer linked to the synthetic strategy order.
+  // When released is set to true, indicates that this child order was detached
+  // from its parent order and eligible for modification/cancellation by trader.
   optional bool released = 5;
 
   reserved 4;

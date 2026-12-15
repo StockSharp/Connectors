@@ -214,6 +214,8 @@ public partial class MeteoraMessageAdapter
 		OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true, side: true, portfolio: true);
+
 		EnsureTradingReady();
 		ValidatePortfolio(cancelMsg.PortfolioName);
 		TrackedOrder[] orders;

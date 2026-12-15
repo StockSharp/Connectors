@@ -165,10 +165,10 @@ public partial class HashKeyMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(
 		OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true, side: true, portfolio: true);
+
 		EnsurePrivateReady();
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"HashKey bulk cancellation does not close futures positions.");
+
 		HashKeySections? requestedSection = cancelMsg.SecurityId.BoardCode.IsEmpty()
 			? null
 			: cancelMsg.SecurityId.BoardCode.ToSection();
@@ -176,8 +176,14 @@ public partial class HashKeyMessageAdapter
 		if (hasSymbol && requestedSection is null)
 			requestedSection = ResolveSection(cancelMsg.SecurityId);
 
-		foreach (var section in Sections.Where(section =>
-			requestedSection is null || requestedSection == section))
+		var sections = Sections.Distinct()
+			.Where(section => requestedSection is null || requestedSection == section)
+			.Where(section => cancelMsg.PortfolioName.IsEmpty() || cancelMsg.PortfolioName.EqualsIgnoreCase(GetPortfolioName(section)))
+			.ToArray();
+		if (sections.Length == 0 && !cancelMsg.PortfolioName.IsEmpty())
+			throw new NotSupportedException(nameof(cancelMsg.PortfolioName));
+
+		foreach (var section in sections)
 		{
 			var symbol = hasSymbol ? GetSymbol(cancelMsg.SecurityId, section) : null;
 			_ = await RestClient.CancelAllAsync(section, new()

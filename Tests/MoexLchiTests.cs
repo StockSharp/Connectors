@@ -1,6 +1,7 @@
 namespace StockSharp.Connectors.Tests;
 
 using System;
+using System.Linq;
 using System.Threading.Tasks;
 
 using Ecng.Common;
@@ -18,6 +19,17 @@ public class MoexLchiTests : HistoryTestBase
 	[TestMethod]
 	[TestCategory("Integration")]
 	[Timeout(120000, CooperativeCancellation = true)]
+	public async Task ArchiveListsTradingDayAndParticipant()
+	{
+		using var adapter = new MoexLchiMessageAdapter(new IncrementalIdGenerator());
+		var archive = new CompetitionYear(new DateTime(2023, 1, 1), adapter.FtpHost);
+		IsTrue((await archive.GetDays(CancellationToken)).Contains(new DateTime(2023, 10, 6)));
+		IsTrue((await archive.GetMembers(CancellationToken)).Contains("KhlebalinK"));
+	}
+
+	[TestMethod]
+	[TestCategory("Integration")]
+	[Timeout(120000, CooperativeCancellation = true)]
 	public async Task OrderLog()
 	{
 		var adapter = CreateAdapter<MoexLchiMessageAdapter>();
@@ -25,19 +37,20 @@ public class MoexLchiTests : HistoryTestBase
 		{
 			IsSubscribe = true,
 			DataType2 = DataType.OrderLog,
-			From = new DateTime(2023, 9, 20, 0, 0, 0, DateTimeKind.Utc),
-			To = new DateTime(2023, 9, 21, 0, 0, 0, DateTimeKind.Utc),
+			From = new DateTime(2023, 10, 6, 7, 8, 0, DateTimeKind.Utc),
+			To = new DateTime(2023, 10, 6, 7, 15, 0, DateTimeKind.Utc),
+			Class = "KhlebalinK",
 			Count = 1,
 		};
-		var received = false;
+		var received = 0;
 		await foreach (var trade in Download<ExecutionMessage>(adapter, subscription).WithCancellation(CancellationToken))
 		{
 			AreEqual(DataType.OrderLog, trade.DataTypeEx);
 			IsGreater(trade.TradePrice ?? 0, 0m);
 			IsFalse(trade.SecurityId.SecurityCode.IsEmpty());
-			received = true;
-			break;
+			AreEqual(subscription.From.Value, trade.ServerTime);
+			received++;
 		}
-		IsTrue(received, "The anonymous MOEX archive returned no trades.");
+		AreEqual(1, received);
 	}
 }

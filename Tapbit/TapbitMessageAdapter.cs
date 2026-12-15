@@ -150,12 +150,9 @@ public partial class TapbitMessageAdapter
 	private TapbitRestClient RestClient => _restClient ?? throw new
 		InvalidOperationException(LocalizedStrings.ConnectionNotOk);
 
-	private TapbitSocketClient SocketClient => _socketClient ?? throw new
-		InvalidOperationException(LocalizedStrings.ConnectionNotOk);
-
 	private void EnsureConnected()
 	{
-		if (_restClient is null || _socketClient is null)
+		if (_restClient is null)
 			throw new InvalidOperationException(
 				LocalizedStrings.ConnectionNotOk);
 	}

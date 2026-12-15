@@ -79,10 +79,17 @@ public class BinanceSpotUserDataTests : BaseTestClass
 
 	[TestMethod]
 	[Timeout(20000, CooperativeCancellation = true)]
-	public async Task SpotConnectReportsRejectedSubscriptionAndCanBeRetried()
+	[DataRow(false)]
+	[DataRow(true)]
+	[CLSCompliant(false)]
+	public async Task SpotConnectReportsRejectedSubscriptionAndCanBeRetried(bool margin)
 	{
-		await using var exchange = new SpotExchange(CancellationToken);
-		await using var harness = new MarketDataTestHarness(exchange.CreateAdapter(false));
+		await using var exchange = new SpotExchange(CancellationToken) { AllowMargin = margin };
+		var adapter = exchange.CreateAdapter(false);
+		if (margin)
+			adapter.Sections = [BinanceSections.Margin];
+
+		await using var harness = new MarketDataTestHarness(adapter);
 		var (firstPeer, firstConnect) = await OpenSpotSubscriptionAsync(exchange, harness);
 		using (firstPeer)
 		{
@@ -199,9 +206,36 @@ public class BinanceSpotUserDataTests : BaseTestClass
 			"B":[{"a":"{{asset}}","f":"12.5","l":"2"}] } }
 			""", CancellationToken);
 
+	[TestMethod]
+	[Timeout(20000, CooperativeCancellation = true)]
+	public async Task MarginConnectUsesListenTokenOnWebSocketApi()
+	{
+		await using var exchange = new SpotExchange(CancellationToken) { AllowMargin = true };
+		var adapter = exchange.CreateAdapter(false);
+		adapter.Sections = [BinanceSections.Margin];
+		await using var harness = new MarketDataTestHarness(adapter);
+		var (peer, connect) = await OpenSpotSubscriptionAsync(exchange, harness);
+		using (peer)
+		{
+			var request = await WebSocketTestServer.ReadRequestAsync(peer, CancellationToken);
+			AreEqual("/ws-api/v3", exchange.SocketRequests.Single().AbsolutePath);
+			AreEqual("userDataStream.subscribe.listenToken", request.Value<string>("method"));
+			AreEqual("test-margin", (string)request["params"]["listenToken"]);
+			IsTrue(exchange.RestRequests.Contains("/sapi/v1/userListenToken"));
+			await ConfirmSubscriptionAsync(peer, request.Value<long>("id"));
+			await connect;
+			var reader = harness.CreateReader();
+			await SendBalanceAsync(peer, 0, "USDT");
+			var balance = await reader.WaitAsync<PositionChangeMessage>(null, _timeout, CancellationToken);
+			AreEqual("USDT", balance.SecurityId.SecurityCode);
+			await harness.DisconnectAsync(_timeout, CancellationToken);
+		}
+	}
+
 	private sealed class SpotExchange : IAsyncDisposable
 	{
 		private readonly HistoryHttpServer _rest;
+		public bool AllowMargin { get; set; }
 
 		public SpotExchange(CancellationToken cancellationToken)
 			=> _rest = new(ReplyToRest, cancellationToken);
@@ -232,7 +266,9 @@ public class BinanceSpotUserDataTests : BaseTestClass
 		}
 
 		private HttpResponseMessage ReplyToRest()
-			=> _rest.RequestTarget.EndsWith("/time", StringComparison.Ordinal)
+			=> AllowMargin && _rest.RequestTarget.StartsWith("/sapi/v1/userListenToken", StringComparison.Ordinal)
+				? new(HttpStatusCode.OK) { Content = new StringContent($$"""{"token":"test-margin","expirationTime":{{DateTimeOffset.UtcNow.AddHours(24).ToUnixTimeMilliseconds()}} }""") }
+				: _rest.RequestTarget.EndsWith("/time", StringComparison.Ordinal)
 				? new(HttpStatusCode.OK) { Content = new StringContent($$"""{"serverTime":{{(long)DateTime.UtcNow.ToUnix(false)}}}""") }
 				: new(HttpStatusCode.Gone) { Content = new StringContent("Gone") };
 

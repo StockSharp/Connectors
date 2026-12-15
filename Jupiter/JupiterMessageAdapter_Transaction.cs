@@ -509,11 +509,11 @@ public partial class JupiterMessageAdapter
 		OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true, side: true, portfolio: true);
+
 		EnsureTradingReady();
 		ValidatePortfolio(cancelMsg.PortfolioName);
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"Jupiter bulk cancellation does not close Perps positions.");
+
 		await RefreshRemoteOrdersAsync(cancellationToken);
 		TrackedOrder[] orders;
 		using (_sync.EnterScope())

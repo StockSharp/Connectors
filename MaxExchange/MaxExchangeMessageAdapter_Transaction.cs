@@ -158,11 +158,11 @@ public partial class MaxExchangeMessageAdapter
 		OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true, side: true, portfolio: true);
+
 		EnsurePrivateReady();
-		if (cancelMsg.Mode.HasFlag(
-			OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"MaxExchange spot bulk cancellation cannot close positions.");
+		cancelMsg.ValidatePortfolio(GetPortfolioName());
+
 		var market = cancelMsg.SecurityId.SecurityCode.IsEmpty()
 			? null
 			: GetMarket(cancelMsg.SecurityId);

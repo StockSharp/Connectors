@@ -188,7 +188,8 @@ message OrderStatus
   // The number of active (not resolved) hangs on this synthetic strategy order.
   optional uint32 hang_count = 22;
 
-  // Synthetic order's outright properties
+  // 1. Trading parameters for orders on synthetic strategies.
+  // 2. Properties of child/leg orders spawned by execution of synthetic/algo orders.
   optional strategy_2.SyntheticStrategyProperties strategy_properties = 23;
 
   // Cross transaction ID assigned by exchange.
@@ -294,11 +295,13 @@ message TransactionStatus
   optional double correct_fill_price = 70;
 
   // List of specific per leg trades (more than one for strategies).
+  // Not present for orders on synthetic strategies.
   repeated Trade trades = 9;
 
   // List of leg order fills that contribute to a synthetic strategy order fill.
   // Present if the transaction is of type FILL or FILL_CORRECT and this order is a synthetic strategy order.
-  // Mutually exclusive with 'trade' attribute.
+  // Mutually exclusive with 'trades' attribute.
+  // Not present for algo orders on synthetic strategies.
   repeated strategy_2.StrategyLegFill strategy_leg_fills = 38;
 
   // Details of the hang
@@ -740,7 +743,13 @@ message Order
     // Executes only within a predefined price range, helping prevent fills at extreme or unfavorable prices.
     EXEC_INSTRUCTION_STPPROT = 19;
 
-    reserved 9, 100 to 199;
+    // LME Cross Order.
+    // Order type must be ORDER_TYPE_CROSS, cross_order_parameters must be set,
+    // extra_attributes must be populated according to the exchange requirements,
+    // see help page for additional information.
+    EXEC_INSTRUCTION_LME_CROSS = 109;
+
+    reserved 9, 100 to 108, 110 to 199;
   }
 
   enum Duration

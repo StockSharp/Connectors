@@ -85,6 +85,8 @@ partial class PrizmBitMessageAdapter
 	/// <inheritdoc />
 	protected override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope();
+
 		await _httpClient.CancelOrdersAsync(cancellationToken);
 	}
 

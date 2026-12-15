@@ -18,7 +18,9 @@ import "google/protobuf/timestamp.proto";
 // Limits:
 //
 // 1. Number of subscriptions cannot exceed 200 simultaneous subscriptions per session by default.
-//    Subscriptions on options strikes (puts and calls) of the same option maturity
+//    Subscriptions to options strikes (puts and calls) of the same option maturity
+//    are considered as a single subscription within the limit.
+//    Subscriptions to event contracts of the same event
 //    are considered as a single subscription within the limit.
 //
 // Responses: MarketDataSubscriptionStatus.
@@ -560,7 +562,8 @@ message Quote
     // Used only when Quote is a part of RealTimeMarketData.corrections.
     INDICATOR_DELETION = 8;
 
-    // This is an Off Market quote, it does not affect MarketValues and is not used in bar updating.
+    // This is either an Off Market quote or trade that does not affect Open/High/Low/Last;
+    // it is not included in MarketValues or used in bar updating.
     // Can affect volume in some cases, but in this case WebAPI provides a separate MarketValues update.
     // So, clients do not need to apply it themselves.
     INDICATOR_OFF_MARKET = 9;
@@ -743,6 +746,7 @@ message MarketValues
   optional sint64 scaled_last_trade_price = 19;
 
   // Last trade volume.
+  // Can be missing even if scaled_last_trade_price is provided.
   optional cqg.Decimal last_trade_volume = 24;
 
   // Time of the last trade (UTC).

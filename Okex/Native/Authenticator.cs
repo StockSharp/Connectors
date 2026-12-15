@@ -71,7 +71,12 @@ class Authenticator : Disposable
 			.AddHeader("OK-ACCESS-TIMESTAMP", ts)
 			.AddHeader("OK-ACCESS-PASSPHRASE", _passphrase.UnSecure());
 
-		if(_isDemo)
+		ApplyEnvironment(request);
+	}
+
+	public void ApplyEnvironment(RestRequest request)
+	{
+		if (_isDemo)
 			request.AddHeader("x-simulated-trading", "1");
 	}
 

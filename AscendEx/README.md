@@ -1,17 +1,18 @@
 # AscendEX Connector
+[Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Plan a spot order on AscendEX with the order book in view.** StockSharp shows how much you can buy at your limit and how much of your balance remains free.
+**Replay saved AscendEX data and compare historical sessions.**
 
 :::cards
-### Spot market
+### Archived connection
 
-Pick a price level on the chart. Add up the sell orders between the best ask and that level to see the available quantity.
+As of 01 July 2026, trading on AscendEX has ended. Use your own recordings for historical analysis.
 
-### Account balance
+### Data coverage
 
-Place a limit order and watch how much of your balance is reserved. Cancel the unfilled part and check the available amount again.
+In **Hydra**, check which instruments, dates and data types your local archive contains.
 
-### Time and sales
+### Replay
 
-Watch the tape as price crosses the level. Did more trades follow beyond it or did the price slip straight back?
+Choose a recorded session in **Designer** and compare simulated fills with the saved trades.
 :::

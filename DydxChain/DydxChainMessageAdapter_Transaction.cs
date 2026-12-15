@@ -234,11 +234,11 @@ public partial class DydxChainMessageAdapter
 		OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, stop: true, securityTypes: true);
+
 		EnsureTradingReady();
 		ValidatePortfolio(cancelMsg.PortfolioName);
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"dYdX bulk cancellation does not close positions.");
+
 		if (cancelMsg.SecurityTypes is { Length: > 0 } &&
 			!cancelMsg.SecurityTypes.Contains(SecurityTypes.Future))
 			return;

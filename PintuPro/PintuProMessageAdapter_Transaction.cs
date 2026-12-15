@@ -145,13 +145,13 @@ public partial class PintuProMessageAdapter
 		OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, stop: true);
+
 		EnsurePrivateReady();
 		ValidatePortfolio(cancelMsg.PortfolioName);
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"Pintu Pro spot cancellation cannot close positions.");
+
 		if (cancelMsg.IsStop == true)
-			return;
+			throw new NotSupportedException("PintuPro does not expose group cancellation for stop orders.");
 
 		var markets = cancelMsg.SecurityId.SecurityCode.IsEmpty()
 			? GetSelectedMarkets(default)

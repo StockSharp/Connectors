@@ -105,6 +105,8 @@ partial class PoloniexMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true);
+
 		EnsurePrivateReady();
 		await _restClient.CancelAllOrdersAsync(
 			cancelMsg.SecurityId.SecurityCode.IsEmpty()

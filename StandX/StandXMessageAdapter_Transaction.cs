@@ -188,10 +188,11 @@ public partial class StandXMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(
 		OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, securityTypes: true);
+
 		EnsurePrivateReady();
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"StandX batch cancellation does not close positions.");
+		cancelMsg.ValidatePortfolio(_portfolioName);
+
 		if (cancelMsg.SecurityTypes is { Length: > 0 } &&
 			!cancelMsg.SecurityTypes.Contains(SecurityTypes.Future))
 			return;

@@ -27,6 +27,16 @@ namespace StockSharp.Cex.Native;
 		return trades.OrderBy(t => t.Id);
 	}
 
+	public Task<OrderBook> GetOrderBookAsync(string[] pair, int? depth, CancellationToken cancellationToken)
+	{
+		var request = CreateRequest(Method.Get);
+
+		if (depth is > 0)
+			request.AddQueryParameter("depth", depth.Value);
+
+		return MakeRequestAsync<OrderBook>(CreateUrl($"order_book/{pair[0]}/{pair[1]}/"), request, cancellationToken);
+	}
+
 	public async Task<IDictionary<string, Ohlc[]>> GetCandlesAsync(string[] ccy, DateTime date, CancellationToken cancellationToken)
 	{
 		var request = CreateRequest(Method.Get);

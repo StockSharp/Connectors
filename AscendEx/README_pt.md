@@ -1,17 +1,18 @@
 # Conector AscendEX
+[English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-**Planeje uma compra à vista na AscendEX com o livro aberto.** Veja no StockSharp o volume até o preço limite e o saldo livre.
+**Teste estratégias com os dados salvos da AscendEX.**
 
 :::cards
-### Mercado à vista
+### Conexão arquivada
 
-Escolha um nível no gráfico. Some as quantidades à venda desde a melhor oferta até esse preço para ver o volume disponível.
+As negociações na AscendEX já estavam encerradas em 01/07/2026. Novas cotações e ordens estão indisponíveis.
 
-### Saldo da conta
+### Dados disponíveis
 
-Envie uma ordem limitada e confira o saldo reservado. Cancele a parte em aberto e veja quanto ficou disponível.
+Confira em **Hydra** os instrumentos, períodos e tipos de dados salvos localmente.
 
-### Negócios realizados
+### Reprodução
 
-Observe os negócios no rompimento. Houve mais negócios além do nível ou o preço voltou logo em seguida?
+Escolha uma sessão em **Designer** e compare as execuções simuladas com as negociações salvas.
 :::

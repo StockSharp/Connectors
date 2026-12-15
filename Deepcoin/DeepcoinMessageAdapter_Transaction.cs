@@ -209,10 +209,10 @@ public partial class DeepcoinMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, securityTypes: true);
+
 		EnsurePrivateReady();
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"Deepcoin batch cancellation does not close open positions.");
+
 		if (cancelMsg.SecurityTypes is { Length: > 0 } &&
 			!cancelMsg.SecurityTypes.Any(static type =>
 				type is SecurityTypes.CryptoCurrency or SecurityTypes.Future))
@@ -221,9 +221,25 @@ public partial class DeepcoinMessageAdapter
 		var symbol = cancelMsg.SecurityId.SecurityCode.IsEmpty()
 			? null
 			: GetSymbol(cancelMsg.SecurityId);
+		if (!cancelMsg.PortfolioName.IsEmpty() &&
+			!cancelMsg.PortfolioName.EqualsIgnoreCase(GetPortfolioName(DeepcoinProductTypes.Spot)) &&
+			!cancelMsg.PortfolioName.EqualsIgnoreCase(GetPortfolioName(DeepcoinProductTypes.Swap)))
+			throw new NotSupportedException(nameof(cancelMsg.PortfolioName));
+
+		bool MatchesInstrument(string instrumentId)
+		{
+			if (instrumentId.IsEmpty() || (!symbol.IsEmpty() && !symbol.EqualsIgnoreCase(instrumentId)))
+				return false;
+
+			var product = ResolveProductType(instrumentId);
+			var type = product == DeepcoinProductTypes.Spot ? SecurityTypes.CryptoCurrency : SecurityTypes.Future;
+			return (cancelMsg.PortfolioName.IsEmpty() || cancelMsg.PortfolioName.EqualsIgnoreCase(GetPortfolioName(product))) &&
+				(cancelMsg.SecurityTypes is not { Length: > 0 } || cancelMsg.SecurityTypes.Contains(type));
+		}
+
 		var pending = await LoadPendingOrdersAsync(symbol, 10000, cancellationToken);
 		var orderIds = pending
-			.Where(order => order?.OrderId.IsEmpty() == false &&
+			.Where(order => order?.OrderId.IsEmpty() == false && MatchesInstrument(order.InstrumentId) &&
 				(cancelMsg.Side is null || order.Side.ToStockSharpSide() == cancelMsg.Side))
 			.Select(static order => order.OrderId)
 			.Distinct(StringComparer.OrdinalIgnoreCase)

@@ -138,11 +138,11 @@ public partial class CoinSpotMessageAdapter
 		OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true, side: true, portfolio: true);
+
 		EnsurePrivateReady();
-		if (cancelMsg.Mode.HasFlag(
-			OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"CoinSpot spot cancellation cannot close positions.");
+		cancelMsg.ValidatePortfolio(GetPortfolioName());
+
 		var coin = cancelMsg.SecurityId.SecurityCode.IsEmpty()
 			? null
 			: GetMarket(cancelMsg.SecurityId).BaseUnit;

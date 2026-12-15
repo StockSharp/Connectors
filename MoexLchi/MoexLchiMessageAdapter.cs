@@ -106,35 +106,49 @@ public partial class MoexLchiMessageAdapter : HistoricalMessageAdapter
 		if (to == null)
 			to = DateTime.UtcNow;
 
-		var years = AllYears.Where(year =>
-			year.Year >= from.Value.Year && year.Year <= to.Value.Year);
-
-		foreach (var year in years)
+		var remaining = mdMsg.Count ?? long.MaxValue;
+		if (remaining > 0 && from <= to)
 		{
-			var comp = Get(year);
-
-			var members = mdMsg.Class.IsEmpty() ? await comp.GetMembers(cancellationToken) : [mdMsg.Class];
-
-			foreach (var member in members)
+			await foreach (var trade in ReadTradesAsync(mdMsg.Class, from.Value, to.Value, cancellationToken))
 			{
-				foreach (var day in await comp.GetDays(cancellationToken))
-				{
-					if (from > day)
-						continue;
-
-					if (to < day)
-						break;
-
-					foreach (var trade in await comp.GetTradesAsync(member, day, cancellationToken))
-					{
-						trade.OriginalTransactionId = mdMsg.TransactionId;
-						await SendOutMessageAsync(trade, cancellationToken);
-					}
-				}
+				trade.OriginalTransactionId = mdMsg.TransactionId;
+				await SendOutMessageAsync(trade, cancellationToken);
+				if (--remaining == 0)
+					break;
 			}
 		}
 
 		await SendSubscriptionFinishedAsync(mdMsg.TransactionId, cancellationToken);
+	}
+
+	private async IAsyncEnumerable<ExecutionMessage> ReadTradesAsync(string participant, DateTime from, DateTime to,
+		[System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken)
+	{
+		foreach (var year in AllYears.Where(y => y.Year >= from.Year && y.Year <= to.Year))
+		{
+			var comp = Get(year);
+			var members = participant.IsEmpty() ? await comp.GetMembers(cancellationToken) : [participant];
+			var days = await comp.GetDays(cancellationToken);
+			foreach (var day in days)
+			{
+				// The folder names refer to the Moscow trading day.
+				var start = DateTime.SpecifyKind(day, DateTimeKind.Unspecified).ApplyMoscow().UtcDateTime;
+				if (from >= start.AddDays(1))
+					continue;
+
+				if (to < start)
+					break;
+
+				foreach (var member in members)
+				{
+					foreach (var trade in await comp.GetTradesAsync(member, day, cancellationToken))
+					{
+						if (trade.ServerTime >= from && trade.ServerTime <= to)
+							yield return trade;
+					}
+				}
+			}
+		}
 	}
 
 	private CompetitionYear Get(DateTime year)

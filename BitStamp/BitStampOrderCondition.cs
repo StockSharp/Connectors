@@ -3,6 +3,20 @@ namespace StockSharp.BitStamp;
 using System.ComponentModel.DataAnnotations;
 using System.Runtime.Serialization;
 
+/// <summary>Bank transfer types accepted by Bitstamp.</summary>
+[DataContract]
+public enum BitStampWireTypes
+{
+	/// <summary>Single Euro Payments Area transfer.</summary>
+	[EnumMember]
+	[Display(Name = "SEPA")]
+	Sepa,
+
+	/// <summary>International wire transfer.</summary>
+	[EnumMember]
+	International,
+}
+
 /// <summary>
 /// <see cref="BitStamp"/> order condition.
 /// </summary>
@@ -34,6 +48,15 @@ public class BitStampOrderCondition : BaseWithdrawOrderCondition, IStopLossOrder
 	{
 		get => (decimal?)Parameters.TryGetValue(nameof(StopPrice));
 		set => Parameters[nameof(StopPrice)] = value;
+	}
+
+	/// <summary>Required transfer type for bank withdrawals.</summary>
+	[DataMember]
+	[Display(ResourceType = typeof(LocalizedStrings), Name = LocalizedStrings.TypeKey, GroupName = LocalizedStrings.BankWireKey)]
+	public BitStampWireTypes? WireType
+	{
+		get => (BitStampWireTypes?)Parameters.TryGetValue(nameof(WireType));
+		set => Parameters[nameof(WireType)] = value;
 	}
 
 	decimal? IStopLossOrderCondition.ClosePositionPrice

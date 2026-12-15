@@ -1,18 +1,18 @@
 # Conector ProBit Global
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-**Um negócio grande ou centenas de pequenos? Analise um pico de volume na ProBit Global.**
+**Teste estratégias com os dados salvos da ProBit Global.**
 
 :::cards
-### Por dentro da vela
+### Conexão arquivada
 
-Escolha uma vela de alto volume. Confira se ele veio de poucos negócios grandes ou de uma sequência de negócios pequenos.
+As negociações na ProBit Global já estavam encerradas em 28/01/2026. Novas cotações e ordens estão indisponíveis.
 
-### Cada negócio conta
+### Dados disponíveis
 
-Salve os negócios no **Hydra**. Reveja um salto de preço e confira o número de negócios e a quantidade de cada um.
+Confira em **Hydra** os instrumentos, períodos e tipos de dados salvos localmente.
 
-### Sinal para o robô
+### Reprodução
 
-Salve as velas no **Hydra** e teste um limite de volume no **Designer**. Conte quantos sinais ele geraria em um dia.
+Escolha uma sessão em **Designer** e compare as execuções simuladas com as negociações salvas.
 :::

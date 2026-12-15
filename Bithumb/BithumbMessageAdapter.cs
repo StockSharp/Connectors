@@ -23,6 +23,7 @@ public partial class BithumbMessageAdapter
 		this.AddSupportedMarketDataType(DataType.Ticks);
 		this.AddSupportedMarketDataType(DataType.MarketDepth);
 		this.AddSupportedMarketDataType(DataType.Level1);
+		this.AddSupportedCandleTimeFrames(_candlePaths.Keys);
 	}
 
 	/// <inheritdoc />

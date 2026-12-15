@@ -89,7 +89,6 @@ public abstract class LiveMarketDataTestBase : HistoryTestBase
 	private MarketDataTestHarness CreateHarness()
 	{
 		var adapter = CreateAdapter();
-
 		// These checks exercise market data without sending account or trading requests.
 		adapter.RemoveTransactionalSupport();
 
@@ -297,5 +296,22 @@ public abstract class LiveMarketDataTestBase : HistoryTestBase
 		IsTrue(candle.HighPrice >= candle.LowPrice, $"Candle high {candle.HighPrice} is below low {candle.LowPrice}.");
 		IsTrue(candle.HighPrice >= candle.OpenPrice && candle.OpenPrice >= candle.LowPrice, "Candle open is outside the high/low range.");
 		IsTrue(candle.HighPrice >= candle.ClosePrice && candle.ClosePrice >= candle.LowPrice, "Candle close is outside the high/low range.");
+	});
+}
+
+/// <summary>Anonymous feeds that also publish individual order book events.</summary>
+public abstract class LiveOrderLogTestBase : LiveMarketDataTestBase
+{
+	[TestMethod]
+	[TestCategory("Integration")]
+	[Retry(1, MillisecondsDelayBetweenRetries = 1000)]
+	[Timeout(120000, CooperativeCancellation = true)]
+	public Task OrderLog() => RunAsync(async harness =>
+	{
+		var result = await harness.SubscribeAsync<ExecutionMessage>(
+			DataType.OrderLog, TestSecurityId, ConfigureSubscription,
+			message => message.DataType == DataType.OrderLog && message.SecurityId == TestSecurityId,
+			DataTimeout, CancellationToken);
+		CheckData(result, "order log");
 	});
 }

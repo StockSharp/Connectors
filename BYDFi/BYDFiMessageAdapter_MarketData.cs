@@ -74,15 +74,9 @@ public partial class BYDFiMessageAdapter
 				"BYDFi does not expose historical Level1 events.");
 
 		var product = GetProduct(mdMsg.SecurityId);
-		var ticker = (await RestClient.GetTickersAsync(product.Symbol,
-			cancellationToken)).FirstOrDefault();
+		var ticker = await RestClient.GetTickerAsync(product.Symbol, cancellationToken);
 		if (ticker is not null)
 			await SendTickerAsync(ticker, mdMsg.TransactionId,
-				cancellationToken);
-		var markPrice = await RestClient.GetMarkPriceAsync(product.Symbol,
-			cancellationToken);
-		if (markPrice is not null)
-			await SendMarkPriceAsync(markPrice, mdMsg.TransactionId,
 				cancellationToken);
 		var book = await RestClient.GetOrderBookAsync(product.Symbol, 5,
 			cancellationToken);
@@ -281,10 +275,6 @@ public partial class BYDFiMessageAdapter
 	private SecurityMessage CreateSecurity(BYDFiProduct product,
 		long originalTransactionId)
 	{
-		var factor = product.ContractFactor.ToDecimal() ?? 1m;
-		var volumeStep = product.IsInverse
-			? 1m
-			: product.VolumePrecision.PrecisionToStep();
 		return new SecurityMessage
 		{
 			SecurityId = product.Symbol.ToStockSharp(),
@@ -292,14 +282,12 @@ public partial class BYDFiMessageAdapter
 			ShortName = product.Symbol,
 			SecurityType = SecurityTypes.Future,
 			Currency = product.QuoteAsset.ToCurrency(),
-			PriceStep = product.OrderPricePrecision.PrecisionToStep(),
-			Decimals = product.OrderPricePrecision,
-			VolumeStep = volumeStep,
-			MinVolume = product.LimitMinimumQuantity *
-				(product.IsInverse ? 1m : factor),
-			MaxVolume = product.LimitMaximumQuantity *
-				(product.IsInverse ? 1m : factor),
-			Multiplier = factor,
+			PriceStep = product.PriceStep,
+			Decimals = product.PricePrecision,
+			VolumeStep = product.VolumeStep,
+			MinVolume = product.MinimumVolume,
+			MaxVolume = product.MaximumVolume,
+			Multiplier = product.ContractSize,
 			OriginalTransactionId = originalTransactionId,
 		}.TryFillUnderlyingId(product.BaseAsset?.ToUpperInvariant());
 	}
@@ -307,31 +295,17 @@ public partial class BYDFiMessageAdapter
 	private async ValueTask RefreshStreamsAsync(
 		CancellationToken cancellationToken)
 	{
-		string[] streams;
+		HashSet<BYDFiStream> streams = [];
 		using (_sync.EnterScope())
 		{
-			var result = new HashSet<string>(
-				StringComparer.OrdinalIgnoreCase);
+			foreach (var level1 in _level1Subscriptions.Values)
+				streams.Add(new(level1.Symbol, "ticker"));
 
-			foreach (var symbol in _level1Subscriptions.Values
-				.Select(static value => value.Symbol).Distinct(
-					StringComparer.OrdinalIgnoreCase))
-			{
-				result.Add($"{symbol}@ticker");
-				result.Add($"{symbol}@realTicker@1000ms");
-			}
-
-			foreach (var group in _depthSubscriptions.Values.GroupBy(
-				static value => value.Symbol,
-				StringComparer.OrdinalIgnoreCase))
-				result.Add($"{group.Key}@depth{group.Max(
-                    static value => value.Depth)}@100ms");
+			foreach (var group in _depthSubscriptions.Values.GroupBy(static value => value.Symbol))
+				streams.Add(new(group.Key, "depth.full", Limit: group.Max(static value => value.Depth)));
 
 			foreach (var candle in _candleSubscriptions.Values)
-				result.Add($"{candle.Symbol}@kline_" +
-					candle.TimeFrame.ToInterval());
-
-			streams = [.. result];
+				streams.Add(new(candle.Symbol, "kline", candle.TimeFrame.ToInterval()));
 		}
 		await SocketClient.SetStreamsAsync(streams, cancellationToken);
 	}
@@ -370,7 +344,7 @@ public partial class BYDFiMessageAdapter
 		await RefreshStreamsAsync(cancellationToken);
 	}
 
-	private async ValueTask OnSocketTickerAsync(BYDFiWsTicker ticker,
+	private async ValueTask OnSocketTickerAsync(BYDFiTicker ticker,
 		CancellationToken cancellationToken)
 	{
 		if (ticker?.Symbol.IsEmpty() != false)
@@ -383,37 +357,10 @@ public partial class BYDFiMessageAdapter
 				static pair => pair.Key)];
 
 		foreach (var target in targets)
-			await SendWsTickerAsync(ticker, target, cancellationToken);
+			await SendTickerAsync(ticker, target, cancellationToken);
 	}
 
-	private async ValueTask OnSocketRealTickerAsync(
-		BYDFiWsRealTicker ticker, CancellationToken cancellationToken)
-	{
-		if (ticker?.Symbol.IsEmpty() != false)
-			return;
-		var symbol = ticker.Symbol.NormalizeSymbol();
-		long[] targets;
-		using (_sync.EnterScope())
-			targets = [.. _level1Subscriptions.Where(pair =>
-				pair.Value.Symbol.EqualsIgnoreCase(symbol)).Select(
-				static pair => pair.Key)];
-
-		foreach (var target in targets)
-			await SendOutMessageAsync(new Level1ChangeMessage
-			{
-				SecurityId = symbol.ToStockSharp(),
-				ServerTime = GetTime(ticker.EventTime),
-				OriginalTransactionId = target,
-			}
-			.TryAdd(Level1Fields.LastTradePrice,
-				ticker.LastPrice.ToDecimal())
-			.TryAdd(Level1Fields.SettlementPrice,
-				ticker.MarkPrice.ToDecimal())
-			.TryAdd(Level1Fields.Index, ticker.IndexPrice.ToDecimal()),
-				cancellationToken);
-	}
-
-	private async ValueTask OnSocketDepthAsync(BYDFiWsDepth book,
+	private async ValueTask OnSocketDepthAsync(BYDFiOrderBook book,
 		CancellationToken cancellationToken)
 	{
 		if (book?.Symbol.IsEmpty() != false)
@@ -426,11 +373,11 @@ public partial class BYDFiMessageAdapter
 				static pair => (pair.Key, pair.Value.Depth))];
 
 		foreach (var target in targets)
-			await SendWsBookAsync(book, target.Depth, target.Id,
+			await SendBookAsync(symbol, book, target.Depth, target.Id,
 				cancellationToken);
 	}
 
-	private async ValueTask OnSocketKlineAsync(BYDFiWsKline candle,
+	private async ValueTask OnSocketKlineAsync(BYDFiKline candle,
 		CancellationToken cancellationToken)
 	{
 		if (candle?.Symbol.IsEmpty() != false || candle.Interval.IsEmpty())
@@ -445,22 +392,7 @@ public partial class BYDFiMessageAdapter
 				static pair => pair.Key)];
 
 		foreach (var target in targets)
-			await SendOutMessageAsync(new TimeFrameCandleMessage
-			{
-				SecurityId = symbol.ToStockSharp(),
-				OpenTime = candle.OpenTime.ToUtcTime(),
-				CloseTime = candle.CloseTime.ToUtcTime(),
-				OpenPrice = candle.Open.ToDecimal() ?? 0m,
-				HighPrice = candle.High.ToDecimal() ?? 0m,
-				LowPrice = candle.Low.ToDecimal() ?? 0m,
-				ClosePrice = candle.Close.ToDecimal() ?? 0m,
-				TotalVolume = candle.Volume.ToDecimal() ?? 0m,
-				TypedArg = timeFrame,
-				OriginalTransactionId = target,
-				State = candle.CloseTime.ToUtcTime() <= CurrentTime
-					? CandleStates.Finished
-					: CandleStates.Active,
-			}, cancellationToken);
+			await SendCandleAsync(candle, timeFrame, target, cancellationToken);
 	}
 
 	private ValueTask SendTickerAsync(BYDFiTicker ticker, long target,
@@ -471,48 +403,23 @@ public partial class BYDFiMessageAdapter
 			ServerTime = GetTime(ticker.Time),
 			OriginalTransactionId = target,
 		}
-		.TryAdd(Level1Fields.LastTradePrice, ticker.Last.ToDecimal())
-		.TryAdd(Level1Fields.OpenPrice, ticker.Open.ToDecimal())
-		.TryAdd(Level1Fields.HighPrice, ticker.High.ToDecimal())
-		.TryAdd(Level1Fields.LowPrice, ticker.Low.ToDecimal())
-		.TryAdd(Level1Fields.Volume, ticker.Volume.ToDecimal()),
-			cancellationToken);
-
-	private ValueTask SendWsTickerAsync(BYDFiWsTicker ticker, long target,
-		CancellationToken cancellationToken)
-		=> SendOutMessageAsync(new Level1ChangeMessage
-		{
-			SecurityId = ticker.Symbol.ToStockSharp(),
-			ServerTime = GetTime(ticker.EventTime),
-			OriginalTransactionId = target,
-		}
-		.TryAdd(Level1Fields.LastTradePrice, ticker.LastPrice.ToDecimal())
-		.TryAdd(Level1Fields.OpenPrice, ticker.OpenPrice.ToDecimal())
-		.TryAdd(Level1Fields.HighPrice, ticker.HighPrice.ToDecimal())
-		.TryAdd(Level1Fields.LowPrice, ticker.LowPrice.ToDecimal())
-		.TryAdd(Level1Fields.Volume, ticker.Volume.ToDecimal()),
-			cancellationToken);
-
-	private ValueTask SendMarkPriceAsync(BYDFiMarkPrice price, long target,
-		CancellationToken cancellationToken)
-		=> SendOutMessageAsync(new Level1ChangeMessage
-		{
-			SecurityId = price.Symbol.ToStockSharp(),
-			ServerTime = CurrentTime,
-			OriginalTransactionId = target,
-		}
-		.TryAdd(Level1Fields.SettlementPrice, price.MarkPrice.ToDecimal())
-		.TryAdd(Level1Fields.Index, price.IndexPrice.ToDecimal()),
-			cancellationToken);
+		.TryAdd(Level1Fields.LastTradePrice, ticker.Last)
+		.TryAdd(Level1Fields.HighPrice, ticker.High)
+		.TryAdd(Level1Fields.LowPrice, ticker.Low)
+		.TryAdd(Level1Fields.Volume, ticker.Volume)
+		.TryAdd(Level1Fields.Index, ticker.IndexPrice)
+		.TryAdd(Level1Fields.SettlementPrice, ticker.FairPrice)
+		.TryAdd(Level1Fields.BestBidPrice, ticker.Bid)
+		.TryAdd(Level1Fields.BestAskPrice, ticker.Ask), cancellationToken);
 
 	private ValueTask SendBestQuotesAsync(string symbol, BYDFiOrderBook book,
 		long target, CancellationToken cancellationToken)
 	{
-		var bid = (book.ObjectBids ?? [])
-			.Select(ToLevel).Where(static value => value is not null)
+		var bid = (book.Bids ?? [])
+			.Where(static value => value is not null)
 			.OrderByDescending(static value => value.Price).FirstOrDefault();
-		var ask = (book.ObjectAsks ?? [])
-			.Select(ToLevel).Where(static value => value is not null)
+		var ask = (book.Asks ?? [])
+			.Where(static value => value is not null)
 			.OrderBy(static value => value.Price).FirstOrDefault();
 		return SendOutMessageAsync(new Level1ChangeMessage
 		{
@@ -531,20 +438,6 @@ public partial class BYDFiMessageAdapter
 		=> SendOutMessageAsync(new QuoteChangeMessage
 		{
 			SecurityId = symbol.ToStockSharp(),
-			ServerTime = GetTime(book.EventTime),
-			OriginalTransactionId = target,
-			State = QuoteChangeStates.SnapshotComplete,
-			Bids = ToQuotes((book.ObjectBids ?? []).Select(ToLevel), depth,
-				true),
-			Asks = ToQuotes((book.ObjectAsks ?? []).Select(ToLevel), depth,
-				false),
-		}, cancellationToken);
-
-	private ValueTask SendWsBookAsync(BYDFiWsDepth book, int depth,
-		long target, CancellationToken cancellationToken)
-		=> SendOutMessageAsync(new QuoteChangeMessage
-		{
-			SecurityId = book.Symbol.ToStockSharp(),
 			ServerTime = GetTime(book.EventTime),
 			OriginalTransactionId = target,
 			State = QuoteChangeStates.SnapshotComplete,
@@ -567,11 +460,9 @@ public partial class BYDFiMessageAdapter
 			ServerTime = GetTime(trade.Time),
 			OriginalTransactionId = target,
 			TradeStringId = trade.Id,
-			TradePrice = trade.Price.ToDecimal(),
-			TradeVolume = (trade.Quantity.IsEmpty()
-				? trade.LegacyVolume
-				: trade.Quantity).ToDecimal(),
-			OriginSide = trade.Side.ToStockSharpSide(),
+			TradePrice = trade.Price,
+			TradeVolume = trade.Quantity,
+			OriginSide = trade.Side switch { 1 => Sides.Buy, 2 => Sides.Sell, _ => null },
 		}, cancellationToken);
 	}
 
@@ -689,12 +580,6 @@ public partial class BYDFiMessageAdapter
 			.OrderBy(static item => item.OpenTime.ToLong())
 			.TakeLast(maximum)];
 	}
-
-	private static BYDFiLevel ToLevel(BYDFiObjectLevel value)
-		=> value?.Price.ToDecimal() is decimal price &&
-			value.Amount.ToDecimal() is decimal volume
-			? new() { Price = price, Volume = volume }
-			: null;
 
 	private static QuoteChange[] ToQuotes(IEnumerable<BYDFiLevel> levels,
 		int depth, bool isBids)

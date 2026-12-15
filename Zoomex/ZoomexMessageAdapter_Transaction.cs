@@ -194,6 +194,10 @@ public partial class ZoomexMessageAdapter
 		OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, positions: true, stop: true);
+		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions) && cancelMsg.Side != null)
+			throw new NotSupportedException("Zoomex does not support position closing by side.");
+
 		EnsurePrivateReady();
 		ValidatePortfolio(cancelMsg.PortfolioName);
 		var product = cancelMsg.SecurityId.SecurityCode.IsEmpty()
@@ -206,6 +210,9 @@ public partial class ZoomexMessageAdapter
 		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
 			await ClosePositionsAsync(product, cancelMsg.TransactionId,
 				cancellationToken);
+
+		if (!cancelMsg.Mode.HasFlag(OrderGroupCancelModes.CancelOrders))
+			return;
 
 		foreach (var category in categories)
 		{

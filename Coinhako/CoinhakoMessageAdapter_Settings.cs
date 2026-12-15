@@ -16,7 +16,7 @@ namespace StockSharp.Coinhako;
 	MessageAdapterCategories.Transactions)]
 public partial class CoinhakoMessageAdapter : MessageAdapter, IKeySecretAdapter
 {
-	private const string _defaultEndpoint = "https://www.coinhako.com";
+	private const string _defaultEndpoint = "https://api.coinhako.com";
 	private const string _defaultCounterCurrencies =
 		"SGD,USD,USDT,USDC,USDS,XSGD,TNSGD,TNUSD";
 	private TimeSpan _pollingInterval = TimeSpan.FromSeconds(10);
@@ -115,7 +115,8 @@ public partial class CoinhakoMessageAdapter : MessageAdapter, IKeySecretAdapter
 		endpoint = endpoint.IsEmpty() ? _defaultEndpoint : endpoint.Trim();
 		if (!endpoint.Contains("://", StringComparison.Ordinal))
 			endpoint = $"https://{endpoint.TrimStart('/')}";
-		return endpoint.TrimEnd('/');
+		endpoint = endpoint.TrimEnd('/');
+		return endpoint.EqualsIgnoreCase("https://www.coinhako.com") ? _defaultEndpoint : endpoint;
 	}
 
 	/// <inheritdoc />

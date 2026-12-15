@@ -52,6 +52,26 @@ public class KrakenOrderCondition : BaseWithdrawOrderCondition, IStopLossOrderCo
 	}
 
 	/// <summary>
+	/// Funding method identifier matching the asset and network.
+	/// </summary>
+	[DataMember]
+	public Guid? WithdrawalMethodId
+	{
+		get => (Guid?)Parameters.TryGetValue(nameof(WithdrawalMethodId));
+		set => Parameters[nameof(WithdrawalMethodId)] = value;
+	}
+
+	/// <summary>
+	/// Verified address book identifier for a Funding API withdrawal.
+	/// </summary>
+	[DataMember]
+	public string WithdrawalAddressId
+	{
+		get => (string)Parameters.TryGetValue(nameof(WithdrawalAddressId));
+		set => Parameters[nameof(WithdrawalAddressId)] = value;
+	}
+
+	/// <summary>
 	/// Type.
 	/// </summary>
 	[Display(

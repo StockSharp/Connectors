@@ -186,6 +186,15 @@ message AllowedExtendedSide
   optional uint32 extended_side = 2;
 }
 
+// Event contract specific metadata.
+message EventContractMetadata
+{
+  // True if it is a Yes contract, false if it is a No contract.
+  //
+  // Required: yes.
+  optional bool is_yes_contract = 1;
+}
+
 // Way how to track the trader's open positions on a given contract.
 enum PositionTrackingType
 {
@@ -743,6 +752,9 @@ message ContractMetadata
   //
   // Refer to the order_2.Order.locate_id field comment for additional details.
   optional bool is_locate_id_allowed = 96;
+
+  // Field is set, if it is event related contract.
+  optional EventContractMetadata event_contract_metadata = 97;
 
   // Reserved for internal use.
   extensions 300;

@@ -34,12 +34,8 @@ public partial class BYDFiMessageAdapter
 			condition.CallbackRate is not (>= 0.1m and <= 5m))
 			throw new InvalidOperationException(
 				"Trailing-stop callback rate must be between 0.1 and 5 percent.");
-		if (condition.IsClosePosition && orderType is not
-			(BYDFiOrderTypes.StopMarket or
-				BYDFiOrderTypes.TakeProfitMarket))
-			throw new InvalidOperationException(
-				"BYDFi closePosition is supported only by stop-market and " +
-				"take-profit-market orders.");
+		if (condition.IsClosePosition)
+			throw new NotSupportedException("BYDFi plan orders require a fixed quantity. Specify a reduce-only quantity.");
 
 		var clientOrderId = CreateClientOrderId(regMsg.TransactionId,
 			regMsg.UserOrderId);
@@ -48,13 +44,14 @@ public partial class BYDFiMessageAdapter
 		var result = await RestClient.PlaceOrderAsync(new()
 		{
 			Wallet = Wallet,
+			Leverage = regMsg.Leverage ?? 1,
+			OpenType = condition.IsIsolated ? 1 : 2,
 			Symbol = product.Symbol,
 			Side = regMsg.Side.ToNative(),
 			PositionSide = ToNative(condition.PositionSide),
 			Type = orderType,
-			IsReduceOnly = condition.IsClosePosition ? null : isReduceOnly,
-			IsClosePosition = condition.IsClosePosition ? true : null,
-			Quantity = condition.IsClosePosition ? null : volume,
+			IsReduceOnly = isReduceOnly,
+			Quantity = volume,
 			Price = isLimit ? regMsg.Price : null,
 			ClientOrderId = clientOrderId,
 			StopPrice = isConditional && orderType !=
@@ -162,8 +159,20 @@ public partial class BYDFiMessageAdapter
 		var product = GetProduct(cancelMsg.SecurityId);
 		ResolveOrderIdentity(cancelMsg.OrderId, cancelMsg.OrderStringId,
 			out var orderId, out var clientOrderId);
+		BYDFiOrder existing;
+		using (_sync.EnterScope())
+			_triggers.TryGetValue((product.Symbol, orderId?.ToString(CultureInfo.InvariantCulture)), out existing);
+
+		if (existing == null && cancelMsg.OrderType == OrderTypes.Conditional)
+		{
+			var triggers = await RestClient.GetTriggersAsync(Wallet, product.Symbol, null, null, true, int.MaxValue, cancellationToken);
+			existing = triggers.SingleOrDefault(order => orderId != null && order.OrderId.ToLong() == orderId)
+				?? throw new InvalidOperationException("No matching active BYDFi trigger order.");
+		}
+
 		var result = await RestClient.CancelOrderAsync(new()
 		{
+			Existing = existing,
 			Wallet = Wallet,
 			OrderId = orderId,
 			ClientOrderId = clientOrderId,
@@ -181,65 +190,40 @@ public partial class BYDFiMessageAdapter
 		OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		var stop = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, stop: true, positions: true).IsStop;
 		EnsurePrivateReady();
 		ValidatePortfolio(cancelMsg.PortfolioName);
-		var symbol = cancelMsg.SecurityId.SecurityCode.IsEmpty()
-			? null
-			: GetProduct(cancelMsg.SecurityId).Symbol;
+		var close = cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions);
+		if (close && (cancelMsg.Side != null || stop != null))
+			throw new NotSupportedException("BYDFi position closing cannot be filtered by order type or order side.");
 
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			await ClosePositionsAsync(symbol, cancelMsg.TransactionId,
-				cancellationToken);
-
-		var symbols = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-		if (!symbol.IsEmpty())
-			symbols.Add(symbol);
-		else
+		var symbol = cancelMsg.SecurityId.SecurityCode.IsEmpty() ? null : GetProduct(cancelMsg.SecurityId).Symbol;
+		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.CancelOrders))
 		{
-			using (_sync.EnterScope())
-				symbols.AddRange(_transactionSymbols);
+			var orders = new List<BYDFiOrder>();
+			if (stop != true)
+				orders.AddRange(await RestClient.GetOpenOrdersAsync(Wallet, symbol, null, null, cancellationToken));
+			if (stop != false)
+				orders.AddRange(await RestClient.GetTriggersAsync(Wallet, symbol, null, null, true, int.MaxValue, cancellationToken));
 
-			foreach (var order in await RestClient.GetHistoryOrdersAsync(
-				Wallet, null, DateTime.UtcNow - TimeSpan.FromDays(7),
-				DateTime.UtcNow, 1000, cancellationToken) ?? [])
-				if (order?.Symbol.IsEmpty() == false &&
-					order.Status.ToStockSharpOrderState() ==
-						OrderStates.Active)
-					symbols.Add(order.Symbol.NormalizeSymbol());
-		}
-
-		foreach (var item in symbols)
-		{
-			if (cancelMsg.Side is null && cancelMsg.IsStop is null)
+			foreach (var order in orders)
 			{
-				foreach (var order in await RestClient.CancelAllOrdersAsync(
-					new() { Wallet = Wallet, Symbol = item },
-					cancellationToken) ?? [])
-					await SendOrderAsync(order, cancelMsg.TransactionId,
-						true, cancellationToken);
-
-				continue;
-			}
-
-			foreach (var order in await RestClient.GetOpenOrdersAsync(Wallet,
-				item, null, null, cancellationToken) ?? [])
-			{
-				if (!MatchesCancel(cancelMsg, order))
+				if (cancelMsg.Side is Sides side && order.Side.ToStockSharpSide() != side)
 					continue;
-				ResolveOrderIdentity(order.OrderId.ToLong(),
-					order.OrderId, out var orderId, out var clientOrderId);
+
 				var cancelled = await RestClient.CancelOrderAsync(new()
 				{
 					Wallet = Wallet,
-					OrderId = orderId,
-					ClientOrderId = clientOrderId,
-					Symbol = item,
+					OrderId = order.OrderId.ToLong(),
+					Symbol = order.Symbol,
+					Existing = order,
 				}, cancellationToken);
-				if (cancelled is not null)
-					await SendOrderAsync(cancelled,
-						cancelMsg.TransactionId, true, cancellationToken);
+				await SendOrderAsync(cancelled, cancelMsg.TransactionId, true, cancellationToken);
 			}
 		}
+
+		if (close)
+			await ClosePositionsAsync(symbol, cancelMsg.TransactionId, cancellationToken);
 	}
 
 	/// <inheritdoc />
@@ -305,6 +289,8 @@ public partial class BYDFiMessageAdapter
 			return;
 		}
 		ValidatePortfolio(statusMsg.PortfolioName);
+		if (statusMsg.IsHistoryOnly() && statusMsg.SecurityId.SecurityCode.IsEmpty())
+			throw new NotSupportedException("BYDFi historical orders and fills require a contract.");
 		var suppliedId = statusMsg.OrderStringId?.Trim();
 		var orderId = statusMsg.OrderId?.ToString(
 			CultureInfo.InvariantCulture);
@@ -436,20 +422,32 @@ public partial class BYDFiMessageAdapter
 	private async ValueTask<BYDFiOrder[]> LoadOrdersAsync(
 		OrderSubscription subscription, CancellationToken cancellationToken)
 	{
-		var result = new List<BYDFiOrder>();
+		var open = await RestClient.GetOpenOrdersAsync(Wallet, subscription.Symbol, subscription.OrderId,
+			subscription.ClientOrderId, cancellationToken);
+		var result = open.Where(order => MatchesOrder(subscription, order)).ToList();
+
+		// Unlike open orders, completed orders and fills are queried per contract.
 		if (!subscription.Symbol.IsEmpty())
-			result.AddRange((await RestClient.GetOpenOrdersAsync(Wallet,
-				subscription.Symbol, subscription.OrderId,
-				subscription.ClientOrderId, cancellationToken) ?? [])
-				.Where(order => MatchesOrder(subscription, order)));
-		await ForEachHistoryWindowAsync(subscription,
-			async (from, to, limit, token) =>
+			subscription.HistorySymbols.Add(subscription.Symbol);
+		else
+		{
+			subscription.HistorySymbols.UnionWith(open.Select(o => o.Symbol));
+			using (_sync.EnterScope())
+				subscription.HistorySymbols.UnionWith(_transactionSymbols);
+		}
+
+		await ForEachHistoryWindowAsync(subscription, async (from, to, limit, token) =>
+		{
+			var triggers = await RestClient.GetTriggersAsync(Wallet, subscription.Symbol, from, to, false, limit, token);
+			result.AddRange(triggers.Where(order => MatchesOrder(subscription, order)));
+
+			foreach (var symbol in subscription.HistorySymbols)
 			{
-				var items = await RestClient.GetHistoryOrdersAsync(Wallet,
-					subscription.Symbol, from, to, limit, token) ?? [];
-				result.AddRange(items.Where(order =>
-					MatchesOrder(subscription, order)));
-			}, cancellationToken);
+				var items = await RestClient.GetHistoryOrdersAsync(Wallet, symbol, from, to, limit, token);
+				result.AddRange(items.Where(order => MatchesOrder(subscription, order)));
+			}
+		}, cancellationToken);
+
 		return [.. result.Where(static order => order is not null &&
 				!order.OrderId.IsEmpty())
 			.GroupBy(static order => order.OrderId,
@@ -464,14 +462,14 @@ public partial class BYDFiMessageAdapter
 		OrderSubscription subscription, CancellationToken cancellationToken)
 	{
 		var result = new List<BYDFiUserTrade>();
-		await ForEachHistoryWindowAsync(subscription,
-			async (from, to, limit, token) =>
+		await ForEachHistoryWindowAsync(subscription, async (from, to, limit, token) =>
+		{
+			foreach (var symbol in subscription.HistorySymbols)
 			{
-				var items = await RestClient.GetUserTradesAsync(Wallet,
-					subscription.Symbol, from, to, limit, token) ?? [];
-				result.AddRange(items.Where(trade =>
-					MatchesTrade(subscription, trade)));
-			}, cancellationToken);
+				var items = await RestClient.GetUserTradesAsync(Wallet, symbol, from, to, limit, token);
+				result.AddRange(items.Where(trade => MatchesTrade(subscription, trade)));
+			}
+		}, cancellationToken);
 		return [.. result.OrderBy(static trade => trade.Time)
 			.TakeLast(subscription.Maximum)];
 	}
@@ -596,6 +594,13 @@ public partial class BYDFiMessageAdapter
 				out var previous) && previous == fingerprint)
 				return default;
 			_orderFingerprints[key] = fingerprint;
+			if (order.Source != BYDFiOrderSource.Regular)
+			{
+				if (state == OrderStates.Active)
+					_triggers[(order.Symbol, order.OrderId)] = order;
+				else
+					_triggers.Remove((order.Symbol, order.OrderId));
+			}
 			if (tracked is not null)
 			{
 				tracked.OrderId = order.OrderId;
@@ -612,9 +617,7 @@ public partial class BYDFiMessageAdapter
 			? tracked?.Side ?? throw new InvalidDataException(
 				$"BYDFi order '{order.OrderId}' has no side.")
 			: order.Side.ToStockSharpSide();
-		var nativeOrderType = order.OrderType.IsEmpty()
-			? order.LegacyOrderType
-			: order.OrderType;
+		var nativeOrderType = order.OrderType;
 		decimal? balance = total is decimal volume
 			? (volume - filled).Max(0m)
 			: null;
@@ -646,7 +649,7 @@ public partial class BYDFiMessageAdapter
 			OriginalTransactionId = target,
 			TimeInForce = order.TimeInForce.ToStockSharpTimeInForce(),
 			PostOnly = order.TimeInForce.EqualsIgnoreCase("POST_ONLY"),
-			PositionEffect = order.IsReduceOnly || order.IsClosePosition
+			PositionEffect = order.IsReduceOnly
 				? OrderPositionEffects.CloseOnly
 				: null,
 			Condition = tracked?.Condition,
@@ -658,8 +661,7 @@ public partial class BYDFiMessageAdapter
 	{
 		if (trade?.Symbol.IsEmpty() != false || trade.OrderId.IsEmpty())
 			return default;
-		var tradeId = $"{trade.OrderId}:{trade.Time}:" +
-			$"{trade.Price}:{trade.Quantity}";
+		var tradeId = trade.Id ?? $"{trade.OrderId}:{trade.Time}:{trade.Price}:{trade.Quantity}";
 		using (_sync.EnterScope())
 			if (!_seenAccountTrades.Add(new(target, tradeId)))
 				return default;
@@ -684,7 +686,7 @@ public partial class BYDFiMessageAdapter
 			TradePrice = trade.Price.ToDecimal(),
 			TradeVolume = trade.Quantity.ToDecimal(),
 			Commission = trade.Fee.ToDecimal(),
-			CommissionCurrency = product?.MarginAsset,
+			CommissionCurrency = trade.FeeCurrency ?? product?.MarginAsset,
 			TransactionId = tracked?.TransactionId ?? 0,
 			OriginalTransactionId = target,
 		}, cancellationToken);
@@ -706,6 +708,9 @@ public partial class BYDFiMessageAdapter
 			{
 				Wallet = Wallet,
 				Symbol = position.Symbol.NormalizeSymbol(),
+				OpenType = position.OpenType,
+				Leverage = position.Leverage,
+				PositionId = position.Id,
 				Side = side.ToNative(),
 				PositionSide = position.Side.EqualsIgnoreCase("SELL")
 					? BYDFiPositionSides.Short
@@ -713,7 +718,7 @@ public partial class BYDFiMessageAdapter
 				Type = BYDFiOrderTypes.Market,
 				IsReduceOnly = true,
 				Quantity = volume,
-				ClientOrderId = CreateClientOrderId(target, null),
+				ClientOrderId = $"ss{target}_{position.Id}",
 			}, cancellationToken);
 			if (result is not null)
 				await SendOrderAsync(result, target, true,
@@ -797,19 +802,6 @@ public partial class BYDFiMessageAdapter
 			trade.Side.ToStockSharpSide() != side)
 			return false;
 		return IsInRange(trade.Time, subscription.From, subscription.To);
-	}
-
-	private static bool MatchesCancel(OrderGroupCancelMessage message,
-		BYDFiOrder order)
-	{
-		if (message.Side is Sides side && !order.Side.IsEmpty() &&
-			order.Side.ToStockSharpSide() != side)
-			return false;
-		var type = (order.OrderType.IsEmpty()
-			? order.LegacyOrderType
-			: order.OrderType).ToStockSharpOrderType();
-		return message.IsStop is null ||
-			message.IsStop == (type == OrderTypes.Conditional);
 	}
 
 	private static bool IsInRange(long timestamp, DateTime? from,
@@ -921,8 +913,5 @@ public partial class BYDFiMessageAdapter
 		};
 
 	private static long GetOrderUpdateTime(BYDFiOrder order)
-		=> order?.UpdateTime > 0 ? order.UpdateTime
-			: order?.LegacyUpdateTime > 0 ? order.LegacyUpdateTime
-			: order?.CreateTime > 0 ? order.CreateTime
-			: order?.LegacyCreateTime ?? 0;
+		=> order?.UpdateTime > 0 ? order.UpdateTime : order?.CreateTime ?? 0;
 }

@@ -221,10 +221,12 @@ class FuturesAdapter : BaseNativeAdapter
 
 	public override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
-		if (cancelMsg.OrderType is null || cancelMsg.OrderType != OrderTypes.Conditional)
+		var isStop = cancelMsg.GetStopFilter();
+
+		if (isStop != true)
 			await _httpClient.CancelAllOrders(cancelMsg.SecurityId == default ? null : GetSymbol(cancelMsg.SecurityId), cancellationToken);
 
-		if (cancelMsg.OrderType is null || cancelMsg.OrderType == OrderTypes.Conditional)
+		if (isStop != false)
 			await _httpClient.CancelAllStopOrders(cancelMsg.SecurityId == default ? null : GetSymbol(cancelMsg.SecurityId), cancellationToken);
 	}
 

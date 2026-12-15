@@ -3,21 +3,29 @@ namespace StockSharp.CoinCap.Native.Model;
 class Ohlc
 {
 	[JsonProperty("open")]
-	public double? Open { get; set; }
+	public decimal? Open { get; set; }
 
 	[JsonProperty("high")]
-	public double? High { get; set; }
+	public decimal? High { get; set; }
 
 	[JsonProperty("low")]
-	public double? Low { get; set; }
+	public decimal? Low { get; set; }
 
 	[JsonProperty("close")]
-	public double? Close { get; set; }
+	public decimal? Close { get; set; }
 
 	[JsonProperty("volume")]
-	public double? Volume { get; set; }
+	public decimal? Volume { get; set; }
 
 	[JsonProperty("period")]
 	[JsonConverter(typeof(JsonDateTimeMlsConverter))]
 	public DateTime Period { get; set; }
+
+	[JsonProperty("timestamp")]
+	[JsonConverter(typeof(JsonDateTimeMlsConverter))]
+	private DateTime Timestamp { set => Period = value; }
+
+	[JsonProperty("time")]
+	[JsonConverter(typeof(JsonDateTimeMlsConverter))]
+	private DateTime Time { set => Period = value; }
 }

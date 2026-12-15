@@ -103,7 +103,7 @@ partial class ExmoMessageAdapter
 			await PortfolioLookupAsync(null, cancellationToken);
 		}
 
-		if (BalanceCheckInterval > TimeSpan.Zero &&
+		if (this.IsTransactional() && BalanceCheckInterval > TimeSpan.Zero &&
 			(_lastTimeBalanceCheck == null || (CurrentTime - _lastTimeBalanceCheck) > BalanceCheckInterval))
 		{
 			await PortfolioLookupAsync(null, cancellationToken);

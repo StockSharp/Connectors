@@ -15,6 +15,7 @@ class SpotAdapter : BaseNativeAdapter
 	private readonly SynchronizedDictionary<(SecurityId secId, TimeSpan tf), long> _candleTransIds = [];
 
 	private readonly SynchronizedSet<long> _stopOrders = [];
+	private readonly SynchronizedSet<long> _marginOrders = [];
 	private long? _stopOrderSubId;
 
 	protected string PortfolioName => nameof(Kucoin) + $"_{nameof(Spot)}_" + Adapter.Key.ToId();
@@ -122,6 +123,7 @@ class SpotAdapter : BaseNativeAdapter
 		_candleTransIds.Clear();
 
 		_stopOrders.Clear();
+		_marginOrders.Clear();
 		_stopOrderSubId = default;
 
 		base.DisposeManaged();
@@ -190,7 +192,7 @@ class SpotAdapter : BaseNativeAdapter
 				if (!condition.IsWithdraw)
 					break;
 
-				var withdrawalId = await _httpClient.Withdraw(symbol, regMsg.Volume, condition.WithdrawInfo, cancellationToken);
+				var withdrawalId = await _httpClient.Withdraw(symbol, regMsg.Volume, condition.WithdrawInfo, cancellationToken, condition.WithdrawalChain);
 
 				await SendOutMessageAsync(new ExecutionMessage
 				{
@@ -227,6 +229,9 @@ class SpotAdapter : BaseNativeAdapter
 				symbol, regMsg.OrderType.ToNative(), regMsg.Comment, price, regMsg.Volume,
 				regMsg.TimeInForce.ToNative(regMsg.TillDate, out var cancelAfter), cancelAfter,
 				regMsg.PostOnly, regMsg.VisibleVolume, regMsg.MarginMode, cancellationToken);
+
+			if (regMsg.MarginMode is not null)
+				_marginOrders.Add(transId);
 		}
 
 		await SendOutMessageAsync(new ExecutionMessage
@@ -244,17 +249,20 @@ class SpotAdapter : BaseNativeAdapter
 	{
 		var task = _stopOrders.Contains(cancelMsg.OriginalTransactionId)
 			? _httpClient.CancelStopOrder(cancelMsg.OriginalTransactionId.To<string>(), cancellationToken)
-			: _httpClient.CancelOrder(cancelMsg.OriginalTransactionId.To<string>(), cancellationToken);
+			: _httpClient.CancelOrder(cancelMsg.OriginalTransactionId.To<string>(), GetSymbol(cancelMsg.SecurityId),
+				_marginOrders.Contains(cancelMsg.OriginalTransactionId), cancellationToken);
 
 		return task.AsValueTask();
 	}
 
 	public override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
-		if (cancelMsg.OrderType is null || cancelMsg.OrderType != OrderTypes.Conditional)
+		var isStop = cancelMsg.GetStopFilter();
+
+		if (isStop != true)
 			await _httpClient.CancelAllOrders(cancelMsg.SecurityId == default ? null : GetSymbol(cancelMsg.SecurityId), cancellationToken);
 
-		if (cancelMsg.OrderType is null || cancelMsg.OrderType == OrderTypes.Conditional)
+		if (isStop != false)
 			await _httpClient.CancelAllStopOrders(cancelMsg.SecurityId == default ? null : GetSymbol(cancelMsg.SecurityId), cancellationToken);
 	}
 
@@ -277,7 +285,8 @@ class SpotAdapter : BaseNativeAdapter
 
 		if (statusMsg.OrderType is null || statusMsg.OrderType != OrderTypes.Conditional)
 		{
-			var orders = await _httpClient.GetOrders(false, cancellationToken);
+			var orders = await _httpClient.GetOrders(false, cancellationToken,
+				statusMsg.SecurityId == default ? null : GetSymbol(statusMsg.SecurityId));
 
 			foreach (var order in orders)
 			{

@@ -171,7 +171,10 @@ public partial class WeexMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, positions: true, stop: true);
+
 		EnsurePrivateReady();
+		cancelMsg.ValidatePortfolio(_portfolioName);
 		var symbol = cancelMsg.SecurityId.SecurityCode?.ToUpperInvariant();
 		var sections = cancelMsg.SecurityId == default || cancelMsg.SecurityId.BoardCode.IsEmpty()
 			? Sections.ToArray()
@@ -195,6 +198,9 @@ public partial class WeexMessageAdapter
 				await SendPositionAsync(position, cancelMsg.TransactionId, cancellationToken, 0m);
 			}
 		}
+
+		if (!cancelMsg.Mode.HasFlag(OrderGroupCancelModes.CancelOrders))
+			return;
 
 		foreach (var section in sections)
 		{

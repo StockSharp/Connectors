@@ -131,11 +131,11 @@ public partial class NDAXMessageAdapter
 		OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true, side: true, portfolio: true);
+
 		EnsurePrivateReady();
 		ValidatePortfolio(cancelMsg.PortfolioName);
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"NDAX spot cancellation cannot close positions.");
+
 		var instrumentId = cancelMsg.SecurityId.SecurityCode.IsEmpty()
 			? (int?)null
 			: GetInstrument(cancelMsg.SecurityId).InstrumentId;

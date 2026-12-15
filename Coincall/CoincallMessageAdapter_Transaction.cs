@@ -171,13 +171,11 @@ public partial class CoincallMessageAdapter
 		OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, stop: true);
+
 		EnsurePrivateReady();
 		ValidatePortfolio(cancelMsg.PortfolioName);
-		if (cancelMsg.Mode.HasFlag(
-			OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"Coincall bulk cancellation does not close " +
-					"positions.");
+
 		var instrument =
 			cancelMsg.SecurityId.SecurityCode.IsEmpty()
 				? null

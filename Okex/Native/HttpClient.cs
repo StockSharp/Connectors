@@ -75,6 +75,8 @@ class HttpClient : BaseLogReceiver
 
 			if(RequireAuth)
 				parent._authenticator.ApplySecret(request, url);
+			else
+				parent._authenticator.ApplyEnvironment(request);
 
 			var obj = await request.InvokeAsync<object>(url, this, parent.AddVerboseLog, token) as JToken;
 
@@ -87,6 +89,7 @@ class HttpClient : BaseLogReceiver
 
 	private readonly Authenticator _authenticator;
 	private readonly string _baseUrl;
+	private readonly SynchronizedDictionary<string, long> _instrumentCodes = new(StringComparer.OrdinalIgnoreCase);
 
 	public HttpClient(string baseUrl, Authenticator authenticator)
 	{
@@ -117,7 +120,44 @@ class HttpClient : BaseLogReceiver
 		});
 
 		// Pre-open instrument families can be published before an instrument ID is assigned.
-		return instruments.Where(static instrument => !instrument.Id.IsEmptyOrWhiteSpace());
+		var listed = instruments.Where(static instrument => !instrument.Id.IsEmptyOrWhiteSpace()).ToArray();
+
+		foreach (var instrument in listed)
+		{
+			if (instrument.IdCode is > 0)
+				_instrumentCodes[instrument.Id] = instrument.IdCode.Value;
+		}
+
+		return listed;
+	}
+
+	public async ValueTask<long> GetInstrumentCodeAsync(string id, CancellationToken token)
+	{
+		if (_instrumentCodes.TryGetValue(id, out var code))
+			return code;
+
+		// Codes are environment-specific. Resolve cold orders in this client, including after a reconnect.
+		var parts = id.Split('-');
+		var type = parts[^1] switch
+		{
+			"SWAP" => "SWAP",
+			"C" or "P" when parts.Length >= 5 => "OPTION",
+			_ when parts.Length > 2 && int.TryParse(parts[^1], out _) => "FUTURES",
+			_ => "SPOT",
+		};
+		var instruments = await OkexEndPoint.Instruments.MakeRequestAsync<IEnumerable<Instrument>>(this, token, req =>
+		{
+			req.AddParameter("instType", type);
+			req.AddParameter("instId", id);
+			if (type == "OPTION")
+				req.AddParameter("instFamily", $"{parts[0]}-{parts[1]}");
+		});
+
+		var match = instruments.FirstOrDefault(i => i.Id.EqualsIgnoreCase(id));
+		if (match?.IdCode is not > 0)
+			throw new InvalidOperationException($"OKX did not return instIdCode for {id}.");
+
+		return _instrumentCodes[id] = match.IdCode.Value;
 	}
 
 	public async Task<IEnumerable<Ohlc>> GetCandlesAsync(string instrumentId, bool isHistory, string bar, DateTime before, DateTime after, CancellationToken token)

@@ -107,6 +107,9 @@ public partial class BitmexMessageAdapter
 	/// <inheritdoc />
 	protected override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true, side: true, portfolio: true);
+		cancelMsg.ValidatePortfolio(PortfolioName);
+
 		var cancelledOrders = await _httpClient.CancelAllOrder(cancelMsg.SecurityId.SecurityCode, cancelMsg.Side?.ToNative(), null, cancellationToken);
 
 		await SendOutMessageAsync(new ExecutionMessage

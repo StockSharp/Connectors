@@ -25,25 +25,10 @@ static class Extensions
 		return securityId.SecurityCode?.Remove("/").ToLowerInvariant();
 	}
 
-	public static SecurityId ToStockSharp(this string currency, bool format = true)
-	{
-		if (format)
+	public static SecurityId ToStockSharp(this string currency)
+		=> new()
 		{
-			if (currency.Length > 3 && !currency.Contains('/'))
-				currency = currency.Insert(3, "/");
-
-			currency = currency.ToUpperInvariant();
-		}
-
-		return new SecurityId
-		{
-			SecurityCode = currency,
+			SecurityCode = currency.ToUpperInvariant(),
 			BoardCode = BoardCodes.BitStamp,
 		};
-	}
-
-	public static DateTime ToDto(this string value, string format = "yyyy-MM-dd HH:mm:ss")
-	{
-		return value.ToDateTime(format).UtcKind();
-	}
 }

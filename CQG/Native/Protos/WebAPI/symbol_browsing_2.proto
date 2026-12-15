@@ -5,17 +5,25 @@ syntax = "proto2";
 package symbol_browsing_2;
 
 import "WebAPI/metadata_2.proto";
+import "google/protobuf/timestamp.proto";
 
 // Symbol structure.
-// It can represent either a product (root symbol), a security,
-// an option maturity or a contract (leaf symbol).
-// Only one of corresponding *_metadata fields can be specified.
-// Each symbol except product ones has a link to its parent
-// (see Symbol.parent_symbol_id field):
-// parent symbol for a security symbol is a product symbol,
-// parent symbol for a contract symbol (non-option) is a security symbol,
-// parent symbol of an option strike contract symbol is an option maturity symbol,
-// parent symbol for an option maturity symbol is a security symbol.
+// A symbol can represent a product (root symbol), security,
+// option maturity, event, participant, or contract (leaf symbol).
+//
+// Only one of the corresponding *_metadata fields may be specified.
+//
+// Every symbol except a product symbol has a link to its parent
+// (see Symbol.parent_symbol_id):
+//
+// - The parent of a security symbol is a product symbol.
+// - The parent of an option maturity symbol is a security symbol.
+// - The parent of an event symbol is a security symbol.
+// - The parent of a participant symbol is an event symbol.
+// - The parent of a contract symbol is:
+//   - an option maturity symbol for an option strike contract;
+//   - a participant symbol for an event contract;
+//   - a security symbol for all other contract types.
 message Symbol
 {
   // Symbol Identifier.
@@ -34,7 +42,7 @@ message Symbol
   optional bool has_child_symbols = 5;
 
   // Deleted flag is used in updates when the symbol is either removed (e.g., expired) or
-  // no longer meets request filtering criterias (e.g., SymbolListRequest.category_id filter).
+  // no longer meets request filtering criteria (e.g., SymbolListRequest.category_id filter).
   //
   // Note: List of categories in category_id field (see below) may be cleared when symbol is removed.
   optional bool deleted = 7;
@@ -80,6 +88,170 @@ message Symbol
 
   // Contract metadata if a symbol is a specific contract (leaf of the symbol tree).
   optional metadata_2.ContractMetadata contract_metadata = 6;
+
+  // Metadata of an event if this symbol describes one.
+  optional EventMetadata event_metadata = 18;
+
+  // Metadata of a participant if this symbol describes one.
+  optional ParticipantMetadata participant_metadata = 19;
+}
+
+// Event card type.
+enum CardType
+{
+  // Not known; common transient state for new events.
+  CARD_TYPE_UNKNOWN = 0;
+
+  // There is one participant with yes/no instruments.
+  CARD_TYPE_QUESTION = 1;
+
+  // There are multiple participants with yes/no instruments; mutually exclusive is a separate flag.
+  CARD_TYPE_MULTIPLE_CHOICE = 2;
+
+  // A sports-type event with two participants.
+  CARD_TYPE_MATCH = 3;
+
+  // A sports-type event with two participants and a tie instrument.
+  CARD_TYPE_MATCH_WITH_TIE = 4;
+}
+
+// Algorithm to calculate odds from the price.
+enum PriceToOddsCalculationType
+{
+  // The algorithm to determine payout from price and lot size is unknown.
+  PRICE_TO_ODDS_CALCULATION_TYPE_UNKNOWN = 0;
+
+  // The price (from 0.00 to 1.00) is the odds.
+  PRICE_TO_ODDS_CALCULATION_TYPE_PRICE_IS_ODDS = 1;
+}
+
+// Metadata to describe Event object.
+message EventMetadata
+{
+  // Id of the event. Can be used in SymbolRequest and SymbolListRequest.
+  optional string symbol_id = 1;
+
+  // Event name.
+  optional string name = 2;
+
+  // Event description.
+  optional string description = 3;
+
+  // Event creation time.
+  optional google.protobuf.Timestamp created_utc_timestamp = 4;
+
+  // Event expiration time.
+  optional google.protobuf.Timestamp expiration_utc_timestamp = 5;
+
+  // Whether the participants are mutually exclusive.
+  optional bool is_mutually_exclusive = 6;
+
+  // Default client card to use to display the event.
+  //
+  // Source: CardType.
+  optional uint32 display_card_type = 7;
+
+  // Algorithm to calculate odds from the price.
+  //
+  // Source: PriceToOddsCalculationType.
+  optional uint32 price_to_odds_calculation_type = 8;
+
+  // Frequency type of the series to which the event belongs.
+  //
+  // Source: metadata_2.PeriodType.
+  optional uint32 frequency = 9;
+
+  // Frequency value of the series to which the event belongs.
+  // For example, for a frequency of '15 minutes', this field contains 15.
+  optional uint32 frequency_value = 10;
+
+  // A path to an image that represents this event.
+  optional string image_url = 11;
+
+  // Additional description-like information about the event.
+  optional string sub_title = 12;
+}
+
+// Status in a participant lifecycle.
+enum ParticipantStatus
+{
+  // Unknown status.
+  PARTICIPANT_STATUS_UNKNOWN = 0;
+
+  // Created but not yet open for trading. Transitions to Active when open time passes.
+  PARTICIPANT_STATUS_INITIALIZED = 1;
+
+  // Open for trading.
+  PARTICIPANT_STATUS_ACTIVE = 2;
+
+  // Temporarily deactivated by the exchange. Trading is paused but the market has not closed.
+  PARTICIPANT_STATUS_INACTIVE = 3;
+
+  // Past close time. No new orders accepted. Awaiting determination.
+  PARTICIPANT_STATUS_CLOSED = 4;
+
+  // Result is known. Settlement timer is running.
+  PARTICIPANT_STATUS_DETERMINED = 5;
+
+  // Result has been challenged. May be re-determined.
+  PARTICIPANT_STATUS_DISPUTED = 6;
+
+  // Re-determined after a dispute. Settlement timer restarts.
+  PARTICIPANT_STATUS_AMENDED = 7;
+
+  // Settlement complete. Positions have been paid out. Terminal state.
+  PARTICIPANT_STATUS_FINALIZED = 8;
+}
+
+message ParticipantMetadata
+{
+  // Participant name.
+  optional string name = 1;
+
+  // Participant description.
+  optional string description = 2;
+
+  // The primary criteria for the Yes/No decision of the participant.
+  optional string primary_rule = 3;
+
+  // Additional criteria for the Yes/No decision of the participant.
+  optional string secondary_rule = 4;
+
+  // The condition under which participant can close early.
+  optional string early_close_condition = 5;
+
+  // Current participant status.
+  //
+  // Source: ParticipantStatus.
+  optional uint32 participant_status = 6;
+
+  // Color code.
+  optional string color_code = 7;
+
+  // A path to an image that represents this participant.
+  optional string image_url = 8;
+
+  // How the participant was resolved.
+  // Exchange specific.
+  optional string result = 9;
+
+  // Time of participant creation.
+  optional google.protobuf.Timestamp created_utc_timestamp = 10;
+
+  // Time when this participant is expected to expire.
+  optional google.protobuf.Timestamp expected_expiration_utc_timestamp = 11;
+
+  // Latest possible time for this participant to expire.
+  optional google.protobuf.Timestamp latest_expiration_utc_timestamp = 12;
+
+  // The recorded time at which the underlying event occurred or will occur, if available.
+  optional google.protobuf.Timestamp occurrence_utc_timestamp = 13;
+
+  // The description of the No outcome.
+  optional string no_description = 14;
+
+  // The description of the Yes outcome.
+  optional string yes_description = 15;
 }
 
 // Symbol category.
@@ -349,4 +521,91 @@ message ProductSearchReport
 {
   // List of product symbols.
   repeated Symbol symbols = 1;
+}
+
+// Paginated request for event metadata. Subscriptions are not supported.
+//
+// Limits:
+// 1. The request rate is 5 requests per 5 seconds per session by default.
+// 2. The number of simultaneous requests being processed is 1 per connection by default.
+// 3. The maximum page size is limited to 100 by default.
+//
+// Response: EventMetadataPageReport.
+message EventMetadataPageRequest
+{
+  enum SortBy
+  {
+    // Default value. No sorting is applied.
+    SORT_BY_UNSPECIFIED = 0;
+
+    // Most recently created events first.
+    SORT_BY_CREATE_TIME_DESC = 1;
+
+    // Earliest expiring events first.
+    SORT_BY_EXPIRATION_TIME_ASC = 2;
+  }
+
+  // Sort criteria for the result list.
+  //
+  // Source: SortBy.
+  optional uint32 sort_order = 1;
+
+  // Request filters.
+  optional EventMetadataPageFilter filter = 2;
+
+  // Maximum number of events to return.
+  //
+  // Required: Yes.
+  optional uint32 page_size = 3;
+
+  // Return the page after the specified position.
+  // Leave unset to retrieve the first page.
+  //
+  // When specifying a cursor, use the same sorting and filtering
+  // parameters that were used to obtain it.
+  // Otherwise, the request fails.
+  //
+  // Source: EventMetadataPageReport.next_page_cursor.
+  optional Cursor cursor = 4;
+}
+
+// EventMetadataPageRequest filters.
+message EventMetadataPageFilter
+{
+  // Filter by category.
+  //
+  // See: SymbolCategory, SymbolCategoryListRequest.
+  //
+  // Source: SymbolCategory.id.
+  optional string category_id = 1;
+
+  // Filter by EventMetadata.frequency.
+  //
+  // Source: metadata_2.PeriodType.
+  optional uint32 frequency = 2;
+
+  // Returns events with expiration_utc_timestamp on or after this value.
+  // Can be specified only when EventMetadataPageRequest.sort_order is
+  // SORT_BY_EXPIRATION_TIME_ASC.
+  optional google.protobuf.Timestamp min_expiration_utc_timestamp = 3;
+}
+
+// Cursor for continuing from a specific position in the result set.
+// Clients must treat the cursor as opaque and pass it back unchanged.
+message Cursor
+{
+  optional string cursor_data = 1;
+}
+
+// Report containing requested event metadata.
+//
+// Request: EventMetadataPageRequest.
+message EventMetadataPageReport
+{
+  repeated EventMetadata events = 1;
+
+  // Cursor for retrieving the next page.
+  // Reusing the same cursor returns the same page.
+  // Not set if there is no next page.
+  optional Cursor next_page_cursor = 2;
 }

@@ -1,16 +1,16 @@
 # CoinCap-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Vergleichen Sie dasselbe Kryptopaar mit CoinCap an mehreren Börsen.** Holen Sie Kursdaten für Charts und Backtests in StockSharp, ohne an jeder Börse ein Handelskonto zu eröffnen.
+**Verfolgen Sie Kryptopreise in USD.** CoinCap berechnet aus den Kursen mehrerer Börsen einen Preis pro Kryptowährung.
 
 :::cards
-### Markt wählen
+### Kryptowährung wählen
 
-Suchen Sie das Paar über das Symbol und wählen Sie für jeden Chart die Börse als Datenquelle.
+Suchen Sie nach dem Kürzel und wählen Sie ein Instrument wie BTC/USD auf CoinCap.
 
-### Kurse vergleichen
+### Kerzen herunterladen
 
-Laden Sie in **Hydra** Kerzen beider Börsen für denselben Zeitraum und dasselbe Intervall. Suchen Sie nach Phasen, in denen die Kurse auseinanderliefen.
+Wählen Sie Intervall und Zeitraum in **Hydra**. Für Echtzeitkurse benötigen Sie einen Tarif mit WebSocket-Zugang.
 
 ### Datenzugang
 

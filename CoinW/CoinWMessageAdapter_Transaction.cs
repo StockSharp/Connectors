@@ -171,11 +171,20 @@ public partial class CoinWMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, positions: true, securityTypes: true);
+		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions) && cancelMsg.Side != null)
+			throw new NotSupportedException("CoinW does not support position closing by side.");
+
 		EnsurePrivateReady();
+		cancelMsg.ValidatePortfolio(_portfolioName);
 		var symbol = cancelMsg.SecurityId.SecurityCode?.ToUpperInvariant();
 		if (symbol.IsEmpty())
 			throw new InvalidOperationException("CoinW bulk cancellation requires a security.");
 		var section = ResolveSection(cancelMsg.SecurityId);
+
+		if (cancelMsg.SecurityTypes is { Length: > 0 } && !cancelMsg.SecurityTypes.Contains(
+			section == CoinWSections.Spot ? SecurityTypes.CryptoCurrency : SecurityTypes.Future))
+			return;
 
 		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
 		{
@@ -190,9 +199,9 @@ public partial class CoinWMessageAdapter
 			}
 		}
 
-		if (cancelMsg.SecurityTypes is { Length: > 0 } && !cancelMsg.SecurityTypes.Contains(
-			section == CoinWSections.Spot ? SecurityTypes.CryptoCurrency : SecurityTypes.Future))
+		if (!cancelMsg.Mode.HasFlag(OrderGroupCancelModes.CancelOrders))
 			return;
+
 		if (section == CoinWSections.Spot && cancelMsg.Side is null)
 		{
 			await RestClient.CancelAllSpotOrdersAsync(symbol, cancellationToken);

@@ -14,5 +14,5 @@
 
 ### データの利用
 
-[CoinGecko のキーの取得方法を確認](https://stocksharp.com/s/bsDTSA60/)し、接続設定に入力してウォッチリストの銘柄で試します。
+Demo モードではキーなしで REST の公開価格を取得できます。上限を引き上げる場合や Pro を利用する場合は、[CoinGecko のキーを取得](https://stocksharp.com/s/bsDTSA60/)し、対応するプランを選択してください。
 :::

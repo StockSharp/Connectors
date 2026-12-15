@@ -31,6 +31,7 @@ public partial class BYDFiMessageAdapter
 		public DateTime? From { get; init; }
 		public DateTime? To { get; init; }
 		public int Maximum { get; init; }
+		public HashSet<string> HistorySymbols { get; } = new(StringComparer.OrdinalIgnoreCase);
 	}
 
 	private sealed class TrackedOrder
@@ -71,6 +72,7 @@ public partial class BYDFiMessageAdapter
 	private readonly HashSet<long> _portfolioSubscriptions = [];
 	private readonly Dictionary<long, OrderSubscription>
 		_orderSubscriptions = [];
+	private readonly Dictionary<(string Symbol, string Id), BYDFiOrder> _triggers = [];
 	private readonly Dictionary<string, TrackedOrder> _trackedOrders =
 		new(StringComparer.OrdinalIgnoreCase);
 	private readonly HashSet<string> _transactionSymbols =
@@ -106,7 +108,6 @@ public partial class BYDFiMessageAdapter
 	/// <inheritdoc />
 	public override bool IsAllDownloadingSupported(DataType dataType)
 		=> dataType == DataType.Securities ||
-			dataType == DataType.Transactions ||
 			dataType == DataType.PositionChanges ||
 			base.IsAllDownloadingSupported(dataType);
 
@@ -178,7 +179,7 @@ public partial class BYDFiMessageAdapter
 
 			foreach (var product in products ?? [])
 				if (product?.Symbol.IsEmpty() == false &&
-					product.Status.EqualsIgnoreCase("NORMAL"))
+					product.State == 0)
 					_products[product.Symbol.NormalizeSymbol()] = product;
 		}
 	}

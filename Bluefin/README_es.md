@@ -1,18 +1,18 @@
 # Conector de Bluefin
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Opera perpetuos de Bluefin en Sui con índice, interés abierto y precio de liquidación a la vista.**
+**Prueba estrategias con los datos guardados de Bluefin Perps (Sui).**
 
 :::cards
-### Cotizaciones en vivo
+### Conexión archivada
 
-Observa el último cruce junto al índice. Compara la diferencia antes y después de un pico de actividad.
+La negociación en Bluefin Perps (Sui) ya había cesado el 04/12/2026. No hay nuevas cotizaciones ni envío de órdenes.
+
+### Cotizaciones guardadas
+
+Compara el precio de la última operación con el índice en ese instante.
 
 ### Interés abierto
 
-Compara el interés abierto al principio y al final del movimiento para ver si creció o disminuyó la exposición total.
-
-### Antes de operar
-
-Revisa el apalancamiento y el precio de liquidación de cada posición. Comprueba la distancia al precio actual.
+Compara el interés abierto al principio y al final de un movimiento del precio.
 :::

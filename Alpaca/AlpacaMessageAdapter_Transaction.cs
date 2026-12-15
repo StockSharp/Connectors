@@ -59,7 +59,10 @@ partial class AlpacaMessageAdapter
 
 	/// <inheritdoc />
 	protected override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
-		=> await _tradingClient.DeleteOrders(cancellationToken);
+	{
+		cancelMsg.ValidateScope();
+		await _tradingClient.DeleteOrders(cancellationToken);
+	}
 
 	private async Task<string> EnsureAccountName(CancellationToken cancellationToken)
 	{

@@ -21,36 +21,49 @@ class HttpClient : BaseLogReceiver
 	// to get readable name after obfuscation
 	public override string Name => nameof(CoinCap) + "_" + nameof(HttpClient);
 
-	public Task<IEnumerable<Asset>> GetAssetsAsync(CancellationToken cancellationToken)
-		=> MakeRequestAsync<IEnumerable<Asset>>(CreateUrl("assets"), CreateRequest(Method.Get), cancellationToken);
-
-	public Task<IEnumerable<Exchange>> GetExchangesAsync(CancellationToken cancellationToken)
-		=> MakeRequestAsync<IEnumerable<Exchange>>(CreateUrl("exchanges"), CreateRequest(Method.Get), cancellationToken);
-
-	public Task<IEnumerable<Market>> GetAssetMarketsAsync(string asset, CancellationToken cancellationToken)
-		=> MakeRequestAsync<IEnumerable<Market>>(CreateUrl($"assets/{asset}/markets"), CreateRequest(Method.Get), cancellationToken);
-
-	public Task<IEnumerable<Market>> GetMarketsAsync(CancellationToken cancellationToken)
-		=> MakeRequestAsync<IEnumerable<Market>>(CreateUrl("markets"), CreateRequest(Method.Get), cancellationToken);
-
-	public Task<IEnumerable<Ohlc>> GetCandlesAsync(string exchange, string interval, string baseId, string quoteId, long? start, long? end, CancellationToken cancellationToken)
+	public async IAsyncEnumerable<Asset> GetAssetsAsync(string search, [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken)
 	{
-		var url = CreateUrl("candles");
-		var qs = url.QueryString;
+		const int limit = 2000;
+		string first = null;
 
-		qs
-			.Append("exchange", exchange)
-			.Append("interval", interval)
-			.Append("baseId", baseId)
-			.Append("quoteId", quoteId);
+		for (var offset = 0; ; offset += limit)
+		{
+			var url = CreateUrl("assets");
+			url.QueryString.Append("limit", limit).Append("offset", offset);
 
-		if (start != null)
-			qs.Append("start", start.Value);
+			if (!search.IsEmpty())
+				url.QueryString.Append("search", search);
 
-		if (end != null)
-			qs.Append("end", end.Value);
+			var page = await MakeRequestAsync<Asset[]>(url, CreateRequest(Method.Get), cancellationToken);
 
-		return MakeRequestAsync<IEnumerable<Ohlc>>(url, CreateRequest(Method.Get), cancellationToken);
+			if (page.Length == 0 || (first != null && page[0].Slug == first))
+				yield break;
+
+			first = page[0].Slug;
+
+			foreach (var asset in page)
+				yield return asset;
+
+			if (page.Length < limit)
+				yield break;
+		}
+	}
+
+	public Task<IEnumerable<Ohlc>> GetCandlesAsync(string asset, string interval, DateTime? start, DateTime? end, CancellationToken cancellationToken)
+		=> MakeRequestAsync<IEnumerable<Ohlc>>(CreateCandlesUrl(asset, interval, start, end), CreateRequest(Method.Get), cancellationToken);
+
+	internal Uri CreateCandlesUrl(string asset, string interval, DateTime? start, DateTime? end)
+	{
+		var url = CreateUrl($"ta/{Uri.EscapeDataString(asset)}/candlesticks");
+		var qs = url.QueryString.Append("interval", interval);
+
+		if (start is { } from)
+			qs.Append("start", (long)from.ToUnix(false));
+
+		if (end is { } to)
+			qs.Append("end", (long)to.ToUnix(false));
+
+		return url;
 	}
 
 	private Url CreateUrl(string methodName, string version = _version)

@@ -252,7 +252,9 @@ class SpotAdapter : NativeAdapter
 	{
 		var orders = await _httpClient.GetOpenOrders(cancellationToken);
 
+		var symbol = cancelMsg.SecurityId == default ? null : cancelMsg.SecurityId.ToSymbol();
 		var items = orders
+			.Where(o => (symbol == null || o.Symbol.EqualsIgnoreCase(symbol)) && (cancelMsg.Side == null || o.Side.ToSide() == cancelMsg.Side))
 			.Select(o => new {
 				orderId = o.OrderId.ToString(),
 				symbol = o.Symbol,

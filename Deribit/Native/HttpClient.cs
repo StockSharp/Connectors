@@ -1,14 +1,8 @@
 namespace StockSharp.Deribit.Native;
 
-class HttpClient : BaseLogReceiver
+class HttpClient(Uri endpoint) : BaseLogReceiver
 {
-	private readonly string _baseUrl;
 	private const string _version = "v2";
-
-	public HttpClient(string address)
-	{
-		_baseUrl = $"https://{address}/api";
-	}
 
 	// to get readable name after obfuscation
 	public override string Name => nameof(Deribit) + "_" + nameof(HttpClient);
@@ -23,26 +17,60 @@ class HttpClient : BaseLogReceiver
 		return MakeRequest<IEnumerable<Symbol>>(CreateUrl($"public/get_instruments?currency={currency}"), CreateRequest(Method.Get), cancellationToken);
 	}
 
-	public async Task<IEnumerable<Trade>> GetTrades(string instrument, long? start, long? end, int? count, CancellationToken cancellationToken)
+	private sealed class TradePage
 	{
-		var request = CreateRequest(Method.Get);
+		[JsonProperty("trades", Required = Required.Always)]
+		public Trade[] Trades { get; set; }
 
-		request
-			.AddParameter("instrument_name", instrument)
-			.AddParameter("sorting", "asc");
+		[JsonProperty("has_more", Required = Required.Always)]
+		public bool HasMore { get; set; }
+	}
 
-		if (start != null)
-			request.AddParameter("start_timestamp", start.Value);
+	public async IAsyncEnumerable<Trade> GetTrades(string instrument, DateTime from, DateTime to, long left,
+		TimeSpan interval, [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken)
+	{
+		long? next = null;
 
-		if (end != null)
-			request.AddParameter("end_timestamp", end.Value);
+		while (left > 0 && from <= to)
+		{
+			var request = CreateRequest(Method.Get)
+				.AddParameter("instrument_name", instrument)
+				.AddParameter("sorting", "asc")
+				.AddParameter("count", Math.Min(1000L, left))
+				.AddParameter("end_timestamp", (long)to.ToUnix(false));
 
-		if (count != null)
-			request.AddParameter("count", count.Value);
+			// A page can end in the middle of a millisecond. Both bounds are inclusive.
+			if (next is long seq)
+				request.AddParameter("start_seq", seq);
+			else
+				request.AddParameter("start_timestamp", (long)from.ToUnix(false));
 
-		dynamic response = await MakeRequest<object>(CreateUrl("public/get_last_trades_by_instrument_and_time"), request, cancellationToken);
+			var page = await MakeRequest<TradePage>(CreateUrl("public/get_last_trades_by_instrument"), request, cancellationToken);
+			var previous = next;
 
-		return ((JToken)response.trades).DeserializeObject<IEnumerable<Trade>>();
+			foreach (var trade in page.Trades.OrderBy(t => t.TradeSeq))
+			{
+				if (trade.TradeSeq < next)
+					continue;
+
+				next = checked(trade.TradeSeq + 1);
+				if (trade.TimeStamp < from)
+					continue;
+				if (trade.TimeStamp > to)
+					yield break;
+
+				yield return trade;
+				if (--left == 0)
+					yield break;
+			}
+
+			if (!page.HasMore)
+				yield break;
+			if (next == previous)
+				throw new InvalidOperationException("Deribit returned no new trade sequence numbers.");
+
+			await interval.Delay(cancellationToken);
+		}
 	}
 
 	public async Task<IEnumerable<Ohlc>> GetCandles(string instrument, long? start, long? end, string resolution, CancellationToken cancellationToken)
@@ -91,7 +119,7 @@ class HttpClient : BaseLogReceiver
 		if (methodName.IsEmpty())
 			throw new ArgumentNullException(nameof(methodName));
 
-		return $"{_baseUrl}/{_version}/{methodName}".To<Uri>();
+		return new Uri(endpoint, $"api/{_version}/{methodName}");
 	}
 
 	private static RestRequest CreateRequest(Method method)
@@ -102,6 +130,9 @@ class HttpClient : BaseLogReceiver
 	private async Task<T> MakeRequest<T>(Uri url, RestRequest request, CancellationToken cancellationToken)
 	{
 		dynamic obj = await request.InvokeAsync(url, this, this.AddVerboseLog, cancellationToken);
+
+		if (obj is JObject result && result["error"] is JObject error)
+			throw new InvalidOperationException((string)error["message"] ?? error.ToString());
 
 		if (obj is JObject && obj.success == false)
 			throw new InvalidOperationException((string)obj.message);

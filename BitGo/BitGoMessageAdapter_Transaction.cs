@@ -113,11 +113,11 @@ public partial class BitGoMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(
 		OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, stop: true);
+
 		EnsureConnected();
 		ValidatePortfolio(cancelMsg.PortfolioName);
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"BitGo group cancellation cannot close margin positions.");
+
 		var filter = new OrderSubscription
 		{
 			SecurityId = cancelMsg.SecurityId,

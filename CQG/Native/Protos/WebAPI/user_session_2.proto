@@ -389,12 +389,10 @@ message PasswordRequest
     // New password that user wants to use. Can be specified only in result of PasswordChangeRoutineClient.
     PASSWORD_TYPE_NEW_STATIC = 3;
 
-    // Currently used password and new password that user wants to use.
-    // Can be specified only in result of PasswordChangeRoutineClient.
-    PASSWORD_TYPE_CUR_AND_NEW_STATIC = 4;
-
     // Non-password request with question e.g., "What is your favorite pet?".
     PASSWORD_TYPE_TEXT = 5;
+
+    reserved 4;
   }
 
   // ID of a request.

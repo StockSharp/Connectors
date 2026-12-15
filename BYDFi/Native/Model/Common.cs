@@ -2,6 +2,9 @@ namespace StockSharp.BYDFi.Native.Model;
 
 sealed class BYDFiResponse<TData>
 {
+	[JsonProperty("success")]
+	public bool? Success { get; init; }
+
 	[JsonProperty("code")]
 	public int Code { get; init; }
 

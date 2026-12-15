@@ -1,12 +1,12 @@
-# Bitmex-Konnektor
+# BitMEX-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Prüfen Sie die frühere Orderwarteschlange bei BitMEX und simulieren Sie die damaligen Gebühren.**
+**Vergleichen Sie aufgezeichnete Handelstage von BitMEX.**
 
 :::cards
-### Gespeicherte Historie
+### Archivierte Verbindung
 
-Die Live-Anbindung ist nicht mehr verfügbar. Öffnen Sie in **Hydra** eine vorhandene Aufzeichnung und prüfen Sie den Zeitraum.
+Der Handel auf BitMEX wurde bis zum 23.09.2026 eingestellt. Neue Kurse und Orders sind nicht verfügbar.
 
 ### Orderwarteschlange
 

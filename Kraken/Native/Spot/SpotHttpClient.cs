@@ -8,7 +8,7 @@ class SpotHttpClient : BaseLogReceiver
 {
 	private readonly SecureString _key;
 	private readonly HashAlgorithm _hasher;
-	private readonly SHA256 _sha256 = SHA256.Create();
+	private readonly Lock _signLock = new();
 	private readonly string _baseUrl;
 
 	private long _nonce;
@@ -248,7 +248,8 @@ class SpotHttpClient : BaseLogReceiver
 		return MakeRequest<object>(uri, ApplySecret(request, uri), cancellationToken);
 	}
 
-	public async Task<string> Withdraw(string currency, decimal volume, WithdrawInfo info, CancellationToken cancellationToken)
+	public async Task<string> Withdraw(string currency, decimal volume, WithdrawInfo info, CancellationToken cancellationToken,
+		string addressId = null, Guid? methodId = null)
 	{
 		if (info == null)
 			throw new ArgumentNullException(nameof(info));
@@ -256,17 +257,33 @@ class SpotHttpClient : BaseLogReceiver
 		if (info.Type != WithdrawTypes.Crypto)
 			throw new NotSupportedException(LocalizedStrings.WithdrawTypeNotSupported.Put(info.Type));
 
-		var uri = CreateUrl("private/Withdraw");
+		if (addressId.IsEmpty() || methodId is null || methodId == Guid.Empty || info.CryptoAddress.IsEmpty())
+			throw new ArgumentException("Kraken requires a verified address ID, method ID and matching crypto address.", nameof(info));
 
-		var request =
-			CreateRequest(Method.Post)
-				.AddParameter("asset", currency)
-				.AddParameter("key", _key.UnSecure())
-				.AddParameter("amount", volume);
+		var uri = CreateUrl("withdrawals", "funding/v1/");
+		var nonce = Interlocked.Increment(ref _nonce).ToString(System.Globalization.CultureInfo.InvariantCulture);
+		var payload = JsonConvert.SerializeObject(new
+		{
+			scope = new { method_id = methodId.Value },
+			address_id = addressId,
+			expected_address = info.CryptoAddress,
+			amount = new
+			{
+				asset_amount = new
+				{
+					asset = new { @class = "currency", name = currency },
+					amount = volume.ToString(System.Globalization.CultureInfo.InvariantCulture),
+				},
+			},
+		});
 
-		dynamic response = await MakeRequest<object>(uri, ApplySecret(request, uri), cancellationToken);
+		var request = new RestRequest((string)null, Method.Post);
+		request.AddBodyAsStr(payload);
+		request.AddHeader("API-Nonce", nonce);
+		Sign(request, uri, nonce, payload);
 
-		return (string)response.refid;
+		dynamic response = await request.InvokeAsync(uri, this, this.AddVerboseLog, cancellationToken);
+		return (string)response.withdrawal_id ?? throw new InvalidOperationException("Kraken returned no withdrawal ID.");
 	}
 
 	private Url CreateUrl(string methodName, string version = "0/")
@@ -282,7 +299,7 @@ class SpotHttpClient : BaseLogReceiver
 		var request = new RestRequest((string)null, method);
 
 		if (method == Method.Post)
-			request.AddParameter("nonce", ++_nonce);
+			request.AddParameter("nonce", Interlocked.Increment(ref _nonce));
 
 		return request;
 	}
@@ -292,7 +309,7 @@ class SpotHttpClient : BaseLogReceiver
 		if (request == null)
 			throw new ArgumentNullException(nameof(request));
 
-		var nonce = (long)request.Parameters.First(p => p.Name == "nonce").Value;
+		var nonce = request.Parameters.First(p => p.Name == "nonce").Value.ToString();
 
 		var encodedArgs = request
 			.Parameters
@@ -300,14 +317,21 @@ class SpotHttpClient : BaseLogReceiver
 			.Select(p => $"{p.Name}={p.Value.ToString().EncodeUrl().UrlEncodeToUpperCase()}")
 			.JoinAnd();
 
-		var urlBytes = url.ToString().Remove(_baseUrl).UTF8();
-		var dataBytes = _sha256.ComputeHash((nonce + encodedArgs).UTF8());
+		return Sign(request, url, nonce, encodedArgs);
+	}
+
+	private RestRequest Sign(RestRequest request, Uri url, string nonce, string encodedArgs)
+	{
+		var urlBytes = url.AbsolutePath.UTF8();
+		var dataBytes = SHA256.HashData((nonce + encodedArgs).UTF8());
 
 		var buffer = new byte[urlBytes.Length + dataBytes.Length];
 		Buffer.BlockCopy(urlBytes, 0, buffer, 0, urlBytes.Length);
 		Buffer.BlockCopy(dataBytes, 0, buffer, urlBytes.Length, dataBytes.Length);
 
-		var signature = _hasher.ComputeHash(buffer).Base64();
+		string signature;
+		using (_signLock.EnterScope())
+			signature = _hasher.ComputeHash(buffer).Base64();
 
 		request
 			.AddHeader("API-Key", _key.UnSecure())

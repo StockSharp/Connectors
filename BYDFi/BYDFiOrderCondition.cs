@@ -212,6 +212,16 @@ public class BYDFiOrderCondition : OrderCondition
 		set => Parameters[nameof(CallbackRate)] = value;
 	}
 
+	/// <summary>Use isolated margin for a newly opened position.</summary>
+	[DataMember]
+	[Display(ResourceType = typeof(LocalizedStrings), Name = LocalizedStrings.IsolatedMarginKey,
+		GroupName = LocalizedStrings.ParametersKey, Order = 8)]
+	public bool IsIsolated
+	{
+		get => (bool?)Parameters.TryGetValue(nameof(IsIsolated)) ?? true;
+		set => Parameters[nameof(IsIsolated)] = value;
+	}
+
 	/// <inheritdoc />
 	public override OrderCondition Clone()
 	{

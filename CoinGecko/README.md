@@ -14,5 +14,5 @@ Plot two assets against the same currency. Compare their percentage moves from a
 
 ### Data access
 
-[Check how to get a CoinGecko key](https://stocksharp.com/s/bsDTSA60/). Add it to the connection settings and try a ticker from your watchlist.
+Use Demo for public REST quotes without a key. For higher limits or Pro access, [get a CoinGecko key](https://stocksharp.com/s/bsDTSA60/) and select the matching plan.
 :::

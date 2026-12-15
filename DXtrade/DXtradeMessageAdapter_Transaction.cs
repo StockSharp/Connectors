@@ -50,7 +50,10 @@ public partial class DXtradeMessageAdapter
 
 	/// <inheritdoc />
 	protected override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
-		=> await _httpClient.CancelOrderGroup(cancelMsg.PortfolioName, default, default, cancellationToken);
+	{
+		cancelMsg.ValidateScope(portfolio: true);
+		await _httpClient.CancelOrderGroup(cancelMsg.PortfolioName, default, default, cancellationToken);
+	}
 
 	/// <inheritdoc />
 	protected override async ValueTask PortfolioLookupAsync(PortfolioLookupMessage lookupMsg, CancellationToken cancellationToken)

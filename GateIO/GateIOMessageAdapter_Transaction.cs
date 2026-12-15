@@ -26,6 +26,10 @@ public partial class GateIOMessageAdapter
 	/// <inheritdoc />
 	protected override ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true, side: cancelMsg.SecurityId == default
+			? !Sections.Contains(GateIOSections.Delivery) && !Sections.Contains(GateIOSections.Options)
+			: cancelMsg.SecurityId.BoardCode is BoardCodes.GateIO or BoardCodes.GateIOPerpetual);
+
 		if (cancelMsg.SecurityId != default)
 		{
 			var adapter = EnsureGetAdapter(cancelMsg.SecurityId);

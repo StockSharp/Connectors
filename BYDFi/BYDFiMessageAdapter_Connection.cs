@@ -33,7 +33,6 @@ public partial class BYDFiMessageAdapter
 				Parent = this,
 			};
 			_socketClient.TickerReceived += OnSocketTickerAsync;
-			_socketClient.RealTickerReceived += OnSocketRealTickerAsync;
 			_socketClient.DepthReceived += OnSocketDepthAsync;
 			_socketClient.KlineReceived += OnSocketKlineAsync;
 			_socketClient.Error += OnSocketErrorAsync;
@@ -79,6 +78,9 @@ public partial class BYDFiMessageAdapter
 	protected override async ValueTask TimeAsync(TimeMessage timeMsg,
 		CancellationToken cancellationToken)
 	{
+		if (_socketClient is { } socket)
+			await socket.PingAsync(CurrentTime, cancellationToken);
+
 		var pollMarket = false;
 		var pollPrivate = false;
 		using (_sync.EnterScope())
@@ -174,6 +176,7 @@ public partial class BYDFiMessageAdapter
 			_portfolioSubscriptions.Clear();
 			_orderSubscriptions.Clear();
 			_trackedOrders.Clear();
+			_triggers.Clear();
 			_transactionSymbols.Clear();
 			_seenAccountTrades.Clear();
 			_seenPublicTrades.Clear();

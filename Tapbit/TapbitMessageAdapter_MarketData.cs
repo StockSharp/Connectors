@@ -77,7 +77,7 @@ public partial class TapbitMessageAdapter
 				"Tapbit does not expose historical Level1 events.");
 
 		var product = GetProduct(mdMsg.SecurityId);
-		await SendLevel1SnapshotAsync(product, mdMsg.TransactionId,
+		await SendLevel1SnapshotAsync(product, [mdMsg.TransactionId],
 			cancellationToken);
 		if (mdMsg.IsHistoryOnly())
 		{
@@ -291,28 +291,31 @@ public partial class TapbitMessageAdapter
 		}.TryFillUnderlyingId(product.BaseAsset?.ToUpperInvariant());
 
 	private async ValueTask SendLevel1SnapshotAsync(TapbitInstrument product,
-		long target, CancellationToken cancellationToken)
+		long[] targets, CancellationToken cancellationToken)
 	{
 		if (product.ProductType == TapbitProductTypes.Spot)
 		{
-			var ticker = await RestClient.GetSpotTickerAsync(product.Symbol,
-				cancellationToken);
-			if (ticker is not null)
-				await SendSpotTickerAsync(product, ticker, target,
-					cancellationToken);
-			return;
+			var ticker = await RestClient.GetSpotTickerAsync(product.Symbol, cancellationToken);
+			if (ticker != null)
+				foreach (var target in targets)
+					await SendSpotTickerAsync(product, ticker, target, cancellationToken);
 		}
-
-		var futuresTicker = await RestClient.GetFuturesTickerAsync(
-			product.Symbol, cancellationToken);
-		if (futuresTicker is not null)
-			await SendFuturesTickerAsync(product, futuresTicker, target,
-				cancellationToken);
+		else
+		{
+			var ticker = await RestClient.GetFuturesTickerAsync(product.Symbol, cancellationToken);
+			if (ticker != null)
+				foreach (var target in targets)
+					await SendFuturesTickerAsync(product, ticker, target, cancellationToken);
+		}
 	}
 
 	private async ValueTask RefreshTopicsAsync(
 		CancellationToken cancellationToken)
 	{
+		var socket = _socketClient;
+		if (socket == null)
+			return;
+
 		string[] topics;
 		using (_sync.EnterScope())
 		{
@@ -334,7 +337,7 @@ public partial class TapbitMessageAdapter
 
 			topics = [.. result];
 		}
-		await SocketClient.SetTopicsAsync(topics, cancellationToken);
+		await socket.SetTopicsAsync(topics, cancellationToken);
 	}
 
 	private async ValueTask UnsubscribeLevel1Async(long transactionId,
@@ -622,8 +625,35 @@ public partial class TapbitMessageAdapter
 	private async ValueTask PollMarketAsync(
 		CancellationToken cancellationToken)
 	{
+		if (_socketClient == null)
+			await PollSnapshotsAsync(cancellationToken);
+
 		await PollPublicTradesAsync(cancellationToken);
 		await PollCandlesAsync(cancellationToken);
+	}
+
+	private async ValueTask PollSnapshotsAsync(CancellationToken cancellationToken)
+	{
+		(TapbitInstrument Product, long[] Targets)[] tickers;
+		(TapbitInstrument Product, (long Id, int Depth)[] Targets)[] books;
+		using (_sync.EnterScope())
+		{
+			tickers = [.. _level1Subscriptions.GroupBy(pair => new ProductKey(pair.Value.ProductType, pair.Value.Symbol))
+				.Select(group => (_products[group.Key], group.Select(pair => pair.Key).ToArray()))];
+			books = [.. _depthSubscriptions.GroupBy(pair => new ProductKey(pair.Value.ProductType, pair.Value.Symbol))
+				.Select(group => (_products[group.Key], group.Select(pair => (pair.Key, pair.Value.Depth)).ToArray()))];
+		}
+
+		foreach (var (product, targets) in tickers)
+			await SendLevel1SnapshotAsync(product, targets, cancellationToken);
+
+		foreach (var (product, targets) in books)
+		{
+			var book = await RestClient.GetOrderBookAsync(product, targets.Max(t => t.Depth), cancellationToken);
+			if (book != null)
+				foreach (var (target, depth) in targets)
+					await SendBookAsync(product, book, depth, target, cancellationToken);
+		}
 	}
 
 	private async ValueTask PollPublicTradesAsync(

@@ -58,6 +58,9 @@ partial class TradeOgreMessageAdapter
 	/// <inheritdoc />
 	protected override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(portfolio: true);
+		cancelMsg.ValidatePortfolio(PortfolioName);
+
 		await _httpClient.CancelOrderAsync("all", cancellationToken);
 
 		await SendOutMessageAsync(new ExecutionMessage

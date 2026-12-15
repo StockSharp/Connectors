@@ -7,9 +7,8 @@ sealed class BYDFiWebSocketClient : BaseLogReceiver
 	private readonly WorkingTime _workingTime;
 	private readonly int _reconnectAttempts;
 	private readonly SemaphoreSlim _transition = new(1, 1);
-	private readonly Lock _sync = new();
-	private readonly HashSet<string> _streams =
-		new(StringComparer.OrdinalIgnoreCase);
+	private HashSet<BYDFiStream> _streams = [];
+	private DateTime _nextPing;
 	private readonly JsonSerializerSettings _jsonSettings = new()
 	{
 		DateParseHandling = DateParseHandling.None,
@@ -31,13 +30,11 @@ sealed class BYDFiWebSocketClient : BaseLogReceiver
 
 	public override string Name => "BYDFi_WebSocket";
 
-	public event Func<BYDFiWsTicker, CancellationToken, ValueTask>
+	public event Func<BYDFiTicker, CancellationToken, ValueTask>
 		TickerReceived;
-	public event Func<BYDFiWsRealTicker, CancellationToken, ValueTask>
-		RealTickerReceived;
-	public event Func<BYDFiWsDepth, CancellationToken, ValueTask>
+	public event Func<BYDFiOrderBook, CancellationToken, ValueTask>
 		DepthReceived;
-	public event Func<BYDFiWsKline, CancellationToken, ValueTask>
+	public event Func<BYDFiKline, CancellationToken, ValueTask>
 		KlineReceived;
 	public event Func<Exception, CancellationToken, ValueTask> Error;
 	public event Func<ConnectionStates, CancellationToken, ValueTask>
@@ -51,37 +48,37 @@ sealed class BYDFiWebSocketClient : BaseLogReceiver
 		base.DisposeManaged();
 	}
 
-	public async ValueTask SetStreamsAsync(IEnumerable<string> streams,
-		CancellationToken cancellationToken)
+	public async ValueTask SetStreamsAsync(HashSet<BYDFiStream> desired, CancellationToken cancellationToken)
 	{
-		var desired = (streams ?? [])
-			.Where(static value => !value.IsEmpty())
-			.Select(ValidateStream)
-			.Distinct(StringComparer.OrdinalIgnoreCase)
-			.OrderBy(static value => value,
-				StringComparer.OrdinalIgnoreCase)
-			.ToArray();
 		await _transition.WaitAsync(cancellationToken);
 		try
 		{
-			using (_sync.EnterScope())
-			{
-				if (_streams.SetEquals(desired))
-					return;
-				_streams.Clear();
-				_streams.AddRange(desired);
-			}
-			await DisposeClientAsync(cancellationToken);
-			if (desired.Length == 0)
+			if (_streams.SetEquals(desired) && _client is not null)
 				return;
-			var client = _client = CreateClient(BuildEndpoint(desired));
 			try
 			{
-				await client.ConnectAsync(cancellationToken);
+				if (desired.Count == 0)
+					await DisposeClientAsync(cancellationToken);
+				else
+				{
+					if (_client is null)
+					{
+						_client = CreateClient(_endpoint);
+						await _client.ConnectAsync(cancellationToken);
+					}
+
+					foreach (var stream in _streams.Except(desired))
+						await _client.SendAsync(stream.Request(false), cancellationToken);
+					foreach (var stream in desired.Except(_streams))
+						await _client.SendAsync(stream.Request(true), cancellationToken);
+				}
+
+				_streams = desired;
 			}
 			catch
 			{
-				await DisposeClientAsync(cancellationToken);
+				_streams = [];
+				await DisposeClientAsync(CancellationToken.None);
 				throw;
 			}
 		}
@@ -91,14 +88,22 @@ sealed class BYDFiWebSocketClient : BaseLogReceiver
 		}
 	}
 
+	public async ValueTask PingAsync(DateTime now, CancellationToken cancellationToken)
+	{
+		if (now < _nextPing || _client is not { IsConnected: true } client)
+			return;
+
+		_nextPing = now.AddSeconds(15);
+		await client.SendAsync(new { method = "ping" }, cancellationToken);
+	}
+
 	public async ValueTask DisconnectAsync(
 		CancellationToken cancellationToken)
 	{
 		await _transition.WaitAsync(cancellationToken);
 		try
 		{
-			using (_sync.EnterScope())
-				_streams.Clear();
+			_streams = [];
 			await DisposeClientAsync(cancellationToken);
 		}
 		finally
@@ -154,6 +159,10 @@ sealed class BYDFiWebSocketClient : BaseLogReceiver
 	private async ValueTask OnStateChangedAsync(ConnectionStates state,
 		CancellationToken cancellationToken)
 	{
+		if (state == ConnectionStates.Restored && _client is { } client)
+			foreach (var stream in _streams)
+				await client.SendAsync(stream.Request(true), cancellationToken);
+
 		if (StateChanged is { } handler)
 			await handler.InvokeAsync(state, cancellationToken);
 	}
@@ -173,29 +182,23 @@ sealed class BYDFiWebSocketClient : BaseLogReceiver
 		}
 		try
 		{
-			var header = Deserialize<BYDFiWsHeader>(payload);
-			switch (header?.Event)
+			var envelope = Deserialize<BYDFiWsEnvelope>(payload);
+			switch (envelope.Channel)
 			{
-				case "24hrTicker":
-					if (TickerReceived is { } tickerHandler)
-						await tickerHandler.InvokeAsync(Deserialize<BYDFiWsTicker>(
-							payload), cancellationToken);
+				case "push.ticker" when TickerReceived is { } tickerHandler:
+					await tickerHandler.InvokeAsync(envelope.Data.ToObject<BYDFiTicker>(), cancellationToken);
 					break;
-				case "tradePriceUpdate":
-					if (RealTickerReceived is { } priceHandler)
-						await priceHandler.InvokeAsync(Deserialize<BYDFiWsRealTicker>(
-							payload), cancellationToken);
+				case "push.depth.full" when DepthReceived is { } depthHandler:
+					var book = envelope.Data.ToObject<BYDFiOrderBook>();
+					book.Symbol = envelope.Symbol;
+					book.EventTime = envelope.Ts;
+					await depthHandler.InvokeAsync(book, cancellationToken);
 					break;
-				case "depthUpdate":
-					if (DepthReceived is { } depthHandler)
-						await depthHandler.InvokeAsync(Deserialize<BYDFiWsDepth>(payload),
-							cancellationToken);
+				case "push.kline" when KlineReceived is { } candleHandler:
+					await candleHandler.InvokeAsync(envelope.Data.ToObject<BYDFiKline>(), cancellationToken);
 					break;
-				case "kline":
-					if (KlineReceived is { } candleHandler)
-						await candleHandler.InvokeAsync(Deserialize<BYDFiWsKline>(
-							payload), cancellationToken);
-					break;
+				case "rs.error":
+					throw new InvalidDataException($"BYDFi subscription failed: {envelope.Data}");
 			}
 		}
 		catch (Exception error)
@@ -217,20 +220,6 @@ sealed class BYDFiWebSocketClient : BaseLogReceiver
 			await handler.InvokeAsync(error, cancellationToken);
 		else
 			this.AddErrorLog(error);
-	}
-
-	private string BuildEndpoint(IEnumerable<string> streams)
-		=> _endpoint + "/" + string.Join('/', streams);
-
-	private static string ValidateStream(string value)
-	{
-		value = value.Trim();
-		if (value.Length is < 3 or > 128 || value.Any(static ch =>
-			!(char.IsLetterOrDigit(ch) || ch is '-' or '_' or '@' or '!' or
-				'.')))
-			throw new ArgumentException(
-				$"Invalid BYDFi WebSocket stream '{value}'.", nameof(value));
-		return value;
 	}
 
 	private static string ValidateEndpoint(string value)

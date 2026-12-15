@@ -1,49 +1,31 @@
 namespace StockSharp.CoinCap;
 
-using Ecng.Configuration;
-
 public partial class CoinCapMessageAdapter
 {
-	private readonly PairSet<string, string> _assets = new(StringComparer.InvariantCultureIgnoreCase);
-	private readonly Dictionary<string, string> _exchanges = new(StringComparer.InvariantCultureIgnoreCase);
-	private readonly Dictionary<string, TradesPusherClient> _tradesPushers = new(StringComparer.InvariantCultureIgnoreCase);
-	private readonly Dictionary<string, SecurityId> _pricesAssets = new(StringComparer.InvariantCultureIgnoreCase);
+	private readonly Dictionary<string, string> _assets = new(StringComparer.OrdinalIgnoreCase);
+	private readonly CachedSynchronizedDictionary<long, (string Asset, SecurityId Id)> _subscriptions = new();
 	private PricesPusherClient _pricesPusher;
 
-	private static string GetBoardCode(string exchangeId)
+	private static bool IsValid(Asset asset)
+		=> !asset.Slug.IsEmpty() && !asset.Symbol.IsEmpty() && !asset.Symbol.Contains('/');
+
+	private async ValueTask<string> ResolveAssetAsync(SecurityId id, CancellationToken cancellationToken)
 	{
-		var provider = ConfigManager.TryGetService<IBoardMessageProvider>();
+		// CoinCap v3 publishes one aggregate USD price per asset, never a venue trade.
+		if (!id.IsAssociated(BoardCodes.CoinCap) || id.SecurityCode?.Split('/') is not [var symbol, var quote]
+			|| symbol.IsEmpty() || !quote.EqualsIgnoreCase("USD"))
+			return null;
 
-		if (provider is null)
-			return exchangeId;
+		if (_assets.TryGetValue(symbol, out var slug))
+			return slug;
 
-		var board = provider.Lookup(new() { Like = exchangeId }).FirstOrDefault();
-		return board?.Code ?? exchangeId;
-	}
-
-	private static Tuple<string, string> ToSymbols(SecurityId securityId)
-	{
-		var parts = securityId.SecurityCode.Split('/');
-
-		if (parts.Length != 2)
-			throw new InvalidOperationException(LocalizedStrings.WrongSecCode.Put(securityId));
-
-		return Tuple.Create(parts[0], parts[1]);
-	}
-
-	private async ValueTask EnsureInitAsync(CancellationToken cancellationToken)
-	{
-		if (_assets.Count == 0)
+		await foreach (var asset in _httpClient.GetAssetsAsync(symbol, cancellationToken))
 		{
-			foreach (var asset in await _httpClient.GetAssetsAsync(cancellationToken))
-				_assets.Add(asset.Symbol, asset.Id);
+			if (IsValid(asset) && asset.Symbol.EqualsIgnoreCase(symbol))
+				return _assets[symbol] = asset.Slug;
 		}
 
-		if (_exchanges.Count == 0)
-		{
-			foreach (var exchange in await _httpClient.GetExchangesAsync(cancellationToken))
-				_exchanges[GetBoardCode(exchange.ExchangeId)] = exchange.ExchangeId;
-		}
+		return null;
 	}
 
 	/// <inheritdoc />
@@ -51,40 +33,36 @@ public partial class CoinCapMessageAdapter
 	{
 		await SendSubscriptionReplyAsync(lookupMsg.TransactionId, cancellationToken);
 
-		await EnsureInitAsync(cancellationToken);
-
 		var secTypes = lookupMsg.GetSecurityTypes();
+		var skip = Math.Max(0, lookupMsg.Skip ?? 0);
 		var left = lookupMsg.Count ?? long.MaxValue;
+		var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-		foreach (var market in await _httpClient.GetMarketsAsync(cancellationToken))
+		await foreach (var asset in _httpClient.GetAssetsAsync(lookupMsg.SecurityId.SecurityCode?.Split('/')[0], cancellationToken))
 		{
-			var secCode = $"{market.BaseSymbol}/{market.QuoteSymbol}".ToUpperInvariant();
+			if (!IsValid(asset) || !seen.Add(asset.Symbol))
+				continue;
 
-			var secMsg1 = new SecurityMessage
+			// A symbol can be shared by multiple assets. Keep the first ranked slug.
+			_assets.TryAdd(asset.Symbol, asset.Slug);
+			var security = new SecurityMessage
 			{
-				SecurityId = new SecurityId { SecurityCode = secCode, BoardCode = GetBoardCode(market.ExchangeId), },
+				SecurityId = new SecurityId
+				{
+					SecurityCode = $"{asset.Symbol.ToUpperInvariant()}/USD",
+					BoardCode = BoardCodes.CoinCap,
+				},
+				Name = asset.Name,
 				OriginalTransactionId = lookupMsg.TransactionId,
 			}.FillDefaultCryptoFields();
 
-			if (secMsg1.IsMatch(lookupMsg, secTypes))
-			{
-				await SendOutMessageAsync(secMsg1, cancellationToken);
-				if (--left <= 0)
-					break;
-			}
+			if (!security.IsMatch(lookupMsg, secTypes) || skip-- > 0)
+				continue;
 
-			var secMsg2 = new SecurityMessage
-			{
-				SecurityId = new SecurityId { SecurityCode = secCode, BoardCode = BoardCodes.CoinCap, },
-				OriginalTransactionId = lookupMsg.TransactionId,
-			}.FillDefaultCryptoFields();
+			await SendOutMessageAsync(security, cancellationToken);
 
-			if (secMsg2.IsMatch(lookupMsg, secTypes))
-			{
-				await SendOutMessageAsync(secMsg2, cancellationToken);
-				if (--left <= 0)
-					break;
-			}
+			if (--left <= 0)
+				break;
 		}
 
 		await SendSubscriptionResultAsync(lookupMsg, cancellationToken);
@@ -93,105 +71,104 @@ public partial class CoinCapMessageAdapter
 	/// <inheritdoc />
 	protected override async ValueTask OnLevel1SubscriptionAsync(MarketDataMessage mdMsg, CancellationToken cancellationToken)
 	{
-		await EnsureInitAsync(cancellationToken);
+		if (!mdMsg.IsSubscribe)
+		{
+			await SendSubscriptionReplyAsync(mdMsg.TransactionId, cancellationToken);
 
-		var symbols = ToSymbols(mdMsg.SecurityId);
+			if (_subscriptions.TryGetValue(mdMsg.OriginalTransactionId, out var original))
+			{
+				_subscriptions.Remove(mdMsg.OriginalTransactionId);
 
-		if (!symbols.Item2.EqualsIgnoreCase("USD") && !symbols.Item2.EqualsIgnoreCase("USDT"))
+				if (!_subscriptions.CachedValues.Any(s => s.Asset == original.Asset))
+					await UpdatePricesAsync(cancellationToken);
+			}
+
+			return;
+		}
+
+		var asset = await ResolveAssetAsync(mdMsg.SecurityId, cancellationToken);
+		if (asset == null)
 		{
 			await SendSubscriptionNotSupportedAsync(mdMsg.TransactionId, cancellationToken);
 			return;
 		}
 
-		if (!_assets.TryGetValue(symbols.Item1, out var asset))
+		var first = !_subscriptions.CachedValues.Any(s => s.Asset == asset);
+		_subscriptions.Add(mdMsg.TransactionId, (asset, mdMsg.SecurityId));
+
+		if (first)
 		{
-			await SendSubscriptionNotSupportedAsync(mdMsg.TransactionId, cancellationToken);
-			return;
+			try
+			{
+				await UpdatePricesAsync(cancellationToken);
+			}
+			catch
+			{
+				_subscriptions.Remove(mdMsg.TransactionId);
+				throw;
+			}
 		}
 
 		await SendSubscriptionReplyAsync(mdMsg.TransactionId, cancellationToken);
-
-		if (mdMsg.IsSubscribe)
-		{
-			if (!_pricesAssets.ContainsKey(asset))
-			{
-				_pricesAssets.Add(asset, mdMsg.SecurityId);
-				await ReCreatePricesPusherAsync(cancellationToken);
-			}
-
-			await SendSubscriptionResultAsync(mdMsg, cancellationToken);
-		}
-		else
-		{
-			if (_pricesAssets.Remove(asset))
-				await ReCreatePricesPusherAsync(cancellationToken);
-		}
+		await SendSubscriptionResultAsync(mdMsg, cancellationToken);
 	}
 
-	private async ValueTask ReCreatePricesPusherAsync(CancellationToken cancellationToken)
+	private async ValueTask UpdatePricesAsync(CancellationToken cancellationToken)
 	{
-		if (_pricesPusher != null)
+		var previous = _pricesPusher;
+		var assets = _subscriptions.CachedValues.Select(s => s.Asset).Distinct().ToArray();
+		PricesPusherClient next = null;
+
+		if (assets.Length > 0)
 		{
-			_pricesPusher.PricesChanged -= PricesPusherOnPricesChanged;
-			await _pricesPusher.DisconnectAsync(cancellationToken);
-			_pricesPusher.Dispose();
-			_pricesPusher = null;
+			next = new(WebSocketEndpoint, assets, Token, ReConnectionSettings.AttemptCount, ReConnectionSettings.WorkingTime) { Parent = this };
+			next.PricesChanged += OnPricesChanged;
+			next.Error += SendOutErrorAsync;
+
+			try
+			{
+				await next.ConnectAsync(cancellationToken);
+			}
+			catch
+			{
+				next.Dispose();
+				throw;
+			}
 		}
 
-		if (_pricesAssets.Count == 0)
+		_pricesPusher = next;
+		if (previous == null)
 			return;
 
-		_pricesPusher = new PricesPusherClient(WebSocketEndpoint, _pricesAssets.Keys, ReConnectionSettings.AttemptCount, ReConnectionSettings.WorkingTime) { Parent = this };
-		_pricesPusher.PricesChanged += PricesPusherOnPricesChanged;
-		await _pricesPusher.ConnectAsync(cancellationToken);
-	}
+		previous.PricesChanged -= OnPricesChanged;
+		previous.Error -= SendOutErrorAsync;
 
-	private async ValueTask PricesPusherOnPricesChanged(IDictionary<string, double> prices, CancellationToken cancellationToken)
-	{
-		foreach (var kv in prices)
+		try
 		{
-			if (_pricesAssets.TryGetValue(kv.Key, out var secId))
-			{
-				await SendOutMessageAsync(new Level1ChangeMessage { SecurityId = secId, ServerTime = CurrentTime }
-					.TryAdd(Level1Fields.LastTradePrice, (decimal)kv.Value), cancellationToken);
-			}
+			await previous.DisconnectAsync(cancellationToken);
+		}
+		catch (Exception ex) when (ex is not OperationCanceledException)
+		{
+			await SendOutErrorAsync(ex, cancellationToken);
+		}
+		finally
+		{
+			previous.Dispose();
 		}
 	}
 
-	/// <inheritdoc />
-	protected override async ValueTask OnTicksSubscriptionAsync(MarketDataMessage mdMsg, CancellationToken cancellationToken)
+	private async ValueTask OnPricesChanged(IDictionary<string, decimal> prices, CancellationToken cancellationToken)
 	{
-		await EnsureInitAsync(cancellationToken);
-
-		if (!_exchanges.TryGetValue(mdMsg.SecurityId.BoardCode, out var exchange))
+		foreach (var (id, subscription) in _subscriptions.CachedPairs)
 		{
-			await SendSubscriptionNotSupportedAsync(mdMsg.TransactionId, cancellationToken);
-			return;
-		}
-
-		await SendSubscriptionReplyAsync(mdMsg.TransactionId, cancellationToken);
-
-		if (mdMsg.IsSubscribe)
-		{
-			if (!_tradesPushers.ContainsKey(exchange))
+			if (prices.TryGetValue(subscription.Asset, out var price))
 			{
-				var pusher = new TradesPusherClient(WebSocketEndpoint, exchange, ReConnectionSettings.AttemptCount, ReConnectionSettings.WorkingTime) { Parent = this };
-				_tradesPushers.Add(exchange, pusher);
-
-				pusher.NewTrade += PusherOnNewTrade;
-				await pusher.ConnectAsync(cancellationToken);
-			}
-
-			await SendSubscriptionResultAsync(mdMsg, cancellationToken);
-		}
-		else
-		{
-			if (_tradesPushers.TryGetValue(exchange, out var pusher))
-			{
-				pusher.NewTrade -= PusherOnNewTrade;
-				await pusher.DisconnectAsync(cancellationToken);
-				pusher.Dispose();
-				_tradesPushers.Remove(exchange);
+				await SendOutMessageAsync(new Level1ChangeMessage
+				{
+					SecurityId = subscription.Id,
+					OriginalTransactionId = id,
+					ServerTime = CurrentTime,
+				}.TryAdd(Level1Fields.LastTradePrice, price), cancellationToken);
 			}
 		}
 	}
@@ -199,15 +176,15 @@ public partial class CoinCapMessageAdapter
 	/// <inheritdoc />
 	protected override async ValueTask OnTFCandlesSubscriptionAsync(MarketDataMessage mdMsg, CancellationToken cancellationToken)
 	{
-		var tf = mdMsg.GetTimeFrame();
-		var tfName = tf.ToNative();
-
 		if (!mdMsg.IsSubscribe)
+		{
+			await SendSubscriptionReplyAsync(mdMsg.TransactionId, cancellationToken);
 			return;
+		}
 
-		await EnsureInitAsync(cancellationToken);
-
-		if (!_exchanges.TryGetValue(mdMsg.SecurityId.BoardCode, out var exchange))
+		var tf = mdMsg.GetTimeFrame();
+		var asset = await ResolveAssetAsync(mdMsg.SecurityId, cancellationToken);
+		if (asset == null || !Extensions.TimeFrames.TryGetValue(tf, out var interval))
 		{
 			await SendSubscriptionNotSupportedAsync(mdMsg.TransactionId, cancellationToken);
 			return;
@@ -215,58 +192,35 @@ public partial class CoinCapMessageAdapter
 
 		await SendSubscriptionReplyAsync(mdMsg.TransactionId, cancellationToken);
 
-		var symbols = ToSymbols(mdMsg.SecurityId);
-		var from = mdMsg.From ?? DateTime.MinValue;
-		var to = mdMsg.To ?? DateTime.UtcNow;
 		var left = mdMsg.Count ?? long.MaxValue;
-
-		var candles = await _httpClient.GetCandlesAsync(exchange, tfName, _assets.GetValue(symbols.Item1), _assets.GetValue(symbols.Item2), (long?)from.ToUnix(false), (long)to.ToUnix(false), cancellationToken);
+		var candles = await _httpClient.GetCandlesAsync(asset, interval, mdMsg.From, mdMsg.To, cancellationToken);
 
 		foreach (var candle in candles.OrderBy(c => c.Period))
 		{
-			await ProcessCandleAsync(candle, mdMsg.SecurityId, tf, mdMsg.TransactionId, cancellationToken);
+			if (candle.Period == default || candle.Open == null || candle.High == null || candle.Low == null || candle.Close == null)
+				throw new InvalidOperationException(LocalizedStrings.InvalidValue);
+
+			if (candle.Period < mdMsg.From || candle.Period > mdMsg.To || candle.Period + tf > CurrentTime)
+				continue;
+
+			await SendOutMessageAsync(new TimeFrameCandleMessage
+			{
+				SecurityId = mdMsg.SecurityId,
+				TypedArg = tf,
+				OpenPrice = candle.Open.Value,
+				ClosePrice = candle.Close.Value,
+				HighPrice = candle.High.Value,
+				LowPrice = candle.Low.Value,
+				TotalVolume = candle.Volume ?? 0,
+				OpenTime = candle.Period,
+				State = CandleStates.Finished,
+				OriginalTransactionId = mdMsg.TransactionId,
+			}, cancellationToken);
+
 			if (--left <= 0)
 				break;
 		}
 
 		await SendSubscriptionFinishedAsync(mdMsg.TransactionId, cancellationToken);
-	}
-
-	private ValueTask ProcessCandleAsync(Ohlc candle, SecurityId secId, TimeSpan timeFrame, long originTransId, CancellationToken cancellationToken)
-	{
-		return SendOutMessageAsync(new TimeFrameCandleMessage
-		{
-			SecurityId = secId,
-			TypedArg = timeFrame,
-			OpenPrice = candle.Open?.ToDecimal() ?? 0,
-			ClosePrice = candle.Close?.ToDecimal() ?? 0,
-			HighPrice = candle.High?.ToDecimal() ?? 0,
-			LowPrice = candle.Low?.ToDecimal() ?? 0,
-			TotalVolume = candle.Volume?.ToDecimal() ?? 0,
-			OpenTime = candle.Period,
-			State = CandleStates.Finished,
-			OriginalTransactionId = originTransId,
-		}, cancellationToken);
-	}
-
-	private ValueTask PusherOnNewTrade(Trade trade, CancellationToken cancellationToken)
-	{
-		if (!_assets.TryGetKey(trade.Base, out var baseAsset))
-			baseAsset = trade.Base;
-
-		if (!_assets.TryGetKey(trade.Quote, out var quoteAsset))
-			quoteAsset = trade.Quote;
-
-		var secId = new SecurityId { SecurityCode = $"{baseAsset}/{quoteAsset}", BoardCode = GetBoardCode(trade.Exchange) };
-
-		return SendOutMessageAsync(new ExecutionMessage
-		{
-			DataTypeEx = DataType.Ticks,
-			SecurityId = secId,
-			ServerTime = trade.Timestamp,
-			TradePrice = (decimal)trade.Price,
-			TradeVolume = (decimal)trade.Volume,
-			OriginSide = trade.Direction.ToSide(),
-		}, cancellationToken);
 	}
 }

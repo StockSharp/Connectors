@@ -162,10 +162,10 @@ public partial class CoinDCXMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(
 		OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true, side: true, portfolio: true);
+
 		EnsurePrivateReady();
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"CoinDCX spot bulk cancellation cannot close positions.");
+		cancelMsg.ValidatePortfolio(GetPortfolioName());
 
 		if (!cancelMsg.SecurityId.SecurityCode.IsEmpty())
 		{

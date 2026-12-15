@@ -436,16 +436,23 @@ class PrivatePusherClient : BaseAuthPusherClient
 	public ValueTask UnsubscribeOrders(long originTransId, CancellationToken cancellationToken)
 		=> Unsubscribe(originTransId, PusherChannels.Orders, arg => arg.instType = Extensions.Any.ToNative(), cancellationToken);
 
+	internal static ExpandoObject CreateOrderArgument(long instrumentCode, string clientOrderId)
+	{
+		ArgumentOutOfRangeException.ThrowIfNegativeOrZero(instrumentCode);
+		dynamic arg = new ExpandoObject();
+		arg.instIdCode = instrumentCode;
+		arg.clOrdId = clientOrderId;
+		return arg;
+	}
+
 	public ValueTask PlaceOrder(
-		string clientOrderId, string instrumentId,
+		string clientOrderId, long instrumentCode,
 		string side, decimal? price, decimal volume,
 		string ordType, bool? closePosition,
 		string tfMode, CancellationToken cancellationToken)
 	{
-		dynamic orderArg = new ExpandoObject();
+		dynamic orderArg = CreateOrderArgument(instrumentCode, clientOrderId);
 		orderArg.tdMode   = tfMode;
-		orderArg.instId   = instrumentId;
-		orderArg.clOrdId  = clientOrderId;
 		orderArg.side     = side;
 		orderArg.ordType  = ordType;
 		orderArg.sz       = volume;
@@ -462,12 +469,10 @@ class PrivatePusherClient : BaseAuthPusherClient
 	}
 
 	public ValueTask AmendOrder(
-		string clientOrderId, string instrumentId, string reqId,
+		string clientOrderId, long instrumentCode, string reqId,
 		decimal? price, decimal? volume, CancellationToken cancellationToken)
 	{
-		dynamic orderArg = new ExpandoObject();
-		orderArg.instId = instrumentId;
-		orderArg.clOrdId = clientOrderId;
+		dynamic orderArg = CreateOrderArgument(instrumentCode, clientOrderId);
 		orderArg.reqId = reqId;
 
 		if (price != null)
@@ -480,13 +485,9 @@ class PrivatePusherClient : BaseAuthPusherClient
 		return Send(clientOrderId, Operations.AmendOrder, (object)orderArg, cancellationToken);
 	}
 
-	public ValueTask CancelOrder(string instrumentId, string id, string clientOrderId, CancellationToken cancellationToken)
+	public ValueTask CancelOrder(long instrumentCode, string id, string clientOrderId, CancellationToken cancellationToken)
 	{
-		dynamic orderArg = new
-		{
-			instId   = instrumentId,
-			clOrdId  = clientOrderId,
-		};
+		var orderArg = CreateOrderArgument(instrumentCode, clientOrderId);
 
 		this.AddVerboseLog("cancel {0}", clientOrderId);
 		return Send(id, Operations.CancelOrder, (object)orderArg, cancellationToken);

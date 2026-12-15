@@ -130,11 +130,10 @@ public partial class CowProtocolMessageAdapter
 		OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true, side: true, portfolio: true);
+
 		EnsureTradingReady();
 		ValidatePortfolio(cancelMsg.PortfolioName);
-		if (!cancelMsg.Mode.HasFlag(OrderGroupCancelModes.CancelOrders))
-			throw new NotSupportedException(
-				"CoW Protocol group cancellation supports open orders only.");
 		var orders = await LoadAccountOrdersAsync(10_000,
 			cancellationToken);
 		var errors = new List<Exception>();

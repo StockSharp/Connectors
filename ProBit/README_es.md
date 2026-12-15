@@ -1,18 +1,18 @@
 # Conector de ProBit Global
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**¿Una gran operación o cientos de pequeñas? Analiza un pico de volumen en ProBit Global.**
+**Prueba estrategias con los datos guardados de ProBit Global.**
 
 :::cards
-### Dentro de una vela
+### Conexión archivada
 
-Elige una vela de gran volumen. Consulta la cinta para ver si hubo unas pocas operaciones grandes o muchas pequeñas.
+La negociación en ProBit Global ya había cesado el 28/01/2026. No hay nuevas cotizaciones ni envío de órdenes.
 
-### Cada operación cuenta
+### Datos disponibles
 
-Guarda las operaciones en **Hydra**. Reproduce un salto de precio y observa cuántas operaciones se cruzaron y de qué tamaño.
+Comprueba en **Hydra** los instrumentos, las fechas y los tipos de datos guardados.
 
-### Una señal para tu robot
+### Reproducción
 
-Guarda las velas en **Hydra** y prueba un umbral de volumen en **Designer**. Cuenta las señales de un día.
+Elige una sesión en **Designer** y compara las ejecuciones simuladas con las operaciones guardadas.
 :::

@@ -115,6 +115,7 @@ public partial class CexMessageAdapter : MessageAdapter
 		if (_pusherClient == null)
 			throw new InvalidOperationException(LocalizedStrings.ConnectionNotOk);
 
+		_publicBooks.Clear();
 		_httpClient.Dispose();
 		_httpClient = null;
 
@@ -167,6 +168,7 @@ public partial class CexMessageAdapter : MessageAdapter
 			_authenticator = null;
 		}
 
+		_publicBooks.Clear();
 		_orderBooks.Clear();
 		_msgsByTransId.Clear();
 		_candleTransactionIds.Clear();

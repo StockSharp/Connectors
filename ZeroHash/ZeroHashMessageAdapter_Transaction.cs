@@ -155,11 +155,11 @@ public partial class ZeroHashMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(
 		OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, stop: true);
+
 		EnsureConnected();
 		ValidatePortfolio(cancelMsg.PortfolioName);
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"Zero Hash bulk cancellation cannot close positions.");
+
 		var response = await RestClient.GetOpenOrdersAsync(new()
 		{
 			Accounts = [AccountCode],

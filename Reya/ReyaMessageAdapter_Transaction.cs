@@ -69,11 +69,11 @@ public partial class ReyaMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(
 		OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, stop: true, securityTypes: true);
+
 		EnsureAccountReady();
 		ValidatePortfolio(cancelMsg.PortfolioName);
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"Reya bulk cancellation does not close positions.");
+
 		_ = Signer;
 		if (cancelMsg.SecurityTypes is { Length: > 0 } &&
 			!cancelMsg.SecurityTypes.Contains(SecurityTypes.Future) &&

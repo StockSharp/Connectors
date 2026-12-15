@@ -8,7 +8,7 @@ public partial class CoinGeckoMessageAdapter
 	{
 		if (_rest is not null || _socket is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Token.IsEmpty())
+		if (Tier != CoinGeckoApiTiers.Demo && Token.IsEmpty())
 			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
 		QuoteCurrency = CoinGeckoExtensions.NormalizeCurrency(QuoteCurrency);
 		ValidateSocketEndpoint(SocketEndpoint);

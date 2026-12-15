@@ -92,15 +92,12 @@ public partial class GeminiMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(
 		OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(portfolio: true);
+
 		EnsurePrivateWebSocketReady();
+		cancelMsg.ValidatePortfolio(GetPortfolioName());
 		await EnsureTradingOrderStreamAsync(cancellationToken);
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"Gemini bulk cancellation cannot close positions.");
-		if (!cancelMsg.SecurityId.SecurityCode.IsEmpty() || cancelMsg.Side is not null)
-			throw new NotSupportedException(
-				"Gemini WebSocket bulk cancellation applies to all account orders and " +
-				"does not accept symbol or side filters.");
+
 		await WsClient.CancelAllOrdersAsync(cancellationToken);
 	}
 

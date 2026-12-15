@@ -60,6 +60,8 @@ public partial class DeribitMessageAdapter
 	/// <inheritdoc />
 	protected override ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope();
+
 		return _pusherClient.CancelGroupOrders(cancelMsg.TransactionId, cancellationToken);
 	}
 

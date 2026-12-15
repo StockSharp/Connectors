@@ -146,12 +146,13 @@ public partial class ProBitMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, stop: true, securityTypes: true);
+
 		EnsurePrivateReady();
 		ValidatePortfolio(cancelMsg.PortfolioName);
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException("ProBit spot trading has no positions to close.");
+
 		if (cancelMsg.IsStop == true)
-			return;
+			throw new NotSupportedException("ProBit does not expose group cancellation for stop orders.");
 		if (cancelMsg.SecurityTypes is { Length: > 0 } &&
 			!cancelMsg.SecurityTypes.Contains(SecurityTypes.CryptoCurrency))
 			return;

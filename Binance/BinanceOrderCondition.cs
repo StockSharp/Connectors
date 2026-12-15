@@ -160,6 +160,16 @@ public class BinanceOrderCondition : BaseWithdrawOrderCondition, IStopLossOrderC
 		}
 	}
 
+	/// <summary>
+	/// Trailing stop callback rate in percent.
+	/// </summary>
+	[DataMember]
+	public decimal? CallbackRate
+	{
+		get => (decimal?)Parameters.TryGetValue(nameof(CallbackRate));
+		set => Parameters[nameof(CallbackRate)] = value;
+	}
+
 	/// <inheritdoc />
 	public bool IsTrailing
 	{

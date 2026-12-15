@@ -2,6 +2,7 @@ namespace StockSharp.Connectors.Tests;
 
 using System;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 
@@ -9,8 +10,6 @@ using Ecng.Common;
 using Ecng.Serialization;
 
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-
-using Newtonsoft.Json.Linq;
 
 using StockSharp.LCX;
 using StockSharp.LCX.Native;
@@ -25,11 +24,13 @@ public class LcxTests : LiveMarketDataTestBase
 	/// <inheritdoc />
 	protected override TimeSpan CandleTimeFrame => TimeSpan.FromDays(1);
 
+	private string _bookPair;
+
 	/// <inheritdoc />
 	protected override SecurityId TestSecurityId => new()
 	{
 		// BTC/USDT has a current ticker. ETH/BTC has archived trades and daily candles.
-		SecurityCode = TestContext.TestName is nameof(Ticks) or nameof(Candles) ? "ETH/BTC" : "BTC/USDT",
+		SecurityCode = TestContext.TestName is nameof(Ticks) or nameof(Candles) ? "ETH/BTC" : _bookPair ?? "BTC/USDT",
 		BoardCode = BoardCodes.Lcx,
 	};
 
@@ -41,15 +42,55 @@ public class LcxTests : LiveMarketDataTestBase
 			return;
 
 		using var adapter = (LcxMessageAdapter)CreateAdapter();
-		using var http = new HttpClient { Timeout = ConnectTimeout };
-		var pair = TestSecurityId.SecurityCode;
-		var response = JObject.Parse(await http.GetStringAsync(
-			$"{adapter.RestEndpoint}/api/book?pair={Uri.EscapeDataString(pair)}", CancellationToken));
+		using var client = new LcxRestClient(adapter.RestEndpoint, adapter.KlineEndpoint, adapter.ApiVersion, null, null);
+		_bookPair = await FindBookPairAsync(client);
+	}
 
-		if ((string)response["status"] == "success" &&
-			response["data"]?["buy"] is JArray { Count: 0 } &&
-			response["data"]?["sell"] is JArray { Count: 0 })
-			Inconclusive($"LCX publishes an empty {pair} order book.");
+	private async Task<string> FindBookPairAsync(LcxRestClient client)
+	{
+		var markets = await client.GetMarketsAsync(CancellationToken);
+		var pairs = markets.Where(m => m.IsActive).Select(m => m.Symbol).Distinct()
+			.OrderByDescending(pair => pair == "BTC/USDT").Take(20).ToArray();
+
+		IsTrue(pairs.Length > 0, "LCX did not return any active pairs.");
+
+		foreach (var pair in pairs)
+		{
+			var book = await client.GetBookAsync(pair, CancellationToken);
+			if (book.Bids.Length == 0 && book.Asks.Length == 0)
+				continue;
+
+			return pair;
+		}
+
+		Inconclusive($"LCX publishes empty books for all {pairs.Length} active pairs checked.");
+		return null;
+	}
+
+	[TestMethod]
+	[Timeout(15000, CooperativeCancellation = true)]
+	public async Task BookSelectionSkipsEmptyAndInactiveMarkets()
+	{
+		using var client = new LcxRestClient("https://example.test", "https://example.test", "1.1.0", null, null);
+		using var http = new HttpClient(new HistoryHttpHandler(req =>
+		{
+			var payload = Uri.UnescapeDataString(req.RequestUri.PathAndQuery) switch
+			{
+				"/api/pairs" => """
+					{"status":"success","data":[
+						{"Id":"1","Symbol":"BTC/USDT","Base":"BTC","Quote":"USDT","Status":true,"Mode":"post_only"},
+						{"Id":"2","Symbol":"ETH/USDT","Base":"ETH","Quote":"USDT","Status":false,"Mode":"trade"},
+						{"Id":"3","Symbol":"LCX/EUR","Base":"LCX","Quote":"EUR","Status":true,"Mode":"trade"}
+					]}
+					""",
+				"/api/book?pair=BTC/USDT" => """{"status":"success","data":{"buy":[],"sell":[]}}""",
+				"/api/book?pair=LCX/EUR" => """{"status":"success","data":{"buy":[[0.1,3]],"sell":[]}}""",
+				_ => throw new InvalidOperationException(req.RequestUri.PathAndQuery),
+			};
+			return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(payload) };
+		}));
+		HistoryHttpHandler.ReplaceClient(client, http, "_http");
+		AreEqual("LCX/EUR", await FindBookPairAsync(client));
 	}
 
 	/// <inheritdoc />

@@ -62,7 +62,7 @@ class HttpClient : BaseLogReceiver
 
 	public async Task<DateTime> GetServerTime(CancellationToken cancellationToken)
 	{
-		var section = ((BinanceMessageAdapter)Parent).Sections.Contains(BinanceSections.Spot)
+		var section = ((BinanceMessageAdapter)Parent).Sections.Any(s => s is BinanceSections.Spot or BinanceSections.Margin)
 			? BinanceSections.Spot
 			: BinanceSections.Futures;
 		dynamic res = await MakeRequest<object>(CreateUrl(section, "time"), CreateRequest(Method.Get), cancellationToken);
@@ -232,7 +232,16 @@ class HttpClient : BaseLogReceiver
 					result[o.Id] = o;
 			}
 
-		return [.. result.Values.OrderBy(o => o.Id)];
+		IEnumerable<Order> orders = result.Values;
+		if (section == BinanceSections.Futures)
+		{
+			// Algo IDs and matching engine order IDs are allocated independently.
+			request = ApplTimestamp(CreateRequest(Method.Get));
+			var algos = await MakeRequest<Order[]>(CreateUrl(section, "openAlgoOrders"), ApplySecret(request, true), cancellationToken);
+			orders = orders.Concat(algos);
+		}
+
+		return [.. orders.OrderBy(o => o.Id)];
 	}
 
 	public async Task<IEnumerable<MyTrade>> GetRecentTrades(BinanceSections section, string[] orderSymbols, CancellationToken cancellationToken)
@@ -302,9 +311,28 @@ class HttpClient : BaseLogReceiver
 	public Task<Order> RegisterOrder(BinanceSections section, string symbol, string side, string type, string tif,
 		decimal? price, decimal volume, string clientId, decimal? stopPrice, decimal? icebergQuantity,
 		bool? reduceOnly, decimal? activationPrice, string workingType, bool? closePosition, bool isIsolated,
-		CancellationToken cancellationToken)
+		CancellationToken cancellationToken, decimal? callbackRate = null)
 	{
 		var request = CreateRequest(Method.Post);
+		var algo = section == BinanceSections.Futures && type.IsStopOrderType();
+		var trailing = type == "TRAILING_STOP_MARKET";
+		if (algo)
+		{
+			if (icebergQuantity != null)
+				throw new NotSupportedException("Binance conditional orders do not allow an iceberg quantity.");
+			if (!trailing && stopPrice is not > 0)
+				throw new ArgumentOutOfRangeException(nameof(stopPrice));
+
+			request.AddParameter("algoType", "CONDITIONAL");
+		}
+
+		if (trailing)
+		{
+			if (callbackRate is null or < 0.1m or > 10m)
+				throw new ArgumentOutOfRangeException(nameof(callbackRate));
+			request.AddParameter("callbackRate", callbackRate.Value);
+			activationPrice ??= stopPrice;
+		}
 
 		request
 			.AddParameter("symbol", symbol)
@@ -312,30 +340,31 @@ class HttpClient : BaseLogReceiver
 			.AddParameter("newOrderRespType", "ACK")
 			.AddParameter("type", type);
 
-		if (!tif.IsEmpty())
+		if (!trailing && !tif.IsEmpty())
 			request.AddParameter("timeInForce", tif);
 
-		request.AddParameter("quantity", volume);
+		if (closePosition != true)
+			request.AddParameter("quantity", volume);
 
-		if (price != null)
+		if (!trailing && price != null)
 			request.AddParameter("price", price.Value);
 
-		if (reduceOnly != null)
+		if (closePosition != true && reduceOnly != null)
 			request.AddParameter("reduceOnly", reduceOnly.Value.To<string>().ToLowerInvariant());
 
-		request.AddParameter("newClientOrderId", clientId);
+		request.AddParameter(algo ? "clientAlgoId" : "newClientOrderId", clientId);
 
 		if (icebergQuantity != null)
 			request.AddParameter("icebergQty", icebergQuantity.Value);
 
-		if (stopPrice != null)
-			request.AddParameter("stopPrice", stopPrice.Value);
+		if (!trailing && stopPrice != null)
+			request.AddParameter(algo ? "triggerPrice" : "stopPrice", stopPrice.Value);
 
 		if (closePosition != null)
 			request.AddParameter("closePosition", closePosition.Value.To<string>().ToLowerInvariant());
 
 		if (activationPrice != null)
-			request.AddParameter("activationPrice", activationPrice.Value);
+			request.AddParameter(algo ? "activatePrice" : "activationPrice", activationPrice.Value);
 
 		if (!workingType.IsEmpty())
 			request.AddParameter("workingType", workingType);
@@ -345,12 +374,21 @@ class HttpClient : BaseLogReceiver
 
 		request = ApplTimestamp(request);
 
-		return MakeRequest<Order>(CreateUrl(section, "order"), ApplySecret(request, true), cancellationToken);
+		return MakeRequest<Order>(CreateUrl(section, algo ? "algoOrder" : "order"), ApplySecret(request, true), cancellationToken);
 	}
 
-	public Task CancelOrder(BinanceSections section, string symbol, long? orderId, string originClientId, string clientId, bool isIsolated, CancellationToken cancellationToken)
+	public Task CancelOrder(BinanceSections section, string symbol, long? orderId, string originClientId, string clientId, bool isIsolated, CancellationToken cancellationToken, bool conditional = false)
 	{
 		var request = CreateRequest(Method.Delete);
+		if (section == BinanceSections.Futures && conditional)
+		{
+			if (orderId is > 0)
+				request.AddParameter("algoId", orderId.Value);
+			else
+				request.AddParameter("clientAlgoId", originClientId.ThrowIfEmpty(nameof(originClientId)));
+
+			return MakeRequest<object>(CreateUrl(section, "algoOrder"), ApplySecret(ApplTimestamp(request), true), cancellationToken);
+		}
 
 		request
 			.AddParameter("symbol", symbol);
@@ -372,51 +410,33 @@ class HttpClient : BaseLogReceiver
 		return MakeRequest<object>(CreateUrl(section, "order"), ApplySecret(request, true), cancellationToken);
 	}
 
-	public async Task<string> CreateListenKey(BinanceSections section, string isolatedSymbol, CancellationToken cancellationToken)
+	public async Task<(string Token, DateTime Expiration)> CreateMarginTokenAsync(string isolatedSymbol, CancellationToken cancellationToken)
 	{
 		var request = CreateRequest(Method.Post);
+		if (!isolatedSymbol.IsEmptyOrWhiteSpace())
+			request.AddParameter("symbol", isolatedSymbol).AddParameter("isIsolated", "true");
 
-		if (isolatedSymbol.IsEmptyOrWhiteSpace())
-		{
-			dynamic response = await MakeRequest<object>(CreateUrl(section, "userDataStream"), ApplySecret(request, false), cancellationToken);
-			return (string)response.listenKey;
-		}
+		var response = await MakeRequest<JObject>(CreateUrl(BinanceSections.Margin, "userListenToken"),
+			ApplySecret(ApplTimestamp(request), true), cancellationToken);
+		var token = response.Value<string>("token");
+		var expiration = response.Value<long>("expirationTime").FromUnix(false);
+		if (token.IsEmpty() || expiration <= ServerTime)
+			throw new InvalidOperationException("Binance did not return a valid margin listen token.");
 
-		request.AddParameter("symbol", isolatedSymbol);
-		dynamic response2 = await MakeRequest<object>(CreateUrl(section, "userDataStream/isolated"), ApplySecret(request, false), cancellationToken);
-		return (string)response2.listenKey;
+		return (token, expiration);
 	}
 
-	public Task PingListenKey(BinanceSections section, string listenKey, string isolatedSymbol, CancellationToken cancellationToken)
+	public async Task<string> CreateListenKey(BinanceSections section, CancellationToken cancellationToken)
 	{
-		var request = CreateRequest(Method.Put);
-
-		if (isolatedSymbol.IsEmptyOrWhiteSpace())
-		{
-			request.AddParameter("listenKey", listenKey);
-			return MakeRequest<object>(CreateUrl(section, "userDataStream"), ApplySecret(request, false), cancellationToken);
-		}
-
-		request.AddParameter("symbol", isolatedSymbol);
-		return MakeRequest<object>(CreateUrl(section, "userDataStream/isolated"), ApplySecret(request, false), cancellationToken);
+		var response = await MakeRequest<JObject>(CreateUrl(section, "listenKey"), ApplySecret(CreateRequest(Method.Post), false), cancellationToken);
+		return response.Value<string>("listenKey");
 	}
 
-	public Task DeleteListenKey(BinanceSections section, string listenKey, string isolatedSymbol, CancellationToken cancellationToken)
-	{
-		var request = CreateRequest(Method.Delete);
+	public Task PingListenKey(BinanceSections section, CancellationToken cancellationToken)
+		=> MakeRequest<object>(CreateUrl(section, "listenKey"), ApplySecret(CreateRequest(Method.Put), false), cancellationToken);
 
-		request.AddParameter("listenKey", listenKey);
-
-		if (isolatedSymbol.IsEmptyOrWhiteSpace())
-		{
-			return MakeRequest<object>(CreateUrl(section, "userDataStream"), ApplySecret(request, false), cancellationToken);
-		}
-		else
-		{
-			request.AddParameter("symbol", isolatedSymbol);
-			return MakeRequest<object>(CreateUrl(section, "userDataStream/isolated"), ApplySecret(request, false), cancellationToken);
-		}
-	}
+	public Task DeleteListenKey(BinanceSections section, CancellationToken cancellationToken)
+		=> MakeRequest<object>(CreateUrl(section, "listenKey"), ApplySecret(CreateRequest(Method.Delete), false), cancellationToken);
 
 	public async Task<string> Withdraw(string asset, decimal volume, WithdrawInfo info, string comment, CancellationToken cancellationToken)
 	{
@@ -486,14 +506,11 @@ class HttpClient : BaseLogReceiver
 				hostSpot.CheckHostName(nameof(adapter.HostRestSpot));
 				baseUrl = $"https://{hostSpot}/sapi/v1";
 
-				if (methodName != "userDataStream")
+				if (methodName != "userListenToken")
 					baseUrl += "/margin";
 
 				break;
 			case BinanceSections.Futures:
-				if (methodName == "userDataStream")
-					methodName = "listenKey";
-
 				if (version.IsEmpty())
 					version = "v1";
 
@@ -502,9 +519,6 @@ class HttpClient : BaseLogReceiver
 
 				break;
 			case BinanceSections.FuturesCoin:
-				if (methodName == "userDataStream")
-					methodName = "listenKey";
-
 				if (version.IsEmpty())
 					version = "v1";
 
@@ -623,7 +637,7 @@ class HttpClient : BaseLogReceiver
 		{
 			var resp = await request.InvokeAsync2<object>(url, this, this.AddVerboseLog, cancellationToken);
 			var weight = resp.Headers?.FirstOrDefault(h => h.Name == "X-MBX-USED-WEIGHT-1M")?.Value;
-			this.AddVerboseLog("Response (code={0}, curweight={1}): '{2}'", resp.StatusCode, weight, resp.Content);
+			this.AddVerboseLog("Response (code={0}, curweight={1})", resp.StatusCode, weight);
 
 			obj = resp.Data;
 		}
@@ -632,7 +646,7 @@ class HttpClient : BaseLogReceiver
 			throw;
 		}
 
-		if (((JToken)obj).Type == JTokenType.Object && ((obj.success != null && obj.success == false) || (obj.code != null && (int)obj.code != 0)))
+		if (((JToken)obj).Type == JTokenType.Object && ((obj.success != null && obj.success == false) || (obj.code != null && (int)obj.code is not (0 or 200))))
 			throw new InvalidOperationException((string)obj.msg);
 
 		return ((JToken)obj).DeserializeObject<T>();

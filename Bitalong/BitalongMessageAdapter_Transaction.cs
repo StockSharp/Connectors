@@ -91,6 +91,9 @@ public partial class BitalongMessageAdapter
 	/// <inheritdoc />
 	protected override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true, side: true, portfolio: true, positions: true);
+		cancelMsg.ValidatePortfolio(PortfolioName);
+
 		// Handle CancelOrders mode
 		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.CancelOrders))
 		{

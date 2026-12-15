@@ -54,11 +54,11 @@ public partial class DriftMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(
 		OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, stop: true);
+
 		ValidatePortfolio(cancelMsg.PortfolioName);
 		EnsureTradingReady();
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"Drift bulk cancellation does not close positions.");
+
 		if (!cancelMsg.SecurityId.SecurityCode.IsEmpty() ||
 			cancelMsg.Side is not null || cancelMsg.IsStop is not null)
 		{

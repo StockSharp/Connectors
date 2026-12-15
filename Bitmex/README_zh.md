@@ -1,12 +1,12 @@
-# Bitmex 连接器
+# BitMEX 连接器
 [English](README.md) | [Русский](README_ru.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**回看 BitMEX 的订单队列，分析手续费对历史成交的影响。**
+**使用已保存的 BitMEX 历史数据测试策略。**
 
 :::cards
-### 仅限本地历史
+### 归档连接
 
-实时连接已不可用。请在 **Hydra** 中打开已保存的历史记录并检查日期。
+截至 2026年09月23日，BitMEX 已停止交易，无法获取新行情或提交订单。
 
 ### 挂单队列
 

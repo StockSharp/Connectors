@@ -9,18 +9,15 @@ class HttpClient : BaseLogReceiver
 {
 	private readonly SecureString _key;
 	private readonly HashAlgorithm _hasher;
+	private readonly Lock _signSync = new();
 
 	private readonly string _baseUrl;
-
-	private readonly IdGenerator _nonceGen;
 
 	public HttpClient(string baseUrl, SecureString key, SecureString secret)
 	{
 		_baseUrl = baseUrl.ThrowIfEmpty(nameof(baseUrl)).TrimEnd('/');
 		_key = key;
 		_hasher = secret.IsEmpty() ? null : new HMACSHA256(secret.UnSecure().ASCII());
-
-		_nonceGen = new UTCMlsIncrementalIdGenerator();
 	}
 
 	protected override void DisposeManaged()
@@ -36,6 +33,12 @@ class HttpClient : BaseLogReceiver
 	{
 		return MakeRequest<IEnumerable<Symbol>>(CreateUrl("trading-pairs-info"), CreateRequest(Method.Get), cancellationToken);
 	}
+
+	public ValueTask<Ticker> GetTicker(string symbol, CancellationToken cancellationToken)
+		=> MakeRequest<Ticker>(CreateUrl($"ticker/{symbol}"), CreateRequest(Method.Get), cancellationToken);
+
+	public ValueTask<Ticker[]> GetTickers(CancellationToken cancellationToken)
+		=> MakeRequest<Ticker[]>(CreateUrl("ticker"), CreateRequest(Method.Get), cancellationToken);
 
 	public ValueTask<IEnumerable<Transaction>> GetTransactions(string ticker, string interval, CancellationToken cancellationToken)
 	{
@@ -158,16 +161,19 @@ class HttpClient : BaseLogReceiver
 		return MakeRequest<UserOrder>(url, ApplySecret(CreateRequest(Method.Post).AddParameter("id", orderId), url), cancellationToken);
 	}
 
-	public async ValueTask CancelAllOrders(CancellationToken cancellationToken)
+	public async ValueTask CancelAllOrders(string symbol, CancellationToken cancellationToken)
 	{
-		var url = CreateUrl("cancel_all_orders", string.Empty);
-		var result = await MakeRequest<bool>(url, ApplySecret(CreateRequest(Method.Post), url), cancellationToken);
+		if (symbol != null && (symbol.Length == 0 || !symbol.All(char.IsAsciiLetterOrDigit)))
+			throw new ArgumentException("Invalid Bitstamp spot market symbol.", nameof(symbol));
 
-		if (!result)
-			throw new InvalidOperationException();
+		var url = CreateUrl(symbol == null ? "cancel_all_orders" : $"cancel_all_orders/{symbol}");
+		var result = await MakeRequest<JObject>(url, ApplySecret(CreateRequest(Method.Post), url), cancellationToken);
+
+		if ((bool?)result?["success"] != true)
+			throw new InvalidOperationException("Bitstamp did not confirm the cancellation.");
 	}
 
-	public async ValueTask<long> Withdraw(string currency, decimal volume, WithdrawInfo info, CancellationToken cancellationToken)
+	public async ValueTask<long> Withdraw(string currency, decimal volume, WithdrawInfo info, BitStampWireTypes? wireType, CancellationToken cancellationToken)
 	{
 		if (info == null)
 			throw new ArgumentNullException(nameof(info));
@@ -181,24 +187,36 @@ class HttpClient : BaseLogReceiver
 				if (info.BankDetails == null)
 					throw new InvalidOperationException(LocalizedStrings.BankDetailsIsMissing);
 
+				var type = wireType switch
+				{
+					BitStampWireTypes.Sepa => "sepa",
+					BitStampWireTypes.International => "international",
+					_ => throw new InvalidOperationException("Bitstamp requires an explicit bank transfer type."),
+				};
+
 				request
 					.AddParameter("amount", volume)
 					.AddParameter("account_currency", info.BankDetails.Currency.To<string>())
 					.AddParameter("name", info.BankDetails.AccountName)
-					.AddParameter("IBAN", info.BankDetails.Iban)
-					.AddParameter("BIC", info.BankDetails.Bic)
+					.AddParameter("iban", info.BankDetails.Iban)
+					.AddParameter("bic", info.BankDetails.Bic)
 					.AddParameter("address", info.CompanyDetails?.Address)
 					.AddParameter("postal_code", info.CompanyDetails?.PostalCode)
 					.AddParameter("city", info.CompanyDetails?.City)
 					.AddParameter("country", info.CompanyDetails?.Country)
-					.AddParameter("type", volume)
-					.AddParameter("bank_name", info.BankDetails.Name)
-					.AddParameter("bank_address", info.BankDetails.Address)
-					.AddParameter("bank_postal_code", info.BankDetails.PostalCode)
-					.AddParameter("bank_city", info.BankDetails.City)
-					.AddParameter("bank_country", info.BankDetails.Country)
+					.AddParameter("type", type)
 					.AddParameter("currency", currency)
 					.AddParameter("comment", info.Comment);
+
+				if (wireType == BitStampWireTypes.International)
+				{
+					request
+						.AddParameter("bank_name", info.BankDetails.Name)
+						.AddParameter("bank_address", info.BankDetails.Address)
+						.AddParameter("bank_postal_code", info.BankDetails.PostalCode)
+						.AddParameter("bank_city", info.BankDetails.City)
+						.AddParameter("bank_country", info.BankDetails.Country);
+				}
 
 				var url = CreateUrl("withdrawal/open");
 				dynamic response = await MakeRequest<object>(url, ApplySecret(request, url), cancellationToken);
@@ -230,12 +248,12 @@ class HttpClient : BaseLogReceiver
 		}
 	}
 
-	private Uri CreateUrl(string methodName, string version = "v2/")
+	private Uri CreateUrl(string methodName)
 	{
 		if (methodName.IsEmpty())
 			throw new ArgumentNullException(nameof(methodName));
 
-		return $"{_baseUrl}/{version}{methodName}/".To<Uri>();
+		return $"{_baseUrl}/v2/{methodName}/".To<Uri>();
 	}
 
 	private static RestRequest CreateRequest(Method method)
@@ -243,41 +261,35 @@ class HttpClient : BaseLogReceiver
 		return new RestRequest((string)null, method);
 	}
 
-	private static readonly JsonSerializerSettings _serializerSettings = JsonHelper.CreateJsonSerializerSettings();
-
 	private RestRequest ApplySecret(RestRequest request, Uri url)
 	{
 		if (request == null)
 			throw new ArgumentNullException(nameof(request));
-
-		var urlStr = url.ToString();
 
 		var apiKey = "BITSTAMP " + _key.UnSecure();
 		var version = "v2";
 		var nonce = Guid.NewGuid().ToString();
 		var timeStamp = ((long)TimeHelper.UnixNowMls).To<string>();
 
-		var payload = request
-			.Parameters
+		// Sign the exact form transmitted on the wire, in its original field order.
+		const string form = "application/x-www-form-urlencoded";
+		var payload = string.Join("&", request.Parameters
 			.Where(p => p.Type == ParameterType.GetOrPost && p.Value != null)
-			.OrderBy(p => p.Name)
-			.ToQueryString(false);
+			.Select(p => $"{p.Name.DataEscape()}={p.Value.ToString().DataEscape()}"));
 
-		var str = apiKey +
-					request.Method.ToString().ToUpperInvariant() +
-					url.Host +
-					url.PathAndQuery.Remove(url.Query, true) +
-					url.Query +
-					"application/json" +
-					nonce +
-					timeStamp +
-					version +
-					payload;
+		if (payload.Length > 0)
+		{
+			request = CreateRequest(request.Method);
+			// Send bytes so the HTTP client cannot append a charset after signing.
+			request.AddBody(payload.UTF8(), form);
+		}
 
-		var signature = _hasher
-						.ComputeHash(str.UTF8())
-						.Digest()
-						.ToUpperInvariant();
+		var str = apiKey + request.Method.ToString().ToUpperInvariant() + url.Host + url.AbsolutePath +
+			url.Query.TrimStart('?') + (payload.Length == 0 ? string.Empty : form) + nonce + timeStamp + version + payload;
+		string signature;
+
+		using (_signSync.EnterScope())
+			signature = _hasher.ComputeHash(str.UTF8()).Digest().ToUpperInvariant();
 
 		request
 			.AddHeader("X-Auth", apiKey)

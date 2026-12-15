@@ -53,21 +53,28 @@ public partial class BitbankMessageAdapter
 
 		if (mdMsg.IsSubscribe)
 		{
-			if (mdMsg.From != null)
+			if (mdMsg.From is { } from)
 			{
-				var date = mdMsg.From.Value;
-				var to = mdMsg.To ?? DateTime.UtcNow;
+				var to = mdMsg.To ?? CurrentTime;
+				var left = mdMsg.Count ?? long.MaxValue;
 
-				while (date <= to)
+				for (var date = from.Date; date <= to.Date && left > 0; date = date.AddDays(1))
 				{
 					var trades = await _httpClient.GetTransactionsAsync(currency, date, cancellationToken);
 
-					foreach (var tick in trades.OrderBy(t => t.ExecutedAt))
+					foreach (var tick in trades.OrderBy(t => t.ExecutedAt).ThenBy(t => t.Id))
 					{
-						await ProcessTickAsync(mdMsg.TransactionId, mdMsg.SecurityId, tick, cancellationToken);
-					}
+						if (tick.ExecutedAt.Date != date || tick.ExecutedAt < from || tick.ExecutedAt > to)
+							continue;
 
-					date = date.AddDays(1);
+						await ProcessTickAsync(mdMsg.TransactionId, mdMsg.SecurityId, tick, cancellationToken);
+
+						if (--left == 0)
+						{
+							await SendSubscriptionFinishedAsync(mdMsg.TransactionId, cancellationToken);
+							return;
+						}
+					}
 				}
 			}
 
@@ -112,22 +119,31 @@ public partial class BitbankMessageAdapter
 		if (mdMsg.IsSubscribe)
 		{
 			// the venue serves candles per day, the range is driven by From, To is optional
-			if (mdMsg.From != null)
+			if (mdMsg.From is { } from)
 			{
-				var date = mdMsg.From.Value;
-				var to = mdMsg.To ?? DateTime.UtcNow;
+				var to = mdMsg.To ?? CurrentTime;
+				var left = mdMsg.Count ?? long.MaxValue;
+				var annual = HttpClient.UsesAnnualPages(tfName);
+				var date = annual ? new DateTime(from.Year, 1, 1, 0, 0, 0, DateTimeKind.Utc) : from.Date;
 
-				while (date <= to)
+				while (date <= to && left > 0)
 				{
-					var snapshotTime = DateTime.UtcNow;
+					var snapshotTime = CurrentTime;
 					var candles = await _httpClient.GetCandlesAsync(currency, tfName, date, cancellationToken);
 
 					foreach (var candle in candles.OrderBy(c => c.Time))
 					{
+						var open = candle.Time.FromUnix(false);
+						if (open < from || open > to || (annual ? open.Year != date.Year : open.Date != date))
+							continue;
+
 						await ProcessCandleAsync(candle, mdMsg.SecurityId, tf, mdMsg.TransactionId, snapshotTime, cancellationToken);
+
+						if (--left == 0)
+							break;
 					}
 
-					date = date.AddDays(1);
+					date = annual ? date.AddYears(1) : date.AddDays(1);
 				}
 			}
 

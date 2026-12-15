@@ -6,16 +6,17 @@ using System.Text;
 
 partial class PusherClient
 {
-	public async Task SubscribeSpotAccountAsync(HttpClient httpClient, CancellationToken cancellationToken)
+	public async Task SubscribeSpotAccountAsync(HttpClient httpClient, CancellationToken cancellationToken,
+		BinanceSections section = BinanceSections.Spot, string isolatedSymbol = null)
 	{
-		var key = (BinanceSections.Spot, (string)null);
+		var key = (section, isolatedSymbol);
 		SpotUserDataClient client;
 		using (_authClients.EnterScope())
 		{
 			ObjectDisposedException.ThrowIf(IsDisposeStarted, this);
 			if (_authClients.ContainsKey(key))
-				throw new InvalidOperationException("The Binance Spot account stream is already connected.");
-			client = new(this, httpClient);
+				throw new InvalidOperationException("The Binance account stream is already connected.");
+			client = new(this, httpClient, section, isolatedSymbol);
 			_authClients.Add(key, client);
 		}
 
@@ -34,6 +35,12 @@ partial class PusherClient
 		}
 	}
 
+	public async ValueTask RefreshMarginTokensAsync(CancellationToken cancellationToken)
+	{
+		foreach (var client in _authClients.CachedValues.OfType<SpotUserDataClient>())
+			await client.RefreshTokenAsync(cancellationToken);
+	}
+
 	private sealed class SpotUserDataClient : AuthPusherClient
 	{
 		private readonly HttpClient _httpClient;
@@ -41,10 +48,16 @@ partial class PusherClient
 		private long _requestId;
 		private long _subscriptionId;
 
-		public SpotUserDataClient(PusherClient parent, HttpClient httpClient)
-			: base(parent, BinanceSections.Spot, null, "ws-api/v3", GetApiOrigin((BinanceMessageAdapter)parent.Parent))
+		private readonly string _isolatedSymbol;
+		private DateTime _refreshAt = DateTime.MaxValue;
+		private long? _pendingRenewal;
+		private DateTime _renewedUntil;
+
+		public SpotUserDataClient(PusherClient parent, HttpClient httpClient, BinanceSections section, string isolatedSymbol)
+			: base(parent, section, isolatedSymbol, "ws-api/v3", GetApiOrigin((BinanceMessageAdapter)parent.Parent))
 		{
 			_httpClient = httpClient;
+			_isolatedSymbol = isolatedSymbol;
 			Socket.InitAsync += (socket, _) =>
 			{
 				if (IsDisposeStarted)
@@ -70,6 +83,53 @@ partial class PusherClient
 				: "wss://ws-api.testnet.binance.vision";
 		}
 
+		private async ValueTask<object> CreateRequestAsync(long id, CancellationToken cancellationToken)
+		{
+			if (Section == BinanceSections.Spot)
+				return new
+				{
+					id,
+					method = "userDataStream.subscribe.signature",
+					@params = _httpClient.CreateSpotSubscriptionParameters(),
+				};
+
+			var (token, expiration) = await _httpClient.CreateMarginTokenAsync(_isolatedSymbol, cancellationToken);
+			_refreshAt = expiration.AddMinutes(-5);
+			return new
+			{
+				id,
+				method = "userDataStream.subscribe.listenToken",
+				@params = new { listenToken = token },
+			};
+		}
+
+		public async ValueTask RefreshTokenAsync(CancellationToken cancellationToken)
+		{
+			if (Section != BinanceSections.Margin || _httpClient.ServerTime < _refreshAt || !Socket.IsConnected)
+				return;
+
+			if (_pendingRenewal != null)
+			{
+				_socket.Abort();
+				return;
+			}
+
+			var id = Interlocked.Increment(ref _requestId);
+			var request = await CreateRequestAsync(id, cancellationToken);
+			_pendingRenewal = id;
+			_renewedUntil = _refreshAt;
+			_refreshAt = _httpClient.ServerTime.AddSeconds(15);
+			try
+			{
+				await Socket.SendAsync(request.ToJson().UTF8(), WebSocketMessageType.Text, cancellationToken);
+			}
+			catch
+			{
+				_socket.Abort();
+				throw;
+			}
+		}
+
 		private async ValueTask SubscribeAsync(bool _, CancellationToken cancellationToken)
 		{
 			using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
@@ -77,14 +137,10 @@ partial class PusherClient
 			var socket = _socket;
 			try
 			{
-				var id = ++_requestId;
-				var request = new
-				{
-					id,
-					method = "userDataStream.subscribe.signature",
-					@params = _httpClient.CreateSpotSubscriptionParameters(),
-				};
-				// Send bytes so the API key and signature stay out of the WebSocket log.
+				_pendingRenewal = null;
+				var id = Interlocked.Increment(ref _requestId);
+				var request = await CreateRequestAsync(id, timeout.Token);
+
 				await Socket.SendAsync(request.ToJson().UTF8(), WebSocketMessageType.Text, timeout.Token);
 
 				var earlyEvents = new List<JObject>();
@@ -92,7 +148,7 @@ partial class PusherClient
 				while (reply["event"] is JObject)
 				{
 					if (earlyEvents.Count == 32)
-						throw new InvalidDataException("Binance Spot sent too many events before confirming its subscription.");
+						throw new InvalidDataException("Binance sent too many events before confirming its subscription.");
 					earlyEvents.Add(reply);
 					reply = await ReadMessageAsync(socket, timeout.Token);
 				}
@@ -101,10 +157,10 @@ partial class PusherClient
 				if (status != 200)
 				{
 					var code = (reply["error"] as JObject)?.Value<int?>("code");
-					throw new InvalidOperationException($"Binance Spot account subscription failed (status {status}, code {code}).");
+					throw new InvalidOperationException($"Binance account subscription failed (status {status}, code {code}).");
 				}
 				if (reply.Value<long?>("id") != id || (reply["result"] as JObject)?.Value<long?>("subscriptionId") is not long subscriptionId || subscriptionId < 0)
-					throw new InvalidDataException("Binance Spot did not confirm the account subscription.");
+					throw new InvalidDataException("Binance did not confirm the account subscription.");
 
 				_subscriptionId = subscriptionId;
 				foreach (var message in earlyEvents)
@@ -113,7 +169,7 @@ partial class PusherClient
 			catch (OperationCanceledException ex) when (!cancellationToken.IsCancellationRequested)
 			{
 				socket.Dispose();
-				throw new TimeoutException("Timed out waiting for the Binance Spot account subscription.", ex);
+				throw new TimeoutException("Timed out waiting for the Binance account subscription.", ex);
 			}
 			catch
 			{
@@ -131,7 +187,7 @@ partial class PusherClient
 			{
 				frame = await socket.ReceiveAsync(buffer.AsMemory(), cancellationToken);
 				if (frame.MessageType != WebSocketMessageType.Text || body.Length + frame.Count > 1024 * 1024)
-					throw new InvalidDataException("Binance Spot returned an invalid subscription frame.");
+					throw new InvalidDataException("Binance returned an invalid subscription frame.");
 				body.Write(buffer, 0, frame.Count);
 			}
 			while (!frame.EndOfMessage);
@@ -144,6 +200,20 @@ partial class PusherClient
 
 		private ValueTask ProcessEventAsync(JObject message, CancellationToken cancellationToken)
 		{
+			if (_pendingRenewal is long id && message.Value<long?>("id") == id)
+			{
+				_pendingRenewal = null;
+				if (message.Value<int?>("status") != 200 || (message["result"] as JObject)?.Value<long?>("subscriptionId") is not long subscriptionId || subscriptionId < 0)
+					_socket.Abort();
+				else
+				{
+					_subscriptionId = subscriptionId;
+					_refreshAt = _renewedUntil;
+				}
+
+				return default;
+			}
+
 			if (message["event"] is not JObject data)
 				return default;
 

@@ -100,12 +100,11 @@ public partial class XrplMessageAdapter
 		OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true, side: true, portfolio: true);
+
 		EnsureTradingReady();
 		ValidatePortfolio(cancelMsg.PortfolioName);
-		if (cancelMsg.Mode.HasFlag(
-			OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"XRPL spot cancellation cannot close positions.");
+
 		TrackedOrder[] orders;
 		using (_sync.EnterScope())
 			orders =

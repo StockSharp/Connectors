@@ -8,6 +8,9 @@ class Symbol
 	[JsonProperty("max_quantity")]
 	public decimal? MaxQuantity { get; set; }
 
+	[JsonProperty("price_precision")]
+	public int? PricePrecision { get; set; }
+
 	[JsonProperty("min_price")]
 	public decimal? MinPrice { get; set; }
 

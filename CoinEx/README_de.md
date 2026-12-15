@@ -1,18 +1,18 @@
 # CoinEx-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Signal am Spotmarkt, Order am Futures-Markt von CoinEx.** Bauen Sie in StockSharp einen Bot, der einen Markt beobachtet und auf dem anderen handelt.
+**Vergleichen Sie aufgezeichnete Handelstage von CoinEx.**
 
 :::cards
-### Zwei Instrumente
+### Archivierte Verbindung
 
-Wählen Sie Spotpaar und Future auf denselben Basiswert. Vergleichen Sie Kurse und Markttiefe in beiden Orderbüchern.
+Der Handel auf CoinEx wurde bis zum 29.09.2026 eingestellt. Neue Kurse und Orders sind nicht verfügbar.
 
-### Bot zusammenstellen
+### Datenbestand
 
-Verbinden Sie in **Designer** den Spotpreis mit der Einstiegsbedingung. Wählen Sie im Orderblock den Future.
+Prüfen Sie in **Hydra**, welche Instrumente, Zeiträume und Datentypen lokal vorliegen.
 
-### Ergebnis prüfen
+### Wiedergabe
 
-Testen Sie die Regel mit historischen Daten. Mit verbundenem Konto sehen Sie in **Terminal** die Position und den unrealisierten Gewinn oder Verlust.
+Wählen Sie in **Designer** eine gespeicherte Sitzung und vergleichen Sie simulierte Ausführungen mit den aufgezeichneten Trades.
 :::

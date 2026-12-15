@@ -14,7 +14,6 @@ public partial class CoinCapMessageAdapter
 		this.AddMarketDataSupport();
 		this.RemoveTransactionalSupport();
 
-		this.AddSupportedMarketDataType(DataType.Ticks);
 		this.AddSupportedMarketDataType(DataType.Level1);
 		this.AddSupportedCandleTimeFrames(AllTimeFrames);
 	}
@@ -28,10 +27,10 @@ public partial class CoinCapMessageAdapter
 
 	/// <inheritdoc />
 	protected override bool ValidateSecurityId(SecurityId secId)
-		=> _exchanges.ContainsKey(secId.BoardCode) || secId.IsAssociated(BoardCodes.CoinCap);
+		=> secId.IsAssociated(BoardCodes.CoinCap);
 
 	/// <inheritdoc />
-	protected override async ValueTask ConnectAsync(ConnectMessage msg, CancellationToken cancellationToken)
+	protected override ValueTask ConnectAsync(ConnectMessage msg, CancellationToken cancellationToken)
 	{
 		if (Token.IsEmpty())
 			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
@@ -40,69 +39,40 @@ public partial class CoinCapMessageAdapter
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
 		_httpClient = new HttpClient(Address, Token) { Parent = this };
+		return SendOutMessageAsync(new ConnectMessage(), cancellationToken);
 	}
 
 	/// <inheritdoc />
-	protected override ValueTask DisconnectAsync(DisconnectMessage msg, CancellationToken cancellationToken)
+	protected override async ValueTask DisconnectAsync(DisconnectMessage msg, CancellationToken cancellationToken)
 	{
 		if (_httpClient == null)
 			throw new InvalidOperationException(LocalizedStrings.ConnectionNotOk);
 
-		_httpClient.Dispose();
-		_httpClient = null;
-
-		return default;
+		await CloseSessionAsync(cancellationToken);
+		await SendOutMessageAsync(new DisconnectMessage(), cancellationToken);
 	}
 
 	/// <inheritdoc />
 	protected override async ValueTask ResetAsync(ResetMessage msg, CancellationToken cancellationToken)
 	{
-		if (_httpClient != null)
-		{
-			try
-			{
-				_httpClient.Dispose();
-			}
-			catch (Exception ex)
-			{
-				await SendOutErrorAsync(ex, cancellationToken);
-			}
-
-			_httpClient = null;
-		}
-
-		_assets.Clear();
-		_exchanges.Clear();
-		_pricesAssets.Clear();
-
 		try
 		{
-			await ReCreatePricesPusherAsync(cancellationToken);
+			await CloseSessionAsync(cancellationToken);
 		}
 		catch (Exception ex)
 		{
 			await SendOutErrorAsync(ex, cancellationToken);
 		}
 
-		if (_tradesPushers.Count > 0)
-		{
-			foreach (var pusher in _tradesPushers.Values)
-			{
-				try
-				{
-					pusher.NewTrade -= PusherOnNewTrade;
-					await pusher.DisconnectAsync(cancellationToken);
-					pusher.Dispose();
-				}
-				catch (Exception ex)
-				{
-					await SendOutErrorAsync(ex, cancellationToken);
-				}
-			}
-
-			_tradesPushers.Clear();
-		}
-
 		await SendOutMessageAsync(new ResetMessage(), cancellationToken);
+	}
+
+	private async ValueTask CloseSessionAsync(CancellationToken cancellationToken)
+	{
+		_httpClient?.Dispose();
+		_httpClient = null;
+		_assets.Clear();
+		_subscriptions.Clear();
+		await UpdatePricesAsync(cancellationToken);
 	}
 }

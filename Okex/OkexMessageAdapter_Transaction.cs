@@ -48,23 +48,23 @@ public partial class OkexMessageAdapter
 		var price = isMarket ? (decimal?)null : regMsg.Price;
 
 		await _privatePusherClient.PlaceOrder(
-			ToClientOrderId(regMsg.TransactionId), instrumentId, regMsg.Side.ToNative(), price,
+			ToClientOrderId(regMsg.TransactionId), await _httpClient.GetInstrumentCodeAsync(instrumentId, token), regMsg.Side.ToNative(), price,
 			regMsg.Volume, price.GetNativeOrderType(regMsg.PostOnly, regMsg.TimeInForce, condition?.MatchPrice),
 			regMsg.PositionEffect?.ToNative(), regMsg.MarginMode.ToNative(regMsg.SecurityType == SecurityTypes.CryptoCurrency, condition?.Leading ?? false), token);
 	}
 
 	/// <inheritdoc />
-	protected override ValueTask ReplaceOrderAsync(OrderReplaceMessage replaceMsg, CancellationToken cancellationToken)
+	protected override async ValueTask ReplaceOrderAsync(OrderReplaceMessage replaceMsg, CancellationToken cancellationToken)
 	{
 		var instrumentId = replaceMsg.SecurityId.ToNative();
-		return _privatePusherClient.AmendOrder(ToClientOrderId(replaceMsg.OriginalTransactionId), instrumentId, ToClientOrderId(replaceMsg.TransactionId), replaceMsg.Price.DefaultAsNull(), replaceMsg.Volume.DefaultAsNull(), cancellationToken);
+		await _privatePusherClient.AmendOrder(ToClientOrderId(replaceMsg.OriginalTransactionId), await _httpClient.GetInstrumentCodeAsync(instrumentId, cancellationToken), ToClientOrderId(replaceMsg.TransactionId), replaceMsg.Price.DefaultAsNull(), replaceMsg.Volume.DefaultAsNull(), cancellationToken);
 	}
 
 	/// <inheritdoc />
-	protected override ValueTask CancelOrderAsync(OrderCancelMessage cancelMsg, CancellationToken token)
+	protected override async ValueTask CancelOrderAsync(OrderCancelMessage cancelMsg, CancellationToken token)
 	{
 		var instrumentId = cancelMsg.SecurityId.ToNative();
-		return _privatePusherClient.CancelOrder(instrumentId, ToClientOrderId(cancelMsg.TransactionId), ToClientOrderId(cancelMsg.OriginalTransactionId), token);
+		await _privatePusherClient.CancelOrder(await _httpClient.GetInstrumentCodeAsync(instrumentId, token), ToClientOrderId(cancelMsg.TransactionId), ToClientOrderId(cancelMsg.OriginalTransactionId), token);
 	}
 
 	private bool CheckPosMode(string posMode)

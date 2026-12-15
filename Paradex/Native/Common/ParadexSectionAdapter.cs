@@ -634,7 +634,7 @@ abstract class ParadexSectionAdapter : BaseNativeAdapter
 		if (_marketsBySymbol.Count > 0)
 			return;
 
-		var root = await RestClient.GetMarketsAsync(cancellationToken);
+		var root = await RestClient.GetMarketsAsync(IsSpotSection, cancellationToken);
 		var rows = ExtractObjects(root, "results", "markets", "data", "list").ToArray();
 
 		foreach (var row in rows)

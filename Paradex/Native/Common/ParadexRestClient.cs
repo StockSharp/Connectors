@@ -1,8 +1,13 @@
 namespace StockSharp.Paradex.Native.Common;
 
+using System.Net.Http;
+
+using Ecng.Net;
+
 sealed class ParadexRestClient : BaseLogReceiver
 {
 	private readonly Uri _endpoint;
+	private readonly HttpClient _public;
 	private readonly SecureString _key;
 	private readonly SecureString _secret;
 	private readonly string _starknetAccount;
@@ -18,6 +23,16 @@ sealed class ParadexRestClient : BaseLogReceiver
 			throw new ArgumentNullException(nameof(endpoint));
 
 		_endpoint = endpoint.To<Uri>();
+		_public = new HttpClient(new HttpRateLimitHandler(new HttpClientHandler
+		{
+			AutomaticDecompression = System.Net.DecompressionMethods.All,
+		}))
+		{
+			BaseAddress = _endpoint,
+			Timeout = TimeSpan.FromSeconds(30),
+		};
+		_public.DefaultRequestHeaders.UserAgent.ParseAdd("StockSharp-Paradex-Connector/1.0");
+		_public.DefaultRequestHeaders.Accept.ParseAdd("application/json");
 		_key = key;
 		_secret = secret;
 		_starknetAccount = starknetAccount;
@@ -27,29 +42,38 @@ sealed class ParadexRestClient : BaseLogReceiver
 
 	public override string Name => nameof(Paradex) + "_" + nameof(ParadexRestClient);
 
-	public ValueTask<JObject> GetMarketsAsync(CancellationToken cancellationToken)
-		=> new(GetAsync("/v1/markets", null, cancellationToken));
+	protected override void DisposeManaged()
+	{
+		_public.Dispose();
+		base.DisposeManaged();
+	}
+
+	public ValueTask<JObject> GetMarketsAsync(bool spot, CancellationToken cancellationToken)
+	{
+		var kinds = spot ? "SPOT" : "PERP,PERP_OPTION,OPTION,FUTURE";
+		return GetAsync($"/v1/markets?asset_kind={Uri.EscapeDataString(kinds)}", cancellationToken);
+	}
 
 	public ValueTask<JObject> GetMarketSummaryAsync(string market, CancellationToken cancellationToken)
-		=> new(GetAsync("/v1/markets/summary", request => request.AddParameter("market", market), cancellationToken));
+		=> GetAsync($"/v1/markets/summary?market={Uri.EscapeDataString(market)}", cancellationToken);
 
 	public ValueTask<JObject> GetOrderBookAsync(string market, CancellationToken cancellationToken)
-		=> new(GetAsync($"/v1/orderbook/{market}", null, cancellationToken));
+		=> GetAsync($"/v1/orderbook/{Uri.EscapeDataString(market)}", cancellationToken);
 
 	public ValueTask<JObject> GetBboAsync(string market, CancellationToken cancellationToken)
-		=> new(GetAsync($"/v1/bbo/{market}", null, cancellationToken));
+		=> GetAsync($"/v1/bbo/{Uri.EscapeDataString(market)}", cancellationToken);
 
 	public ValueTask<JObject> GetTradesAsync(string market, int? limit, CancellationToken cancellationToken)
-		=> new(GetAsync("/v1/trades", request =>
-		{
-			request.AddParameter("market", market);
+	{
+		var query = $"/v1/trades?market={Uri.EscapeDataString(market)}";
+		if (limit > 0)
+			query += $"&limit={limit}";
 
-			if (limit is int l && l > 0)
-				request.AddParameter("limit", l);
-		}, cancellationToken));
+		return GetAsync(query, cancellationToken);
+	}
 
 	public ValueTask<JObject> GetSystemTimeAsync(CancellationToken cancellationToken)
-		=> new(GetAsync("/v1/system/time", null, cancellationToken));
+		=> GetAsync("/v1/system/time", cancellationToken);
 
 	public ValueTask<JObject> GetBalancesAsync(string tokenOverride, CancellationToken cancellationToken)
 		=> new(SendAuthenticatedAsync("/v1/balances", Method.Get, null, tokenOverride, cancellationToken));
@@ -96,12 +120,8 @@ sealed class ParadexRestClient : BaseLogReceiver
 				request.AddParameter("market", market);
 		}, tokenOverride, cancellationToken));
 
-	private Task<JObject> GetAsync(string resource, Action<RestRequest> requestBuilder, CancellationToken cancellationToken)
-	{
-		var request = new RestRequest(resource, Method.Get);
-		requestBuilder?.Invoke(request);
-		return request.InvokeAsync<JObject>(_endpoint, this, this.AddVerboseLog, cancellationToken);
-	}
+	private async ValueTask<JObject> GetAsync(string resource, CancellationToken cancellationToken)
+		=> JObject.Parse(await _public.GetStringAsync(resource, cancellationToken));
 
 	private async Task<JObject> SendAuthenticatedAsync(string resource, Method method, Action<RestRequest> requestBuilder, string tokenOverride, CancellationToken cancellationToken)
 	{

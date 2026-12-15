@@ -154,14 +154,21 @@ public partial class OurbitMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException("Ourbit does not expose a close-all-positions command.");
+		cancelMsg.ValidateScope(security: true, side: true, portfolio: true);
+
 		var hasSecurity = !cancelMsg.SecurityId.SecurityCode.IsEmpty();
 		var requestedSection = !cancelMsg.SecurityId.BoardCode.IsEmpty()
 			? cancelMsg.SecurityId.BoardCode.ToSection()
 			: (OurbitSections?)null;
 
-		foreach (var section in Sections.Where(section => requestedSection is null || requestedSection == section))
+		var sections = Sections.Distinct()
+			.Where(section => requestedSection is null || requestedSection == section)
+			.Where(section => cancelMsg.PortfolioName.IsEmpty() || cancelMsg.PortfolioName.EqualsIgnoreCase(GetPortfolioName(section)))
+			.ToArray();
+		if (sections.Length == 0 && !cancelMsg.PortfolioName.IsEmpty())
+			throw new NotSupportedException(nameof(cancelMsg.PortfolioName));
+
+		foreach (var section in sections)
 		{
 			EnsurePrivateReady(section);
 			var symbol = hasSecurity ? GetSymbol(cancelMsg.SecurityId, section) : null;

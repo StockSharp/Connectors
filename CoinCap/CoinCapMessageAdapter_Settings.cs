@@ -11,8 +11,8 @@
 	Description = LocalizedStrings.CryptoConnectorKey,
 	GroupName = LocalizedStrings.CryptocurrencyKey)]
 [MessageAdapterCategory(MessageAdapterCategories.Crypto | MessageAdapterCategories.RealTime |
-	MessageAdapterCategories.Free | MessageAdapterCategories.Ticks | MessageAdapterCategories.MarketDepth |
-	MessageAdapterCategories.Level1 | MessageAdapterCategories.Transactions)]
+	MessageAdapterCategories.Free | MessageAdapterCategories.Paid | MessageAdapterCategories.History |
+	MessageAdapterCategories.Level1 | MessageAdapterCategories.Candles)]
 public partial class CoinCapMessageAdapter : MessageAdapter, ITokenAdapter, IAddressAdapter<string>
 {
 	/// <summary>
@@ -53,7 +53,9 @@ public partial class CoinCapMessageAdapter : MessageAdapter, ITokenAdapter, IAdd
 		Description = LocalizedStrings.WebSocketEndpointDescKey,
 		GroupName = LocalizedStrings.AddressesKey)]
 	[BasicSetting]
-	public string WebSocketEndpoint { get; set; } = "wss://ws.coincap.io";
+	public string WebSocketEndpoint { get; set; } = _defaultWebSocketEndpoint;
+
+	private const string _defaultWebSocketEndpoint = "wss://wss.coincap.io";
 
 	/// <inheritdoc />
 	public override async Task SaveAsync(SettingsStorage storage, CancellationToken cancellationToken)
@@ -74,5 +76,8 @@ public partial class CoinCapMessageAdapter : MessageAdapter, ITokenAdapter, IAdd
 		Token = storage.GetValue<SecureString>(nameof(Token));
 		Address = storage.GetValue(nameof(Address), Address);
 		WebSocketEndpoint = storage.GetValue(nameof(WebSocketEndpoint), WebSocketEndpoint);
+
+		if (WebSocketEndpoint?.TrimEnd('/').EqualsIgnoreCase("wss://ws.coincap.io") == true)
+			WebSocketEndpoint = _defaultWebSocketEndpoint;
 	}
 }

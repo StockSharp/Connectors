@@ -7,6 +7,106 @@ public partial class TinkoffMessageAdapter
 	private readonly CachedSynchronizedSet<string> _accountIds = [];
 	private readonly SynchronizedPairSet<long, Guid> _orderUids = [];
 
+	internal static PostOrderRequest CreatePostOrder(OrderRegisterMessage message, string requestId)
+	{
+		var request = new PostOrderRequest
+		{
+			AccountId = message.PortfolioName,
+			Direction = message.Side.ToNative(),
+			InstrumentId = message.GetInstrumentId(),
+			OrderId = requestId,
+			OrderType = message.OrderType.ToNative(),
+			Price = message.Price.DefaultAsNull()?.ToQuotation(),
+			Quantity = (long)message.Volume,
+			TimeInForce = message.TimeInForce.ToNative(message.TillDate),
+		};
+
+		if (!message.Comment.IsEmpty())
+			request.ClientInfo = message.Comment;
+
+		return request;
+	}
+
+	internal static CancelOrdersRequest CreateGroupCancellation(OrderGroupCancelMessage message, string accountId)
+	{
+		var request = new CancelOrdersRequest
+		{
+			AccountId = accountId.ThrowIfEmpty(nameof(accountId)),
+			IdempotencyKey = Guid.NewGuid().ToString(),
+		};
+
+		if (message.SecurityId != default)
+			request.InstrumentIds.Add(message.GetInstrumentId().ThrowIfEmpty(nameof(message.SecurityId)));
+
+		if (message.Side is Sides side)
+			request.Direction = side.ToNative();
+
+		return request;
+	}
+
+	private async Task<GetStopOrdersResponse> GetStopsAsync(string accountId, CancellationToken cancellationToken)
+	{
+		var request = new GetStopOrdersRequest { AccountId = accountId, Status = StopOrderStatusOption.StopOrderStatusActive };
+		return await (IsDemo
+			? _service.Sandbox.GetSandboxStopOrdersAsync(request, cancellationToken: cancellationToken)
+			: _service.StopOrders.GetStopOrdersAsync(request, cancellationToken: cancellationToken));
+	}
+
+	private async Task<CancelStopOrderResponse> CancelStopAsync(string accountId, string orderId, CancellationToken cancellationToken)
+	{
+		var request = CreateStopCancellation(accountId, orderId);
+		return await (IsDemo
+			? _service.Sandbox.CancelSandboxStopOrderAsync(request, cancellationToken: cancellationToken)
+			: _service.StopOrders.CancelStopOrderAsync(request, cancellationToken: cancellationToken));
+	}
+
+	internal static PostStopOrderRequest CreateStopOrder(OrderRegisterMessage regMsg, string orderId)
+	{
+		var condition = (TinkoffOrderCondition)regMsg.Condition;
+
+		var price = condition.Price.GetValueOrDefault().DefaultAsNull() ?? regMsg.Price.DefaultAsNull();
+		var stopOrder = new PostStopOrderRequest
+		{
+			OrderId = orderId,
+			AccountId = regMsg.PortfolioName,
+			Direction = regMsg.Side.ToStopNative(),
+			InstrumentId = regMsg.GetInstrumentId(),
+			Price = price?.ToQuotation(),
+			Quantity = (long)regMsg.Volume,
+			ExpireDate = regMsg.TillDate?.ToTimestamp(),
+			ExpirationType = regMsg.TimeInForce.ToStopNative(regMsg.TillDate),
+			StopOrderType = condition.IsTakeProfit ? StopOrderType.TakeProfit
+				: price == null ? StopOrderType.StopLoss : StopOrderType.StopLimit,
+			ExchangeOrderType = price == null ? ExchangeOrderType.Market : ExchangeOrderType.Limit,
+			StopPrice = condition.TriggerPrice?.ToQuotation(),
+		};
+
+		if (stopOrder.StopOrderType == StopOrderType.TakeProfit && condition.IsTrailing)
+		{
+			stopOrder.TakeProfitType = TakeProfitType.Trailing;
+			stopOrder.InstantExecution = condition.InstantExecution;
+			if (condition.TrailingIndent is not > 0 || condition.TrailingSpread is not >= 0)
+				throw new ArgumentException("Trailing orders require a positive indent and a non-negative spread.", nameof(regMsg));
+
+			stopOrder.TrailingData = new()
+			{
+				Indent = condition.TrailingIndent.Value.ToQuotation(),
+				IndentType = condition.IsIndentPercent ? TrailingValueType.TrailingValueRelative : TrailingValueType.TrailingValueAbsolute,
+				Spread = condition.TrailingSpread.Value.ToQuotation(),
+				SpreadType = condition.IsSpreadPercent ? TrailingValueType.TrailingValueRelative : TrailingValueType.TrailingValueAbsolute,
+			};
+		}
+
+		return stopOrder;
+	}
+
+	internal static CancelStopOrderRequest CreateStopCancellation(string accountId, string orderId)
+		=> new()
+		{
+			AccountId = accountId.ThrowIfEmpty(nameof(accountId)),
+			StopOrderId = orderId.ThrowIfEmpty(nameof(orderId)),
+		};
+
 	/// <inheritdoc/>
 	protected override async ValueTask RegisterOrderAsync(OrderRegisterMessage regMsg, CancellationToken cancellationToken)
 	{
@@ -21,32 +121,10 @@ public partial class TinkoffMessageAdapter
 
 		if (regMsg.OrderType == OrderTypes.Conditional)
 		{
-			if (IsDemo)
-				throw new NotSupportedException();
-
-			var condition = (TinkoffOrderCondition)regMsg.Condition;
-
-			var stopOrder = new PostStopOrderRequest
-			{
-				OrderId = getOrderId(),
-				AccountId = regMsg.PortfolioName,
-				Direction = regMsg.Side.ToStopNative(),
-				InstrumentId = regMsg.GetInstrumentId(),
-				Price = regMsg.Price.DefaultAsNull()?.ToQuotation(),
-				Quantity = (long)regMsg.Volume,
-				ExpireDate = regMsg.TillDate?.ToTimestamp(),
-				ExpirationType = regMsg.TimeInForce.ToStopNative(regMsg.TillDate),
-				StopOrderType = ((ITakeProfitOrderCondition)condition).ActivationPrice is not null ? StopOrderType.TakeProfit : (((IStopLossOrderCondition)condition).ClosePositionPrice is not null ? StopOrderType.StopLimit : StopOrderType.StopLoss),
-				StopPrice = condition.TriggerPrice?.ToQuotation(),
-			};
-
-			if (stopOrder.StopOrderType == StopOrderType.TakeProfit && condition.IsTrailing)
-			{
-				stopOrder.TakeProfitType = TakeProfitType.Trailing;
-				stopOrder.InstantExecution = condition.InstantExecution;
-			}
-
-			var response = await _service.StopOrders.PostStopOrderAsync(stopOrder, cancellationToken: cancellationToken);
+			var stopOrder = CreateStopOrder(regMsg, getOrderId());
+			var response = await (IsDemo
+				? _service.Sandbox.PostSandboxStopOrderAsync(stopOrder, cancellationToken: cancellationToken)
+				: _service.StopOrders.PostStopOrderAsync(stopOrder, cancellationToken: cancellationToken));
 
 			await SendOutMessageAsync(new ExecutionMessage
 			{
@@ -59,36 +137,10 @@ public partial class TinkoffMessageAdapter
 		}
 		else
 		{
-			PostOrderResponse response;
-
-			if (IsDemo)
-			{
-				response = await _service.Sandbox.PostSandboxOrderAsync(new PostOrderRequest
-				{
-					AccountId = regMsg.PortfolioName,
-					Direction = regMsg.Side.ToNative(),
-					InstrumentId = regMsg.GetInstrumentId(),
-					OrderId = getOrderId(),
-					OrderType = regMsg.OrderType.ToNative(),
-					Price = regMsg.Price.DefaultAsNull()?.ToQuotation(),
-					Quantity = (long)regMsg.Volume,
-					TimeInForce = regMsg.TimeInForce.ToNative(regMsg.TillDate),
-				}, cancellationToken: cancellationToken);
-			}
-			else
-			{
-				response = await _service.Orders.PostOrderAsync(new PostOrderRequest
-				{
-					AccountId = regMsg.PortfolioName,
-					Direction = regMsg.Side.ToNative(),
-					InstrumentId = regMsg.GetInstrumentId(),
-					OrderId = getOrderId(),
-					OrderType = regMsg.OrderType.ToNative(),
-					Price = regMsg.Price.DefaultAsNull()?.ToQuotation(),
-					Quantity = (long)regMsg.Volume,
-					TimeInForce = regMsg.TimeInForce.ToNative(regMsg.TillDate),
-				}, cancellationToken: cancellationToken);
-			}
+			var request = CreatePostOrder(regMsg, getOrderId());
+			var response = await (IsDemo
+				? _service.Sandbox.PostSandboxOrderAsync(request, cancellationToken: cancellationToken)
+				: _service.Orders.PostOrderAsync(request, cancellationToken: cancellationToken));
 
 			await SendOutMessageAsync(new ExecutionMessage
 			{
@@ -113,13 +165,7 @@ public partial class TinkoffMessageAdapter
 	{
 		if (cancelMsg.OrderType == OrderTypes.Conditional)
 		{
-			if (IsDemo)
-				throw new NotSupportedException();
-
-			var response = await _service.StopOrders.CancelStopOrderAsync(new()
-			{
-				StopOrderId = cancelMsg.OrderStringId,
-			}, cancellationToken: cancellationToken);
+			var response = await CancelStopAsync(cancelMsg.PortfolioName, cancelMsg.OrderStringId, cancellationToken);
 
 			await SendOutMessageAsync(new ExecutionMessage
 			{
@@ -186,6 +232,10 @@ public partial class TinkoffMessageAdapter
 	/// <inheritdoc/>
 	protected override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		var isStop = cancelMsg.ValidateScope(nativeSecurity: true, side: true, portfolio: true, stop: true, positions: true).IsStop;
+		if (cancelMsg.SecurityId != default)
+			cancelMsg.GetInstrumentId().ThrowIfEmpty(nameof(cancelMsg.SecurityId));
+
 		var errors = new List<Exception>();
 		var accountIds = cancelMsg.PortfolioName.IsEmpty() ? await EnsureGetAccounts(cancellationToken) : [cancelMsg.PortfolioName];
 
@@ -194,54 +244,25 @@ public partial class TinkoffMessageAdapter
 		{
 			foreach (var accountId in accountIds)
 			{
-				// Get all active orders
-				var ordersResponse = await (IsDemo
-					? _service.Sandbox.GetSandboxOrdersAsync(new() { AccountId = accountId }, cancellationToken: cancellationToken)
-					: _service.Orders.GetOrdersAsync(new() { AccountId = accountId }, cancellationToken: cancellationToken)
-				);
-
-				foreach (var order in ordersResponse.Orders)
+				if (isStop != true)
 				{
-					var secId = order.InstrumentUid.FromInstrumentIdToSecId();
-
-					// If SecurityId is specified, cancel only orders for that security
-					if (cancelMsg.SecurityId != default && cancelMsg.SecurityId != secId)
-						continue;
-
-					// Check Side filter
-					if (cancelMsg.Side != null && cancelMsg.Side != order.Direction.ToSide())
-						continue;
-
+					var request = CreateGroupCancellation(cancelMsg, accountId);
 					try
 					{
 						if (IsDemo)
-						{
-							await _service.Sandbox.CancelSandboxOrderAsync(new()
-							{
-								OrderId = order.OrderId,
-								AccountId = accountId,
-							}, cancellationToken: cancellationToken);
-						}
+							await _service.Sandbox.CancelSandboxOrdersAsync(request, cancellationToken: cancellationToken);
 						else
-						{
-							await _service.Orders.CancelOrderAsync(new()
-							{
-								OrderId = order.OrderId,
-								AccountId = accountId,
-							}, cancellationToken: cancellationToken);
-						}
+							await _service.Orders.CancelOrdersAsync(request, cancellationToken: cancellationToken);
 					}
-					catch (Exception ex)
+					catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
 					{
-						this.AddErrorLog($"Failed to cancel order {order.OrderId}: {ex.Message}");
 						errors.Add(ex);
 					}
 				}
 
-				// Also cancel stop orders if not in demo mode
-				if (!IsDemo)
+				if (isStop != false)
 				{
-					var stopOrdersResponse = await _service.StopOrders.GetStopOrdersAsync(new() { AccountId = accountId }, cancellationToken: cancellationToken);
+					var stopOrdersResponse = await GetStopsAsync(accountId, cancellationToken);
 
 					foreach (var order in stopOrdersResponse.StopOrders)
 					{
@@ -257,10 +278,7 @@ public partial class TinkoffMessageAdapter
 
 						try
 						{
-							await _service.StopOrders.CancelStopOrderAsync(new()
-							{
-								StopOrderId = order.StopOrderId,
-							}, cancellationToken: cancellationToken);
+							await CancelStopAsync(accountId, order.StopOrderId, cancellationToken);
 						}
 						catch (Exception ex)
 						{
@@ -426,6 +444,7 @@ public partial class TinkoffMessageAdapter
 					PortfolioName = accountId,
 					Currency = order.Currency.To<CurrencyTypes?>(),
 					OrderStringId = order.OrderId,
+					Comment = order.HasClientInfo ? order.ClientInfo : null,
 					ServerTime = order.OrderDate.ToDateTime(),
 					Side = order.Direction.ToSide(),
 					OrderType = order.OrderType.ToOrderType(),
@@ -451,35 +470,36 @@ public partial class TinkoffMessageAdapter
 				}
 			}
 
-			if (IsDemo)
+			foreach (var order in (await GetStopsAsync(accountId, cancellationToken)).StopOrders)
 			{
-
-			}
-			else
-			{
-				foreach (var order in (await _service.StopOrders.GetStopOrdersAsync(new() { AccountId = accountId }, cancellationToken: cancellationToken)).StopOrders)
+				await SendOutMessageAsync(new ExecutionMessage
 				{
-					await SendOutMessageAsync(new ExecutionMessage
+					HasOrderInfo = true,
+					DataTypeEx = DataType.Transactions,
+					OriginalTransactionId = statusMsg.TransactionId,
+					SecurityId = order.InstrumentUid.FromInstrumentIdToSecId(),
+					PortfolioName = accountId,
+					Currency = order.Currency.To<CurrencyTypes?>(),
+					OrderStringId = order.StopOrderId,
+					ServerTime = order.CreateDate.ToDateTime(),
+					Side = order.Direction.ToSide(),
+					OrderType = OrderTypes.Conditional,
+					OrderPrice = order.Price?.ToDecimal() ?? default,
+					OrderVolume = order.LotsRequested,
+					ExpiryDate = order.ExpirationTime?.ToDateTime(),
+					Condition = new TinkoffOrderCondition
 					{
-						HasOrderInfo = true,
-						DataTypeEx = DataType.Transactions,
-						OriginalTransactionId = statusMsg.TransactionId,
-						SecurityId = order.InstrumentUid.FromInstrumentIdToSecId(),
-						PortfolioName = accountId,
-						Currency = order.Currency.To<CurrencyTypes?>(),
-						OrderStringId = order.StopOrderId,
-						ServerTime = order.CreateDate.ToDateTime(),
-						Side = order.Direction.ToSide(),
-						OrderType = OrderTypes.Conditional,
-						OrderPrice = order.Price?.ToDecimal() ?? default,
-						OrderVolume = order.LotsRequested,
-						ExpiryDate = order.ExpirationTime.ToDateTime(),
-						Condition = new TinkoffOrderCondition
-						{
-							TriggerPrice = order.StopPrice?.ToDecimal(),
-						},
-					}, cancellationToken);
-				}
+						IsTakeProfit = order.OrderType == StopOrderType.TakeProfit,
+						IsTrailing = order.TakeProfitType == TakeProfitType.Trailing,
+						InstantExecution = order.InstantExecution,
+						TrailingIndent = order.TrailingData?.Indent?.ToDecimal(),
+						TrailingSpread = order.TrailingData?.Spread?.ToDecimal(),
+						IsIndentPercent = order.TrailingData?.IndentType == TrailingValueType.TrailingValueRelative,
+						IsSpreadPercent = order.TrailingData?.SpreadType == TrailingValueType.TrailingValueRelative,
+						Price = order.Price?.ToDecimal(),
+						TriggerPrice = order.StopPrice?.ToDecimal(),
+					},
+				}, cancellationToken);
 			}
 
 			var opResponse = await (IsDemo

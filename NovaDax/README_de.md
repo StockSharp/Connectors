@@ -1,17 +1,18 @@
 # NovaDAX-Konnektor
+[English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Untersuchen Sie eine Kaufwelle bei NovaDAX und testen Sie ein Volumensignal für Real-Paare.**
+**Vergleichen Sie aufgezeichnete Handelstage von NovaDAX.**
 
 :::cards
-### Wer treibt den Kurs?
+### Archivierte Verbindung
 
-Die Handelsliste zeigt Zeit, Menge und auslösende Seite. Verfolgen Sie, wie eine Kaufserie das Angebot auf einer Preisstufe aufbraucht.
+NovaDAX hat die Einstellung des Handels in Brasilien angekündigt. Verwenden Sie für die Analyse Ihre gespeicherten Daten.
 
-### Blick in die Kerze
+### Datenbestand
 
-Wählen Sie eine Kerze mit hohem Volumen. Die Handelsliste zeigt, ob wenige große oder viele kleine Abschlüsse dahinterstehen.
+Prüfen Sie in **Hydra**, welche Instrumente, Zeiträume und Datentypen lokal vorliegen.
 
-### Signal für den Bot
+### Wiedergabe
 
-Speichern Sie Kerzen in **Hydra** und testen Sie in **Designer**, wie oft die Volumenschwelle an einem Tag überschritten wurde.
+Wählen Sie in **Designer** eine gespeicherte Sitzung und vergleichen Sie simulierte Ausführungen mit den aufgezeichneten Trades.
 :::

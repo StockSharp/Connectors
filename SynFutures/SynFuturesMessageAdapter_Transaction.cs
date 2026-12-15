@@ -135,11 +135,11 @@ public partial class SynFuturesMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(
 		OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true, side: true, portfolio: true);
+
 		EnsureTradingReady();
 		ValidatePortfolio(cancelMsg.PortfolioName);
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"SynFutures group cancellation does not close positions.");
+
 		var portfolio = await ApiClient.GetPortfolioAsync(
 			RpcClient.WalletAddress, cancellationToken);
 		var marketFilter = cancelMsg.SecurityId.SecurityCode.IsEmpty()

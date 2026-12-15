@@ -26,8 +26,31 @@ class HttpClient : BaseLogReceiver
 	// to get readable name after obfuscation
 	public override string Name => nameof(Coinigy) + "_" + nameof(HttpClient);
 
-	public Task<IEnumerable<Symbol>> GetSymbolsAsync(CancellationToken cancellationToken)
-		=> MakeRequestAsync<IEnumerable<Symbol>>(CreateUrl("public/markets"), CreateRequest(Method.Get), cancellationToken);
+	public async IAsyncEnumerable<Symbol> GetSymbolsAsync([System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken)
+	{
+		var url = CreateUrl("public/markets");
+
+		for (var page = 1; ; page++)
+		{
+			var request = CreateRequest(Method.Get)
+				.AddParameter("pageNumber", page)
+				.AddParameter("pageSize", 500);
+
+			var response = await GetResponseAsync(url, request, cancellationToken);
+
+			if (response.Value<int>("currentPage") != page || response["result"] is not JArray symbols)
+				throw new InvalidOperationException("Coinigy returned an unexpected market page.");
+
+			foreach (var symbol in symbols)
+			{
+				cancellationToken.ThrowIfCancellationRequested();
+				yield return symbol.DeserializeObject<Symbol>();
+			}
+
+			if (page >= response.Value<int>("totalPages"))
+				yield break;
+		}
+	}
 
 	public Task<IEnumerable<Ohlc>> GetCandlesAsync(string baseCurr, string quoteCurr, string exchange, string resolution, DateTime start, DateTime end, CancellationToken cancellationToken)
 	{
@@ -149,19 +172,19 @@ class HttpClient : BaseLogReceiver
 		return request;
 	}
 
+	private async Task<JToken> GetResponseAsync(Uri url, RestRequest request, CancellationToken cancellationToken)
+	{
+		var response = (JToken)await request.InvokeAsync(url, this, this.AddVerboseLog, cancellationToken);
+
+		if (response is JObject obj && (bool?)obj["success"] == false)
+			throw new InvalidOperationException((string)obj["error"]);
+
+		return response;
+	}
+
 	private async Task<T> MakeRequestAsync<T>(Uri url, RestRequest request, CancellationToken cancellationToken)
 	{
-		dynamic obj = await request.InvokeAsync(url, this, this.AddVerboseLog, cancellationToken);
-
-		if (obj is JObject)
-		{
-			if ((bool?)obj.success == false)
-				throw new InvalidOperationException((string)obj.error);
-
-			if (obj.result != null)
-				obj = obj.result;
-		}
-
-		return ((JToken)obj).DeserializeObject<T>();
+		var response = await GetResponseAsync(url, request, cancellationToken);
+		return (response is JObject obj ? obj["result"] ?? obj : response).DeserializeObject<T>();
 	}
 }

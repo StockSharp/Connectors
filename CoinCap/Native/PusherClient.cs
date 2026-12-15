@@ -1,44 +1,50 @@
 namespace StockSharp.CoinCap.Native;
 
-abstract class BasePusherClient<TData> : BaseLogReceiver
+sealed class PricesPusherClient : BaseLogReceiver
 {
-	public event Func<Exception, CancellationToken, ValueTask> Error;
-	public event Func<ConnectionStates, CancellationToken, ValueTask> StateChanged;
-
 	private readonly WebSocketClient _client;
-	private readonly string _url;
 
-	protected BasePusherClient(string endpoint, string url, int attemptsCount, WorkingTime workingTime)
+	public PricesPusherClient(string endpoint, IEnumerable<string> assets, SecureString token, int attemptsCount, WorkingTime workingTime)
 	{
-		if (url.IsEmpty())
-			throw new ArgumentNullException(nameof(url));
-
-		_url = url;
-
+		// CoinCap requires a key in the socket URL. Never forward raw transport logs.
 		_client = new(
-			$"{endpoint.ThrowIfEmpty(nameof(endpoint)).TrimEnd('/')}/{_url}",
-			(state, token) =>
+			BuildAddress(endpoint, assets, token),
+			(state, _) =>
 			{
-				if (StateChanged is { } handler)
-					return handler.InvokeAsync(state, token);
+				this.AddInfoLog("{0}", state);
 				return default;
 			},
-			(error, token) =>
-			{
-				this.AddErrorLog(error);
-				if (Error is { } handler)
-					return handler.InvokeAsync(error, token);
-				return default;
-			},
+			(error, ct) => Error?.Invoke(SafeError(error), ct) ?? default,
 			OnProcess,
-			(s, a) => this.AddInfoLog(s, a),
-			(s, a) => this.AddErrorLog(s, a),
-			(s, a) => this.AddVerboseLog(s, a))
+			static (_, _) => { },
+			static (_, _) => { },
+			static (_, _) => { })
 		{
 			ReconnectAttempts = attemptsCount,
 			WorkingTime = workingTime ?? throw new ArgumentNullException(nameof(workingTime)),
 		};
 	}
+
+	public override string Name => nameof(CoinCap) + "_" + nameof(PricesPusherClient);
+
+	public event Func<Exception, CancellationToken, ValueTask> Error;
+	public event Func<IDictionary<string, decimal>, CancellationToken, ValueTask> PricesChanged;
+
+	internal static string BuildAddress(string endpoint, IEnumerable<string> assets, SecureString token)
+	{
+		if (!Uri.TryCreate(endpoint, UriKind.Absolute, out var address) || address.Scheme != "wss" ||
+			address.UserInfo.Length != 0 || address.Query.Length != 0 || address.Fragment.Length != 0)
+			throw new ArgumentException(LocalizedStrings.InvalidValue, nameof(endpoint));
+
+		if (token.IsEmpty())
+			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
+
+		var names = string.Join(",", assets.Select(Uri.EscapeDataString));
+		return $"{address.AbsoluteUri.TrimEnd('/')}/prices?assets={names}&apiKey={Uri.EscapeDataString(token.UnSecure())}";
+	}
+
+	private static Exception SafeError(Exception error)
+		=> new InvalidOperationException($"{LocalizedStrings.ConnectionNotOk} ({error.GetType().Name})");
 
 	protected override void DisposeManaged()
 	{
@@ -46,61 +52,40 @@ abstract class BasePusherClient<TData> : BaseLogReceiver
 		base.DisposeManaged();
 	}
 
-	public ValueTask ConnectAsync(CancellationToken cancellationToken)
+	public async ValueTask ConnectAsync(CancellationToken cancellationToken)
 	{
-		this.AddInfoLog(LocalizedStrings.Connecting);
-		return _client.ConnectAsync(cancellationToken);
-	}
-
-	public ValueTask DisconnectAsync(CancellationToken cancellationToken)
-	{
-		this.AddInfoLog(LocalizedStrings.Disconnecting);
-		return _client.DisconnectAsync(cancellationToken);
-	}
-
-	private async ValueTask OnProcess(WebSocketMessage msg, CancellationToken cancellationToken)
-	{
-		var recv = msg.AsString();
-
-		if (recv.StartsWithIgnoreCase("invalid exchange"))
+		try
 		{
-			if (Error is { } handler)
-				await handler.InvokeAsync(new InvalidOperationException(recv), cancellationToken);
-			return;
+			await _client.ConnectAsync(cancellationToken);
 		}
-
-		await OnProcess(recv.DeserializeObject<TData>(), cancellationToken);
+		catch (Exception ex) when (ex is not OperationCanceledException)
+		{
+			throw SafeError(ex);
+		}
 	}
 
-	protected abstract ValueTask OnProcess(TData recv, CancellationToken cancellationToken);
-}
-
-class TradesPusherClient(string endpoint, string exchange, int attemptsCount, WorkingTime workingTime) : BasePusherClient<Trade>(endpoint, $"trades/{exchange}", attemptsCount, workingTime)
-{
-	// to get readable name after obfuscation
-	public override string Name => nameof(CoinCap) + "_" + nameof(TradesPusherClient);
-
-	public event Func<Trade, CancellationToken, ValueTask> NewTrade;
-
-	protected override ValueTask OnProcess(Trade trade, CancellationToken cancellationToken)
+	public async ValueTask DisconnectAsync(CancellationToken cancellationToken)
 	{
-		if (NewTrade is { } handler)
-			return handler.InvokeAsync(trade, cancellationToken);
-		return default;
+		try
+		{
+			await _client.DisconnectAsync(cancellationToken);
+		}
+		catch (Exception ex) when (ex is not OperationCanceledException)
+		{
+			throw SafeError(ex);
+		}
 	}
-}
 
-class PricesPusherClient(string endpoint, IEnumerable<string> assets, int attemptsCount, WorkingTime workingTime) : BasePusherClient<IDictionary<string, double>>(endpoint, $"prices?assets={assets.JoinComma()}", attemptsCount, workingTime)
-{
-	// to get readable name after obfuscation
-	public override string Name => nameof(CoinCap) + "_" + nameof(PricesPusherClient);
-
-	public event Func<IDictionary<string, double>, CancellationToken, ValueTask> PricesChanged;
-
-	protected override ValueTask OnProcess(IDictionary<string, double> recv, CancellationToken cancellationToken)
+	internal static IDictionary<string, decimal> ParsePrices(string json)
 	{
-		if (PricesChanged is { } handler)
-			return handler.InvokeAsync(recv, cancellationToken);
-		return default;
+		var data = JObject.Parse(json);
+
+		if (data["error"] != null)
+			throw new InvalidOperationException(LocalizedStrings.ConnectionNotOk);
+
+		return data.ToObject<Dictionary<string, decimal>>();
 	}
+
+	private ValueTask OnProcess(WebSocketMessage msg, CancellationToken cancellationToken)
+		=> PricesChanged?.Invoke(ParsePrices(msg.AsString()), cancellationToken) ?? default;
 }

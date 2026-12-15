@@ -1,6 +1,8 @@
 namespace StockSharp.Connectors.Tests;
 
 using System;
+using System.Collections.Generic;
+using System.Reflection;
 using System.Threading.Tasks;
 
 using Ecng.Common;
@@ -89,9 +91,66 @@ public class BitbankMarketDataTests : LiveMarketDataTestBase
 		if (message.DataType2 != DataType.Ticks)
 			return;
 
-		// Use a completed day: today's dated trade endpoint can return 404.
-		message.From = DateTime.UtcNow.Date.AddDays(-1);
+		// The exchange can still be publishing yesterday's archive after UTC midnight.
+		message.From = DateTime.UtcNow.Date.AddDays(-2);
 		message.To = message.From.Value.AddDays(1).AddTicks(-1);
 		message.Count = 1;
+	}
+
+	[TestMethod]
+	[DataRow("1hour", "20240102")]
+	[DataRow("4hour", "2024")]
+	[DataRow("1day", "2024")]
+	[DataRow("1month", "2024")]
+	[Timeout(10000, CooperativeCancellation = true)]
+	public async Task CandlePagesUseTheVenuePeriod(string interval, string suffix)
+	{
+		await using var server = new HistoryHttpServer(() => """{"success":1,"data":{"candlestick":[]}}""", CancellationToken);
+		using var client = new Bitbank.Native.HttpClient(server.Address.AbsoluteUri, server.Address.AbsoluteUri, null, null);
+		await client.GetCandlesAsync("btc_jpy", interval, new DateTime(2024, 1, 2, 0, 0, 0, DateTimeKind.Utc), CancellationToken);
+		AreEqual($"/btc_jpy/candlestick/{interval}/{suffix}", server.RequestTarget);
+	}
+
+	[TestMethod]
+	[Timeout(10000, CooperativeCancellation = true)]
+	public async Task TicksAcrossMidnightRespectBothBoundsAndCount()
+	{
+		await using var server = new HistoryHttpServer(() =>
+			"""{"success":1,"data":{"transactions":[{"transaction_id":1,"side":"buy","price":"100","amount":"1","executed_at":86398000},{"transaction_id":2,"side":"sell","price":"105","amount":"1","executed_at":86399000},{"transaction_id":3,"side":"sell","price":"107","amount":"1","executed_at":86400000},{"transaction_id":4,"side":"sell","price":"109","amount":"1","executed_at":86401000}]}}""", CancellationToken);
+		using var adapter = CreateAdapter();
+		adapter.RemoveTransactionalSupport();
+		using var client = new Bitbank.Native.HttpClient(server.Address.AbsoluteUri, server.Address.AbsoluteUri, null, null);
+		typeof(BitbankMessageAdapter).GetField("_httpClient", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(adapter, client);
+		var ids = new List<long>();
+		adapter.NewOutMessageAsync += (message, _) =>
+		{
+			if (message is ExecutionMessage trade)
+				ids.Add(trade.TradeId.Value);
+			return default;
+		};
+		var end = DateTime.UnixEpoch.AddDays(1);
+		await adapter.SendInMessageAsync(new MarketDataMessage
+		{
+			TransactionId = 123, DataType2 = DataType.Ticks, SecurityId = TestSecurityId,
+			IsSubscribe = true, From = end.AddSeconds(-1), To = end, Count = 2,
+		}, CancellationToken);
+		CollectionAssert.AreEqual(new long[] { 2, 3 }, ids);
+		AreEqual(2, server.RequestTimes.Count);
+	}
+
+	[TestMethod]
+	[TestCategory("Integration")]
+	[Timeout(90000, CooperativeCancellation = true)]
+	public async Task DailyHistoryUsesOneAnnualPage()
+	{
+		SkipUnlessLive();
+		var adapter = CreateAdapter();
+		adapter.RemoveTransactionalSupport();
+		var start = new DateTime(2026, 12, 11, 0, 0, 0, DateTimeKind.Utc);
+		var days = new List<DateTime>();
+		await foreach (var candle in DownloadCandles(adapter, TestSecurityId, TimeSpan.FromDays(1), start, start.AddDays(1)).WithCancellation(CancellationToken))
+			days.Add(candle.OpenTime);
+
+		CollectionAssert.AreEqual(new[] { start, start.AddDays(1) }, days);
 	}
 }

@@ -111,6 +111,12 @@ partial class FtxMessageAdapter
 	/// <inheritdoc />
 	protected override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true, side: true, portfolio: true, positions: true);
+		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.CancelOrders) && (cancelMsg.SecurityId != default || cancelMsg.Side != null))
+			throw new NotSupportedException("FTX cancel-all cannot be filtered by security or side.");
+
+		cancelMsg.ValidatePortfolio(GetPortfolioName());
+
 		// Handle CancelOrders mode
 		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.CancelOrders))
 		{

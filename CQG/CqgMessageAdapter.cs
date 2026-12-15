@@ -97,8 +97,8 @@ public partial class CqgMessageAdapter
 		var logon = new Logon
 		{
 			ClientVersion = ClientVersion.ThrowIfEmpty(nameof(ClientVersion)),
-			ProtocolVersionMajor = 2,
-			ProtocolVersionMinor = 296,
+			ProtocolVersionMajor = (uint)ProtocolVersionMajor.ProtocolVersionMajor,
+			ProtocolVersionMinor = (uint)ProtocolVersionMinor.ProtocolVersionMinor,
 			MaxCollapsingLevel = (uint)CollapsingLevel,
 			DropConcurrentSession = true,
 			DialectId = "0",

@@ -1,12 +1,12 @@
-# Conector de Bitmex
+# Conector de BitMEX
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Revisa la cola de órdenes de BitMEX y simula las comisiones de tus operaciones guardadas.**
+**Prueba estrategias con los datos guardados de BitMEX.**
 
 :::cards
-### Solo datos guardados
+### Conexión archivada
 
-La conexión en directo ya no está disponible. Abre una grabación anterior en **Hydra** y comprueba las fechas.
+La negociación en BitMEX ya había cesado el 23/09/2026. No hay nuevas cotizaciones ni envío de órdenes.
 
 ### Cola de órdenes
 

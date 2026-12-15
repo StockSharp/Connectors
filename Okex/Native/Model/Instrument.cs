@@ -9,6 +9,9 @@ class Instrument
 	[JsonProperty("instId")]
 	public string Id { get; set; }
 
+	[JsonProperty("instIdCode")]
+	public long? IdCode { get; set; }
+
 	[JsonProperty("uly")]
 	public string Underlying { get; set; } // only for futures/swap/option
 

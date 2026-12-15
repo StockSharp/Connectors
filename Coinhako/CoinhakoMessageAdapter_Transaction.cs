@@ -126,11 +126,11 @@ public partial class CoinhakoMessageAdapter
 		OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, stop: true);
+
 		EnsurePrivateReady();
 		ValidatePortfolio(cancelMsg.PortfolioName);
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"Coinhako spot cancellation cannot close positions.");
+
 		if (cancelMsg.IsStop == true)
 			throw new NotSupportedException(
 				"Coinhako Public API does not expose stop orders.");

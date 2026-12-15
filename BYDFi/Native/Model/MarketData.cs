@@ -3,55 +3,40 @@ namespace StockSharp.BYDFi.Native.Model;
 sealed class BYDFiProduct
 {
 	[JsonProperty("symbol")]
-	public string Symbol { get; init; }
+	public string Contract { get; init; }
 
-	[JsonProperty("baseAsset")]
+	[JsonIgnore]
+	public string Symbol => Contract?.NormalizeSymbol();
+
+	[JsonProperty("baseCoin")]
 	public string BaseAsset { get; init; }
 
-	[JsonProperty("marginAsset")]
-	public string MarginAsset { get; init; }
-
-	[JsonProperty("quoteAsset")]
+	[JsonProperty("quoteCoin")]
 	public string QuoteAsset { get; init; }
 
-	[JsonProperty("contractFactor")]
-	public string ContractFactor { get; init; }
+	[JsonProperty("settleCoin")]
+	public string MarginAsset { get; init; }
 
-	[JsonProperty("limitMaxQty")]
-	public decimal? LimitMaximumQuantity { get; init; }
+	[JsonProperty("contractSize")]
+	public decimal ContractSize { get; init; }
 
-	[JsonProperty("limitMinQty")]
-	public decimal? LimitMinimumQuantity { get; init; }
+	[JsonProperty("minVol")]
+	public decimal? MinimumVolume { get; init; }
 
-	[JsonProperty("marketMaxQty")]
-	public decimal? MarketMaximumQuantity { get; init; }
+	[JsonProperty("maxVol")]
+	public decimal? MaximumVolume { get; init; }
 
-	[JsonProperty("marketMinQty")]
-	public decimal? MarketMinimumQuantity { get; init; }
-
-	[JsonProperty("pricePrecision")]
+	[JsonProperty("priceScale")]
 	public int PricePrecision { get; init; }
 
-	[JsonProperty("basePrecision")]
-	public int BasePrecision { get; init; }
+	[JsonProperty("priceUnit")]
+	public decimal PriceStep { get; init; }
 
-	[JsonProperty("priceOrderPrecision")]
-	public int OrderPricePrecision { get; init; }
+	[JsonProperty("volUnit")]
+	public decimal VolumeStep { get; init; }
 
-	[JsonProperty("volumePrecision")]
-	public int VolumePrecision { get; init; }
-
-	[JsonProperty("maxLeverageLevel")]
-	public int MaximumLeverage { get; init; }
-
-	[JsonProperty("reverse")]
-	public bool IsInverse { get; init; }
-
-	[JsonProperty("onboardTime")]
-	public string OnboardTime { get; init; }
-
-	[JsonProperty("status")]
-	public string Status { get; init; }
+	[JsonProperty("state")]
+	public int? State { get; init; }
 }
 
 [JsonConverter(typeof(BYDFiLevelConverter))]
@@ -64,29 +49,16 @@ sealed class BYDFiLevel
 
 sealed class BYDFiOrderBook
 {
-	[JsonProperty("lastUpdateId")]
-	public string LastUpdateId { get; init; }
+	public string Symbol { get; set; }
 
-	[JsonProperty("symbol")]
-	public string Symbol { get; init; }
-
-	[JsonProperty("E")]
-	public long EventTime { get; init; }
+	[JsonProperty("timestamp")]
+	public long EventTime { get; set; }
 
 	[JsonProperty("asks")]
-	public BYDFiObjectLevel[] ObjectAsks { get; init; }
+	public BYDFiLevel[] Asks { get; init; }
 
 	[JsonProperty("bids")]
-	public BYDFiObjectLevel[] ObjectBids { get; init; }
-}
-
-sealed class BYDFiObjectLevel
-{
-	[JsonProperty("price")]
-	public string Price { get; init; }
-
-	[JsonProperty("amount")]
-	public string Amount { get; init; }
+	public BYDFiLevel[] Bids { get; init; }
 }
 
 sealed class BYDFiTicker
@@ -94,68 +66,96 @@ sealed class BYDFiTicker
 	[JsonProperty("symbol")]
 	public string Symbol { get; init; }
 
-	[JsonProperty("open")]
-	public string Open { get; init; }
+	[JsonProperty("high24Price")]
+	public decimal? High { get; init; }
 
-	[JsonProperty("high")]
-	public string High { get; init; }
+	[JsonProperty("lower24Price")]
+	public decimal? Low { get; init; }
 
-	[JsonProperty("low")]
-	public string Low { get; init; }
+	[JsonProperty("lastPrice")]
+	public decimal? Last { get; init; }
 
-	[JsonProperty("last")]
-	public string Last { get; init; }
+	[JsonProperty("volume24")]
+	public decimal? Volume { get; init; }
 
-	[JsonProperty("vol")]
-	public string Volume { get; init; }
-
-	[JsonProperty("time")]
+	[JsonProperty("timestamp")]
 	public long Time { get; init; }
-}
 
-sealed class BYDFiMarkPrice
-{
-	[JsonProperty("symbol")]
-	public string Symbol { get; init; }
-
-	[JsonProperty("markPrice")]
-	public string MarkPrice { get; init; }
+	[JsonProperty("fairPrice")]
+	public decimal? FairPrice { get; init; }
 
 	[JsonProperty("indexPrice")]
-	public string IndexPrice { get; init; }
+	public decimal? IndexPrice { get; init; }
+
+	[JsonProperty("bid1")]
+	public decimal? Bid { get; init; }
+
+	[JsonProperty("ask1")]
+	public decimal? Ask { get; init; }
 }
 
 sealed class BYDFiPublicTrade
 {
-	[JsonProperty("id")]
+	[JsonProperty("i")]
 	public string Id { get; init; }
 
-	[JsonProperty("symbol")]
-	public string Symbol { get; init; }
+	[JsonIgnore]
+	public string Symbol { get; set; }
 
-	[JsonProperty("price")]
-	public string Price { get; init; }
+	[JsonProperty("p")]
+	public decimal Price { get; init; }
 
-	[JsonProperty("quantity")]
-	public string Quantity { get; init; }
+	[JsonProperty("v")]
+	public decimal Quantity { get; init; }
 
-	[JsonProperty("vol")]
-	public string LegacyVolume { get; init; }
+	[JsonProperty("T")]
+	public int Side { get; init; }
 
-	[JsonProperty("side")]
-	public string Side { get; init; }
-
-	[JsonProperty("time")]
+	[JsonProperty("t")]
 	public long Time { get; init; }
+}
+
+sealed class BYDFiKlineColumns
+{
+	public long[] Time { get; init; }
+	public string[] Open { get; init; }
+	public string[] High { get; init; }
+	public string[] Low { get; init; }
+	public string[] Close { get; init; }
+	public string[] Vol { get; init; }
+
+	public IEnumerable<BYDFiKline> Rows(string symbol)
+	{
+		if (Time is null || Open?.Length != Time.Length || High?.Length != Time.Length ||
+			Low?.Length != Time.Length || Close?.Length != Time.Length || Vol?.Length != Time.Length)
+			throw new InvalidDataException("BYDFi returned inconsistent candle columns.");
+
+		for (var i = 0; i < Time.Length; i++)
+			yield return new BYDFiKline
+			{
+				Symbol = symbol,
+				OpenTime = checked(Time[i] * 1000).ToString(CultureInfo.InvariantCulture),
+				Open = Open[i],
+				High = High[i],
+				Low = Low[i],
+				Close = Close[i],
+				Volume = Vol[i],
+			};
+	}
 }
 
 sealed class BYDFiKline
 {
-	[JsonProperty("s")]
+	public string Interval { get; init; }
+
+	[JsonProperty("symbol")]
 	public string Symbol { get; init; }
 
-	[JsonProperty("t")]
+	[JsonIgnore]
 	public string OpenTime { get; init; }
+
+	[JsonProperty("t")]
+	private long OpenSeconds { init => OpenTime = checked(value * 1000).ToString(CultureInfo.InvariantCulture); }
 
 	[JsonProperty("o")]
 	public string Open { get; init; }
@@ -169,7 +169,7 @@ sealed class BYDFiKline
 	[JsonProperty("c")]
 	public string Close { get; init; }
 
-	[JsonProperty("v")]
+	[JsonProperty("q")]
 	public string Volume { get; init; }
 }
 

@@ -445,6 +445,7 @@ public partial class PolygonIOMessageAdapter
 
 				await SendOutMessageAsync(new Level1ChangeMessage
 				{
+					SecurityId = mdMsg.SecurityId,
 					OriginalTransactionId = mdMsg.TransactionId,
 					ServerTime = date,
 				}.TryAdd(Level1Fields.Dividend, div.CashAmount.ToDecimal()), cancellationToken);

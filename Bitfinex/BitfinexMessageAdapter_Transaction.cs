@@ -87,6 +87,8 @@ public partial class BitfinexMessageAdapter
 	/// <inheritdoc />
 	protected override ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope();
+
 		return _pusherClient.CancelAllOrders(cancellationToken);
 	}
 

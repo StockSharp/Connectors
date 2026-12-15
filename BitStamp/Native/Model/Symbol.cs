@@ -22,4 +22,17 @@ class Symbol
 
 	[JsonProperty("description")]
 	public string Description { get; set; }
+
+	public SecurityMessage ToSecurityMessage(long transactionId)
+		=> new()
+		{
+			SecurityId = Name.ToStockSharp(),
+			SecurityType = UrlSymbol == "eurusd" ? SecurityTypes.Currency : SecurityTypes.CryptoCurrency,
+			Decimals = CounterDecimals,
+			PriceStep = new decimal(1, 0, 0, false, checked((byte)CounterDecimals)),
+			VolumeStep = new decimal(1, 0, 0, false, checked((byte)BaseDecimals)),
+			// minimum_order is a notional in the quote currency, not a base asset quantity.
+			Name = Description,
+			OriginalTransactionId = transactionId,
+		};
 }

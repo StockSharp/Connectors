@@ -1,18 +1,18 @@
 # Balancer Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Compare Balancer pools for the same token pair before you swap.**
+**Compare historical activity across Balancer pools using saved swaps.**
 
 :::cards
-### Liquidity pools
+### Pool status
 
-Choose the two tokens and check the pool address. Two pools for the same pair can have very different trading activity.
+Balancer switched pausable pools to withdrawals only. Some contracts continue operating. This connector is archived.
 
-### Trading activity
+### Pool selection
 
-Compare the number and size of swaps in each pool over the same hour.
+Match the token pair and pool address in your saved data.
 
-### Token swap
+### Past swaps
 
-After the swap, compare the tokens received with the original quote and check both balances.
+Compare swap counts and sizes across pools over the same hour.
 :::

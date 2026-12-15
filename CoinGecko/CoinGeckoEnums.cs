@@ -4,7 +4,7 @@ namespace StockSharp.CoinGecko;
 [DataContract]
 public enum CoinGeckoApiTiers
 {
-	/// <summary>Demo API with a free Demo key.</summary>
+	/// <summary>Public API with an optional Demo key.</summary>
 	[EnumMember]
 	Demo,
 

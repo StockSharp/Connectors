@@ -24,8 +24,13 @@ sealed class OrderBook
 	public string Code { get; set; }
 
 	[JsonProperty("timestamp")]
-	[JsonConverter(typeof(JsonDateTimeMlsConverter))]
-	public DateTime Timestamp { get; set; }
+	private long UnixTimestamp { get; set; }
+
+	// The order book feed uses microseconds, while REST and older snapshots use milliseconds.
+	[JsonIgnore]
+	public DateTime Timestamp => UnixTimestamp >= 1_000_000_000_000_000L
+		? DateTime.UnixEpoch.AddTicks(checked(UnixTimestamp * 10))
+		: DateTimeOffset.FromUnixTimeMilliseconds(UnixTimestamp).UtcDateTime;
 
 	[JsonProperty("orderbook_units")]
 	public OrderBookEntry[] Units { get; set; }

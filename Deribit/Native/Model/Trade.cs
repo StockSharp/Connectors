@@ -12,7 +12,7 @@ class Trade
 	[JsonConverter(typeof(JsonDateTimeMlsConverter))]
 	public DateTime TimeStamp { get; set; }
 
-	[JsonProperty("tradeSeq")]
+	[JsonProperty("trade_seq")]
 	public long TradeSeq { get; set; }
 
 	[JsonProperty("amount")]

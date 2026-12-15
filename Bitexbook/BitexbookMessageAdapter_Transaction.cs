@@ -4,7 +4,7 @@ public partial class BitexbookMessageAdapter
 {
 	private string PortfolioName => nameof(Bitexbook) + "_" + Key.ToId();
 
-	private readonly SynchronizedDictionary<long, RefTriple<long, decimal, string>> _orderInfo = new();
+	private readonly SynchronizedDictionary<long, (string Symbol, Sides Side)> _orderInfo = new();
 
 	/// <inheritdoc />
 	protected override async ValueTask RegisterOrderAsync(OrderRegisterMessage regMsg, CancellationToken cancellationToken)
@@ -48,6 +48,9 @@ public partial class BitexbookMessageAdapter
 
 		var orderId = await _httpClient.RegisterOrder(symbol, regMsg.Side.ToNative(), price, regMsg.Volume, cancellationToken);
 
+		if (!isMarket)
+			_orderInfo.Add(orderId, (symbol, regMsg.Side));
+
 		await SendOutMessageAsync(new ExecutionMessage
 		{
 			DataTypeEx = DataType.Transactions,
@@ -59,13 +62,6 @@ public partial class BitexbookMessageAdapter
 			HasOrderInfo = true,
 		}, cancellationToken);
 
-		if (isMarket)
-		{
-
-		}
-		else
-			_orderInfo.Add(orderId, RefTuple.Create(regMsg.TransactionId, regMsg.Volume, symbol));
-
 		await PortfolioLookupAsync(null, cancellationToken);
 	}
 
@@ -76,6 +72,7 @@ public partial class BitexbookMessageAdapter
 			throw new InvalidOperationException(LocalizedStrings.OrderNoExchangeId.Put(cancelMsg.OriginalTransactionId));
 
 		await _httpClient.CancelOrder(cancelMsg.SecurityId.ToNative(), cancelMsg.OrderId.Value, cancellationToken);
+		_orderInfo.Remove(cancelMsg.OrderId.Value);
 
 		//SendOutMessage(new ExecutionMessage
 		//{
@@ -93,69 +90,31 @@ public partial class BitexbookMessageAdapter
 	/// <inheritdoc />
 	protected override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true, side: true, portfolio: true);
+		cancelMsg.ValidatePortfolio(PortfolioName);
+
+		var symbol = cancelMsg.SecurityId == default ? null : cancelMsg.SecurityId.ToNative();
 		var errors = new List<Exception>();
 
-		// Handle CancelOrders mode
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.CancelOrders))
+		// Only orders acknowledged by this adapter have a known venue ID, symbol and side.
+		foreach (var (orderId, order) in _orderInfo.ToArray())
 		{
-			// Bitexbook doesn't have a cancel all API, cancel orders one by one
-			// We can only cancel orders we know about from _orderInfo
-			foreach (var info in _orderInfo.Keys.ToArray())
+			if ((symbol != null && !symbol.EqualsIgnoreCase(order.Symbol)) ||
+				(cancelMsg.Side is { } side && side != order.Side))
+				continue;
+
+			try
 			{
-				// We don't have SecurityId or Side info in _orderInfo, so we can't filter
-				// If filters are specified, skip this emulation
-				if (cancelMsg.SecurityId != default || cancelMsg.Side != null)
-					continue;
-
-				try
-				{
-					var orderInfo = _orderInfo[info];
-					await _httpClient.CancelOrder(orderInfo.Third, info, cancellationToken);
-				}
-				catch (Exception ex)
-				{
-					this.AddErrorLog($"Failed to cancel order {info}: {ex.Message}");
-					errors.Add(ex);
-				}
+				await _httpClient.CancelOrder(order.Symbol, orderId, cancellationToken);
+				_orderInfo.Remove(orderId);
 			}
-
-			// Refresh order status
-			await OrderStatusAsync(null, cancellationToken);
+			catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
+			{
+				this.AddErrorLog($"Failed to cancel order {orderId}: {ex.Message}");
+				errors.Add(ex);
+			}
 		}
 
-		// Handle ClosePositions mode
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-		{
-			// Bitexbook stores balances similar to other crypto exchanges
-			// We need to get balances and sell all non-base currencies
-
-			// Note: Bitexbook's PortfolioLookupAsync doesn't actually fetch balances from the API
-			// For a real implementation, we would need to add GetBalances API call
-			// For now, we'll try to close positions based on known open orders
-
-			// Cancel all open orders first (they might be holding funds)
-			foreach (var info in _orderInfo.Values.ToArray())
-			{
-				// Check Side filter if applicable
-				// (we don't know the side of the order from the stored info)
-
-				try
-				{
-					await _httpClient.CancelOrder(info.Third, info.First, cancellationToken);
-				}
-				catch (Exception ex)
-				{
-					this.AddErrorLog($"Failed to cancel order {info.First}: {ex.Message}");
-					errors.Add(ex);
-				}
-			}
-
-			// Bitexbook likely doesn't support streaming, refresh status manually
-			await OrderStatusAsync(null, cancellationToken);
-			await PortfolioLookupAsync(null, cancellationToken);
-		}
-
-		// Send result with errors if any
 		if (errors.Count > 0)
 		{
 			await SendOutMessageAsync(new ExecutionMessage

@@ -171,13 +171,11 @@ public partial class DeltaExchangeIndiaMessageAdapter
 		OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, stop: true);
+
 		EnsurePrivateReady();
 		ValidatePortfolio(cancelMsg.PortfolioName);
-		if (cancelMsg.Mode.HasFlag(
-			OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"Delta Exchange India bulk cancellation does not " +
-					"close positions.");
+
 		var product =
 			cancelMsg.SecurityId.SecurityCode.IsEmpty()
 				? null

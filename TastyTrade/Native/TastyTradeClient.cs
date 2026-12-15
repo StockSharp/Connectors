@@ -2,7 +2,7 @@ namespace StockSharp.TastyTrade.Native;
 
 sealed class TastyTradeClient : Disposable
 {
-	private const string _ordersVersion = "20260427";
+	private const string _ordersVersion = "20261012";
 	private readonly HttpClient _httpClient;
 	private readonly SecureString _refreshToken;
 	private readonly SecureString _clientSecret;
@@ -41,8 +41,16 @@ sealed class TastyTradeClient : Disposable
 	public Task<TastyPosition[]> GetPositions(string accountNumber, CancellationToken cancellationToken)
 		=> GetItems<TastyPosition>($"accounts/{accountNumber.DataEscape()}/positions", false, cancellationToken);
 
-	public Task<TastyOrder[]> GetOrders(string accountNumber, CancellationToken cancellationToken)
-		=> GetItems<TastyOrder>($"accounts/{accountNumber.DataEscape()}/orders", true, cancellationToken);
+	internal static string OrderSearchPath(string accountNumber, DateTime? from)
+	{
+		var path = $"accounts/{accountNumber.DataEscape()}/orders";
+		return from is DateTime start
+			? $"{path}?start-at={start.ToUniversalTime().ToString("O", CultureInfo.InvariantCulture).DataEscape()}"
+			: $"{path}/live";
+	}
+
+	public Task<TastyOrder[]> GetOrders(string accountNumber, DateTime? from, CancellationToken cancellationToken)
+		=> GetItems<TastyOrder>(OrderSearchPath(accountNumber, from), true, cancellationToken);
 
 	public Task<TastySymbol[]> SearchSymbols(string text, CancellationToken cancellationToken)
 		=> GetArray<TastySymbol>($"symbols/search/{text.DataEscape()}", false, cancellationToken);

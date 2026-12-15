@@ -114,4 +114,30 @@ class ExecutionReport : BaseEvent
 
 	[JsonProperty("ot")]
 	public string OriginalOrderType { get; set; }
+
+	public static ExecutionReport FromAlgoUpdate(JObject message)
+	{
+		var order = (JObject)(message["o"] ?? message["ao"]) ?? throw new InvalidOperationException("Missing Binance algo order.");
+		return new()
+		{
+			EventType = "ALGO_UPDATE",
+			EventTime = message.Value<long>("E").FromUnix(false),
+			TransactionTime = message.Value<long?>("T")?.FromUnix(false),
+			ClientId = order.Value<string>("caid"),
+			OrderId = order.Value<long>("aid"),
+			Symbol = order.Value<string>("s"),
+			Side = order.Value<string>("S"),
+			OrderType = order.Value<string>("o"),
+			TimeInForce = order.Value<string>("f"),
+			Quantity = order.Value<double>("q"),
+			Price = order.Value<double?>("p"),
+			FutStopPrice = order.Value<double?>("tp"),
+			Trigger = order.Value<string>("wt"),
+			OrderStatus = order.Value<string>("X"),
+			CumulativeQuantity = order.Value<double>("aq"),
+			AveragePrice = order.Value<double?>("ap"),
+			RejectReason = order.Value<string>("rm"),
+			IsReduceOnly = order.Value<bool?>("R"),
+		};
+	}
 }

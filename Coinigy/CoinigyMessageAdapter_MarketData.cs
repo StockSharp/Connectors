@@ -10,7 +10,7 @@ public partial class CoinigyMessageAdapter
 		var secTypes = lookupMsg.GetSecurityTypes();
 		var left = lookupMsg.Count ?? long.MaxValue;
 
-		foreach (var symbol in await _httpClient.GetSymbolsAsync(cancellationToken))
+		await foreach (var symbol in _httpClient.GetSymbolsAsync(cancellationToken))
 		{
 			var secMsg = new SecurityMessage
 			{

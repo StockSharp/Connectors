@@ -130,11 +130,11 @@ public partial class NadoMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(
 		OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, stop: true);
+
 		EnsureTradingReady();
 		ValidatePortfolio(cancelMsg.PortfolioName);
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"Nado bulk cancellation does not close positions.");
+
 		if (cancelMsg.Side is not null || cancelMsg.IsStop is not null)
 		{
 			await CancelFilteredOrdersAsync(cancelMsg, cancellationToken);

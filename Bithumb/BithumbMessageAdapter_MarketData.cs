@@ -36,6 +36,88 @@ public partial class BithumbMessageAdapter
 		await SendSubscriptionResultAsync(lookupMsg, cancellationToken);
 	}
 
+	private static readonly Dictionary<TimeSpan, string> _candlePaths = new()
+	{
+		[TimeSpan.FromMinutes(1)] = "minutes/1",
+		[TimeSpan.FromMinutes(3)] = "minutes/3",
+		[TimeSpan.FromMinutes(5)] = "minutes/5",
+		[TimeSpan.FromMinutes(10)] = "minutes/10",
+		[TimeSpan.FromMinutes(15)] = "minutes/15",
+		[TimeSpan.FromMinutes(30)] = "minutes/30",
+		[TimeSpan.FromHours(1)] = "minutes/60",
+		[TimeSpan.FromHours(4)] = "minutes/240",
+		[TimeSpan.FromDays(1)] = "days",
+	};
+
+	/// <inheritdoc />
+	protected override async ValueTask OnTFCandlesSubscriptionAsync(MarketDataMessage mdMsg, CancellationToken cancellationToken)
+	{
+		await SendSubscriptionReplyAsync(mdMsg.TransactionId, cancellationToken);
+
+		if (!mdMsg.IsSubscribe)
+			return;
+
+		if (!_candlePaths.TryGetValue(mdMsg.GetTimeFrame(), out var path))
+			throw new NotSupportedException(mdMsg.DataType2.ToString());
+
+		var symbol = mdMsg.SecurityId.ToSymbol();
+		var snapshotTime = CurrentTime;
+		var to = mdMsg.To is { } end && end < snapshotTime ? end : snapshotTime;
+
+		Task<Ohlc[]> Load(DateTime before, int count)
+			=> _httpClient.GetCandlesAsync(symbol, path, before, count, cancellationToken);
+
+		var candles = await LoadCandlesAsync(mdMsg.From, to, mdMsg.Count, Load, cancellationToken);
+
+		foreach (var candle in candles)
+			await SendOutMessageAsync(candle.ToCandleMessage(mdMsg, snapshotTime), cancellationToken);
+
+		await SendSubscriptionFinishedAsync(mdMsg.TransactionId, cancellationToken);
+	}
+
+	internal static async Task<List<Ohlc>> LoadCandlesAsync(DateTime? from, DateTime to, long? count,
+		Func<DateTime, int, Task<Ohlc[]>> load, CancellationToken cancellationToken)
+	{
+		const int maxPage = 200;
+		var left = count ?? (from is null ? maxPage : long.MaxValue);
+		var candles = new List<Ohlc>();
+
+		// Bithumb pages backwards from an exclusive second. StockSharp includes the upper bound.
+		var before = to.AddSeconds(1);
+
+		while (left > 0 && (from == null || before > from))
+		{
+			cancellationToken.ThrowIfCancellationRequested();
+			var limit = (int)Math.Min(left, maxPage);
+			var page = await load(before, limit);
+			var previous = before;
+
+			foreach (var candle in page.OrderByDescending(c => c.Time))
+			{
+				if (candle.Time >= before || candle.Time > to)
+					continue;
+
+				if (candle.Time < from)
+				{
+					left = 0;
+					break;
+				}
+
+				candles.Add(candle);
+				before = candle.Time;
+
+				if (--left == 0)
+					break;
+			}
+
+			if (page.Length < limit || before == previous)
+				break;
+		}
+
+		candles.Reverse();
+		return candles;
+	}
+
 	private ValueTask ProcessTickerAsync(Ticker ticker, CancellationToken cancellationToken)
 	{
 		var serverTime = ticker.Timestamp == default ? CurrentTime : ticker.Timestamp;

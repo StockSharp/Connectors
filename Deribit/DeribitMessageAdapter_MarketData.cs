@@ -115,53 +115,19 @@ public partial class DeribitMessageAdapter
 				var to = mdMsg.To ?? DateTime.UtcNow;
 				var left = mdMsg.Count ?? long.MaxValue;
 
-				const int count = 1000;
-
-				var last = from;
-
-				while (last < to)
+				await foreach (var trade in _httpClient.GetTrades(currency, from, to, left, IterationInterval, cancellationToken))
 				{
-					var trades = await _httpClient.GetTrades(mdMsg.SecurityId.ToCurrency(), (long)last.ToUnix(false), null, count, cancellationToken);
-
-					var needFinish = true;
-
-					foreach (var trade in trades.OrderBy(t => t.TimeStamp))
+					await SendOutMessageAsync(new ExecutionMessage
 					{
-						if (trade.TimeStamp <= last)
-							continue;
-
-						if (trade.TimeStamp > to)
-						{
-							needFinish = true;
-							break;
-						}
-
-						needFinish = false;
-						last = trade.TimeStamp;
-
-						await SendOutMessageAsync(new ExecutionMessage
-						{
-							DataTypeEx = DataType.Ticks,
-							SecurityId = trade.Instrument.ToStockSharp(),
-							TradeStringId = trade.Id,
-							TradePrice = (decimal)trade.Price,
-							TradeVolume = (decimal)trade.Quantity,
-							ServerTime = trade.TimeStamp,
-							OriginSide = trade.Direction.ToSide(),
-							OriginalTransactionId = transId,
-						}, cancellationToken);
-
-						if (--left <= 0)
-						{
-							needFinish = true;
-							break;
-						}
-					}
-
-					if (needFinish)
-						break;
-
-					await IterationInterval.Delay(cancellationToken);
+						DataTypeEx = DataType.Ticks,
+						SecurityId = trade.Instrument.ToStockSharp(),
+						TradeStringId = trade.Id,
+						TradePrice = (decimal)trade.Price,
+						TradeVolume = (decimal)trade.Quantity,
+						ServerTime = trade.TimeStamp,
+						OriginSide = trade.Direction.ToSide(),
+						OriginalTransactionId = transId,
+					}, cancellationToken);
 				}
 			}
 

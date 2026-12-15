@@ -2,9 +2,18 @@ namespace StockSharp.Exmo;
 
 partial class ExmoMessageAdapter
 {
-	private readonly Dictionary<SecurityId, int?> _orderBookSubscriptions = [];
-	private readonly HashSet<SecurityId> _tradesSubscriptions = [];
-	private readonly HashSet<SecurityId> _level1Subscriptions = [];
+	private sealed class Subscription(MarketDataMessage message)
+	{
+		public long Id { get; } = message.TransactionId;
+		public SecurityId SecurityId { get; } = message.SecurityId;
+		public string Pair { get; } = message.SecurityId.ToCurrency();
+		public int? Depth { get; } = message.MaxDepth;
+		public long LastTradeId { get; set; }
+	}
+
+	private readonly CachedSynchronizedDictionary<long, Subscription> _orderBookSubscriptions = new();
+	private readonly CachedSynchronizedDictionary<long, Subscription> _tradesSubscriptions = new();
+	private readonly CachedSynchronizedDictionary<long, Subscription> _level1Subscriptions = new();
 
 	/// <inheritdoc />
 	protected override async ValueTask SecurityLookupAsync(SecurityLookupMessage lookupMsg, CancellationToken cancellationToken)
@@ -12,6 +21,7 @@ partial class ExmoMessageAdapter
 		await SendSubscriptionReplyAsync(lookupMsg.TransactionId, cancellationToken);
 
 		var secTypes = lookupMsg.GetSecurityTypes();
+		var skip = Math.Max(0, lookupMsg.Skip ?? 0);
 		var left = lookupMsg.Count ?? long.MaxValue;
 
 		foreach (var pair in await _httpClient.GetSymbolsAsync(cancellationToken))
@@ -23,12 +33,12 @@ partial class ExmoMessageAdapter
 				SecurityId = pair.Key.ToStockSharp(),
 				OriginalTransactionId = lookupMsg.TransactionId,
 				SecurityType = SecurityTypes.CryptoCurrency,
-				//VolumeStep = symbol.MinQuantity,
-				PriceStep = symbol.MinPrice,
+				PriceStep = symbol.PricePrecision?.GetPriceStep(),
 				MinVolume = symbol.MinQuantity,
+				MaxVolume = symbol.MaxQuantity,
 			};
 
-			if (!secMsg.IsMatch(lookupMsg, secTypes))
+			if (!secMsg.IsMatch(lookupMsg, secTypes) || skip-- > 0)
 				continue;
 
 			await SendOutMessageAsync(secMsg, cancellationToken);
@@ -41,142 +51,124 @@ partial class ExmoMessageAdapter
 	}
 
 	/// <inheritdoc />
-	protected override async ValueTask OnLevel1SubscriptionAsync(MarketDataMessage mdMsg, CancellationToken cancellationToken)
-	{
-		await SendSubscriptionReplyAsync(mdMsg.TransactionId, cancellationToken);
-
-		if (mdMsg.IsSubscribe)
-		{
-			_level1Subscriptions.Add(mdMsg.SecurityId);
-
-			await SendSubscriptionResultAsync(mdMsg, cancellationToken);
-		}
-		else
-			_level1Subscriptions.Remove(mdMsg.SecurityId);
-	}
+	protected override ValueTask OnLevel1SubscriptionAsync(MarketDataMessage mdMsg, CancellationToken cancellationToken)
+		=> SubscribeAsync(mdMsg, _level1Subscriptions, null, cancellationToken);
 
 	/// <inheritdoc />
-	protected override async ValueTask OnMarketDepthSubscriptionAsync(MarketDataMessage mdMsg, CancellationToken cancellationToken)
-	{
-		var currTime = CurrentTime;
-
-		await SendSubscriptionReplyAsync(mdMsg.TransactionId, cancellationToken);
-
-		if (mdMsg.IsSubscribe)
-		{
-			await ProcessOrderBookSubscriptionsAsync([mdMsg.SecurityId], mdMsg.MaxDepth, currTime, cancellationToken);
-			_orderBookSubscriptions.Add(mdMsg.SecurityId, mdMsg.MaxDepth);
-
-			await SendSubscriptionResultAsync(mdMsg, cancellationToken);
-		}
-		else
-			_orderBookSubscriptions.Remove(mdMsg.SecurityId);
-	}
+	protected override ValueTask OnMarketDepthSubscriptionAsync(MarketDataMessage mdMsg, CancellationToken cancellationToken)
+		=> SubscribeAsync(mdMsg, _orderBookSubscriptions, ProcessBooksAsync, cancellationToken);
 
 	/// <inheritdoc />
-	protected override async ValueTask OnTicksSubscriptionAsync(MarketDataMessage mdMsg, CancellationToken cancellationToken)
+	protected override ValueTask OnTicksSubscriptionAsync(MarketDataMessage mdMsg, CancellationToken cancellationToken)
+		=> SubscribeAsync(mdMsg, _tradesSubscriptions, ProcessTicksAsync, cancellationToken);
+
+	private async ValueTask SubscribeAsync(MarketDataMessage message, CachedSynchronizedDictionary<long, Subscription> subscriptions,
+		Func<Subscription[], CancellationToken, ValueTask> snapshot, CancellationToken cancellationToken)
 	{
-		await SendSubscriptionReplyAsync(mdMsg.TransactionId, cancellationToken);
+		await SendSubscriptionReplyAsync(message.TransactionId, cancellationToken);
 
-		if (mdMsg.IsSubscribe)
+		if (!message.IsSubscribe)
 		{
-			await ProcessTicksSubscriptionsAsync([mdMsg.SecurityId], cancellationToken);
-			_tradesSubscriptions.Add(mdMsg.SecurityId);
-
-			await SendSubscriptionResultAsync(mdMsg, cancellationToken);
+			subscriptions.Remove(message.OriginalTransactionId);
+			return;
 		}
-		else
-			_tradesSubscriptions.Remove(mdMsg.SecurityId);
+
+		var subscription = new Subscription(message);
+		if (snapshot != null)
+			await snapshot([subscription], cancellationToken);
+
+		subscriptions.Add(subscription.Id, subscription);
+		await SendSubscriptionResultAsync(message, cancellationToken);
 	}
 
 	private async ValueTask ProcessSubscriptionsAsync(CancellationToken cancellationToken)
 	{
-		var currTime = CurrentTime;
-
 		const int maxCount = 20;
 
-		if (_orderBookSubscriptions.Count > 0)
+		foreach (var group in _orderBookSubscriptions.CachedValues.GroupBy(s => s.Depth))
 		{
-			foreach (var g in _orderBookSubscriptions.GroupBy(p => p.Value))
-			{
-				var depth = g.Key;
-
-				foreach (var batch in g.Chunk(maxCount))
-				{
-					await ProcessOrderBookSubscriptionsAsync(batch.Select(p => p.Key), depth, currTime, cancellationToken);
-				}
-			}
+			foreach (var batch in group.Chunk(maxCount))
+				await ProcessBooksAsync(batch, cancellationToken);
 		}
 
-		if (_tradesSubscriptions.Count > 0)
+		foreach (var batch in _tradesSubscriptions.CachedValues.Chunk(maxCount))
+			await ProcessTicksAsync(batch, cancellationToken);
+
+		if (_level1Subscriptions.Count == 0)
+			return;
+
+		var infos = await _httpClient.GetTickersAsync(cancellationToken);
+
+		foreach (var sub in _level1Subscriptions.CachedValues)
 		{
-			foreach (var batch in _tradesSubscriptions.Chunk(maxCount))
+			if (!infos.TryGetValue(sub.Pair, out var info))
+				continue;
+
+			await SendOutMessageAsync(new Level1ChangeMessage
 			{
-				await ProcessTicksSubscriptionsAsync(batch, cancellationToken);
+				SecurityId = sub.SecurityId,
+				OriginalTransactionId = sub.Id,
+				ServerTime = info.Updated,
 			}
-		}
-
-		if (_level1Subscriptions.Count > 0)
-		{
-			var infos = await _httpClient.GetTickersAsync(cancellationToken);
-
-			foreach (var pair in infos)
-			{
-				var info = pair.Value;
-
-				await SendOutMessageAsync(new Level1ChangeMessage
-				{
-					SecurityId = pair.Key.ToStockSharp(),
-					ServerTime = info.Updated,
-				}
-				.TryAdd(Level1Fields.HighPrice, info.High?.ToDecimal())
-				.TryAdd(Level1Fields.LowPrice, info.Low?.ToDecimal())
-				.TryAdd(Level1Fields.ClosePrice, info.LastTrade?.ToDecimal())
-				.TryAdd(Level1Fields.Volume, info.Vol?.ToDecimal())
-				.TryAdd(Level1Fields.VWAP, info.Avg?.ToDecimal())
-				.TryAdd(Level1Fields.BestBidPrice, info.BuyPrice?.ToDecimal())
-				.TryAdd(Level1Fields.BestAskPrice, info.SellPrice?.ToDecimal()), cancellationToken);
-			}
+			.TryAdd(Level1Fields.HighPrice, info.High?.ToDecimal())
+			.TryAdd(Level1Fields.LowPrice, info.Low?.ToDecimal())
+			.TryAdd(Level1Fields.LastTradePrice, info.LastTrade?.ToDecimal())
+			.TryAdd(Level1Fields.Volume, info.Vol?.ToDecimal())
+			.TryAdd(Level1Fields.VWAP, info.Avg?.ToDecimal())
+			.TryAdd(Level1Fields.BestBidPrice, info.BuyPrice?.ToDecimal())
+			.TryAdd(Level1Fields.BestAskPrice, info.SellPrice?.ToDecimal()), cancellationToken);
 		}
 	}
 
-	private async ValueTask ProcessOrderBookSubscriptionsAsync(IEnumerable<SecurityId> ids, int? depth, DateTime currTime, CancellationToken cancellationToken)
+	private async ValueTask ProcessBooksAsync(Subscription[] batch, CancellationToken cancellationToken)
 	{
-		var books = await _httpClient.GetOrderBooksAsync(ids.Select(id => id.ToCurrency()), depth, cancellationToken);
+		var books = await _httpClient.GetOrderBooksAsync(batch.Select(s => s.Pair).Distinct(), batch[0].Depth, cancellationToken);
+		var now = CurrentTime;
 
-		foreach (var pair in books)
+		foreach (var sub in batch)
 		{
-			var book = pair.Value;
+			if (!books.TryGetValue(sub.Pair, out var book))
+				continue;
 
 			await SendOutMessageAsync(new QuoteChangeMessage
 			{
-				SecurityId = pair.Key.ToStockSharp(),
+				SecurityId = sub.SecurityId,
+				OriginalTransactionId = sub.Id,
 				Bids = book.Bids.Select(e => new QuoteChange(e.Price, e.Quantity)).ToArray(),
 				Asks = book.Asks.Select(e => new QuoteChange(e.Price, e.Quantity)).ToArray(),
-				ServerTime = currTime,
+				ServerTime = now,
 			}, cancellationToken);
 		}
 	}
 
-	private async ValueTask ProcessTicksSubscriptionsAsync(IEnumerable<SecurityId> ids, CancellationToken cancellationToken)
+	private async ValueTask ProcessTicksAsync(Subscription[] batch, CancellationToken cancellationToken)
 	{
-		var trades = await _httpClient.GetTradesAsync(ids.Select(id => id.ToCurrency()), cancellationToken);
+		var trades = await _httpClient.GetTradesAsync(batch.Select(s => s.Pair).Distinct(), cancellationToken);
 
-		foreach (var pair in trades)
+		foreach (var sub in batch)
 		{
-			var secId = pair.Key.ToStockSharp();
+			if (!trades.TryGetValue(sub.Pair, out var page))
+				continue;
 
-			foreach (var trade in pair.Value)
+			// Each page contains the latest trades, newest first. Polls overlap.
+			foreach (var trade in page.OrderBy(t => t.Id))
 			{
+				if (trade.Id <= sub.LastTradeId)
+					continue;
+
 				await SendOutMessageAsync(new ExecutionMessage
 				{
 					DataTypeEx = DataType.Ticks,
-					SecurityId = secId,
+					OriginalTransactionId = sub.Id,
+					SecurityId = sub.SecurityId,
+					TradeId = trade.Id,
 					OriginSide = trade.Type.ToSide(),
 					TradePrice = trade.Price,
 					TradeVolume = trade.Quantity,
 					ServerTime = trade.Time,
 				}, cancellationToken);
+
+				sub.LastTradeId = trade.Id;
 			}
 		}
 	}

@@ -128,11 +128,11 @@ public partial class IndependentReserveMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(
 		OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, stop: true);
+
 		EnsurePrivateReady();
 		ValidatePortfolio(cancelMsg.PortfolioName);
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"Independent Reserve spot cancellation does not close positions.");
+
 		if (cancelMsg.IsStop == true)
 			throw new NotSupportedException(
 				"Independent Reserve does not expose stop orders through this API.");

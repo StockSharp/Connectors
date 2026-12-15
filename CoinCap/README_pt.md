@@ -1,16 +1,16 @@
 # Conector CoinCap
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-**Compare o mesmo par em várias corretoras com a CoinCap.** Obtenha dados para gráficos e testes históricos no StockSharp sem abrir uma conta de negociação em cada corretora.
+**Acompanhe os preços de criptomoedas em USD.** A CoinCap calcula um preço por ativo com dados de várias corretoras.
 
 :::cards
-### Escolha o mercado
+### Escolha o ativo
 
-Pesquise o par pelo símbolo e selecione a corretora de origem dos dados em cada gráfico.
+Pesquise pelo código e escolha um instrumento como BTC/USD na CoinCap.
 
-### Compare os preços
+### Baixe as velas
 
-Baixe no **Hydra** as velas de dois mercados para as mesmas datas e intervalo. Identifique os períodos em que os preços se afastaram.
+Defina o intervalo e o período no **Hydra**. Os preços em tempo real exigem um plano com acesso a WebSocket.
 
 ### Acesso aos dados
 

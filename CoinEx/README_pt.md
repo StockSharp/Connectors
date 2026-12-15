@@ -1,18 +1,18 @@
 # Conector CoinEx
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-**Sinal no mercado à vista, ordem nos futuros da CoinEx.** No StockSharp você pode montar um robô que observa um mercado e opera em outro.
+**Teste estratégias com os dados salvos da CoinEx.**
 
 :::cards
-### Dois instrumentos
+### Conexão arquivada
 
-Selecione o par à vista e um contrato futuro do mesmo ativo. Compare os preços e a profundidade dos livros.
+As negociações na CoinEx já estavam encerradas em 29/09/2026. Novas cotações e ordens estão indisponíveis.
 
-### Monte o robô
+### Dados disponíveis
 
-No **Designer**, ligue o preço à vista à condição de entrada. No bloco de envio da ordem, selecione o futuro.
+Confira em **Hydra** os instrumentos, períodos e tipos de dados salvos localmente.
 
-### Confira o resultado
+### Reprodução
 
-Teste a regra com dados históricos. Com a conta conectada, acompanhe a posição e o resultado em aberto no **Terminal**.
+Escolha uma sessão em **Designer** e compare as execuções simuladas com as negociações salvas.
 :::

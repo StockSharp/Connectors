@@ -83,6 +83,13 @@ class Order
 	[JsonProperty("isActive")]
 	public bool? IsActive { get; set; }
 
+	[JsonProperty("active")]
+	private bool? Active { set => IsActive = value; }
+
+	[JsonProperty("lastUpdatedAt")]
+	[JsonConverter(typeof(JsonDateTimeMlsConverter))]
+	private DateTime? LastUpdatedAt { set => UpdatedAt = value; }
+
 	[JsonProperty("cancelExist")]
 	public bool? CancelExist { get; set; }
 

@@ -105,10 +105,10 @@ public partial class BackpackMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true, side: true, portfolio: true);
+
 		EnsurePrivateReady();
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"Backpack Exchange bulk cancellation does not close positions.");
+		cancelMsg.ValidatePortfolio(GetPortfolioName());
 
 		var symbol = cancelMsg.SecurityId.SecurityCode.IsEmpty()
 			? null

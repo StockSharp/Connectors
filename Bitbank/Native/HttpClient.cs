@@ -41,24 +41,22 @@ class HttpClient : BaseLogReceiver
 
 	public async Task<IEnumerable<Trade>> GetTransactionsAsync(string symbol, DateTime? date, CancellationToken cancellationToken)
 	{
-		try
-		{
-			dynamic response = await MakeRequestAsync<object>(CreateUrl(true, $"{symbol}/transactions/{date:yyyyMMdd}"), CreateRequest(Method.Get), cancellationToken);
+		var path = $"{symbol}/transactions";
 
-			return ((JToken)response.transactions).DeserializeObject<IEnumerable<Trade>>();
-		}
-		catch (InvalidOperationException e)
-		{
-			if (e.Message == "{\"success\":0,\"data\":{\"code\":10000}}")
-				return [];
+		if (date != null)
+			path += $"/{date:yyyyMMdd}";
 
-			throw;
-		}
+		dynamic response = await MakeRequestAsync<object>(CreateUrl(true, path), CreateRequest(Method.Get), cancellationToken);
+		return ((JToken)response.transactions).DeserializeObject<IEnumerable<Trade>>();
 	}
+
+	internal static bool UsesAnnualPages(string interval)
+		=> interval is "4hour" or "8hour" or "12hour" or "1day" or "1week" or "1month";
 
 	public async Task<IEnumerable<Ohlc>> GetCandlesAsync(string symbol, string type, DateTime date, CancellationToken cancellationToken)
 	{
-		var response = await MakeRequestAsync<OhlcResponse>(CreateUrl(true, $"{symbol}/candlestick/{type}/{date:yyyyMMdd}"), CreateRequest(Method.Get), cancellationToken);
+		var period = UsesAnnualPages(type) ? $"{date:yyyy}" : $"{date:yyyyMMdd}";
+		var response = await MakeRequestAsync<OhlcResponse>(CreateUrl(true, $"{symbol}/candlestick/{type}/{period}"), CreateRequest(Method.Get), cancellationToken);
 
 		if (response.Items == null || response.Items.Length == 0)
 			return [];

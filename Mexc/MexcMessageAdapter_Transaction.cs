@@ -26,6 +26,8 @@ public partial class MexcMessageAdapter
 	/// <inheritdoc />
 	protected override ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true);
+
 		if (cancelMsg.SecurityId != default)
 		{
 			var adapter = EnsureGetAdapter(cancelMsg.SecurityId);

@@ -28,7 +28,7 @@ class HttpClient(string baseUrl, SecureString key, SecureString secret) : BaseLo
 
 		request.AddQueryParameter("pair", pairs.JoinComma());
 
-		return MakeRequestAsync<IDictionary<string, IEnumerable<Trade>>>(CreateUrl("trades"), request, cancellationToken);
+		return MakeRequestAsync<IDictionary<string, IEnumerable<Trade>>>(CreateUrl("trades", "v1.1/"), request, cancellationToken);
 	}
 
 	public Task<IDictionary<string, OrderBook>> GetOrderBooksAsync(IEnumerable<string> pairs, int? limit, CancellationToken cancellationToken)
@@ -40,21 +40,21 @@ class HttpClient(string baseUrl, SecureString key, SecureString secret) : BaseLo
 		if (limit != null)
 			request.AddParameter("limit", limit.Value, ParameterType.QueryString);
 
-		return MakeRequestAsync<IDictionary<string, OrderBook>>(CreateUrl("order_book"), request, cancellationToken);
+		return MakeRequestAsync<IDictionary<string, OrderBook>>(CreateUrl("order_book", "v1.1/"), request, cancellationToken);
 	}
 
 	public Task<IDictionary<string, Ticker>> GetTickersAsync(CancellationToken cancellationToken)
 	{
 		var request = CreateRequest(Method.Get);
 
-		return MakeRequestAsync<IDictionary<string, Ticker>>(CreateUrl("ticker"), request, cancellationToken);
+		return MakeRequestAsync<IDictionary<string, Ticker>>(CreateUrl("ticker", "v1.1/"), request, cancellationToken);
 	}
 
 	public Task<IDictionary<string, Symbol>> GetSymbolsAsync(CancellationToken cancellationToken)
 	{
 		var request = CreateRequest(Method.Get);
 
-		return MakeRequestAsync<IDictionary<string, Symbol>>(CreateUrl("pair_settings"), request, cancellationToken);
+		return MakeRequestAsync<IDictionary<string, Symbol>>(CreateUrl("pair_settings", "v1.1/"), request, cancellationToken);
 	}
 
 	public Task<IEnumerable<string>> GetCurrenciesAsync(CancellationToken cancellationToken)

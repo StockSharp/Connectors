@@ -114,6 +114,13 @@ enum ApiLimit
   API_LIMIT_SYMBOL_REQUESTS_IN_PROCESSING = 371;
 
   // Limit per session
+  API_LIMIT_EVENT_METADATA_PAGE_REQUESTS_RATE = 372;
+  // Limit per connection
+  API_LIMIT_EVENT_METADATA_PAGE_REQUESTS_IN_PROCESSING = 373;
+  // Limit per request
+  API_LIMIT_MAX_EVENT_METADATA_PAGE_SIZE = 374;
+
+  // Limit per session
   API_LIMIT_ALGO_STRATEGY_DEFINITION_REQUESTS_IN_PROCESSING = 380;
 
   // Limit per connection
@@ -266,7 +273,6 @@ enum ApiLimit
 
   // Metadata admin request (1300-1399)
 
-  API_LIMIT_RESERVED1 = 1300;
   // Limit per session
   API_LIMIT_PUBLISH_UNPUBLISH_PREVIEW_CONTRACT_REQUESTS_RATE = 1301;
   // Limit per session
@@ -317,8 +323,6 @@ enum ApiLimit
   // Limit per session
   API_LIMIT_TAIL_MANAGEMENT_CONFIGURATION_METADATA_REQUESTS_RATE = 10000;
 
-  API_LIMIT_RESERVED2 = 10010;
-
   // RFQ request (1500-1599)
 
   // Limit per account per session
@@ -337,7 +341,7 @@ enum ApiLimit
 
   API_LIMIT_RFQ_SUBSCRIPTION_REQUESTS_RATE = 1700;
 
-  reserved 1200, 100000 to 109999;
+  reserved 1200, 1300, 10010, 100000 to 109999;
 
   // Range 110000-299999 is reserved for requests in cqg_api.Request messages.
   //

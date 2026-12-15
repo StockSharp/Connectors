@@ -116,11 +116,11 @@ public partial class KalshiMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(
 		OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, stop: true);
+
 		ValidatePortfolio(cancelMsg.PortfolioName);
 		EnsureAccountReady();
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"Kalshi bulk cancellation does not close event-contract positions.");
+
 		if (cancelMsg.IsStop == true)
 			throw new NotSupportedException(
 				"Kalshi Trade API does not expose stop orders.");

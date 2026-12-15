@@ -21,6 +21,16 @@ public class KucoinOrderCondition : BaseWithdrawOrderCondition, IStopLossOrderCo
 	}
 
 	/// <summary>
+	/// Network identifier used for a crypto withdrawal.
+	/// </summary>
+	[DataMember]
+	public string WithdrawalChain
+	{
+		get => (string)Parameters.TryGetValue(nameof(WithdrawalChain));
+		set => Parameters[nameof(WithdrawalChain)] = value;
+	}
+
+	/// <summary>
 	/// Activation price, when reached an order will be placed.
 	/// </summary>
 	[DataMember]

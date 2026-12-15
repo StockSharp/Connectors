@@ -145,9 +145,11 @@ public partial class PionexMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg,
 		CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, securityTypes: true);
+
 		EnsurePrivateReady();
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException("Pionex Open API does not expose a close-all-positions endpoint.");
+		cancelMsg.ValidatePortfolio(_portfolioName);
+
 		var symbol = GetSymbol(cancelMsg.SecurityId);
 		var section = ResolveSection(cancelMsg.SecurityId);
 		if (cancelMsg.SecurityTypes is { Length: > 0 } && !cancelMsg.SecurityTypes.Contains(

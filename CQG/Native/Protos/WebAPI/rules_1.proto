@@ -187,6 +187,9 @@ message RuleDefinition
   optional google.protobuf.Timestamp expiration_time = 10;
 
   reserved 3;
+
+  // Reserved for internal use.
+  extensions 100 to 199;
 }
 
 // Possible actions for rule execution.
@@ -620,6 +623,18 @@ message AccountVariable
 
     // Total outstanding margin calls in the account from the last statement.
     TYPE_YESTERDAY_TOTAL_OUTSTANDING_MARGIN_CALLS = 31;
+
+    // Growth (positive value) or drawdown (negative value) of the account.
+    // Sum of profit_loss, ote, and unrealized_profit_loss.
+    TYPE_GROWTH_DRAWDOWN = 32;
+
+    // Growth (positive value) or drawdown (negative value) of the account,
+    // expressed as a percentage of value, defined as:
+    //
+    // abs(yesterday_balance + yesterday_collateral + margin_credit +
+    // option premium for long confirmed positions -
+    // option premium for short confirmed positions).
+    TYPE_GROWTH_DRAWDOWN_PC = 33;
   }
 
   // Type of account variable.

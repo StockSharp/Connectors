@@ -1,17 +1,18 @@
 # NovaDAX Connector
+[Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Investigate a surge in buying on NovaDAX and test a volume alert for pairs quoted in reais.**
+**Replay saved NovaDAX data and compare historical sessions.**
 
 :::cards
-### Who took the initiative?
+### Archived connection
 
-The trade tape shows the time, size and initiating side of each trade. Follow a run of purchases as it reaches the next price level.
+NovaDAX announced the closure of its trading services in Brazil. Use your own recordings for historical analysis.
 
-### Inside a candle
+### Data coverage
 
-Pick a candle with high volume. Use the trade tape to see whether it came from a few large trades or a steady stream of small ones.
+In **Hydra**, check which instruments, dates and data types your local archive contains.
 
-### An alert for your bot
+### Replay
 
-Save candles in **Hydra**. Test a volume threshold in **Designer** and see how often it would have triggered during the day.
+Choose a recorded session in **Designer** and compare simulated fills with the saved trades.
 :::

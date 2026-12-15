@@ -7,8 +7,16 @@
     <ProjectReference Include="..\AlorHistory\AlorHistory.csproj" />
     <ProjectReference Include="..\Alpaca\Alpaca.csproj" />
     <ProjectReference Include="..\AlphaVantage\AlphaVantage.csproj" />
+    <ProjectReference Include="..\Bitexbook\Bitexbook.csproj" />
+    <ProjectReference Include="..\Bitmart\Bitmart.csproj" />
+    <ProjectReference Include="..\Copper\Copper.csproj" />
+    <ProjectReference Include="..\CQG\CQG.csproj" />
+    <ProjectReference Include="..\cTrader\cTrader.csproj" />
+    <ProjectReference Include="..\DXtrade\DXtrade.csproj" />
+    <ProjectReference Include="..\InteractiveBrokers\InteractiveBrokers.csproj" />
     <ProjectReference Include="..\LMAX\LMAX.csproj" />
 	<ProjectReference Include="..\AltCoinTrader\AltCoinTrader.csproj" />
+    <ProjectReference Include="..\Anchorage\Anchorage.csproj" />
     <ProjectReference Include="..\ApexOmni\ApexOmni.csproj" />
     <ProjectReference Include="..\Aster\Aster.csproj" />
     <ProjectReference Include="..\Avantis\Avantis.csproj" />
@@ -27,6 +35,7 @@
     <ProjectReference Include="..\BitFlyer\BitFlyer.csproj" />
     <ProjectReference Include="..\Bitget\Bitget.csproj" />
     <ProjectReference Include="..\Bitkub\Bitkub.csproj" />
+    <ProjectReference Include="..\BitpandaFusion\BitpandaFusion.csproj" />
     <ProjectReference Include="..\Bitrue\Bitrue.csproj" />
     <ProjectReference Include="..\Bitso\Bitso.csproj" />
     <ProjectReference Include="..\BitStamp\BitStamp.csproj" />
@@ -45,8 +54,11 @@
     <ProjectReference Include="..\Cex\Cex.csproj" />
     <ProjectReference Include="..\ChoiceFinX\ChoiceFinX.csproj" />
     <ProjectReference Include="..\Coinbase\Coinbase.csproj" />
+    <ProjectReference Include="..\CoinCap\CoinCap.csproj" />
+    <ProjectReference Include="..\CoinGecko\CoinGecko.csproj" />
     <ProjectReference Include="..\Coincheck\Coincheck.csproj" />
     <ProjectReference Include="..\CoinDCX\CoinDCX.csproj" />
+    <ProjectReference Include="..\Coinigy\Coinigy.csproj" />
     <ProjectReference Include="..\CoinJar\CoinJar.csproj" />
     <ProjectReference Include="..\CoinMarketCap\CoinMarketCap.csproj" />
     <ProjectReference Include="..\Coinone\Coinone.csproj" />
@@ -102,10 +114,12 @@
     <ProjectReference Include="..\DydxChain\DydxChain.csproj" />
     <ProjectReference Include="..\edgeX\EdgeX.csproj" />
     <ProjectReference Include="..\Exante\Exante.csproj" />
+    <ProjectReference Include="..\Exmo\Exmo.csproj" />
     <ProjectReference Include="..\Extended\Extended.csproj" />
     <ProjectReference Include="..\FivePaisa\FivePaisa.csproj" />
 	<ProjectReference Include="..\FinamTrade\FinamTrade.csproj" />
     <ProjectReference Include="..\Firstock\Firstock.csproj" />
+    <ProjectReference Include="..\Fireblocks\Fireblocks.csproj" />
     <ProjectReference Include="..\FluidDex\FluidDex.csproj" />
     <ProjectReference Include="..\Foxbit\Foxbit.csproj" />
     <ProjectReference Include="..\FXOpen\FXOpen.csproj" />
@@ -156,6 +170,7 @@
     <ProjectReference Include="..\Nuvama\Nuvama.csproj" />
     <ProjectReference Include="..\Okex\Okex.csproj" />
     <ProjectReference Include="..\OkexHistory\OkexHistory.csproj" />
+    <ProjectReference Include="..\OneInch\OneInch.csproj" />
     <ProjectReference Include="..\Orca\Orca.csproj" />
     <ProjectReference Include="..\OrderlyNetwork\OrderlyNetwork.csproj" />
     <ProjectReference Include="..\OSL\OSL.csproj" />
@@ -183,12 +198,15 @@
     <ProjectReference Include="..\SunIo\SunIo.csproj" />
     <ProjectReference Include="..\SynFutures\SynFutures.csproj" />
     <ProjectReference Include="..\Synthetix\Synthetix.csproj" />
+    <ProjectReference Include="..\TastyTrade\TastyTrade.csproj" />
     <ProjectReference Include="..\THORChain\THORChain.csproj" />
 	<ProjectReference Include="..\Tokocrypto\Tokocrypto.csproj" />
+    <ProjectReference Include="..\Tinkoff\Tinkoff.csproj" />
     <ProjectReference Include="..\Toobit\Toobit.csproj" />
     <ProjectReference Include="..\Tradernet\Tradernet.csproj" />
     <ProjectReference Include="..\Tradejini\Tradejini.csproj" />
     <ProjectReference Include="..\Upbit\Upbit.csproj" />
+    <ProjectReference Include="..\Upstox\Upstox.csproj" />
     <ProjectReference Include="..\VALR\VALR.csproj" />
     <ProjectReference Include="..\VariationalOmni\VariationalOmni.csproj" />
     <ProjectReference Include="..\Ventura\Ventura.csproj" />
@@ -222,9 +240,14 @@
     <ProjectReference Include="..\Gleif\Gleif.csproj" />
     <ProjectReference Include="..\EsmaFirds\EsmaFirds.csproj" />
     <ProjectReference Include="..\XbrlFilings\XbrlFilings.csproj" />
+    <ProjectReference Include="..\BitGo\BitGo.csproj" />
+    <ProjectReference Include="..\FalconX\FalconX.csproj" />
+    <ProjectReference Include="..\ZeroHash\ZeroHash.csproj" />
+    <ProjectReference Include="..\ZondaCrypto\ZondaCrypto.csproj" />
     <ProjectReference Include="..\MoexLchi\MoexLchi.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Data\MoexLchi.20231006.zip.bin" LogicalName="MoexLchi.20231006" />
     <Compile Include="..\Common\S3BucketHelper.cs" Link="S3BucketHelper.cs" />
   </ItemGroup>
 </Project>

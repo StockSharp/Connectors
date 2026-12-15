@@ -6,7 +6,18 @@ class PusherClient : BaseLogReceiver
 	private const string _trade = "trade";
 	private const string _orderBook = "orderbook";
 
-	private readonly WebSocketClient _client;
+	private const int _codesPerSession = 250;
+
+	private sealed class Session
+	{
+		public WebSocketClient Client;
+		public (string Type, string Symbol)[] Codes = [];
+	}
+
+	private readonly List<Session> _sessions = [];
+	private readonly string _endpoint;
+	private readonly int _attemptsCount;
+	private readonly WorkingTime _workingTime;
 	private readonly SemaphoreSlim _subscriptionLock = new(1, 1);
 	private readonly HashSet<string> _tickers = new(StringComparer.OrdinalIgnoreCase);
 	private readonly HashSet<string> _trades = new(StringComparer.OrdinalIgnoreCase);
@@ -27,14 +38,23 @@ class PusherClient : BaseLogReceiver
 		if (!uri.Scheme.Equals("wss", StringComparison.OrdinalIgnoreCase))
 			throw new ArgumentException("Bithumb WebSocket endpoint must use WSS.", nameof(endpoint));
 
-		_client = new(
-			uri.ToString(),
+		_endpoint = uri.ToString();
+		_attemptsCount = attemptsCount;
+		_workingTime = workingTime ?? throw new ArgumentNullException(nameof(workingTime));
+		_sessions.Add(CreateSession(true));
+	}
+
+	private Session CreateSession(bool primary)
+	{
+		var session = new Session();
+		session.Client = new(
+			_endpoint,
 			async (state, token) =>
 			{
-				if (state == ConnectionStates.Connected)
-					await SendSubscriptionsAsync(0, token);
+				if (state is ConnectionStates.Connected or ConnectionStates.Restored && session.Codes.Length > 0)
+					await SendSubscriptionsAsync(session.Client, session.Codes, 0, token);
 
-				if (StateChanged is { } handler)
+				if ((primary || state is ConnectionStates.Failed or ConnectionStates.Restored) && StateChanged is { } handler)
 					await handler.InvokeAsync(state, token);
 			},
 			(error, token) =>
@@ -49,21 +69,33 @@ class PusherClient : BaseLogReceiver
 			(s, a) => this.AddErrorLog(s, a),
 			(s, a) => this.AddVerboseLog(s, a))
 		{
-			ReconnectAttempts = attemptsCount,
-			WorkingTime = workingTime ?? throw new ArgumentNullException(nameof(workingTime)),
+			ReconnectAttempts = _attemptsCount,
+			WorkingTime = _workingTime,
+			DisableAutoResend = true,
 		};
+		return session;
 	}
 
 	public ValueTask ConnectAsync(CancellationToken cancellationToken)
 	{
 		this.AddInfoLog(LocalizedStrings.Connecting);
-		return _client.ConnectAsync(cancellationToken);
+		return _sessions[0].Client.ConnectAsync(cancellationToken);
 	}
 
-	public ValueTask DisconnectAsync(CancellationToken cancellationToken)
+	public async ValueTask DisconnectAsync(CancellationToken cancellationToken)
 	{
 		this.AddInfoLog(LocalizedStrings.Disconnecting);
-		return _client.DisconnectAsync(cancellationToken);
+		await _subscriptionLock.WaitAsync(cancellationToken);
+		try
+		{
+			for (var i = _sessions.Count - 1; i >= 0; i--)
+				if (_sessions[i].Client.IsConnected)
+					await _sessions[i].Client.DisconnectAsync(cancellationToken);
+		}
+		finally
+		{
+			_subscriptionLock.Release();
+		}
 	}
 
 	public ValueTask SubscribeTickerAsync(long transactionId, string symbol,
@@ -100,8 +132,24 @@ class PusherClient : BaseLogReceiver
 		{
 			var changed = subscribe ? symbols.Add(symbol) : symbols.Remove(symbol);
 
-			if (changed)
-				await SendSubscriptionsCoreAsync(transactionId, cancellationToken);
+			if (!changed)
+				return;
+
+			try
+			{
+				await ApplySubscriptionsAsync(transactionId, cancellationToken);
+			}
+			catch
+			{
+				if (subscribe)
+					symbols.Remove(symbol);
+				else
+					symbols.Add(symbol);
+
+				if (!cancellationToken.IsCancellationRequested)
+					await ApplySubscriptionsAsync(0, cancellationToken);
+				throw;
+			}
 		}
 		finally
 		{
@@ -109,55 +157,88 @@ class PusherClient : BaseLogReceiver
 		}
 	}
 
-	private async ValueTask SendSubscriptionsAsync(long transactionId,
-		CancellationToken cancellationToken)
+	internal static IEnumerable<(string Type, string Symbol)[]> Partition(
+		IEnumerable<string> tickers, IEnumerable<string> trades, IEnumerable<string> books)
+		=> tickers.Select(symbol => (_ticker, symbol))
+			.Concat(trades.Select(symbol => (_trade, symbol)))
+			.Concat(books.Select(symbol => (_orderBook, symbol)))
+			.Chunk(_codesPerSession);
+
+	private async ValueTask ApplySubscriptionsAsync(long transactionId, CancellationToken cancellationToken)
 	{
-		await _subscriptionLock.WaitAsync(cancellationToken);
-		try
+		var index = 0;
+		foreach (var codes in Partition(_tickers, _trades, _orderBooks))
 		{
-			await SendSubscriptionsCoreAsync(transactionId, cancellationToken);
+			if (index == _sessions.Count)
+			{
+				var extra = CreateSession(false);
+				try
+				{
+					await extra.Client.ConnectAsync(cancellationToken);
+					_sessions.Add(extra);
+				}
+				catch
+				{
+					extra.Client.Dispose();
+					throw;
+				}
+			}
+
+			var session = _sessions[index++];
+			if (session.Codes.SequenceEqual(codes))
+				continue;
+
+			await SendSubscriptionsAsync(session.Client, codes, transactionId, cancellationToken);
+			session.Codes = codes;
 		}
-		finally
+
+		while (_sessions.Count > Math.Max(index, 1))
 		{
-			_subscriptionLock.Release();
+			var extra = _sessions[^1];
+			_sessions.RemoveAt(_sessions.Count - 1);
+			extra.Client.Dispose();
+		}
+
+		// The exchange accepts replacement subscriptions, but not an empty request.
+		if (index == 0 && _sessions[0].Codes.Length > 0)
+		{
+			var old = _sessions[0];
+			var next = CreateSession(true);
+			try
+			{
+				await next.Client.ConnectAsync(cancellationToken);
+			}
+			catch
+			{
+				next.Client.Dispose();
+				throw;
+			}
+
+			_sessions[0] = next;
+			old.Client.Dispose();
 		}
 	}
 
-	private ValueTask SendSubscriptionsCoreAsync(long transactionId,
-		CancellationToken cancellationToken)
+	private static ValueTask SendSubscriptionsAsync(WebSocketClient client, (string Type, string Symbol)[] codes,
+		long transactionId, CancellationToken cancellationToken)
 	{
-		if (_tickers.Count == 0 && _trades.Count == 0 && _orderBooks.Count == 0)
-			return default;
-
 		var request = new List<SocketRequestField>
 		{
 			new SocketTicket
 			{
-				Ticket = transactionId == 0
-					? Guid.NewGuid().ToString("N")
-					: transactionId.ToString(),
+				Ticket = transactionId == 0 ? Guid.NewGuid().ToString("N") : transactionId.ToString(),
 			},
 		};
 
-		AddSubscription(request, _ticker, _tickers);
-		AddSubscription(request, _trade, _trades);
-		AddSubscription(request, _orderBook, _orderBooks);
+		foreach (var group in codes.GroupBy(static code => code.Type))
+			request.Add(new SocketSubscription
+			{
+				Type = group.Key,
+				Codes = [.. group.Select(static code => code.Symbol).Order(StringComparer.OrdinalIgnoreCase)],
+			});
+
 		request.Add(new SocketFormat());
-
-		return _client.SendAsync(request.ToArray(), cancellationToken, transactionId);
-	}
-
-	private static void AddSubscription(List<SocketRequestField> request, string type,
-		HashSet<string> symbols)
-	{
-		if (symbols.Count == 0)
-			return;
-
-		request.Add(new SocketSubscription
-		{
-			Type = type,
-			Codes = [.. symbols.OrderBy(s => s, StringComparer.OrdinalIgnoreCase)],
-		});
+		return client.SendAsync(request.ToArray(), cancellationToken, transactionId);
 	}
 
 	private async ValueTask OnProcess(WebSocketMessage message,
@@ -217,7 +298,8 @@ class PusherClient : BaseLogReceiver
 
 	protected override void DisposeManaged()
 	{
-		_client.Dispose();
+		foreach (var session in _sessions)
+			session.Client.Dispose();
 		_subscriptionLock.Dispose();
 		base.DisposeManaged();
 	}

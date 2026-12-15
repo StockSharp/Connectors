@@ -2,26 +2,27 @@ namespace StockSharp.BYDFi.Native;
 
 static class BYDFiExtensions
 {
-	public static readonly TimeSpan[] TimeFrames =
-	[
-		TimeSpan.FromMinutes(1),
-		TimeSpan.FromMinutes(3),
-		TimeSpan.FromMinutes(5),
-		TimeSpan.FromMinutes(15),
-		TimeSpan.FromMinutes(30),
-		TimeSpan.FromHours(1),
-		TimeSpan.FromHours(2),
-		TimeSpan.FromHours(4),
-		TimeSpan.FromHours(6),
-		TimeSpan.FromHours(8),
-		TimeSpan.FromHours(12),
-		TimeSpan.FromDays(1),
-		TimeSpan.FromDays(7),
-		TimeSpan.FromDays(30),
-	];
+	private static readonly Dictionary<TimeSpan, string> _intervals = new()
+	{
+		[TimeSpan.FromMinutes(1)] = "Min1",
+		[TimeSpan.FromMinutes(5)] = "Min5",
+		[TimeSpan.FromMinutes(15)] = "Min15",
+		[TimeSpan.FromMinutes(30)] = "Min30",
+		[TimeSpan.FromHours(1)] = "Min60",
+		[TimeSpan.FromHours(4)] = "Hour4",
+		[TimeSpan.FromHours(8)] = "Hour8",
+		[TimeSpan.FromDays(1)] = "Day1",
+		[TimeSpan.FromDays(7)] = "Week1",
+		[TimeSpan.FromDays(30)] = "Month1",
+	};
+
+	public static readonly TimeSpan[] TimeFrames = [.. _intervals.Keys];
 
 	public static string NormalizeSymbol(this string value)
-		=> value.ThrowIfEmpty(nameof(value)).Trim().ToUpperInvariant();
+		=> value.ThrowIfEmpty(nameof(value)).Trim().Replace('_', '-').ToUpperInvariant();
+
+	public static string ToContract(this string symbol)
+		=> symbol.NormalizeSymbol().Replace('-', '_');
 
 	public static SecurityId ToStockSharp(this string symbol)
 		=> new()
@@ -64,43 +65,24 @@ static class BYDFiExtensions
 	}
 
 	public static string ToInterval(this TimeSpan timeFrame)
-		=> timeFrame == TimeSpan.FromMinutes(1) ? "1m"
-			: timeFrame == TimeSpan.FromMinutes(3) ? "3m"
-			: timeFrame == TimeSpan.FromMinutes(5) ? "5m"
-			: timeFrame == TimeSpan.FromMinutes(15) ? "15m"
-			: timeFrame == TimeSpan.FromMinutes(30) ? "30m"
-			: timeFrame == TimeSpan.FromHours(1) ? "1h"
-			: timeFrame == TimeSpan.FromHours(2) ? "2h"
-			: timeFrame == TimeSpan.FromHours(4) ? "4h"
-			: timeFrame == TimeSpan.FromHours(6) ? "6h"
-			: timeFrame == TimeSpan.FromHours(8) ? "8h"
-			: timeFrame == TimeSpan.FromHours(12) ? "12h"
-			: timeFrame == TimeSpan.FromDays(1) ? "1d"
-			: timeFrame == TimeSpan.FromDays(7) ? "1w"
-			: timeFrame == TimeSpan.FromDays(30) ? "1M"
-			: throw new NotSupportedException(
-				$"BYDFi does not support the {timeFrame} candle interval.");
+		=> _intervals.TryGetValue(timeFrame, out var value) ? value
+			: throw new NotSupportedException($"BYDFi does not support the {timeFrame} candle interval.");
 
 	public static TimeSpan ToTimeFrame(this string interval)
-		=> interval switch
-		{
-			"1m" => TimeSpan.FromMinutes(1),
-			"3m" => TimeSpan.FromMinutes(3),
-			"5m" => TimeSpan.FromMinutes(5),
-			"15m" => TimeSpan.FromMinutes(15),
-			"30m" => TimeSpan.FromMinutes(30),
-			"1h" => TimeSpan.FromHours(1),
-			"2h" => TimeSpan.FromHours(2),
-			"4h" => TimeSpan.FromHours(4),
-			"6h" => TimeSpan.FromHours(6),
-			"8h" => TimeSpan.FromHours(8),
-			"12h" => TimeSpan.FromHours(12),
-			"1d" => TimeSpan.FromDays(1),
-			"1w" => TimeSpan.FromDays(7),
-			"1M" => TimeSpan.FromDays(30),
-			_ => throw new InvalidDataException(
-				$"BYDFi returned unknown candle interval '{interval}'."),
-		};
+	{
+		foreach (var pair in _intervals)
+			if (pair.Value == interval)
+				return pair.Key;
+
+		throw new InvalidDataException($"BYDFi returned unknown candle interval '{interval}'.");
+	}
+
+	public static string ToOrderSide(this int direction) => direction switch
+	{
+		1 or 2 => "BUY",
+		3 or 4 => "SELL",
+		_ => throw new InvalidDataException($"BYDFi returned unknown direction '{direction}'."),
+	};
 
 	public static Sides ToStockSharpSide(this string value)
 		=> value.EqualsIgnoreCase("BUY")

@@ -2,7 +2,7 @@ namespace StockSharp.BYDFi.Native;
 
 using Ecng.Net;
 
-sealed class BYDFiRestClient : BaseLogReceiver
+sealed partial class BYDFiRestClient : BaseLogReceiver
 {
 	private sealed class RateGate : IDisposable
 	{
@@ -37,12 +37,15 @@ sealed class BYDFiRestClient : BaseLogReceiver
 	private readonly Uri _endpoint;
 	private readonly HttpClient _http = new(new HttpRateLimitHandler(new HttpClientHandler
 	{
+		AllowAutoRedirect = false,
 		AutomaticDecompression = DecompressionMethods.GZip |
 			DecompressionMethods.Deflate,
 	}));
 	private readonly string _apiKey;
 	private readonly byte[] _apiSecret;
 	private readonly RateGate _rateGate = new(TimeSpan.FromMilliseconds(60));
+	private readonly RateGate _privateRateGate = new(TimeSpan.FromMilliseconds(105));
+	private readonly RateGate _orderRateGate = new(TimeSpan.FromMilliseconds(510));
 	private readonly JsonSerializerSettings _jsonSettings = new()
 	{
 		DateParseHandling = DateParseHandling.None,
@@ -79,6 +82,8 @@ sealed class BYDFiRestClient : BaseLogReceiver
 	{
 		_http.Dispose();
 		_rateGate.Dispose();
+		_privateRateGate.Dispose();
+		_orderRateGate.Dispose();
 		if (_apiSecret is not null)
 			CryptographicOperations.ZeroMemory(_apiSecret);
 		base.DisposeManaged();
@@ -87,41 +92,26 @@ sealed class BYDFiRestClient : BaseLogReceiver
 	public ValueTask<BYDFiProduct[]> GetProductsAsync(
 		CancellationToken cancellationToken)
 		=> SendPublicAsync<BYDFiProduct[]>(HttpMethod.Get,
-			"/v1/fapi/market/exchange_info", null, cancellationToken);
+			"/v1/contract/detail", null, cancellationToken);
 
-	public ValueTask<BYDFiTicker[]> GetTickersAsync(string symbol,
-		CancellationToken cancellationToken)
-		=> SendPublicAsync<BYDFiTicker[]>(HttpMethod.Get,
-			"/v1/fapi/market/ticker/24hr",
-			new BYDFiQueryBuilder()
-				.Add("symbol", symbol?.NormalizeSymbol()).ToString(),
-			cancellationToken);
+	public ValueTask<BYDFiTicker> GetTickerAsync(string symbol, CancellationToken cancellationToken)
+		=> SendPublicAsync<BYDFiTicker>(HttpMethod.Get, "/v1/contract/ticker",
+			new BYDFiQueryBuilder().Add("symbol", symbol.ToContract()).ToString(), cancellationToken);
 
-	public ValueTask<BYDFiMarkPrice> GetMarkPriceAsync(string symbol,
-		CancellationToken cancellationToken)
-		=> SendPublicAsync<BYDFiMarkPrice>(HttpMethod.Get,
-			"/v1/fapi/market/mark_price",
-			new BYDFiQueryBuilder()
-				.Add("symbol", symbol.NormalizeSymbol()).ToString(),
-			cancellationToken);
+	public ValueTask<BYDFiOrderBook> GetOrderBookAsync(string symbol, int depth, CancellationToken cancellationToken)
+		=> SendPublicAsync<BYDFiOrderBook>(HttpMethod.Get, $"/v1/contract/depth/{symbol.ToContract().DataEscape()}",
+			new BYDFiQueryBuilder().Add("limit", NormalizeRestDepth(depth)).ToString(), cancellationToken);
 
-	public ValueTask<BYDFiOrderBook> GetOrderBookAsync(string symbol,
-		int depth, CancellationToken cancellationToken)
-		=> SendPublicAsync<BYDFiOrderBook>(HttpMethod.Get,
-			"/v1/fapi/market/depth",
-			new BYDFiQueryBuilder()
-				.Add("symbol", symbol.NormalizeSymbol())
-				.Add("limit", NormalizeRestDepth(depth)).ToString(),
-			cancellationToken);
+	public async ValueTask<BYDFiPublicTrade[]> GetPublicTradesAsync(string symbol, int limit, CancellationToken cancellationToken)
+	{
+		var trades = await SendPublicAsync<BYDFiPublicTrade[]>(HttpMethod.Get, $"/v1/contract/deals/{symbol.ToContract().DataEscape()}",
+			new BYDFiQueryBuilder().Add("limit", Math.Clamp(limit, 1, 100)).ToString(), cancellationToken);
 
-	public ValueTask<BYDFiPublicTrade[]> GetPublicTradesAsync(string symbol,
-		int limit, CancellationToken cancellationToken)
-		=> SendPublicAsync<BYDFiPublicTrade[]>(HttpMethod.Get,
-			"/v1/fapi/market/trades",
-			new BYDFiQueryBuilder()
-				.Add("symbol", symbol.NormalizeSymbol())
-				.Add("limit", limit.Min(1000).Max(1)).ToString(),
-			cancellationToken);
+		foreach (var trade in trades)
+			trade.Symbol = symbol;
+
+		return trades;
+	}
 
 	public async ValueTask<BYDFiKline[]> GetCandlesAsync(string symbol,
 		TimeSpan timeFrame, DateTime? from, DateTime? to, int limit,
@@ -133,102 +123,19 @@ sealed class BYDFiRestClient : BaseLogReceiver
 			timeFrame.Ticks * limit)).ToUniversalTime();
 		if (start > end)
 			(start, end) = (end, start);
-		var response = await SendPublicAsync<BYDFiKline[]>(HttpMethod.Get,
-			"/v1/fapi/market/klines",
+		var response = await SendPublicAsync<BYDFiKlineColumns>(HttpMethod.Get,
+			$"/v1/contract/kline/{symbol.ToContract().DataEscape()}",
 			new BYDFiQueryBuilder()
-				.Add("symbol", symbol.NormalizeSymbol())
 				.Add("interval", timeFrame.ToInterval())
-				.Add("startTime", new DateTimeOffset(start)
-					.ToUnixTimeMilliseconds())
-				.Add("endTime", new DateTimeOffset(end)
-					.ToUnixTimeMilliseconds())
-				.Add("limit", limit).ToString(), cancellationToken);
-		return (response ?? [])
+				.Add("start", new DateTimeOffset(start).ToUnixTimeSeconds())
+				.Add("end", new DateTimeOffset(end).ToUnixTimeSeconds()).ToString(), cancellationToken);
+		return response.Rows(symbol)
 			.Where(item => item?.OpenTime.ToUtcTime() is DateTime time &&
 				time >= start && time <= end)
 			.OrderBy(static item => item.OpenTime.ToLong())
 			.TakeLast(limit)
 			.ToArray();
 	}
-
-	public ValueTask<BYDFiBalance[]> GetBalancesAsync(string wallet,
-		CancellationToken cancellationToken)
-		=> SendPrivateAsync<BYDFiBalance[]>(HttpMethod.Get,
-			"/v1/fapi/account/balance",
-			new BYDFiQueryBuilder().Add("wallet", wallet).ToString(), null,
-			cancellationToken);
-
-	public ValueTask<BYDFiPosition[]> GetPositionsAsync(string wallet,
-		string symbol, CancellationToken cancellationToken)
-		=> SendPrivateAsync<BYDFiPosition[]>(HttpMethod.Get,
-			"/v2/fapi/trade/positions",
-			new BYDFiQueryBuilder()
-				.Add("contractType", "FUTURE")
-				.Add("wallet", wallet)
-				.Add("symbol", symbol?.NormalizeSymbol()).ToString(), null,
-			cancellationToken);
-
-	public ValueTask<BYDFiOrder> PlaceOrderAsync(
-		BYDFiPlaceOrderRequest request, CancellationToken cancellationToken)
-		=> SendPrivateAsync<BYDFiOrder>(HttpMethod.Post,
-			"/v2/fapi/trade/place_order", null, Serialize(request),
-			cancellationToken);
-
-	public ValueTask<BYDFiOrder> EditOrderAsync(
-		BYDFiEditOrderRequest request, CancellationToken cancellationToken)
-		=> SendPrivateAsync<BYDFiOrder>(HttpMethod.Post,
-			"/v2/fapi/trade/edit_order", null, Serialize(request),
-			cancellationToken);
-
-	public ValueTask<BYDFiOrder> CancelOrderAsync(
-		BYDFiCancelOrderRequest request, CancellationToken cancellationToken)
-		=> SendPrivateAsync<BYDFiOrder>(HttpMethod.Post,
-			"/v2/fapi/trade/cancel_order", null, Serialize(request),
-			cancellationToken);
-
-	public ValueTask<BYDFiOrder[]> CancelAllOrdersAsync(
-		BYDFiOrderScopeRequest request, CancellationToken cancellationToken)
-		=> SendPrivateAsync<BYDFiOrder[]>(HttpMethod.Post,
-			"/v2/fapi/trade/cancel_all_order", null, Serialize(request),
-			cancellationToken);
-
-	public ValueTask<BYDFiOrder[]> GetOpenOrdersAsync(string wallet,
-		string symbol, string orderId, string clientOrderId,
-		CancellationToken cancellationToken)
-		=> SendPrivateAsync<BYDFiOrder[]>(HttpMethod.Get,
-			"/v2/fapi/trade/open_order",
-			new BYDFiQueryBuilder()
-				.Add("wallet", wallet)
-				.Add("symbol", symbol?.NormalizeSymbol())
-				.Add("orderId", orderId)
-				.Add("clientOrderId", clientOrderId).ToString(), null,
-			cancellationToken);
-
-	public ValueTask<BYDFiOrder[]> GetHistoryOrdersAsync(string wallet,
-		string symbol, DateTime? from, DateTime? to, int limit,
-		CancellationToken cancellationToken)
-		=> SendPrivateAsync<BYDFiOrder[]>(HttpMethod.Get,
-			"/v2/fapi/trade/history_order",
-			CreateHistoryQuery(wallet, symbol, from, to, limit), null,
-			cancellationToken);
-
-	public ValueTask<BYDFiUserTrade[]> GetUserTradesAsync(string wallet,
-		string symbol, DateTime? from, DateTime? to, int limit,
-		CancellationToken cancellationToken)
-		=> SendPrivateAsync<BYDFiUserTrade[]>(HttpMethod.Get,
-			"/v2/fapi/trade/history_trade",
-			CreateHistoryQuery(wallet, symbol, from, to, limit), null,
-			cancellationToken);
-
-	private static string CreateHistoryQuery(string wallet, string symbol,
-		DateTime? from, DateTime? to, int limit)
-		=> new BYDFiQueryBuilder()
-			.Add("contractType", "FUTURE")
-			.Add("symbol", symbol?.NormalizeSymbol())
-			.Add("wallet", wallet)
-			.Add("startTime", ToTimestamp(from))
-			.Add("endTime", ToTimestamp(to))
-			.Add("limit", limit.Min(1000).Max(1)).ToString();
 
 	private static long? ToTimestamp(DateTime? value)
 		=> value is DateTime time
@@ -260,6 +167,9 @@ sealed class BYDFiRestClient : BaseLogReceiver
 		CancellationToken cancellationToken)
 	{
 		EnsurePrivateAvailable();
+		if (!query.IsEmpty())
+			query = string.Join("&", query.Split('&').Order(StringComparer.Ordinal));
+
 		return SendAsync<TResponse>(method, path, query, body, true,
 			cancellationToken);
 	}
@@ -272,7 +182,10 @@ sealed class BYDFiRestClient : BaseLogReceiver
 		var isRead = method == HttpMethod.Get;
 		for (var attempt = 0; ; attempt++)
 		{
-			await _rateGate.WaitAsync(cancellationToken);
+			if (isPrivate)
+				await (isRead ? _privateRateGate : _orderRateGate).WaitAsync(cancellationToken);
+			else
+				await _rateGate.WaitAsync(cancellationToken);
 			using var request = new HttpRequestMessage(method,
 				new Uri(_endpoint, (path + queryString).TrimStart('/')));
 			if (!body.IsEmpty())
@@ -306,10 +219,10 @@ sealed class BYDFiRestClient : BaseLogReceiver
 			Encoding.UTF8.GetBytes(prehash));
 		try
 		{
-			request.Headers.TryAddWithoutValidation("X-API-KEY", _apiKey);
-			request.Headers.TryAddWithoutValidation("X-API-TIMESTAMP",
+			request.Headers.TryAddWithoutValidation("ApiKey", _apiKey);
+			request.Headers.TryAddWithoutValidation("Request-Time",
 				timestamp);
-			request.Headers.TryAddWithoutValidation("X-API-SIGNATURE",
+			request.Headers.TryAddWithoutValidation("Signature",
 				Convert.ToHexString(signature).ToLowerInvariant());
 		}
 		finally
@@ -333,7 +246,8 @@ sealed class BYDFiRestClient : BaseLogReceiver
 			throw new InvalidDataException(
 				"BYDFi returned an unexpected response shape.", error);
 		}
-		if ((int)status is < 200 or >= 300 || response?.Code != 200)
+		if ((int)status is < 200 or >= 300 || response is null || response.Success == false ||
+			(response.Code != 200 && !(response.Code == 0 && response.Success == true)))
 			throw CreateApiError(status, response?.Code, response?.Message,
 				body);
 		return response.Data;

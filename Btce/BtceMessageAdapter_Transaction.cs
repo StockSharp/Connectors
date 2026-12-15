@@ -129,6 +129,9 @@ partial class BtceMessageAdapter
 	/// <inheritdoc />
 	protected override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope(security: true, side: true, portfolio: true, positions: true);
+		cancelMsg.ValidatePortfolio(PortfolioName);
+
 		var errors = new List<Exception>();
 
 		// Handle CancelOrders mode

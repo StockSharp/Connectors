@@ -68,6 +68,8 @@ partial class LmaxMessageAdapter
 	/// <inheritdoc />
 	protected override async ValueTask CancelOrderGroupAsync(OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg.ValidateScope();
+
 		var request = new CancelAllOrdersRequest
 		{
 			CancelInstructionId = cancelMsg.TransactionId.To<string>(),

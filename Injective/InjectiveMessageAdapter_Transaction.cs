@@ -57,11 +57,11 @@ public partial class InjectiveMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(
 		OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, stop: true);
+
 		ValidatePortfolio(cancelMsg.PortfolioName);
 		EnsureTradingReady();
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"Injective bulk cancellation does not close positions.");
+
 		var market = cancelMsg.SecurityId.SecurityCode.IsEmpty() &&
 			cancelMsg.SecurityId.Native is not string
 			? null : GetMarket(cancelMsg.SecurityId);

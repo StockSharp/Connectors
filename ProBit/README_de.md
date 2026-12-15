@@ -1,18 +1,18 @@
 # ProBit Global-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Ein großer Abschluss oder Hunderte kleine? Untersuchen Sie eine Volumenspitze bei ProBit Global.**
+**Vergleichen Sie aufgezeichnete Handelstage von ProBit Global.**
 
 :::cards
-### Blick in die Kerze
+### Archivierte Verbindung
 
-Wählen Sie eine Kerze mit hohem Volumen. Die Handelsliste zeigt, ob wenige große oder viele kleine Abschlüsse dahinterstehen.
+Der Handel auf ProBit Global wurde bis zum 28.01.2026 eingestellt. Neue Kurse und Orders sind nicht verfügbar.
 
-### Kurssprünge im Detail
+### Datenbestand
 
-Zeichnen Sie die Trades in **Hydra** auf. Spielen Sie einen Kurssprung nach und prüfen Sie Zahl und Größe der Abschlüsse.
+Prüfen Sie in **Hydra**, welche Instrumente, Zeiträume und Datentypen lokal vorliegen.
 
-### Signal für den Bot
+### Wiedergabe
 
-Speichern Sie Kerzen in **Hydra** und testen Sie in **Designer**, wie oft die Volumenschwelle an einem Tag überschritten wurde.
+Wählen Sie in **Designer** eine gespeicherte Sitzung und vergleichen Sie simulierte Ausführungen mit den aufgezeichneten Trades.
 :::

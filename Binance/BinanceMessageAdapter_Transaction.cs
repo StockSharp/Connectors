@@ -2,6 +2,7 @@ namespace StockSharp.Binance;
 
 public partial class BinanceMessageAdapter
 {
+	private readonly SynchronizedSet<long> _algoOrders = [];
 	private const string _isolatedPortfolioSuffix = "_isolated_";
 
 	private string PortfolioName => nameof(Binance) + "_" + Key.ToId();
@@ -30,6 +31,9 @@ public partial class BinanceMessageAdapter
 
 	private static string GetClientId(string clientId)
 	{
+		if (clientId.IsEmpty())
+			return null;
+
 		var idx = clientId.LastIndexOf('-');
 
 		if (idx != -1)
@@ -115,7 +119,10 @@ public partial class BinanceMessageAdapter
 				regMsg.Volume, GetClientId(section, regMsg.TransactionId), condition?.StopPrice,
 				regMsg.VisibleVolume, regMsg.PositionEffect == null ? null : (regMsg.PositionEffect.Value == OrderPositionEffects.CloseOnly),
 				null, condition?.Trigger?.ToNative(), null, isolated,
-				cancellationToken);
+				cancellationToken, condition?.CallbackRate);
+
+			if (section == BinanceSections.Futures && type.IsStopOrderType())
+				_algoOrders.Add(regMsg.TransactionId);
 		}
 		else
 		{
@@ -170,7 +177,8 @@ public partial class BinanceMessageAdapter
 			isolated = true;
 		}
 
-		await _httpClient.CancelOrder(section, symbol, cancelMsg.OrderId, cancelMsg.OriginalTransactionId == 0 ? null : GetClientId(section, cancelMsg.OriginalTransactionId), GetClientId(section, cancelMsg.TransactionId), isolated, cancellationToken);
+		await _httpClient.CancelOrder(section, symbol, cancelMsg.OrderId, cancelMsg.OriginalTransactionId == 0 ? null : GetClientId(section, cancelMsg.OriginalTransactionId), GetClientId(section, cancelMsg.TransactionId), isolated,
+			cancellationToken, cancelMsg.OrderType == OrderTypes.Conditional || _algoOrders.Contains(cancelMsg.OriginalTransactionId));
 	}
 
 	/// <inheritdoc />
@@ -186,7 +194,7 @@ public partial class BinanceMessageAdapter
 
 		var time = CurrentTime;
 
-		foreach (var section in NonMarginSections)
+		foreach (var section in AccountSections)
 		{
 			await SendOutMessageAsync(new PortfolioMessage
 			{
@@ -248,7 +256,7 @@ public partial class BinanceMessageAdapter
 				}
 				else
 				{
-					foreach (var balance in account.Balances ?? account.UserAssets)
+					foreach (var balance in account.Balances ?? account.UserAssets ?? [])
 					{
 						//if (balance.Free == 0 && balance.Locked == 0 && balance.Borrowed == 0)
 						//	continue;
@@ -339,7 +347,7 @@ public partial class BinanceMessageAdapter
 		if (!statusMsg.IsSubscribe)
 			return;
 
-		foreach (var sec in NonMarginSections)
+		foreach (var sec in AccountSections)
 		{
 			try
 			{
@@ -350,7 +358,7 @@ public partial class BinanceMessageAdapter
 					var isolatedAccounts = await _httpClient.EnsureGetIsolatedAccounts(cancellationToken);
 
 					if (isolatedAccounts.Assets is not null)
-						res.AddRange(isolatedAccounts.Assets.Select(a => (section: BinanceSections.Margin, isolatedSymbol: a.Symbol)));
+						res.AddRange(isolatedAccounts.Assets.Where(a => a.Enabled == true).Select(a => (section: BinanceSections.Margin, isolatedSymbol: a.Symbol)));
 				}
 
 				foreach (var (section, isolatedSymbol) in res)
@@ -364,8 +372,18 @@ public partial class BinanceMessageAdapter
 
 						var orderType = order.Type.ToOrderType(out var postOnly, out var condition);
 
-						if (condition != null && order.StopPrice > 0)
-							condition.StopPrice = (decimal)order.StopPrice;
+						if (condition != null)
+						{
+							if (order.StopPrice > 0)
+								condition.StopPrice = (decimal)order.StopPrice;
+							if (condition.IsTrailing)
+							{
+								condition.StopPrice = order.ActivationPrice;
+								condition.CallbackRate = order.CallbackRate;
+							}
+							if (section == BinanceSections.Futures)
+								_algoOrders.Add(transId);
+						}
 
 						var orderState = order.Status.ToOrderState();
 
@@ -389,7 +407,7 @@ public partial class BinanceMessageAdapter
 							OrderId = order.Id > 0 ? order.Id : null,
 							TransactionId = transId,
 							OriginalTransactionId = statusMsg.TransactionId,
-							MarginMode = section == BinanceSections.Margin ? MarginModes.Isolated : null,
+							MarginMode = section == BinanceSections.Margin ? (isolatedSymbol.IsEmpty() ? MarginModes.Cross : MarginModes.Isolated) : null,
 						}, cancellationToken);
 					}
 
@@ -455,6 +473,14 @@ public partial class BinanceMessageAdapter
 		}
 
 		var orderState = report.OrderStatus.ToOrderState();
+		if (report.EventType == "ALGO_UPDATE" && originTransId != 0)
+		{
+			if (orderState == OrderStates.Active)
+				_algoOrders.Add(originTransId);
+			else
+				_algoOrders.Remove(originTransId);
+		}
+
 		var hasTrade = report.TradeId > 0;
 
 		return SendOutMessageAsync(new ExecutionMessage

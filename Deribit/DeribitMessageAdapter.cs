@@ -147,7 +147,7 @@ public partial class DeribitMessageAdapter
 
 		var address = (IsDemo ? "test." : string.Empty) + Address;
 
-		_httpClient = new(address) { Parent = this };
+		_httpClient = new(new Uri($"https://{address}")) { Parent = this };
 
 		_authenticator = new(this.IsTransactional(), Key, Secret);
 		_pusherClient = new(address, _authenticator, ReConnectionSettings.ReAttemptCount, ReConnectionSettings.WorkingTime) { Parent = this };

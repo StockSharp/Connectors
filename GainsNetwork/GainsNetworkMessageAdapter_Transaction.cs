@@ -298,11 +298,11 @@ public partial class GainsNetworkMessageAdapter
 	protected override async ValueTask CancelOrderGroupAsync(
 		OrderGroupCancelMessage cancelMsg, CancellationToken cancellationToken)
 	{
+		cancelMsg = cancelMsg.ValidateScope(security: true, side: true, portfolio: true, stop: true);
+
 		EnsureTradingReady();
 		ValidatePortfolio(cancelMsg.PortfolioName);
-		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
-			throw new NotSupportedException(
-				"Gains group cancellation does not close positions.");
+
 		var trades = await ApiClient.GetOpenTradesAsync(RpcClient.WalletAddress,
 			cancellationToken);
 		var pairIndex = cancelMsg.SecurityId.SecurityCode.IsEmpty()
