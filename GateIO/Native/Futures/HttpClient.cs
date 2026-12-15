@@ -93,9 +93,9 @@ class HttpClient : BaseLogReceiver
 		return $"{_baseUrl}/api/{_version}/{methodName}".To<Uri>();
 	}
 
-	private static RestRequest CreateRequest(Method method)
+	internal static RestRequest CreateRequest(Method method)
 	{
-		return new RestRequest((string)null, method);
+		return new RestRequest((string)null, method).AddHeader(Native.Extensions.DecimalSizeHeader, "1");
 	}
 
 	private RestRequest ApplySecret(RestRequest request, Uri url)

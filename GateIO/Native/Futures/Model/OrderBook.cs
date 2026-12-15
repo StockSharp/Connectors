@@ -6,7 +6,7 @@ class OrderBookEntry
 	public double Price { get; set; }
 
 	[JsonProperty("s")]
-	public double Amount { get; set; }
+	public decimal Amount { get; set; }
 }
 
 class OrderBook

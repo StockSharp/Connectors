@@ -85,8 +85,8 @@ class FuturesAdapter : NativeAdapter
 				SecurityType = SecType,
 				OriginalTransactionId = lookupMsg.TransactionId,
 				PriceStep = symbol.OrderPriceRound?.ToDecimal(),
-				VolumeStep = symbol.OrderSizeMin?.ToDecimal(),
-				MaxVolume = symbol.OrderSizeMax?.ToDecimal(),
+				VolumeStep = symbol.OrderSizeMin,
+				MaxVolume = symbol.OrderSizeMax,
 			};
 		}
 	}
@@ -320,7 +320,7 @@ class FuturesAdapter : NativeAdapter
 				ServerTime = position.UpdateTime ?? CurrentTime,
 				OriginalTransactionId = transId,
 			}
-			.TryAdd(PositionChangeTypes.CurrentValue, position.Size.ToDecimal(), true)
+			.TryAdd(PositionChangeTypes.CurrentValue, position.Size, true)
 			.TryAdd(PositionChangeTypes.AveragePrice, position.EntryPrice?.ToDecimal(), true)
 			.TryAdd(PositionChangeTypes.RealizedPnL, position.RealisedPnl?.ToDecimal(), true)
 			.TryAdd(PositionChangeTypes.UnrealizedPnL, position.UnrealisedPnl?.ToDecimal(), true)
@@ -350,7 +350,8 @@ class FuturesAdapter : NativeAdapter
 				ServerTime = trade.CreateTime,
 				TradeId = trade.Id,
 				TradePrice = (decimal)trade.Price,
-				TradeVolume = (decimal)trade.Size,
+				TradeVolume = trade.Size?.Abs(),
+				Side = trade.Size > 0 ? Sides.Buy : Sides.Sell,
 				OrderId = trade.OrderId,
 				IsMarketMaker = trade.Role == "maker",
 				Commission = trade.Fee?.ToDecimal(),
@@ -391,9 +392,9 @@ class FuturesAdapter : NativeAdapter
 			ServerTime = ((long)ticker.t).FromUnix(false),
 		}
 		.TryAdd(Level1Fields.BestBidPrice, (decimal?)(double?)ticker.b)
-		.TryAdd(Level1Fields.BestBidVolume, (decimal?)(double?)ticker.B)
+		.TryAdd(Level1Fields.BestBidVolume, (decimal?)token["B"])
 		.TryAdd(Level1Fields.BestAskPrice, (decimal?)(double?)ticker.a)
-		.TryAdd(Level1Fields.BestAskVolume, (decimal?)(double?)ticker.A)
+		.TryAdd(Level1Fields.BestAskVolume, (decimal?)token["A"])
 		, cancellationToken);
 	}
 
@@ -410,8 +411,8 @@ class FuturesAdapter : NativeAdapter
 			.TryAdd(Level1Fields.Change, (decimal?)ticker.ChangePercentage)
 			.TryAdd(Level1Fields.HighPrice, (decimal?)ticker.High24h)
 			.TryAdd(Level1Fields.LowPrice, (decimal?)ticker.Low24h)
-			.TryAdd(Level1Fields.Volume, (decimal?)ticker.Volume24h)
-			.TryAdd(Level1Fields.OpenInterest, (decimal?)ticker.OpenInterest)
+			.TryAdd(Level1Fields.Volume, ticker.Volume24h)
+			.TryAdd(Level1Fields.OpenInterest, ticker.OpenInterest)
 			.TryAdd(Level1Fields.HighBidPrice, (decimal?)ticker.HighestBid)
 			.TryAdd(Level1Fields.LowAskPrice, (decimal?)ticker.LowestAsk)
 			, cancellationToken);
@@ -429,7 +430,7 @@ class FuturesAdapter : NativeAdapter
 				ServerTime = trade.CreateTime,
 				TradeId = trade.Id,
 				TradePrice = trade.Price?.ToDecimal(),
-				TradeVolume = trade.Size?.ToDecimal()?.Abs(),
+				TradeVolume = trade.Size?.Abs(),
 				OriginSide = trade.Size > 0 ? Sides.Buy : Sides.Sell,
 				IsMarketMaker = trade.IsMaker,
 			}, cancellationToken);
@@ -473,8 +474,8 @@ class FuturesAdapter : NativeAdapter
 			{
 				ServerTime = inc.Time,
 				SecurityId = inc.Contract.ToStockSharp(BoardCode),
-				Bids = inc.Bids.Select(e => new QuoteChange((decimal)e.Price, (decimal)e.Amount)).ToArray(),
-				Asks = inc.Asks.Select(e => new QuoteChange((decimal)e.Price, (decimal)e.Amount)).ToArray(),
+				Bids = inc.Bids.Select(e => new QuoteChange((decimal)e.Price, e.Amount)).ToArray(),
+				Asks = inc.Asks.Select(e => new QuoteChange((decimal)e.Price, e.Amount)).ToArray(),
 				State = QuoteChangeStates.Increment,
 			}, cancellationToken);
 		}
@@ -495,8 +496,8 @@ class FuturesAdapter : NativeAdapter
 				{
 					ServerTime = snapshot.Time,
 					SecurityId = book.Contract.ToStockSharp(BoardCode),
-					Bids = snapshot.Bids.Select(e => new QuoteChange((decimal)e.Price, (decimal)e.Amount)).ToArray(),
-					Asks = snapshot.Asks.Select(e => new QuoteChange((decimal)e.Price, (decimal)e.Amount)).ToArray(),
+					Bids = snapshot.Bids.Select(e => new QuoteChange((decimal)e.Price, e.Amount)).ToArray(),
+					Asks = snapshot.Asks.Select(e => new QuoteChange((decimal)e.Price, e.Amount)).ToArray(),
 					State = QuoteChangeStates.SnapshotComplete,
 				}, cancellationToken);
 
@@ -548,7 +549,7 @@ class FuturesAdapter : NativeAdapter
 				ClosePrice = (decimal)candle.Close,
 				HighPrice = (decimal)candle.High,
 				LowPrice = (decimal)candle.Low,
-				TotalVolume = (decimal)candle.Volume,
+				TotalVolume = candle.Volume,
 				OpenTime = candle.Time,
 				State = CandleStates.Active,
 				OriginalTransactionId = transId,
@@ -597,13 +598,13 @@ class FuturesAdapter : NativeAdapter
 				PostOnly = postOnly,
 				PositionEffect = order.ReduceOnly == true ? OrderPositionEffects.CloseOnly : null,
 				OrderId = order.Id,
-				OrderVolume = order.Size?.ToDecimal()?.Abs(),
-				Balance = order.Left?.ToDecimal()?.Abs(),
+				OrderVolume = order.Size?.Abs(),
+				Balance = order.Left?.Abs(),
 				Side = order.Size > 0 ? Sides.Buy : Sides.Sell,
 				OrderPrice = order.Price?.ToDecimal() ?? 0,
 				PortfolioName = PortfolioName,
 				OrderState = order.Status.ToOrderState(),
-				VisibleVolume = order.Iceberg?.ToDecimal(),
+				VisibleVolume = order.Iceberg,
 			}, cancellationToken);
 		}
 	}

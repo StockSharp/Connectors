@@ -12,19 +12,19 @@ class Ticker
 	public double? ChangePercentage { get; set; }
 
 	[JsonProperty("total_size")]
-	public double? TotalSize { get; set; }
+	public decimal? TotalSize { get; set; }
 
 	[JsonProperty("volume_24h")]
-	public double? Volume24h { get; set; }
+	public decimal? Volume24h { get; set; }
 
 	[JsonProperty("volume_24h_base")]
-	public double? Volume24hBase { get; set; }
+	public decimal? Volume24hBase { get; set; }
 
 	[JsonProperty("volume_24h_quote")]
-	public double? Volume24hQuote { get; set; }
+	public decimal? Volume24hQuote { get; set; }
 
 	[JsonProperty("volume_24h_settle")]
-	public double? Volume24hSettle { get; set; }
+	public decimal? Volume24hSettle { get; set; }
 
 	[JsonProperty("mark_price")]
 	public double? MarkPrice { get; set; }
@@ -42,7 +42,7 @@ class Ticker
 	public double? High24h { get; set; }
 
 	[JsonProperty("open_interest")]
-	public double? OpenInterest { get; set; }
+	public decimal? OpenInterest { get; set; }
 
 	[JsonProperty("highest_bid")]
 	public double? HighestBid { get; set; }

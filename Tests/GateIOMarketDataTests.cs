@@ -49,7 +49,7 @@ public class GateIOMarketDataTests : LiveMarketDataTestBase
 		var open = new DateTime(2024, 1, 2, 12, 0, 0, DateTimeKind.Utc);
 		var subscription = new MarketDataMessage { TransactionId = 42, DataType2 = TimeSpan.FromMinutes(1).TimeFrame() };
 		var snapshotTime = open.AddMilliseconds(elapsedMilliseconds);
-		var futures = new StockSharp.GateIO.Native.Futures.Model.RestCandle { Time = open, Open = 100, High = 110, Low = 90, Close = 105, Volume = 12.5 };
+		var futures = new StockSharp.GateIO.Native.Futures.Model.RestCandle { Time = open, Open = 100, High = 110, Low = 90, Close = 105, Volume = 12.5m };
 		var delivery = new StockSharp.GateIO.Native.Delivery.Model.RestCandle { Time = open, Open = 100, High = 110, Low = 90, Close = 105, Volume = 12.5 };
 		var options = new StockSharp.GateIO.Native.Options.Model.RestCandle { Time = open, Open = 100, High = 110, Low = 90, Close = 105, Volume = 12.5 };
 

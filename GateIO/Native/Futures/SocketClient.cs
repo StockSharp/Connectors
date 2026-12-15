@@ -90,6 +90,12 @@ class SocketClient : BaseLogReceiver
 			WorkingTime = workingTime ?? throw new ArgumentNullException(nameof(workingTime)),
 			SendSettings = Extensions.CreateJsonSettings(),
 		};
+
+		_client.InitAsync += static (socket, _) =>
+		{
+			socket.Options.SetRequestHeader(Extensions.DecimalSizeHeader, "1");
+			return default;
+		};
 	}
 
 	protected override void DisposeManaged()
@@ -274,21 +280,24 @@ class SocketClient : BaseLogReceiver
 		=> SendWithAuth(-originTransId, Channels.Balances, Events.Unsubscribe, new[] { _all }, cancellationToken);
 
 	public ValueTask OrderPlace(string reqId, string symbol, decimal amount, decimal price, string tif, decimal? iceberg, bool? reduceOnly, CancellationToken cancellationToken)
-		=> Send(0, Channels.OrderPlace, Events.Api, new
+		=> Send(0, Channels.OrderPlace, Events.Api, CreateOrderPlace(reqId, symbol, amount, price, tif, iceberg, reduceOnly), cancellationToken);
+
+	internal static object CreateOrderPlace(string reqId, string symbol, decimal amount, decimal price, string tif, decimal? iceberg, bool? reduceOnly)
+		=> new
 		{
 			req_id = reqId,
 			req_param = new
 			{
 				text = reqId,
 				contract = symbol,
-				size = (long)amount,
+				size = amount.To<string>(),
 				price = price.To<string>(),
-				time_in_force = tif,
-				iceberg = (long?)iceberg,
+				tif,
+				iceberg = iceberg?.To<string>(),
 				reduce_only = reduceOnly,
 			},
 			req_header = CreateHeader(),
-		}, cancellationToken);
+		};
 
 	public ValueTask OrderCancel(string reqId, string symbol, long orderId, CancellationToken cancellationToken)
 		=> Send(0, Channels.CancelOrder, Events.Api, new
@@ -312,18 +321,21 @@ class SocketClient : BaseLogReceiver
 		}, cancellationToken);
 
 	public ValueTask OrderAmend(string reqId, string symbol, long orderId, decimal? amount, decimal? price, CancellationToken cancellationToken)
-		=> Send(0, Channels.OrderAmend, Events.Api, new
+		=> Send(0, Channels.OrderAmend, Events.Api, CreateOrderAmend(reqId, symbol, orderId, amount, price), cancellationToken);
+
+	internal static object CreateOrderAmend(string reqId, string symbol, long orderId, decimal? amount, decimal? price)
+		=> new
 		{
 			req_id = reqId,
 			req_param = new
 			{
 				amend_text = reqId,
 				contract = symbol,
-				order_id = orderId,
-				amount = amount.To<string>(),
-				price = price.To<string>(),
+				order_id = orderId.To<string>(),
+				size = amount?.To<string>(),
+				price = price?.To<string>(),
 			},
-		}, cancellationToken);
+		};
 
 	public ValueTask Ping(CancellationToken cancellationToken)
 		=> Send(0, Channels.Ping, default, default, cancellationToken);

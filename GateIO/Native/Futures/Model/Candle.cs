@@ -7,7 +7,7 @@ class Candle
 	public DateTime Time { get; set; }
 
 	[JsonProperty("v")]
-	public double Volume { get; set; }
+	public decimal Volume { get; set; }
 
 	[JsonProperty("c")]
 	public double Close { get; set; }
@@ -32,7 +32,7 @@ class RestCandle
 	public DateTime Time { get; set; }
 
 	[JsonProperty("v")]
-	public double Volume { get; set; }
+	public decimal Volume { get; set; }
 
 	[JsonProperty("c")]
 	public double Close { get; set; }

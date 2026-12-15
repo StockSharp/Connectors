@@ -103,22 +103,7 @@ class HttpClient : BaseLogReceiver
 	{
 		var url = CreateUrl("options/orders");
 
-		var body = new Dictionary<string, object>
-		{
-			{ "text", text },
-			{ "contract", contract },
-			{ "size", (long)size },
-			{ "price", price.To<string>() },
-		};
-
-		if (!timeInForce.IsEmpty())
-			body.Add("tif", timeInForce);
-
-		if (reduceOnly is bool ro)
-			body.Add("reduce_only", ro);
-
-		if (iceberg is decimal ib)
-			body.Add("iceberg", (long)ib);
+		var body = Native.Extensions.CreateIntegerOrder(text, contract, size, price, timeInForce, iceberg, reduceOnly);
 
 		var request = CreateRequest(Method.Post)
 			.AddJsonBody(body.ToJson())

@@ -27,7 +27,7 @@ class Symbol
 	public double? OrderPriceRound { get; set; }
 
 	[JsonProperty("order_size_min")]
-	public double? OrderSizeMin { get; set; }
+	public decimal? OrderSizeMin { get; set; }
 
 	[JsonProperty("ref_rebate_rate")]
 	public double? RefRebateRate { get; set; }
@@ -75,7 +75,7 @@ class Symbol
 	public double? MarkPrice { get; set; }
 
 	[JsonProperty("order_size_max")]
-	public double? OrderSizeMax { get; set; }
+	public decimal? OrderSizeMax { get; set; }
 
 	[JsonProperty("funding_next_apply")]
 	[JsonConverter(typeof(JsonDateTimeConverter))]
@@ -93,10 +93,10 @@ class Symbol
 	public DateTime CreateTime { get; set; }
 
 	[JsonProperty("trade_size")]
-	public double TradeSize { get; set; }
+	public decimal TradeSize { get; set; }
 
 	[JsonProperty("position_size")]
-	public double PositionSize { get; set; }
+	public decimal PositionSize { get; set; }
 
 	[JsonProperty("long_users")]
 	public int LongUsers { get; set; }

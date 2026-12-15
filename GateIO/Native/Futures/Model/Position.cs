@@ -9,7 +9,7 @@ class Position
 	public string Contract { get; set; }
 
 	[JsonProperty("size")]
-	public double Size { get; set; }
+	public decimal Size { get; set; }
 
 	[JsonProperty("leverage")]
 	public double? Leverage { get; set; }

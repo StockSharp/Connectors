@@ -37,7 +37,7 @@ static class Extensions
 			ClosePrice = (decimal)candle.Close,
 			HighPrice = (decimal)candle.High,
 			LowPrice = (decimal)candle.Low,
-			TotalVolume = (decimal)candle.Volume,
+			TotalVolume = candle.Volume,
 			OpenTime = candle.Time,
 			State = candle.Time + subscription.GetTimeFrame() <= snapshotTime ? CandleStates.Finished : CandleStates.Active,
 			OriginalTransactionId = subscription.TransactionId,
@@ -252,6 +252,35 @@ static class Extensions
 			NullValueHandling = NullValueHandling.Ignore,
 		};
 
+	public static Dictionary<string, object> CreateIntegerOrder(string text, string contract, decimal size, decimal price, string timeInForce, decimal? iceberg, bool? reduceOnly)
+	{
+		if (size != decimal.Truncate(size))
+			throw new ArgumentOutOfRangeException(nameof(size), size, "Delivery and options require whole contracts.");
+
+		if (iceberg is decimal visible && visible != decimal.Truncate(visible))
+			throw new ArgumentOutOfRangeException(nameof(iceberg), iceberg, "The visible size must be a whole number of contracts.");
+
+		var body = new Dictionary<string, object>
+		{
+			{ "text", text },
+			{ "contract", contract },
+			{ "size", (long)size },
+			{ "price", price.To<string>() },
+		};
+
+		if (!timeInForce.IsEmpty())
+			body.Add("tif", timeInForce);
+
+		if (reduceOnly is bool ro)
+			body.Add("reduce_only", ro);
+
+		if (iceberg is decimal ib)
+			body.Add("iceberg", (long)ib);
+
+		return body;
+	}
+
+	public const string DecimalSizeHeader = "X-Gate-Size-Decimal";
 	public const string BrokerRefKey = "X-Gate-Channel-Id";
 	public const string BrokerRefValue = "stocksh";
 

@@ -16,10 +16,10 @@ class OrderResponse
 	public DateTime CreateTime { get; set; }
 
 	[JsonProperty("size")]
-	public double? Size { get; set; }
+	public decimal? Size { get; set; }
 
 	[JsonProperty("iceberg")]
-	public double? Iceberg { get; set; }
+	public decimal? Iceberg { get; set; }
 
 	[JsonProperty("price")]
 	public double? Price { get; set; }
@@ -28,7 +28,7 @@ class OrderResponse
 	public double? FillPrice { get; set; }
 
 	[JsonProperty("left")]
-	public double? Left { get; set; }
+	public decimal? Left { get; set; }
 
 	[JsonProperty("is_liq")]
 	public bool IsLiq { get; set; }

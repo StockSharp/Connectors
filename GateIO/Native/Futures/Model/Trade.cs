@@ -13,7 +13,7 @@ class Trade
 	public string Contract { get; set; }
 
 	[JsonProperty("size")]
-	public double? Size { get; set; }
+	public decimal? Size { get; set; }
 
 	[JsonProperty("price")]
 	public double? Price { get; set; }
