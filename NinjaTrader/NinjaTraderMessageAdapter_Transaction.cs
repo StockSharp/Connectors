@@ -274,7 +274,7 @@ public partial class NinjaTraderMessageAdapter
 			SecurityId = await GetSecurityId(position.ContractId, cancellationToken),
 			ServerTime = position.Timestamp.ToUtc(),
 		}
-		.TryAdd(PositionChangeTypes.CurrentValue, position.NetPos, true)
+		.TryAdd(PositionChangeTypes.CurrentValue, (decimal)position.NetPos, true)
 		.TryAdd(PositionChangeTypes.CurrentPrice, position.NetPrice, true), cancellationToken);
 	}
 

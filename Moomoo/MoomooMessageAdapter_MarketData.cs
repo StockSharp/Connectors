@@ -217,7 +217,7 @@ partial class MoomooMessageAdapter
 				{
 					var option = quote.OptionExData;
 					message
-						.TryAdd(Level1Fields.OpenInterest, option.OpenInterest)
+						.TryAdd(Level1Fields.OpenInterest, (decimal)option.OpenInterest)
 						.TryAdd(Level1Fields.ImpliedVolatility, (decimal)option.ImpliedVolatility)
 						.TryAdd(Level1Fields.Delta, (decimal)option.Delta)
 						.TryAdd(Level1Fields.Gamma, (decimal)option.Gamma)

@@ -147,33 +147,7 @@ public partial class CtpMessageAdapter
 		var tickVolume = GetTickVolume(key, depth);
 
 		if (subscriptions.TryGetValue(DataType.Level1, out var level1Id))
-		{
-			var message = new Level1ChangeMessage
-			{
-				OriginalTransactionId = level1Id,
-				SecurityId = securityId,
-				ServerTime = serverTime,
-			}
-			.TryAdd(Level1Fields.LastTradePrice, Positive(depth.LastPrice))
-			.TryAdd(Level1Fields.LastTradeVolume, tickVolume > 0 ? tickVolume : null)
-			.TryAdd(Level1Fields.OpenPrice, Positive(depth.OpenPrice))
-			.TryAdd(Level1Fields.HighPrice, Positive(depth.HighPrice))
-			.TryAdd(Level1Fields.LowPrice, Positive(depth.LowPrice))
-			.TryAdd(Level1Fields.ClosePrice, Positive(depth.ClosePrice))
-			.TryAdd(Level1Fields.SettlementPrice, Positive(depth.SettlementPrice))
-			.TryAdd(Level1Fields.MinPrice, Positive(depth.LowerLimitPrice))
-			.TryAdd(Level1Fields.MaxPrice, Positive(depth.UpperLimitPrice))
-			.TryAdd(Level1Fields.Volume, depth.Volume >= 0 ? depth.Volume : null)
-			.TryAdd(Level1Fields.Turnover, depth.Turnover >= 0 ? (decimal?)depth.Turnover : null)
-			.TryAdd(Level1Fields.OpenInterest, Positive(depth.OpenInterest))
-			.TryAdd(Level1Fields.AveragePrice, Positive(depth.AveragePrice))
-			.TryAdd(Level1Fields.BestBidPrice, Positive(depth.BidPrices?.FirstOrDefault() ?? 0))
-			.TryAdd(Level1Fields.BestBidVolume, depth.BidVolumes?.FirstOrDefault() is > 0 and var bidVolume ? bidVolume : null)
-			.TryAdd(Level1Fields.BestAskPrice, Positive(depth.AskPrices?.FirstOrDefault() ?? 0))
-			.TryAdd(Level1Fields.BestAskVolume, depth.AskVolumes?.FirstOrDefault() is > 0 and var askVolume ? askVolume : null);
-
-			await SendOutMessageAsync(message, cancellationToken);
-		}
+			await SendOutMessageAsync(CreateLevel1(depth, securityId, serverTime, level1Id, tickVolume), cancellationToken);
 
 		if (subscriptions.TryGetValue(DataType.MarketDepth, out var depthId))
 		{
@@ -202,6 +176,32 @@ public partial class CtpMessageAdapter
 			}, cancellationToken);
 		}
 	}
+
+	internal static Level1ChangeMessage CreateLevel1(in CtpNativeDepth depth, SecurityId securityId,
+		DateTime serverTime, long level1Id, int tickVolume)
+		=> new Level1ChangeMessage
+		{
+			OriginalTransactionId = level1Id,
+			SecurityId = securityId,
+			ServerTime = serverTime,
+		}
+		.TryAdd(Level1Fields.LastTradePrice, Positive(depth.LastPrice))
+		.TryAdd(Level1Fields.LastTradeVolume, tickVolume > 0 ? (decimal?)tickVolume : null)
+		.TryAdd(Level1Fields.OpenPrice, Positive(depth.OpenPrice))
+		.TryAdd(Level1Fields.HighPrice, Positive(depth.HighPrice))
+		.TryAdd(Level1Fields.LowPrice, Positive(depth.LowPrice))
+		.TryAdd(Level1Fields.ClosePrice, Positive(depth.ClosePrice))
+		.TryAdd(Level1Fields.SettlementPrice, Positive(depth.SettlementPrice))
+		.TryAdd(Level1Fields.MinPrice, Positive(depth.LowerLimitPrice))
+		.TryAdd(Level1Fields.MaxPrice, Positive(depth.UpperLimitPrice))
+		.TryAdd(Level1Fields.Volume, depth.Volume >= 0 ? (decimal?)depth.Volume : null)
+		.TryAdd(Level1Fields.Turnover, depth.Turnover >= 0 ? (decimal?)depth.Turnover : null)
+		.TryAdd(Level1Fields.OpenInterest, Positive(depth.OpenInterest))
+		.TryAdd(Level1Fields.AveragePrice, Positive(depth.AveragePrice))
+		.TryAdd(Level1Fields.BestBidPrice, Positive(depth.BidPrices?.FirstOrDefault() ?? 0))
+		.TryAdd(Level1Fields.BestBidVolume, depth.BidVolumes?.FirstOrDefault() is > 0 and var bidVolume ? (decimal?)bidVolume : null)
+		.TryAdd(Level1Fields.BestAskPrice, Positive(depth.AskPrices?.FirstOrDefault() ?? 0))
+		.TryAdd(Level1Fields.BestAskVolume, depth.AskVolumes?.FirstOrDefault() is > 0 and var askVolume ? (decimal?)askVolume : null);
 
 	private int GetTickVolume(string key, CtpNativeDepth depth)
 	{

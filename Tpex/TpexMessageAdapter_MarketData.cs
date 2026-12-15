@@ -117,7 +117,7 @@ public partial class TpexMessageAdapter
                     record.Turnover)
                 .TryAdd(
                     Level1Fields.TradesCount,
-                    record.TradesCount)
+                    checked((int?)record.TradesCount))
                 .TryAdd(
                     Level1Fields.BestBidPrice,
                     record.BestBidPrice)

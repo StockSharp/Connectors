@@ -180,14 +180,14 @@ public partial class XtpMessageAdapter
 			.TryAdd(Level1Fields.SettlementPrice, Positive(depth.PreviousClose))
 			.TryAdd(Level1Fields.MinPrice, Positive(depth.LowerLimit))
 			.TryAdd(Level1Fields.MaxPrice, Positive(depth.UpperLimit))
-			.TryAdd(Level1Fields.Volume, depth.Volume > 0 ? depth.Volume : null)
+			.TryAdd(Level1Fields.Volume, depth.Volume > 0 ? (decimal?)depth.Volume : null)
 			.TryAdd(Level1Fields.Turnover, Positive(depth.Turnover))
 			.TryAdd(Level1Fields.AveragePrice, Positive(depth.AveragePrice))
-			.TryAdd(Level1Fields.TradesCount, depth.TradesCount > 0 ? depth.TradesCount : null)
+			.TryAdd(Level1Fields.TradesCount, depth.TradesCount > 0 ? checked((int?)depth.TradesCount) : null)
 			.TryAdd(Level1Fields.BestBidPrice, Positive(depth.Bids?.FirstOrDefault() ?? 0))
-			.TryAdd(Level1Fields.BestBidVolume, depth.BidVolumes?.FirstOrDefault() is > 0 and var bidVolume ? bidVolume : null)
+			.TryAdd(Level1Fields.BestBidVolume, depth.BidVolumes?.FirstOrDefault() is > 0 and var bidVolume ? (decimal?)bidVolume : null)
 			.TryAdd(Level1Fields.BestAskPrice, Positive(depth.Asks?.FirstOrDefault() ?? 0))
-			.TryAdd(Level1Fields.BestAskVolume, depth.AskVolumes?.FirstOrDefault() is > 0 and var askVolume ? askVolume : null);
+			.TryAdd(Level1Fields.BestAskVolume, depth.AskVolumes?.FirstOrDefault() is > 0 and var askVolume ? (decimal?)askVolume : null);
 
 			await SendOutMessageAsync(message, cancellationToken);
 		}

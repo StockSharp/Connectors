@@ -495,7 +495,7 @@ public partial class SierraChartDtcMessageAdapter
 			.TryAdd(Level1Fields.LowPrice, snapshot.LowPrice)
 			.TryAdd(Level1Fields.SettlementPrice, snapshot.SettlementPrice)
 			.TryAdd(Level1Fields.Volume, snapshot.Volume)
-			.TryAdd(Level1Fields.TradesCount, snapshot.TradesCount)
+			.TryAdd(Level1Fields.TradesCount, checked((int?)snapshot.TradesCount))
 			.TryAdd(Level1Fields.OpenInterest, snapshot.OpenInterest)
 			.TryAdd(Level1Fields.BestBidPrice, snapshot.BidPrice)
 			.TryAdd(Level1Fields.BestBidVolume, snapshot.BidVolume)

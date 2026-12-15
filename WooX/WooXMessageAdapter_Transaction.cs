@@ -434,7 +434,7 @@ public partial class WooXMessageAdapter
 		.TryAdd(PositionChangeTypes.CurrentPrice, position.MarkPrice, true)
 		.TryAdd(PositionChangeTypes.RealizedPnL, position.PnL24Hours, true)
 		.TryAdd(PositionChangeTypes.LiquidationPrice, position.EstimatedLiquidationPrice, true)
-		.TryAdd(PositionChangeTypes.Leverage, position.Leverage, true), cancellationToken);
+		.TryAdd(PositionChangeTypes.Leverage, (decimal)position.Leverage, true), cancellationToken);
 	}
 
 	private ValueTask SendOrderAsync(WooXOrder order, long originalTransactionId,

@@ -200,8 +200,25 @@ public abstract class HistoryTestBase : BaseTestClass
 		lastTime = msg.ServerTime;
 	}
 
+	internal static void ValidateChangeTypes(Message message)
+	{
+		switch (message)
+		{
+			case Level1ChangeMessage level1:
+				foreach (var (field, value) in level1.Changes)
+					AreEqual(field.ToType(), value?.GetType(), field.ToString());
+				break;
+			case PositionChangeMessage position:
+				foreach (var (field, value) in position.Changes)
+					AreEqual(field.ToType(), value?.GetType(), field.ToString());
+				break;
+		}
+	}
+
 	private static void ValidateLevel1(Level1ChangeMessage msg, ref DateTime lastTime)
 	{
+		ValidateChangeTypes(msg);
+
 		// Validate prices are positive
 		if (msg.Changes.TryGetValue(Level1Fields.BestBidPrice, out var bidObj) && bidObj is decimal bidPrice)
 			IsTrue(bidPrice > 0, $"Invalid BestBidPrice: {bidPrice}");

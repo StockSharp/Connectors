@@ -11,6 +11,7 @@
     <ProjectReference Include="..\Bitmart\Bitmart.csproj" />
     <ProjectReference Include="..\Copper\Copper.csproj" />
     <ProjectReference Include="..\CQG\CQG.csproj" />
+    <ProjectReference Include="..\CTP\Ctp.csproj" />
     <ProjectReference Include="..\cTrader\cTrader.csproj" />
     <ProjectReference Include="..\DXtrade\DXtrade.csproj" />
     <ProjectReference Include="..\InteractiveBrokers\InteractiveBrokers.csproj" />

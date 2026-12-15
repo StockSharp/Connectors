@@ -176,7 +176,7 @@ public partial class BiboxMessageAdapter
 		.TryAdd(Level1Fields.BestBidPrice, ticker.Buy?.ToDecimal())
 		.TryAdd(Level1Fields.BestBidVolume, ticker.BuyAmount?.ToDecimal())
 		.TryAdd(Level1Fields.BestAskPrice, ticker.Sell?.ToDecimal())
-		.TryAdd(Level1Fields.BestAskTime, ticker.SellAmount?.ToDecimal())
+		.TryAdd(Level1Fields.BestAskVolume, ticker.SellAmount?.ToDecimal())
 		.TryAdd(Level1Fields.Volume, ticker.Volume?.ToDecimal()), cancellationToken);
 	}
 

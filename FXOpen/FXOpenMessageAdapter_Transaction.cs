@@ -346,7 +346,7 @@ public partial class FXOpenMessageAdapter
 		.TryAdd(PositionChangeTypes.BeginValue, account.Balance)
 		.TryAdd(PositionChangeTypes.CurrentValue, account.Equity ?? account.Balance)
 		.TryAdd(PositionChangeTypes.BlockedValue, account.Margin)
-		.TryAdd(PositionChangeTypes.Leverage, account.Leverage)
+		.TryAdd(PositionChangeTypes.Leverage, (decimal?)account.Leverage)
 		.TryAdd(PositionChangeTypes.UnrealizedPnL, account.Profit)
 		.TryAdd(PositionChangeTypes.Commission, account.Commission)
 		.TryAdd(PositionChangeTypes.VariationMargin, account.Swap), cancellationToken);

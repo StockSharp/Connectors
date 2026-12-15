@@ -177,6 +177,8 @@ public abstract class LiveMarketDataTestBase : HistoryTestBase
 
 		if (result.Data is null)
 			Fail($"{GetType().Name}: No {what} received in {DataTimeout}.");
+
+		ValidateChangeTypes(result.Data);
 	}
 
 	[TestMethod]

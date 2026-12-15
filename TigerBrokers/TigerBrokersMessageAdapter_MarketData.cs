@@ -265,9 +265,9 @@ public partial class TigerBrokersMessageAdapter
 			.TryAdd(Level1Fields.OpenPrice, data.HasOpen ? (decimal)data.Open : null)
 			.TryAdd(Level1Fields.HighPrice, data.HasHigh ? (decimal)data.High : null)
 			.TryAdd(Level1Fields.LowPrice, data.HasLow ? (decimal)data.Low : null)
-			.TryAdd(Level1Fields.Volume, data.HasVolume ? data.Volume : null)
+			.TryAdd(Level1Fields.Volume, data.HasVolume ? (decimal?)data.Volume : null)
 			.TryAdd(Level1Fields.Turnover, data.HasAmount ? (decimal)data.Amount : null)
-			.TryAdd(Level1Fields.OpenInterest, data.HasOpenInt ? data.OpenInt : null)
+			.TryAdd(Level1Fields.OpenInterest, data.HasOpenInt ? (decimal?)data.OpenInt : null)
 			.TryAdd(Level1Fields.PriceStep, data.HasMinTick ? (decimal)data.MinTick : null), cancellationToken);
 		}
 	}
@@ -283,9 +283,9 @@ public partial class TigerBrokersMessageAdapter
 				ServerTime = ((long)data.Timestamp).FromUnixMilliseconds(),
 			}
 			.TryAdd(Level1Fields.BestBidPrice, (decimal)data.BidPrice)
-			.TryAdd(Level1Fields.BestBidVolume, data.BidSize)
+			.TryAdd(Level1Fields.BestBidVolume, (decimal)data.BidSize)
 			.TryAdd(Level1Fields.BestAskPrice, (decimal)data.AskPrice)
-			.TryAdd(Level1Fields.BestAskVolume, data.AskSize), cancellationToken);
+			.TryAdd(Level1Fields.BestAskVolume, (decimal)data.AskSize), cancellationToken);
 		}
 
 		foreach (var subscription in FindSubscriptions(data.Symbol, DataType.MarketDepth)

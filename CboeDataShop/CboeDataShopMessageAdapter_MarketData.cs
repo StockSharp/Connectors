@@ -358,20 +358,20 @@ public partial class CboeDataShopMessageAdapter
 			ServerTime = time,
 		}
 		.TryAdd(Level1Fields.BestBidPrice, quote.UnderlyingBid)
-		.TryAdd(Level1Fields.BestBidVolume, quote.UnderlyingBidSize)
+		.TryAdd(Level1Fields.BestBidVolume, (decimal?)quote.UnderlyingBidSize)
 		.TryAdd(Level1Fields.BestBidTime, quote.UnderlyingBid != null ? time : null)
 		.TryAdd(Level1Fields.BestAskPrice, quote.UnderlyingAsk)
-		.TryAdd(Level1Fields.BestAskVolume, quote.UnderlyingAskSize)
+		.TryAdd(Level1Fields.BestAskVolume, (decimal?)quote.UnderlyingAskSize)
 		.TryAdd(Level1Fields.BestAskTime, quote.UnderlyingAsk != null ? time : null)
 		.TryAdd(Level1Fields.SpreadMiddle, quote.UnderlyingMid)
 		.TryAdd(Level1Fields.LastTradePrice, quote.UnderlyingLastTradePrice)
-		.TryAdd(Level1Fields.LastTradeVolume, quote.UnderlyingLastTradeSize)
+		.TryAdd(Level1Fields.LastTradeVolume, (decimal?)quote.UnderlyingLastTradeSize)
 		.TryAdd(Level1Fields.LastTradeTime, quote.UnderlyingLastTradePrice != null ? time : null)
 		.TryAdd(Level1Fields.OpenPrice, quote.UnderlyingOpen)
 		.TryAdd(Level1Fields.HighPrice, quote.UnderlyingHigh)
 		.TryAdd(Level1Fields.LowPrice, quote.UnderlyingLow)
 		.TryAdd(Level1Fields.ClosePrice, quote.UnderlyingClose)
-		.TryAdd(Level1Fields.Volume, quote.UnderlyingVolume)
+		.TryAdd(Level1Fields.Volume, (decimal?)quote.UnderlyingVolume)
 		.TryAdd(Level1Fields.ImpliedVolatility, quote.Iv30 / 100m);
 	}
 
@@ -386,10 +386,10 @@ public partial class CboeDataShopMessageAdapter
 			ServerTime = time,
 		}
 		.TryAdd(Level1Fields.BestBidPrice, option.OptionBid)
-		.TryAdd(Level1Fields.BestBidVolume, option.OptionBidSize)
+		.TryAdd(Level1Fields.BestBidVolume, (decimal?)option.OptionBidSize)
 		.TryAdd(Level1Fields.BestBidTime, option.OptionBid != null ? time : null)
 		.TryAdd(Level1Fields.BestAskPrice, option.OptionAsk)
-		.TryAdd(Level1Fields.BestAskVolume, option.OptionAskSize)
+		.TryAdd(Level1Fields.BestAskVolume, (decimal?)option.OptionAskSize)
 		.TryAdd(Level1Fields.BestAskTime, option.OptionAsk != null ? time : null)
 		.TryAdd(Level1Fields.SpreadMiddle, option.OptionMid)
 		.TryAdd(Level1Fields.LastTradePrice, option.OptionLastTradePrice)
@@ -398,9 +398,9 @@ public partial class CboeDataShopMessageAdapter
 		.TryAdd(Level1Fields.HighPrice, option.OptionHigh)
 		.TryAdd(Level1Fields.LowPrice, option.OptionLow)
 		.TryAdd(Level1Fields.ClosePrice, option.OptionClose)
-		.TryAdd(Level1Fields.Volume, option.OptionVolume)
-		.TryAdd(Level1Fields.TradesCount, option.OptionTradeCount)
-		.TryAdd(Level1Fields.OpenInterest, option.OpenInterest)
+		.TryAdd(Level1Fields.Volume, (decimal?)option.OptionVolume)
+		.TryAdd(Level1Fields.TradesCount, checked((int?)option.OptionTradeCount))
+		.TryAdd(Level1Fields.OpenInterest, (decimal?)option.OpenInterest)
 		.TryAdd(Level1Fields.TheorPrice, option.CboeTheoreticalPrice)
 		.TryAdd(Level1Fields.ImpliedVolatility,
 			option.ImpliedVolatility ?? option.MidImpliedVolatility)

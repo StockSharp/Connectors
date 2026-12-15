@@ -514,7 +514,7 @@ public partial class FoxbitMessageAdapter
 		.TryAdd(Level1Fields.HighPrice, ticker.RollingDay?.High)
 		.TryAdd(Level1Fields.LowPrice, ticker.RollingDay?.Low)
 		.TryAdd(Level1Fields.Change, ticker.RollingDay?.PriceChange)
-		.TryAdd(Level1Fields.TradesCount, ticker.RollingDay?.TradesCount),
+		.TryAdd(Level1Fields.TradesCount, checked((int?)ticker.RollingDay?.TradesCount)),
 			cancellationToken);
 	}
 
@@ -536,7 +536,7 @@ public partial class FoxbitMessageAdapter
 		.TryAdd(Level1Fields.HighPrice, ticker.RollingDay?.High)
 		.TryAdd(Level1Fields.LowPrice, ticker.RollingDay?.Low)
 		.TryAdd(Level1Fields.Change, ticker.RollingDay?.PriceChange)
-		.TryAdd(Level1Fields.TradesCount, ticker.RollingDay?.TradesCount),
+		.TryAdd(Level1Fields.TradesCount, checked((int?)ticker.RollingDay?.TradesCount)),
 			cancellationToken);
 
 	private ValueTask SendRestBookAsync(string marketSymbol,

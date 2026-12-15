@@ -178,7 +178,7 @@ static class EuronextExtensions
         .TryAdd(Level1Fields.HighBidPrice, session.HighLimit)
         .TryAdd(Level1Fields.LowBidPrice, session.LowLimit)
         .TryAdd(Level1Fields.Volume, session.TradedQuantity)
-        .TryAdd(Level1Fields.TradesCount, session.TradesCount)
+        .TryAdd(Level1Fields.TradesCount, checked((int?)session.TradesCount))
         .TryAdd(Level1Fields.VWAP, session.Vwap)
         .TryAdd(
             Level1Fields.MarketPriceYesterday,

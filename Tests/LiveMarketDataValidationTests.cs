@@ -84,6 +84,24 @@ public class LiveMarketDataValidationTests : BaseTestClass
 	}
 
 	[TestMethod]
+	public void RejectsWrongChangeTypesBeforeReadingMarketData()
+	{
+		var fixture = new KucoinTests();
+		var level1 = new Level1ChangeMessage();
+		level1.Changes[Level1Fields.Volume] = 12L;
+		Throws<AssertFailedException>(() => fixture.CheckData(new MarketDataResult<Level1ChangeMessage>(1, null, level1), "level1"));
+		level1.Changes[Level1Fields.Volume] = 12.5m;
+		level1.Changes[Level1Fields.TradesCount] = 3;
+		fixture.CheckData(new MarketDataResult<Level1ChangeMessage>(1, null, level1), "level1");
+
+		var position = new PositionChangeMessage();
+		position.Changes[PositionChangeTypes.CurrentValue] = 0;
+		Throws<AssertFailedException>(() => fixture.CheckData(new MarketDataResult<PositionChangeMessage>(1, null, position), "position"));
+		position.Changes[PositionChangeTypes.CurrentValue] = 0m;
+		fixture.CheckData(new MarketDataResult<PositionChangeMessage>(1, null, position), "position");
+	}
+
+	[TestMethod]
 	public void MissingDataNamesTheConnector()
 	{
 		var error = Throws<AssertFailedException>(() => new KucoinTests()

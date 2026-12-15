@@ -335,35 +335,38 @@ public partial class CtpMessageAdapter
 			await SendOutErrorAsync(nativeError.ToException("position query"), cancellationToken);
 
 		if (native is { } position)
-		{
-			var isShort = position.Direction == (int)CtpPositionDirections.Short;
-			var positionSide = position.Direction switch
-			{
-				(int)CtpPositionDirections.Long => Sides.Buy,
-				(int)CtpPositionDirections.Short => Sides.Sell,
-				_ => (Sides?)null,
-			};
-			await SendOutMessageAsync(new PositionChangeMessage
-			{
-				OriginalTransactionId = _requestOrigins.TryGetValue2(requestId) ?? 0,
-				PortfolioName = PortfolioName,
-				SecurityId = position.InstrumentId.ToSecurityId(position.ExchangeId),
-				Side = positionSide,
-				DepoName = $"{(char)position.HedgeFlag}:{(char)position.PositionDate}",
-				ServerTime = CurrentTime,
-			}
-			.TryAdd(PositionChangeTypes.CurrentValue, position.Position, true)
-			.TryAdd(PositionChangeTypes.CurrentValueInLots, position.Position, true)
-			.TryAdd(PositionChangeTypes.BlockedValue, isShort ? position.ShortFrozen : position.LongFrozen, true)
-			.TryAdd(PositionChangeTypes.UnrealizedPnL, (decimal)position.PositionProfit, true)
-			.TryAdd(PositionChangeTypes.RealizedPnL, (decimal)position.CloseProfit, true)
-			.TryAdd(PositionChangeTypes.VariationMargin, (decimal)position.UseMargin, true)
-			.TryAdd(PositionChangeTypes.Commission, (decimal)position.Commission, true)
-			.TryAdd(PositionChangeTypes.SettlementPrice, position.SettlementPrice > 0 ? (decimal?)position.SettlementPrice : null, true), cancellationToken);
-		}
+			await SendOutMessageAsync(CreatePosition(position, requestId), cancellationToken);
 
 		if (isLast)
 			await CompletePortfolioLookup(requestId, cancellationToken);
+	}
+
+	internal PositionChangeMessage CreatePosition(in CtpNativePosition position, int requestId)
+	{
+		var isShort = position.Direction == (int)CtpPositionDirections.Short;
+		var positionSide = position.Direction switch
+		{
+			(int)CtpPositionDirections.Long => Sides.Buy,
+			(int)CtpPositionDirections.Short => Sides.Sell,
+			_ => (Sides?)null,
+		};
+		return new PositionChangeMessage
+		{
+			OriginalTransactionId = _requestOrigins.TryGetValue2(requestId) ?? 0,
+			PortfolioName = PortfolioName,
+			SecurityId = position.InstrumentId.ToSecurityId(position.ExchangeId),
+			Side = positionSide,
+			DepoName = $"{(char)position.HedgeFlag}:{(char)position.PositionDate}",
+			ServerTime = CurrentTime,
+		}
+		.TryAdd(PositionChangeTypes.CurrentValue, (decimal)position.Position, true)
+		.TryAdd(PositionChangeTypes.CurrentValueInLots, (decimal)position.Position, true)
+		.TryAdd(PositionChangeTypes.BlockedValue, (decimal)(isShort ? position.ShortFrozen : position.LongFrozen), true)
+		.TryAdd(PositionChangeTypes.UnrealizedPnL, (decimal)position.PositionProfit, true)
+		.TryAdd(PositionChangeTypes.RealizedPnL, (decimal)position.CloseProfit, true)
+		.TryAdd(PositionChangeTypes.VariationMargin, (decimal)position.UseMargin, true)
+		.TryAdd(PositionChangeTypes.Commission, (decimal)position.Commission, true)
+		.TryAdd(PositionChangeTypes.SettlementPrice, position.SettlementPrice > 0 ? (decimal?)position.SettlementPrice : null, true);
 	}
 
 	private void OnNativeAccount(CtpNativeAccount? account, CtpNativeError? error, int requestId, bool isLast)

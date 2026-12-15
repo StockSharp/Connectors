@@ -289,8 +289,8 @@ public partial class XtpMessageAdapter
 				Side = position.Direction == 2 ? Sides.Sell : Sides.Buy,
 				ServerTime = CurrentTime,
 			}
-			.TryAdd(PositionChangeTypes.CurrentValue, position.Volume, true)
-			.TryAdd(PositionChangeTypes.BlockedValue, Math.Max(0, position.Volume - position.SellableVolume), true)
+			.TryAdd(PositionChangeTypes.CurrentValue, (decimal)position.Volume, true)
+			.TryAdd(PositionChangeTypes.BlockedValue, (decimal)Math.Max(0, position.Volume - position.SellableVolume), true)
 			.TryAdd(PositionChangeTypes.AveragePrice, (decimal)position.AveragePrice, true)
 			.TryAdd(PositionChangeTypes.UnrealizedPnL, (decimal)position.UnrealizedPnl, true)
 			.TryAdd(PositionChangeTypes.CurrentPrice, position.Volume > 0 ? (decimal?)(position.MarketValue / position.Volume) : null, true), cancellationToken);

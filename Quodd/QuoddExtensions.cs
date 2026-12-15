@@ -126,7 +126,7 @@ static class QuoddExtensions
 		.TryAdd(Level1Fields.LastTradePrice, Positive(ParseDecimal(snap.Last)))
 		.TryAdd(Level1Fields.LastTradeVolume, Positive(ParseDecimal(snap.LastSize)))
 		.TryAdd(Level1Fields.LastTradeTime, lastTime)
-		.TryAdd(Level1Fields.TradesCount, NonNegative(ParseLong(snap.NumberOfTrades)))
+		.TryAdd(Level1Fields.TradesCount, checked((int?)NonNegative(ParseLong(snap.NumberOfTrades))))
 		.TryAdd(Level1Fields.Volume, NonNegative(ParseDecimal(snap.TotalVolume)))
 		.TryAdd(Level1Fields.AveragePrice, Positive(ParseDecimal(snap.VWAP)))
 		.TryAdd(Level1Fields.HighPrice52Week, Positive(ParseDecimal(snap.YearHigh)))

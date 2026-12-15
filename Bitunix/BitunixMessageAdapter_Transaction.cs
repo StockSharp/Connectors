@@ -593,7 +593,7 @@ public partial class BitunixMessageAdapter
 		 .TryAdd(PositionChangeTypes.AveragePrice, averagePrice, true)
 		 .TryAdd(PositionChangeTypes.RealizedPnL, position.RealizedPnl, true)
 		 .TryAdd(PositionChangeTypes.UnrealizedPnL, position.UnrealizedPnl, true)
-		 .TryAdd(PositionChangeTypes.Leverage, position.Leverage, true), cancellationToken);
+		 .TryAdd(PositionChangeTypes.Leverage, (decimal)position.Leverage, true), cancellationToken);
 	}
 
 	private ValueTask SendSpotBalanceAsync(BitunixSpotBalance balance,
@@ -640,7 +640,7 @@ public partial class BitunixMessageAdapter
 		 .TryAdd(PositionChangeTypes.AveragePrice, position.AverageOpenPrice, true)
 		 .TryAdd(PositionChangeTypes.RealizedPnL, position.RealizedPnl, true)
 		 .TryAdd(PositionChangeTypes.UnrealizedPnL, position.UnrealizedPnl, true)
-		 .TryAdd(PositionChangeTypes.Leverage, position.Leverage, true), cancellationToken);
+		 .TryAdd(PositionChangeTypes.Leverage, (decimal)position.Leverage, true), cancellationToken);
 	}
 
 	private ValueTask SendSpotOrderAsync(BitunixSpotOrder order, long originalTransactionId,

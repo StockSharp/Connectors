@@ -262,7 +262,7 @@ public partial class LongbridgeMessageAdapter
 		.TryAdd(Level1Fields.HighPrice, quote.High.ToNullableDecimal())
 		.TryAdd(Level1Fields.LowPrice, quote.Low.ToNullableDecimal())
 		.TryAdd(Level1Fields.ClosePrice, quote.PrevClose.ToNullableDecimal())
-		.TryAdd(Level1Fields.Volume, quote.Volume)
+		.TryAdd(Level1Fields.Volume, (decimal)quote.Volume)
 		.TryAdd(Level1Fields.State, quote.TradeStatus == TradeStatus.Normal ? SecurityStates.Trading : SecurityStates.Stoped),
 			cancellationToken);
 
@@ -275,11 +275,11 @@ public partial class LongbridgeMessageAdapter
 			ServerTime = quote.Timestamp.ToUtcTime(),
 		}
 		.TryAdd(Level1Fields.LastTradePrice, quote.LastDone.ToNullableDecimal())
-		.TryAdd(Level1Fields.LastTradeVolume, quote.CurrentVolume)
+		.TryAdd(Level1Fields.LastTradeVolume, (decimal)quote.CurrentVolume)
 		.TryAdd(Level1Fields.OpenPrice, quote.Open.ToNullableDecimal())
 		.TryAdd(Level1Fields.HighPrice, quote.High.ToNullableDecimal())
 		.TryAdd(Level1Fields.LowPrice, quote.Low.ToNullableDecimal())
-		.TryAdd(Level1Fields.Volume, quote.Volume)
+		.TryAdd(Level1Fields.Volume, (decimal)quote.Volume)
 		.TryAdd(Level1Fields.State, quote.TradeStatus == TradeStatus.Normal ? SecurityStates.Trading : SecurityStates.Stoped),
 			cancellationToken);
 

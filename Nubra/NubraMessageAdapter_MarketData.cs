@@ -339,14 +339,14 @@ public partial class NubraMessageAdapter
 			.TryAdd(
 				Level1Fields.LastTradeVolume,
 				update.LastQuantity > 0
-					? update.LastQuantity
+					? (decimal?)update.LastQuantity
 					: null)
 			.TryAdd(
 				Level1Fields.LastTradeTime,
 				update.LastPrice > 0 ? serverTime : null)
 			.TryAdd(
 				Level1Fields.Volume,
-				update.Volume > 0 ? update.Volume : null)
+				update.Volume > 0 ? (decimal?)update.Volume : null)
 			.TryAdd(
 				Level1Fields.BestBidPrice,
 				bestBid?.Price > 0
@@ -355,7 +355,7 @@ public partial class NubraMessageAdapter
 			.TryAdd(
 				Level1Fields.BestBidVolume,
 				bestBid?.Quantity > 0
-					? bestBid.Quantity
+					? (decimal?)bestBid.Quantity
 					: null)
 			.TryAdd(
 				Level1Fields.BestAskPrice,
@@ -365,7 +365,7 @@ public partial class NubraMessageAdapter
 			.TryAdd(
 				Level1Fields.BestAskVolume,
 				bestAsk?.Quantity > 0
-					? bestAsk.Quantity
+					? (decimal?)bestAsk.Quantity
 					: null);
 			if (level1.Changes.Count > 0)
 				await SendOutMessageAsync(level1, cancellationToken);

@@ -420,7 +420,7 @@ public partial class QFEXMessageAdapter
 		.TryAdd(PositionChangeTypes.VariationMargin,
 			position.NetFunding, true)
 		.TryAdd(PositionChangeTypes.Leverage, position.Leverage, true)
-		.TryAdd(PositionChangeTypes.OrdersCount, position.OpenOrders, true)
+		.TryAdd(PositionChangeTypes.OrdersCount, checked((int)position.OpenOrders), true)
 		.TryAdd(PositionChangeTypes.OrdersMargin,
 			position.InitialMargin, true), cancellationToken);
 	}

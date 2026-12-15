@@ -726,7 +726,7 @@ public partial class BitrueMessageAdapter
 		.TryAdd(PositionChangeTypes.RealizedPnL, position.RealizedProfit, true)
 		.TryAdd(PositionChangeTypes.UnrealizedPnL, position.UnrealizedProfit, true)
 		.TryAdd(PositionChangeTypes.LiquidationPrice, position.LiquidationPrice, true)
-		.TryAdd(PositionChangeTypes.Leverage, position.Leverage, true), cancellationToken);
+		.TryAdd(PositionChangeTypes.Leverage, (decimal)position.Leverage, true), cancellationToken);
 	}
 
 	private ValueTask SendFuturesPrivatePositionAsync(BitrueFuturesPrivatePosition position,

@@ -556,7 +556,7 @@ public partial class TradernetMessageAdapter
         .TryAdd(Level1Fields.AccruedCouponIncome,
             quote.AccruedInterest.ToDecimal())
         .TryAdd(Level1Fields.TradesCount,
-            quote.TradesCount.ToDecimal());
+            checked((int?)quote.TradesCount.ToDecimal()));
         return message.Changes.Count == 0
             ? default
             : SendOutMessageAsync(

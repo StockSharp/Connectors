@@ -402,7 +402,7 @@ partial class OpenMarketsMessageAdapter
 		.TryAdd(Level1Fields.Volume, quote.TotalVolume)
 		.TryAdd(Level1Fields.Turnover, quote.TotalValue)
 		.TryAdd(Level1Fields.VWAP, quote.MarketVwap.FromNativePrice(multiplier))
-		.TryAdd(Level1Fields.TradesCount, quote.TradeCount), cancellationToken);
+		.TryAdd(Level1Fields.TradesCount, checked((int?)quote.TradeCount)), cancellationToken);
 	}
 
 	private ValueTask ProcessMarketTrade(long transactionId, SecurityId securityId,

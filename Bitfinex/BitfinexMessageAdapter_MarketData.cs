@@ -270,8 +270,8 @@ public partial class BitfinexMessageAdapter
 				SecurityId = secId,
 				ServerTime = time,
 			}
-			.Add(Level1Fields.LastTradePrice, trade.Price)
-			.Add(Level1Fields.LastTradeVolume, trade.Amount.Abs())
+			.Add(Level1Fields.LastTradePrice, (decimal)trade.Price)
+			.Add(Level1Fields.LastTradeVolume, (decimal)trade.Amount.Abs())
 			.Add(Level1Fields.LastTradeOrigin, trade.Amount > 0 ? Sides.Buy : Sides.Sell), cancellationToken);
 		}
 		else

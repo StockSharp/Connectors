@@ -241,7 +241,7 @@ static class TaseDataHubMessageExtensions
         .TryAdd(Level1Fields.Change, record.ChangeValue)
         .TryAdd(Level1Fields.Volume, record.Volume)
         .TryAdd(Level1Fields.Turnover, record.Turnover)
-        .TryAdd(Level1Fields.TradesCount, record.TransactionsNumber)
+        .TryAdd(Level1Fields.TradesCount, checked((int?)record.TransactionsNumber))
         .TryAdd(Level1Fields.IssueSize, record.ListedCapital);
     }
 }
