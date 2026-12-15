@@ -63,7 +63,7 @@ public class DeepBookTests : LiveMarketDataTestBase
 			adapter.IndexerEndpoint);
 		AreEqual("https://fullnode.mainnet.sui.io:443",
 			adapter.GrpcEndpoint);
-		AreEqual(DeepBookExtensions.MainnetPackage, adapter.PackageId);
+		AreEqual("0xbca0cefe720330e7bb4f2283438b68de6a0e656688db4ac90d61e71fe6151fe8", adapter.PackageId);
 		AreEqual(DeepBookExtensions.Clock, adapter.ClockObjectId);
 		AreEqual(100, adapter.OrderBookDepth);
 		AreEqual(500, adapter.HistoryLimit);

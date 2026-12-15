@@ -12,7 +12,7 @@ static class DeepBookExtensions
 		"0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7" +
 		"::usdc::USDC";
 	public const string MainnetPackage =
-		"0x337f4f4f6567fcd778d5454f27c16c70e2f274cc6377ea6249ddf491482ef497";
+		"0xbca0cefe720330e7bb4f2283438b68de6a0e656688db4ac90d61e71fe6151fe8";
 	public const string Registry =
 		"0xaf16199a2dff736e9f07a845f23c5da6df6f756eddb631aed9d24a93efc4549d";
 	public const string Clock =
