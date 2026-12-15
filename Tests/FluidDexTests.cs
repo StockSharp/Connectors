@@ -45,7 +45,7 @@ public class FluidDexTests : LiveMarketDataTestBase
 			return;
 
 		using var adapter = (FluidDexMessageAdapter)CreateAdapter();
-		using var client = new FluidDexRpcClient(adapter.RpcEndpoint, adapter.Chain,
+		using var client = new FluidDexRpcClient(adapter.Chain.GetDefaultRpcEndpoint(), adapter.Chain,
 			adapter.FactoryAddress, adapter.ResolverAddress, null, null);
 
 		var latest = await client.GetLatestBlockNumberAsync(CancellationToken);
@@ -263,9 +263,6 @@ public class FluidDexTests : LiveMarketDataTestBase
 	/// <inheritdoc />
 	protected override MessageAdapter CreateAdapter() => new FluidDexMessageAdapter(new IncrementalIdGenerator())
 	{
-		RpcEndpoint = TestContext?.TestName is nameof(Ticks) or nameof(Candles)
-			? "https://mainnet.gateway.tenderly.co"
-			: null,
 		Pools = _livePool.Address,
 		DepthLevelCount = 3,
 	};
