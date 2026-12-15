@@ -77,6 +77,24 @@ public class AlphaVantageTests : HistoryTestBase
 
 	[TestMethod]
 	[Timeout(10000, CooperativeCancellation = true)]
+	public async Task OnlyAnExplicitDailyQuotaBlocksLiveChecks()
+	{
+		const string token = "test-api-key";
+		var message = $"We have detected your API key as {token} and our standard API rate limit is 25 requests per day.";
+		await using var server = new HistoryHttpServer(() => $"{{\"Information\":\"{message}\"}}", CancellationToken);
+		using var client = new AlphaClient(server.Address.ToString(), TimeSpan.Zero);
+
+		Task Lookup() => WithDailyQuota(async () => await client.Lookup("AAPL", token.Secure(), CancellationToken));
+
+		await ThrowsAsync<AssertInconclusiveException>(Lookup);
+		message = "Invalid API key.";
+		await ThrowsAsync<InvalidOperationException>(Lookup);
+		message = "Rate limit is 5 requests per minute.";
+		await ThrowsAsync<InvalidOperationException>(Lookup);
+	}
+
+	[TestMethod]
+	[Timeout(10000, CooperativeCancellation = true)]
 	public async Task HttpErrorDoesNotExposeApiKey()
 	{
 		const string token = "test-api-key";
@@ -114,6 +132,20 @@ public class AlphaVantageTests : HistoryTestBase
 		IsTrue(interval >= TimeSpan.FromSeconds(1), $"Requests were only {interval} apart.");
 	}
 
+	private static async Task WithDailyQuota(Func<Task> check)
+	{
+		try
+		{
+			await check();
+		}
+		catch (InvalidOperationException ex) when (
+			ex.Message.Contains("our standard API rate limit is ", StringComparison.OrdinalIgnoreCase)
+			&& ex.Message.Contains(" requests per day", StringComparison.OrdinalIgnoreCase))
+		{
+			Inconclusive("The Alpha Vantage API key has exhausted its daily request quota.");
+		}
+	}
+
 	// The token comes from the environment. A machine without the variable reports the tests
 	// inconclusive rather than failing them on a null token.
 	private static IMessageAdapter CreateAlphaVantage()
@@ -129,49 +161,52 @@ public class AlphaVantageTests : HistoryTestBase
 	[TestMethod]
 	[TestCategory("Integration")]
 	[Timeout(120000, CooperativeCancellation = true)]
-	public async Task AlphaVantageLookupMulti()
-	{
-		SkipUnlessLive();
+	public Task AlphaVantageLookupMulti()
+		=> WithDailyQuota(async () =>
+		{
+			SkipUnlessLive();
 
-		var counter = 0;
-		await foreach (var _ in DownloadSecurities(CreateAlphaVantage(), new() { SecurityId = new() { SecurityCode = "A" }, SecurityTypes = [SecurityTypes.Stock, SecurityTypes.Currency] }).WithCancellation(CancellationToken))
-			counter++;
-		IsLess(counter, 40);
-		IsGreater(counter, 20);
+			var counter = 0;
+			await foreach (var _ in DownloadSecurities(CreateAlphaVantage(), new() { SecurityId = new() { SecurityCode = "A" }, SecurityTypes = [SecurityTypes.Stock, SecurityTypes.Currency] }).WithCancellation(CancellationToken))
+				counter++;
+			IsLess(counter, 40);
+			IsGreater(counter, 20);
 
-		counter = 0;
-		await foreach (var _ in DownloadSecurities(CreateAlphaVantage(), new() { SecurityTypes = [SecurityTypes.Stock, SecurityTypes.Currency] }).WithCancellation(CancellationToken))
-			counter++;
-		IsGreater(counter, 100);
-	}
-
-	[TestMethod]
-	[TestCategory("Integration")]
-	[Timeout(120000, CooperativeCancellation = true)]
-	public async Task AlphaVantageLookupAapl()
-	{
-		SkipUnlessLive();
-
-		var counter = 0;
-		await foreach (var _ in DownloadSecurities(CreateAlphaVantage(), new() { SecurityId = new() { SecurityCode = "AAPL" } }).WithCancellation(CancellationToken))
-			counter++;
-		IsGreater(counter, 3);
-	}
+			counter = 0;
+			await foreach (var _ in DownloadSecurities(CreateAlphaVantage(), new() { SecurityTypes = [SecurityTypes.Stock, SecurityTypes.Currency] }).WithCancellation(CancellationToken))
+				counter++;
+			IsGreater(counter, 100);
+		});
 
 	[TestMethod]
 	[TestCategory("Integration")]
 	[Timeout(120000, CooperativeCancellation = true)]
-	public async Task AlphaVantageLookupApplLimit()
-	{
-		SkipUnlessLive();
+	public Task AlphaVantageLookupAapl()
+		=> WithDailyQuota(async () =>
+		{
+			SkipUnlessLive();
 
-		const int count = 1;
+			var counter = 0;
+			await foreach (var _ in DownloadSecurities(CreateAlphaVantage(), new() { SecurityId = new() { SecurityCode = "AAPL" } }).WithCancellation(CancellationToken))
+				counter++;
+			IsGreater(counter, 3);
+		});
 
-		var counter = 0;
-		await foreach (var _ in DownloadSecurities(CreateAlphaVantage(), new() { SecurityId = new() { SecurityCode = "AAPL" }, Count = count }).WithCancellation(CancellationToken))
-			counter++;
-		AreEqual(count, counter);
-	}
+	[TestMethod]
+	[TestCategory("Integration")]
+	[Timeout(120000, CooperativeCancellation = true)]
+	public Task AlphaVantageLookupApplLimit()
+		=> WithDailyQuota(async () =>
+		{
+			SkipUnlessLive();
+
+			const int count = 1;
+
+			var counter = 0;
+			await foreach (var _ in DownloadSecurities(CreateAlphaVantage(), new() { SecurityId = new() { SecurityCode = "AAPL" }, Count = count }).WithCancellation(CancellationToken))
+				counter++;
+			AreEqual(count, counter);
+		});
 
 	[TestMethod]
 	[TestCategory("Integration")]
@@ -275,28 +310,29 @@ public class AlphaVantageTests : HistoryTestBase
 		return CheckCandles("AAPL", SecurityTypes.Stock, minutes);
 	}
 
-	private async Task CheckCandles(string symbol, SecurityTypes securityType, int minutes)
-	{
-		SkipUnlessLive();
-
-		var now = DateTime.UtcNow;
-		var month = new DateTime(now.Year, now.Month, 1, 0, 0, 0, DateTimeKind.Utc);
-		var from = month.AddMonths(-4);
-		var to = month.AddTicks(-1);
-		var securityId = $"{symbol}@{BoardCodes.AlphaVantage}".ToSecurityId();
-		var timeFrame = TimeSpan.FromMinutes(minutes);
-		var lastTime = ResetTimeOrder();
-		var count = 0;
-
-		await foreach (var candle in DownloadCandles(CreateAlphaVantage(), securityId, timeFrame,
-			from, to, count: 2, secType: securityType).WithCancellation(CancellationToken))
+	private Task CheckCandles(string symbol, SecurityTypes securityType, int minutes)
+		=> WithDailyQuota(async () =>
 		{
-			Validate(candle, securityId, from, to, ref lastTime);
-			AreEqual(timeFrame.TimeFrame(), candle.DataType);
-			AreEqual(CandleStates.Finished, candle.State);
-			count++;
-		}
+			SkipUnlessLive();
 
-		AreEqual(2, count);
-	}
+			var now = DateTime.UtcNow;
+			var month = new DateTime(now.Year, now.Month, 1, 0, 0, 0, DateTimeKind.Utc);
+			var from = month.AddMonths(-4);
+			var to = month.AddTicks(-1);
+			var securityId = $"{symbol}@{BoardCodes.AlphaVantage}".ToSecurityId();
+			var timeFrame = TimeSpan.FromMinutes(minutes);
+			var lastTime = ResetTimeOrder();
+			var count = 0;
+
+			await foreach (var candle in DownloadCandles(CreateAlphaVantage(), securityId, timeFrame,
+				from, to, count: 2, secType: securityType).WithCancellation(CancellationToken))
+			{
+				Validate(candle, securityId, from, to, ref lastTime);
+				AreEqual(timeFrame.TimeFrame(), candle.DataType);
+				AreEqual(CandleStates.Finished, candle.State);
+				count++;
+			}
+
+			AreEqual(2, count);
+		});
 }
