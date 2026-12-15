@@ -8,3 +8,5 @@ using System.Runtime.InteropServices;
 
 // The following GUID is for the ID of the typelib if this project is exposed to COM
 [assembly: Guid("ab948d64-73b2-4bdc-972c-337e51a67265")]
+
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("StockSharp.Tests")]

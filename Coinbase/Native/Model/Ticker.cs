@@ -18,7 +18,7 @@ class Ticker
 	public string LastTradeSide { get; set; }
 
 	[JsonProperty("last_size")]
-	public double? LastTradeSize { get; set; }
+	public decimal? LastTradeSize { get; set; }
 
 	[JsonProperty("best_bid")]
 	public double? Bid { get; set; }
@@ -27,13 +27,13 @@ class Ticker
 	public double? Ask { get; set; }
 
 	[JsonProperty("best_bid_quantity")]
-	public double? BidSize { get; set; }
+	public decimal? BidSize { get; set; }
 
 	[JsonProperty("best_ask_quantity")]
-	public double? AskSize { get; set; }
+	public decimal? AskSize { get; set; }
 
 	[JsonProperty("volume_24h")]
-	public double? Volume { get; set; }
+	public decimal? Volume { get; set; }
 
 	[JsonProperty("low_24h")]
 	public double? Low { get; set; }

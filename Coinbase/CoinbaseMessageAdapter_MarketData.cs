@@ -189,26 +189,26 @@ public partial class CoinbaseMessageAdapter
 	}
 
 	private ValueTask SessionOnTickerChanged(Ticker ticker, CancellationToken cancellationToken)
-	{
-		return SendOutMessageAsync(new Level1ChangeMessage
+		=> SendOutMessageAsync(ToLevel1(ticker, CurrentTime), cancellationToken);
+
+	internal static Level1ChangeMessage ToLevel1(Ticker ticker, DateTime serverTime)
+		=> new Level1ChangeMessage
 		{
 			SecurityId = ticker.Product.ToStockSharp(),
-			ServerTime = CurrentTime,
+			ServerTime = serverTime,
 		}
 		.TryAdd(Level1Fields.LastTradeId, ticker.LastTradeId)
 		.TryAdd(Level1Fields.LastTradePrice, ticker.LastTradePrice?.ToDecimal())
-		.TryAdd(Level1Fields.LastTradeVolume, ticker.LastTradePrice?.ToDecimal())
+		.TryAdd(Level1Fields.LastTradeVolume, ticker.LastTradeSize)
 		.TryAdd(Level1Fields.LastTradeOrigin, ticker.LastTradeSide?.ToSide())
 		.TryAdd(Level1Fields.HighPrice, ticker.High?.ToDecimal())
 		.TryAdd(Level1Fields.LowPrice, ticker.Low?.ToDecimal())
-		.TryAdd(Level1Fields.Volume, ticker.Volume?.ToDecimal())
+		.TryAdd(Level1Fields.Volume, ticker.Volume)
 		.TryAdd(Level1Fields.Change, ticker.Change?.ToDecimal())
 		.TryAdd(Level1Fields.BestBidPrice, ticker.Bid?.ToDecimal())
 		.TryAdd(Level1Fields.BestAskPrice, ticker.Ask?.ToDecimal())
-		.TryAdd(Level1Fields.BestBidVolume, ticker.BidSize?.ToDecimal())
-		.TryAdd(Level1Fields.BestAskVolume, ticker.AskSize?.ToDecimal())
-		, cancellationToken);
-	}
+		.TryAdd(Level1Fields.BestBidVolume, ticker.BidSize)
+		.TryAdd(Level1Fields.BestAskVolume, ticker.AskSize);
 
 	private ValueTask SessionOnTradeReceived(Trade trade, CancellationToken cancellationToken)
 	{
