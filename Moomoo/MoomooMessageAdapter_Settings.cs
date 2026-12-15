@@ -61,7 +61,7 @@ public partial class MoomooMessageAdapter : MessageAdapter, IDemoAdapter, IAddre
 	{
 		await base.SaveAsync(storage, cancellationToken);
 		storage
-			.Set(nameof(Address), Address)
+			.Set(nameof(Address), Address?.To<string>())
 			.Set(nameof(Password), Password)
 			.Set(nameof(IsDemo), IsDemo);
 	}

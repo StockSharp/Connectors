@@ -83,7 +83,7 @@ public partial class BloombergMessageAdapter : MessageAdapter
 	{
 		await base.SaveAsync(storage, cancellationToken);
 		storage
-			.Set(nameof(ServerAddress), ServerAddress)
+			.Set(nameof(ServerAddress), ServerAddress.To<string>())
 			.Set(nameof(SdkPath), SdkPath)
 			.Set(nameof(IsEmsxEnabled), IsEmsxEnabled)
 			.Set(nameof(EmsxService), EmsxService)

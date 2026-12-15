@@ -9,6 +9,7 @@
     <ProjectReference Include="..\AlphaVantage\AlphaVantage.csproj" />
     <ProjectReference Include="..\Bitexbook\Bitexbook.csproj" />
     <ProjectReference Include="..\Bitmart\Bitmart.csproj" />
+    <ProjectReference Include="..\Bloomberg\Bloomberg.csproj" />
     <ProjectReference Include="..\Copper\Copper.csproj" />
     <ProjectReference Include="..\CQG\CQG.csproj" />
     <ProjectReference Include="..\CTP\Ctp.csproj" />
@@ -163,6 +164,7 @@
     <ProjectReference Include="..\Meteora\Meteora.csproj" />
     <ProjectReference Include="..\Mexc\Mexc.csproj" />
     <ProjectReference Include="..\MoexISS\MoexISS.csproj" />
+    <ProjectReference Include="..\Moomoo\Moomoo.csproj" />
     <ProjectReference Include="..\Nado\Nado.csproj" />
     <ProjectReference Include="..\NDAX\NDAX.csproj" />
     <ProjectReference Include="..\Noren\Noren.csproj" />

@@ -5,7 +5,6 @@ using System.Threading.Tasks;
 
 using Ecng.Common;
 using Ecng.Logging;
-using Ecng.Serialization;
 using Ecng.UnitTesting;
 
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -80,9 +79,8 @@ public class CtpTests : BaseTestClass
 		foreach (var level in Enum.GetValues<LogLevels>())
 		{
 			source.LogLevel = level;
-			var settings = await source.SaveAsync(CancellationToken);
 			using var restored = new CtpMessageAdapter(new IncrementalIdGenerator());
-			await restored.LoadAsync(settings, CancellationToken);
+			await AdapterSettingsTests.RestoreFromJsonAsync(source, restored, CancellationToken);
 			AreEqual(level, restored.LogLevel);
 			AreEqual(source.BrokerId, restored.BrokerId);
 			AreEqual(source.InvestorId, restored.InvestorId);
