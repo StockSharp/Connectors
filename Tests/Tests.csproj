@@ -208,6 +208,7 @@
     <ProjectReference Include="..\Toobit\Toobit.csproj" />
     <ProjectReference Include="..\Tradernet\Tradernet.csproj" />
     <ProjectReference Include="..\Tradejini\Tradejini.csproj" />
+    <ProjectReference Include="..\Transaq\Transaq.csproj" />
     <ProjectReference Include="..\Upbit\Upbit.csproj" />
     <ProjectReference Include="..\Upstox\Upstox.csproj" />
     <ProjectReference Include="..\VALR\VALR.csproj" />

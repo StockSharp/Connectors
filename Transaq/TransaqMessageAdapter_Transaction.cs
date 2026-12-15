@@ -30,13 +30,13 @@ partial class TransaqMessageAdapter
 				command = new NewOrderMessage
 				{
 					ByMarket = regMsg.OrderType == OrderTypes.Market,
-					Quantity = regMsg.Volume.To<int>(),
+					Quantity = regMsg.Volume.ToTransaqQuantity(),
 					Unfilled = regMsg.TimeInForce.ToTransaq(),
 					BuySell = regMsg.Side.ToTransaq(),
 					Price = (double)(regMsg.OrderType == OrderTypes.Market ? 0 : regMsg.Price),
 					ExpDate = expDate,
 					BrokerRef = regMsg.Comment,
-					Hidden = (int)(regMsg.Volume - (regMsg.VisibleVolume ?? regMsg.Volume)),
+					Hidden = regMsg.GetHiddenQuantity(),
 					UseCredit = _useCreditSecurities.Contains(regMsg.SecurityId),
 				};
 
@@ -59,7 +59,7 @@ partial class TransaqMessageAdapter
 							MatchRef = repo.MatchRef,
 							BrokerRef = regMsg.Comment,
 							Price = (double)regMsg.Price,
-							Quantity = regMsg.Volume.To<int>(),
+							Quantity = regMsg.Volume.ToTransaqQuantity(),
 							SettleCode = repo.SettleCode,
 							RefundRate = (int?)repo.RefundRate,
 							Value = (double?)repo.Value,
@@ -80,7 +80,7 @@ partial class TransaqMessageAdapter
 							MatchRef = repo.MatchRef,
 							BrokerRef = regMsg.Comment,
 							Price = (double)regMsg.Price,
-							Quantity = regMsg.Volume.To<int>(),
+							Quantity = regMsg.Volume.ToTransaqQuantity(),
 							SettleCode = repo.SettleCode,
 							RefundRate = (int?)repo.RefundRate,
 							Rate = (int?)repo.Rate,
@@ -98,7 +98,7 @@ partial class TransaqMessageAdapter
 						MatchRef = rps.MatchRef,
 						BrokerRef = regMsg.Comment,
 						Price = (double)regMsg.Price,
-						Quantity = regMsg.Volume.To<int>(),
+						Quantity = regMsg.Volume.ToTransaqQuantity(),
 						SettleCode = rps.SettleCode,
 					};
 				}
@@ -111,7 +111,7 @@ partial class TransaqMessageAdapter
 							command = new NewCondOrderMessage
 							{
 								ByMarket = regMsg.OrderType == OrderTypes.Market,
-								Quantity = regMsg.Volume.To<int>(),
+								Quantity = regMsg.Volume.ToTransaqQuantity(),
 								BuySell = regMsg.Side.ToTransaq(),
 								Price = (double)regMsg.Price,
 								CondType = cond.AlgoType ?? TransaqAlgoOrderConditionTypes.None,
@@ -122,7 +122,7 @@ partial class TransaqMessageAdapter
 								ValidBefore = cond.AlgoValidBefore,
 								ExpDate = expDate,
 								BrokerRef = regMsg.Comment,
-								Hidden = (int)(regMsg.Volume - (regMsg.VisibleVolume ?? regMsg.Volume)),
+								Hidden = regMsg.GetHiddenQuantity(),
 								UseCredit = _useCreditSecurities.Contains(regMsg.SecurityId)
 							};
 
@@ -244,7 +244,7 @@ partial class TransaqMessageAdapter
 		{
 			TransactionId = transId,
 			Price = (double)replaceMsg.Price,
-			Quantity = (int)replaceMsg.Volume,
+			Quantity = replaceMsg.Volume.ToTransaqQuantity(),
 			MoveFlag = replaceMsg.Volume != replaceMsg.OldOrderVolume ? MoveOrderFlag.ChangeQuantity : MoveOrderFlag.DontChangeQuantity,
 		}, cancellationToken);
 
@@ -529,37 +529,38 @@ partial class TransaqMessageAdapter
 		return default;
 	}
 
+	private static string GetPortfolioName(Position pos)
+	{
+		var pfName = pos.Client.IsEmpty() ? pos.Union : pos.Client;
+
+		if (pfName.IsEmpty())
+			throw new ArgumentException(nameof(pos));
+
+		return pfName;
+	}
+
+	internal static PositionChangeMessage ToMoneyPosition(MoneyPosition pos, DateTime time, Action<Exception> onError)
+		=> new PositionChangeMessage
+		{
+			SecurityId = SecurityId.Money,
+			PortfolioName = GetPortfolioName(pos),
+			ServerTime = time,
+			LimitType = pos.Register.ToPositionLimit(onError),
+		}
+		.TryAdd(PositionChangeTypes.Currency, pos.Currency.ToCurrency(onError))
+		.TryAdd(PositionChangeTypes.BeginValue, pos.SaldoIn?.ToDecimal(), true)
+		.TryAdd(PositionChangeTypes.CurrentValue, pos.Saldo?.ToDecimal(), true)
+		.TryAdd(PositionChangeTypes.BlockedValue, pos.OrdBuy is null && pos.OrdBuyCond is null
+			? (decimal?)null
+			: (pos.OrdBuy?.ToDecimal() ?? 0m) + (pos.OrdBuyCond?.ToDecimal() ?? 0m), true)
+		.TryAdd(PositionChangeTypes.Commission, pos.Commission?.ToDecimal());
+
 	private async ValueTask OnPositionsResponse(PositionsResponse response)
 	{
 		var time = CurrentTime;
 
-		static string GetPortfolioName(Position pos)
-		{
-			var pfName = pos.Client.IsEmpty() ? pos.Union : pos.Client;
-
-			if (pfName.IsEmpty())
-				throw new ArgumentException(nameof(pos));
-
-			return pfName;
-		}
-
 		foreach (var pos in response.MoneyPositions)
-		{
-			await SendOutMessageAsync(
-				new PositionChangeMessage
-				{
-					SecurityId = SecurityId.Money,
-					PortfolioName = GetPortfolioName(pos),
-					ServerTime = time,
-					LimitType = pos.Register.ToPositionLimit(this.AddErrorLog),
-				}
-				.TryAdd(PositionChangeTypes.Currency, pos.Currency.ToCurrency(this.AddErrorLog))
-				.TryAdd(PositionChangeTypes.BeginValue, pos.SaldoIn?.ToDecimal(), true)
-				.TryAdd(PositionChangeTypes.CurrentValue, pos.Saldo?.ToDecimal(), true)
-				.TryAdd(PositionChangeTypes.BlockedValue, pos.OrdBuy?.ToDecimal() ?? 0 + pos.OrdBuyCond?.ToDecimal() ?? 0)
-				.TryAdd(PositionChangeTypes.Commission, pos.Commission?.ToDecimal()),
-				default);
-		}
+			await SendOutMessageAsync(ToMoneyPosition(pos, time, this.AddErrorLog), default);
 
 		foreach (var pos in response.SecPositions)
 		{

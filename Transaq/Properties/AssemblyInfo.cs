@@ -13,3 +13,5 @@ using System.Runtime.InteropServices;
 [assembly: Guid("abf649c0-5cee-4464-bc87-27568982cadb")]
 
 [assembly: Obfuscation(Feature = "Apply to type * when and enum: renaming", Exclude = true, ApplyToMembers = true)]
+
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("StockSharp.Tests")]

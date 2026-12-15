@@ -1,7 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <Import Project="..\common_connectors.props" />
   <ItemGroup>
-    <PackageReference Include="Ecng.Net" Version="$(EcngVer)" />
     <PackageReference Include="Ecng.Interop" Version="$(EcngVer)" />
     <PackageReference Include="Ecng.Configuration" Version="$(EcngVer)" />
   </ItemGroup>

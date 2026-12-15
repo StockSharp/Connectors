@@ -2,6 +2,25 @@ namespace StockSharp.Transaq;
 
 static class TransaqHelper
 {
+	public static int ToTransaqQuantity(this decimal volume)
+	{
+		if (volume is < 0 or > int.MaxValue || !decimal.IsInteger(volume))
+			throw new ArgumentOutOfRangeException(nameof(volume), volume, LocalizedStrings.InvalidValue);
+
+		return (int)volume;
+	}
+
+	public static int GetHiddenQuantity(this OrderRegisterMessage message)
+	{
+		if (message.VisibleVolume is not decimal visible)
+			return 0;
+
+		if (visible < 0 || visible > message.Volume)
+			throw new ArgumentOutOfRangeException(nameof(message.VisibleVolume), visible, LocalizedStrings.InvalidValue);
+
+		return (message.Volume - visible).ToTransaqQuantity();
+	}
+
 	public static DateTime ToDto(this DateTime utc)
 	{
 		if (utc == DateTime.MinValue)
