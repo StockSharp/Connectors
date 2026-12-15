@@ -7,6 +7,17 @@ public partial class TinkoffMessageAdapter
 	private readonly CachedSynchronizedSet<string> _accountIds = [];
 	private readonly SynchronizedPairSet<long, Guid> _orderUids = [];
 
+	private static long ToLots(decimal volume, int lotSize = 1)
+	{
+		if (lotSize <= 0)
+			throw new ArgumentOutOfRangeException(nameof(lotSize), lotSize, "The instrument lot size must be positive.");
+
+		if (volume <= 0 || volume % lotSize != 0 || volume / lotSize > long.MaxValue)
+			throw new ArgumentOutOfRangeException(nameof(volume), volume, $"Expected a positive whole number of lots of size {lotSize}.");
+
+		return (long)(volume / lotSize);
+	}
+
 	internal static PostOrderRequest CreatePostOrder(OrderRegisterMessage message, string requestId)
 	{
 		var request = new PostOrderRequest
@@ -17,7 +28,7 @@ public partial class TinkoffMessageAdapter
 			OrderId = requestId,
 			OrderType = message.OrderType.ToNative(),
 			Price = message.Price.DefaultAsNull()?.ToQuotation(),
-			Quantity = (long)message.Volume,
+			Quantity = ToLots(message.Volume),
 			TimeInForce = message.TimeInForce.ToNative(message.TillDate),
 		};
 
@@ -26,6 +37,27 @@ public partial class TinkoffMessageAdapter
 
 		return request;
 	}
+
+	internal static PostOrderRequest CreateClosingOrder(string accountId, string instrumentId, Sides side, decimal volume, int lotSize)
+		=> new()
+		{
+			AccountId = accountId,
+			Direction = side.ToNative(),
+			InstrumentId = instrumentId,
+			OrderId = Guid.NewGuid().ToString(),
+			OrderType = OrderType.Market,
+			Quantity = ToLots(volume, lotSize),
+		};
+
+	internal static ReplaceOrderRequest CreateReplacement(OrderReplaceMessage message)
+		=> new()
+		{
+			OrderId = message.OldOrderStringId,
+			Price = message.Price.ToQuotation(),
+			Quantity = ToLots(message.Volume),
+			AccountId = message.PortfolioName,
+			IdempotencyKey = message.TransactionId.To<string>(),
+		};
 
 	internal static CancelOrdersRequest CreateGroupCancellation(OrderGroupCancelMessage message, string accountId)
 	{
@@ -72,7 +104,7 @@ public partial class TinkoffMessageAdapter
 			Direction = regMsg.Side.ToStopNative(),
 			InstrumentId = regMsg.GetInstrumentId(),
 			Price = price?.ToQuotation(),
-			Quantity = (long)regMsg.Volume,
+			Quantity = ToLots(regMsg.Volume),
 			ExpireDate = regMsg.TillDate?.ToTimestamp(),
 			ExpirationType = regMsg.TimeInForce.ToStopNative(regMsg.TillDate),
 			StopOrderType = condition.IsTakeProfit ? StopOrderType.TakeProfit
@@ -112,16 +144,12 @@ public partial class TinkoffMessageAdapter
 	{
 		var transId = regMsg.TransactionId;
 
-		string getOrderId()
-		{
-			var orderId = Guid.NewGuid();
-			_orderUids.Add(transId, orderId);
-			return orderId.ToString();
-		}
+		var orderId = Guid.NewGuid();
 
 		if (regMsg.OrderType == OrderTypes.Conditional)
 		{
-			var stopOrder = CreateStopOrder(regMsg, getOrderId());
+			var stopOrder = CreateStopOrder(regMsg, orderId.ToString());
+			_orderUids.Add(transId, orderId);
 			var response = await (IsDemo
 				? _service.Sandbox.PostSandboxStopOrderAsync(stopOrder, cancellationToken: cancellationToken)
 				: _service.StopOrders.PostStopOrderAsync(stopOrder, cancellationToken: cancellationToken));
@@ -137,7 +165,8 @@ public partial class TinkoffMessageAdapter
 		}
 		else
 		{
-			var request = CreatePostOrder(regMsg, getOrderId());
+			var request = CreatePostOrder(regMsg, orderId.ToString());
+			_orderUids.Add(transId, orderId);
 			var response = await (IsDemo
 				? _service.Sandbox.PostSandboxOrderAsync(request, cancellationToken: cancellationToken)
 				: _service.Orders.PostOrderAsync(request, cancellationToken: cancellationToken));
@@ -199,34 +228,13 @@ public partial class TinkoffMessageAdapter
 	protected override async ValueTask ReplaceOrderAsync(OrderReplaceMessage replaceMsg, CancellationToken cancellationToken)
 	{
 		if (replaceMsg.OrderType == OrderTypes.Conditional)
-		{
 			throw new NotSupportedException();
-		}
+
+		var request = CreateReplacement(replaceMsg);
+		if (IsDemo)
+			await _service.Sandbox.ReplaceSandboxOrderAsync(request, cancellationToken: cancellationToken);
 		else
-		{
-			if (IsDemo)
-			{
-				await _service.Sandbox.ReplaceSandboxOrderAsync(new()
-				{
-					OrderId = replaceMsg.OldOrderStringId,
-					Price = replaceMsg.Price.ToQuotation(),
-					Quantity = (long)replaceMsg.Volume,
-					AccountId = replaceMsg.PortfolioName,
-					IdempotencyKey = replaceMsg.TransactionId.To<string>(),
-				}, cancellationToken: cancellationToken);
-			}
-			else
-			{
-				await _service.Orders.ReplaceOrderAsync(new()
-				{
-					OrderId = replaceMsg.OldOrderStringId,
-					Price = replaceMsg.Price.ToQuotation(),
-					Quantity = (long)replaceMsg.Volume,
-					AccountId = replaceMsg.PortfolioName,
-					IdempotencyKey = replaceMsg.TransactionId.To<string>(),
-				}, cancellationToken: cancellationToken);
-			}
-		}
+			await _service.Orders.ReplaceOrderAsync(request, cancellationToken: cancellationToken);
 	}
 
 	/// <inheritdoc/>
@@ -293,6 +301,8 @@ public partial class TinkoffMessageAdapter
 		// Handle ClosePositions mode
 		if (cancelMsg.Mode.HasFlag(OrderGroupCancelModes.ClosePositions))
 		{
+			var lotSizes = new Dictionary<string, int>(StringComparer.Ordinal);
+
 			foreach (var accountId in accountIds)
 			{
 				var pfResponse = await (IsDemo
@@ -322,35 +332,26 @@ public partial class TinkoffMessageAdapter
 
 					try
 					{
-						var volume = quantity.Value.Abs();
+						// Portfolio quantities are in units, while PostOrder accepts whole lots.
+						var uid = position.InstrumentUid;
+						if (!lotSizes.TryGetValue(uid, out var lotSize))
+						{
+							var response = await _service.Instruments.GetInstrumentByAsync(new()
+							{
+								IdType = InstrumentIdType.Uid,
+								Id = uid,
+							}, cancellationToken: cancellationToken);
+							lotSize = response.Instrument?.Lot ?? throw new InvalidOperationException($"Missing instrument for {uid}.");
+							lotSizes.Add(uid, lotSize);
+						}
 
-						// Create market order to close position
+						var request = CreateClosingOrder(accountId, uid, closingSide, quantity.Value.Abs(), lotSize);
 						if (IsDemo)
-						{
-							await _service.Sandbox.PostSandboxOrderAsync(new PostOrderRequest
-							{
-								AccountId = accountId,
-								Direction = closingSide.ToNative(),
-								InstrumentId = position.InstrumentUid,
-								OrderId = Guid.NewGuid().ToString(),
-								OrderType = OrderType.Market,
-								Quantity = (long)volume,
-							}, cancellationToken: cancellationToken);
-						}
+							await _service.Sandbox.PostSandboxOrderAsync(request, cancellationToken: cancellationToken);
 						else
-						{
-							await _service.Orders.PostOrderAsync(new PostOrderRequest
-							{
-								AccountId = accountId,
-								Direction = closingSide.ToNative(),
-								InstrumentId = position.InstrumentUid,
-								OrderId = Guid.NewGuid().ToString(),
-								OrderType = OrderType.Market,
-								Quantity = (long)volume,
-							}, cancellationToken: cancellationToken);
-						}
+							await _service.Orders.PostOrderAsync(request, cancellationToken: cancellationToken);
 					}
-					catch (Exception ex)
+					catch (Exception ex) when (ex is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
 					{
 						this.AddErrorLog($"Failed to close position for {position.InstrumentUid}: {ex.Message}");
 						errors.Add(ex);

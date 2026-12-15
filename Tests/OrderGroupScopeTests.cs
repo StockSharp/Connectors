@@ -150,6 +150,54 @@ public class OrderGroupScopeTests : HistoryTestBase
 	}
 
 	[TestMethod]
+	public void TinkoffClosesInLotsAndRejectsAnUnrepresentablePosition()
+	{
+		var sell = TinkoffMessageAdapter.CreateClosingOrder("account-A", "security-A", Sides.Sell, 100m, 10);
+		AreEqual(10L, sell.Quantity);
+		AreEqual(OrderDirection.Sell, sell.Direction);
+		AreEqual("security-A", sell.InstrumentId);
+
+		var buy = TinkoffMessageAdapter.CreateClosingOrder("account-A", "security-B", Sides.Buy, 3m, 1);
+		AreEqual(3L, buy.Quantity);
+		AreEqual(OrderDirection.Buy, buy.Direction);
+		Throws<ArgumentOutOfRangeException>(() => TinkoffMessageAdapter.CreateClosingOrder("A", "B", Sides.Sell, 15m, 10));
+		Throws<ArgumentOutOfRangeException>(() => TinkoffMessageAdapter.CreateClosingOrder("A", "B", Sides.Sell, 1m, 0));
+	}
+
+	[TestMethod]
+	public void TinkoffDoesNotRoundOrTruncateOrderLots()
+	{
+		var order = new OrderRegisterMessage
+		{
+			PortfolioName = "account-A",
+			SecurityId = new() { Native = "security-A" },
+			Side = Sides.Sell,
+			OrderType = OrderTypes.Limit,
+			Price = 100m,
+			Condition = new TinkoffOrderCondition { TriggerPrice = 100m },
+		};
+		var replace = new OrderReplaceMessage
+		{
+			OldOrderStringId = "order-A",
+			PortfolioName = order.PortfolioName,
+			Price = order.Price,
+		};
+
+		foreach (var invalid in new[] { -1m, 0m, 0.5m, 1.75m, (decimal)long.MaxValue + 1 })
+		{
+			order.Volume = replace.Volume = invalid;
+			Throws<ArgumentOutOfRangeException>(() => TinkoffMessageAdapter.CreatePostOrder(order, "request"));
+			Throws<ArgumentOutOfRangeException>(() => TinkoffMessageAdapter.CreateStopOrder(order, "request"));
+			Throws<ArgumentOutOfRangeException>(() => TinkoffMessageAdapter.CreateReplacement(replace));
+		}
+
+		order.Volume = replace.Volume = 2m;
+		AreEqual(2L, TinkoffMessageAdapter.CreatePostOrder(order, "request").Quantity);
+		AreEqual(2L, TinkoffMessageAdapter.CreateStopOrder(order, "request").Quantity);
+		AreEqual(2L, TinkoffMessageAdapter.CreateReplacement(replace).Quantity);
+	}
+
+	[TestMethod]
 	public void TinkoffTrailingParametersAndOrderComment()
 	{
 		var message = new OrderRegisterMessage
