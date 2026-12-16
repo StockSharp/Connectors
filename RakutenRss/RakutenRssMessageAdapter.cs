@@ -1,7 +1,7 @@
 namespace StockSharp.RakutenRss;
 
 [SupportedOSPlatform("windows")]
-public partial class RakutenRssMessageAdapter
+public partial class RakutenRssMessageAdapter : IValidatableObject
 {
 	private enum FeedKinds
 	{
@@ -83,15 +83,21 @@ public partial class RakutenRssMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = [BoardCodes.Tse, "JAX", "JNX", "OSE"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.PortfolioName);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage message,
 		CancellationToken cancellationToken)
 	{
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (!OperatingSystem.IsWindows())
 			throw new PlatformNotSupportedException("MARKETSPEED II RSS requires Windows and desktop Excel.");
-		PortfolioName.ThrowIfEmpty(nameof(PortfolioName));
 		_client = new();
 		try
 		{

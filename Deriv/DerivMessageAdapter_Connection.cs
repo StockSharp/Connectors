@@ -1,7 +1,12 @@
 namespace StockSharp.Deriv;
 
-public partial class DerivMessageAdapter
+public partial class DerivMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> !Token.IsEmpty() || !AppId.IsEmpty() || !AccountId.IsEmpty()
+			? this.ValidateRequired(a => a.Token, a => a.AppId)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -10,16 +15,12 @@ public partial class DerivMessageAdapter
 		if (_webSocketClient is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		ClearState();
 		var token = Token?.UnSecure();
 		var hasToken = !token.IsEmpty();
-		if (hasToken != !AppId.IsEmpty())
-			throw new InvalidOperationException(
-				"Deriv access token and application ID must be configured together.");
-		if (!hasToken && !AccountId.IsEmpty())
-			throw new InvalidOperationException(
-				"A Deriv account ID cannot be used without an access token and application ID.");
-
 		await SendOutConnectionStateAsync(ConnectionStates.Connecting, cancellationToken);
 		try
 		{

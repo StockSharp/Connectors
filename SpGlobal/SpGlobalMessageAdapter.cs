@@ -1,6 +1,6 @@
 namespace StockSharp.SpGlobal;
 
-public partial class SpGlobalMessageAdapter
+public partial class SpGlobalMessageAdapter : IValidatableObject
 {
 	private const string _boardCode = "SPGCI";
 
@@ -21,16 +21,19 @@ public partial class SpGlobalMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = [_boardCode];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Login, a => a.Password, a => a.Address);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Login.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.LoginNotSpecified);
-		if (Password.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (Address == null || !Address.IsAbsoluteUri)
 			throw new InvalidOperationException("S&P Global API address must be absolute.");
 

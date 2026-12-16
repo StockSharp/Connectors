@@ -1,7 +1,12 @@
 namespace StockSharp.NDAX;
 
-public partial class NDAXMessageAdapter
+public partial class NDAXMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> !Key.IsEmpty() || !Secret.IsEmpty() || UserId > 0
+			? this.ValidateRequired(a => a.Key, a => a.Secret, a => a.UserId)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -9,6 +14,9 @@ public partial class NDAXMessageAdapter
 		if (_restClient is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		ClearState();
 		_restClient = new(RestEndpoint) { Parent = this };

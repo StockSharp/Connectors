@@ -1,6 +1,6 @@
 namespace StockSharp.TigerBrokers;
 
-public partial class TigerBrokersMessageAdapter
+public partial class TigerBrokersMessageAdapter : IValidatableObject
 {
 	private TigerNativeClient _client;
 	private readonly SynchronizedDictionary<string, TigerInstrument> _instruments = new(StringComparer.OrdinalIgnoreCase);
@@ -41,18 +41,24 @@ public partial class TigerBrokersMessageAdapter
 	public override string[] AssociatedBoards { get; } =
 		["TIGER_US", "TIGER_HK", "TIGER_CN", "TIGER_SG", "TIGER_AU", "TIGER_NZ", "TIGER_UK"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.TigerId, a => a.Account, a => a.PrivateKey);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		var config = new TigerConfig
 		{
-			TigerId = TigerId.ThrowIfEmpty(nameof(TigerId)),
-			DefaultAccount = Account.ThrowIfEmpty(nameof(Account)),
+			TigerId = TigerId,
+			DefaultAccount = Account,
 			License = License.ToNative(),
-			PrivateKey = PrivateKey.ThrowIfEmpty(nameof(PrivateKey)).UnSecure(),
+			PrivateKey = PrivateKey.UnSecure(),
 			Token = Token?.UnSecure(),
 			AutoGrabPermission = AutoGrabPermission,
 			AutoRefreshToken = false,

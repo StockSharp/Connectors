@@ -1,7 +1,11 @@
 namespace StockSharp.Kraken;
 
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
 [OrderCondition(typeof(KrakenOrderCondition))]
-public partial class KrakenMessageAdapter
+public partial class KrakenMessageAdapter : IValidatableObject
 {
 	private Native.Spot.SpotHttpClient _spotHttpClient;
 	private Native.Spot.SpotPusherClient _spotPusherClient;
@@ -109,27 +113,26 @@ public partial class KrakenMessageAdapter
 		await base.ResetAsync(resetMsg, cancellationToken);
 	}
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.IsTransactional()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
-	protected override ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
+	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
-		if (this.IsTransactional())
-		{
-			if (Key.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.KeyNotSpecified);
-
-			if (Secret.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
-		}
-
 		if (_spotHttpClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		_spotHttpClient = new(Key, Secret, RestEndpoint) { Parent = this };
 
 		_spotPusherClient = new(WebSocketEndpoint, ReConnectionSettings.WorkingTime) { Parent = this };
 		SubscribePusherClient();
 
-		return _spotPusherClient.Connect(cancellationToken);
+		await _spotPusherClient.Connect(cancellationToken);
 	}
 
 	/// <inheritdoc />

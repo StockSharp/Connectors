@@ -1,7 +1,12 @@
 namespace StockSharp.AltCoinTrader;
 
-public partial class AltCoinTraderMessageAdapter
+public partial class AltCoinTraderMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> !Key.IsEmpty() || !Secret.IsEmpty()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(
 		ConnectMessage connectMsg,
@@ -14,16 +19,8 @@ public partial class AltCoinTraderMessageAdapter
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
 
-		var configured = new[]
-		{
-			!Key.IsEmpty(),
-			!Secret.IsEmpty(),
-		};
-		if (configured.Any(static value => value) &&
-			!configured.All(static value => value))
-			throw new InvalidOperationException(
-				"AltCoinTrader API key and secret must be " +
-					"configured together.");
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		ClearState();
 		await SendOutConnectionStateAsync(

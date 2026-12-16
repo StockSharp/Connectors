@@ -1,6 +1,6 @@
 namespace StockSharp.OptionMetrics;
 
-public partial class OptionMetricsMessageAdapter
+public partial class OptionMetricsMessageAdapter : IValidatableObject
 {
 	private IvyDbCatalog _catalog;
 	private IvyDbSecurityMaster _securityMaster;
@@ -27,14 +27,19 @@ public partial class OptionMetricsMessageAdapter
 	public override bool IsAllDownloadingSupported(DataType dataType)
 		=> dataType == DataType.Securities || dataType.IsTFCandles;
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.DataDirectory);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_catalog != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (DataDirectory.IsEmpty())
-			throw new InvalidOperationException("IvyDB data directory is not specified.");
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (!Enum.IsDefined(PriceAdjustment))
 			throw new InvalidOperationException("IvyDB price adjustment is invalid.");
 		if (SessionStart < TimeSpan.Zero || SessionEnd <= SessionStart ||

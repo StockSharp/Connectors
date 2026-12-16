@@ -1,6 +1,10 @@
 namespace StockSharp.CoinEx;
 
-public partial class CoinExMessageAdapter
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
+public partial class CoinExMessageAdapter : IValidatableObject
 {
 	private Authenticator _authenticator;
 	private Native.Spot.SpotAdapter _spot;
@@ -103,20 +107,19 @@ public partial class CoinExMessageAdapter
 		await SendOutMessageAsync(new ResetMessage(), cancellationToken);
 	}
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.IsTransactional()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
-		if (this.IsTransactional())
-		{
-			if (Key.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.KeyNotSpecified);
-
-			if (Secret.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
-		}
-
 		if (_spot != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		if (_futures != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);

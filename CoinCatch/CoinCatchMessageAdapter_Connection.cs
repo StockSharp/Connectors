@@ -1,7 +1,12 @@
 namespace StockSharp.CoinCatch;
 
-public partial class CoinCatchMessageAdapter
+public partial class CoinCatchMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> !Key.IsEmpty() || !Secret.IsEmpty() || !Passphrase.IsEmpty()
+			? this.ValidateRequired(a => a.Key, a => a.Secret, a => a.Passphrase)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(
 		ConnectMessage connectMsg, CancellationToken cancellationToken)
@@ -11,17 +16,8 @@ public partial class CoinCatchMessageAdapter
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
 
-		var configured = new[]
-		{
-			!Key.IsEmpty(),
-			!Secret.IsEmpty(),
-			!Passphrase.IsEmpty(),
-		};
-		if (configured.Any(static value => value) &&
-			!configured.All(static value => value))
-			throw new InvalidOperationException(
-				"CoinCatch API key, secret and passphrase must be " +
-					"configured together.");
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		ClearState();
 		await SendOutConnectionStateAsync(ConnectionStates.Connecting,

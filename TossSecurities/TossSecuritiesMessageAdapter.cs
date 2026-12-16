@@ -1,6 +1,6 @@
 namespace StockSharp.TossSecurities;
 
-public partial class TossSecuritiesMessageAdapter
+public partial class TossSecuritiesMessageAdapter : IValidatableObject
 {
     private sealed class MarketSubscription
     {
@@ -91,6 +91,9 @@ public partial class TossSecuritiesMessageAdapter
     /// <inheritdoc />
     public override bool IsSupportTransactionLog => true;
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(a => a.Key, a => a.Secret, a => a.RestAddress);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -101,6 +104,10 @@ public partial class TossSecuritiesMessageAdapter
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
         }
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (PollingInterval < TimeSpan.FromSeconds(1))
         {
             throw new InvalidOperationException(

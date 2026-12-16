@@ -1,6 +1,6 @@
 namespace StockSharp.MatchTrader;
 
-public partial class MatchTraderMessageAdapter
+public partial class MatchTraderMessageAdapter : IValidatableObject
 {
 	private MatchTraderClient _client;
 	private MatchTraderAccount _account;
@@ -40,12 +40,19 @@ public partial class MatchTraderMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = [BoardCodes.Fxcm];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Login, a => a.Password, a => a.BrokerId, a => a.Address);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		ClearState();
 		var client = new MatchTraderClient(Address, Login, Password?.UnSecure(), BrokerId,
 			AccountId, ReConnectionSettings.ReAttemptCount) { Parent = this };

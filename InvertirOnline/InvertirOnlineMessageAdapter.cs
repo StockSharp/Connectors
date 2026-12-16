@@ -1,6 +1,6 @@
 namespace StockSharp.InvertirOnline;
 
-public partial class InvertirOnlineMessageAdapter
+public partial class InvertirOnlineMessageAdapter : IValidatableObject
 {
     private InvertirOnlineRestClient _rest;
     private string _portfolioName;
@@ -50,6 +50,12 @@ public partial class InvertirOnlineMessageAdapter
     /// <inheritdoc />
     public override bool IsSupportTransactionLog => true;
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(
+            Token.IsEmpty() ? a => a.Login : null,
+            Token.IsEmpty() ? a => a.Password : null,
+            IsDemo ? a => a.SandboxRestAddress : a => a.RestAddress);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -60,6 +66,10 @@ public partial class InvertirOnlineMessageAdapter
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
         }
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (MarketDataPollingInterval <= TimeSpan.Zero)
         {
             throw new ArgumentOutOfRangeException(

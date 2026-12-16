@@ -1,7 +1,12 @@
 namespace StockSharp.TraderMade;
 
-public partial class TraderMadeMessageAdapter
+public partial class TraderMadeMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateOneOf(a => a.RestKey, a => a.StreamingKey).Concat(this.ValidateRequired(
+			!RestKey.IsEmpty() ? a => a.RestEndpoint : null,
+			!StreamingKey.IsEmpty() ? a => a.StreamingEndpoint : null));
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(
 		ConnectMessage connectMsg,
@@ -10,9 +15,10 @@ public partial class TraderMadeMessageAdapter
 		if (_restClient is not null || _streamClient is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
-		if (RestKey.IsEmpty() && StreamingKey.IsEmpty())
-			throw new InvalidOperationException(
-				"Configure a TraderMade REST or streaming API key.");
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		try
 		{
 			if (!RestKey.IsEmpty())

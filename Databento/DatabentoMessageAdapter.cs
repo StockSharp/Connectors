@@ -2,7 +2,7 @@ namespace StockSharp.Databento;
 
 using StockSharp.Databento.Native;
 
-public partial class DatabentoMessageAdapter
+public partial class DatabentoMessageAdapter : IValidatableObject
 {
 	private sealed class MarketSubscription
 	{
@@ -81,16 +81,20 @@ public partial class DatabentoMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards => [Dataset];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Key);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_historicalClient != null || _liveClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		var apiKey = Key?.UnSecure();
-		if (apiKey.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.KeyNotSpecified);
 
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
+		var apiKey = Key?.UnSecure();
 		_historicalClient = new(apiKey, HistoricalAddress) { Parent = this };
 		_liveClient = new(Dataset, apiKey, LiveAddress, HeartbeatInterval,
 			ReConnectionSettings.ReAttemptCount) { Parent = this };

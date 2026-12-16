@@ -1,6 +1,6 @@
 namespace StockSharp.Flattrade;
 
-public partial class FlattradeMessageAdapter
+public partial class FlattradeMessageAdapter : IValidatableObject
 {
 	private static readonly TimeSpan[] _timeFrames =
 	[
@@ -59,16 +59,23 @@ public partial class FlattradeMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = ["NSE", "BSE", "NFO", "BFO", "CDS", "MCX"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.UserId, a => a.Token, a => a.RestEndpoint, a => a.InstrumentEndpoint,
+			a => a.WebSocketEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_restClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (ReconnectAttempts < 0)
 			throw new ArgumentOutOfRangeException(nameof(ReconnectAttempts), ReconnectAttempts, "Reconnect attempts cannot be negative.");
 
-		UserId.ThrowIfEmpty(nameof(UserId));
-		Token.ThrowIfEmpty(nameof(Token));
 		_resolvedAccountId = AccountId.IsEmpty() ? UserId : AccountId;
 		_restClient = new(RestEndpoint, InstrumentEndpoint, UserId, _resolvedAccountId, Token) { Parent = this };
 

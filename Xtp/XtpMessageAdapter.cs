@@ -1,7 +1,11 @@
 namespace StockSharp.Xtp;
 
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
 /// <summary>Zhongtai XTP message adapter.</summary>
-public partial class XtpMessageAdapter
+public partial class XtpMessageAdapter : IValidatableObject
 {
 	private XtpNativeClient _client;
 	private Channel<Func<CancellationToken, ValueTask>> _callbackQueue;
@@ -34,21 +38,25 @@ public partial class XtpMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = [BoardCodes.Sse, BoardCodes.Szse, BoardCodes.Bse];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Login, a => a.Password,
+			this.IsMarketData() ? a => a.QuoteAddress : null,
+			this.IsTransactional() ? a => a.TransactionAddress : null);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if ((!OperatingSystem.IsWindows() && !OperatingSystem.IsLinux()) || RuntimeInformation.ProcessArchitecture != Architecture.X64)
 			throw new PlatformNotSupportedException("The packaged Zhongtai XTP 2.2.50.8 runtime requires Windows x64 or Linux x64 with glibc 2.17 or newer.");
-		if (Login.IsEmpty() || Password.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.LoginAndPasswordMustBeSpecified);
 		if (ClientId is 0 or > 99)
 			throw new ArgumentOutOfRangeException(nameof(ClientId), ClientId, "Regular XTP accounts require a client ID from 1 to 99.");
-		if (this.IsMarketData() && QuoteAddress == null)
-			throw new InvalidOperationException(LocalizedStrings.XtpQuoteAddressRequired);
-		if (this.IsTransactional() && TransactionAddress == null)
-			throw new InvalidOperationException(LocalizedStrings.XtpTraderAddressRequired);
 
 		_callbackCancellation = new();
 		_callbackQueue = Channel.CreateUnbounded<Func<CancellationToken, ValueTask>>(new UnboundedChannelOptions

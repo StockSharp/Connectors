@@ -1,6 +1,6 @@
 namespace StockSharp.Definedge;
 
-public partial class DefinedgeMessageAdapter
+public partial class DefinedgeMessageAdapter : IValidatableObject
 {
     private DefinedgeRestClient _restClient;
     private DefinedgeSocketClient _socketClient;
@@ -58,6 +58,15 @@ public partial class DefinedgeMessageAdapter
     public override string[] AssociatedBoards { get; } =
         ["NSE", "BSE", "NFO", "BFO", "CDS", "MCX"];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(
+            Token.IsEmpty() ? a => a.Key : null,
+            Token.IsEmpty() ? a => a.Secret : null,
+            Token.IsEmpty() ? a => a.OneTimePassword : null,
+            !Token.IsEmpty() ? a => a.UserId : null,
+            !Token.IsEmpty() ? a => a.AccountId : null,
+            a => a.AlgoId, a => a.Address);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -66,6 +75,10 @@ public partial class DefinedgeMessageAdapter
         if (_restClient != null)
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (PollingInterval <= TimeSpan.Zero)
         {
             throw new InvalidOperationException(
@@ -74,13 +87,6 @@ public partial class DefinedgeMessageAdapter
 
         if (Token.IsEmpty())
         {
-            if (Key.IsEmpty() || Secret.IsEmpty() ||
-                OneTimePassword.IsEmpty())
-            {
-                throw new InvalidOperationException(
-                    "API token, API secret, and current OTP are required to create a Definedge session.");
-            }
-
             var session = await DefinedgeRestClient.Login(
                 LoginAddress,
                 Key.UnSecure(),
@@ -96,7 +102,6 @@ public partial class DefinedgeMessageAdapter
         UserId.ThrowIfEmpty(nameof(UserId));
         AccountId.ThrowIfEmpty(nameof(AccountId));
         Token.ThrowIfEmpty(nameof(Token));
-        AlgoId.ThrowIfEmpty(nameof(AlgoId));
 
         _restClient = new(
             Address,

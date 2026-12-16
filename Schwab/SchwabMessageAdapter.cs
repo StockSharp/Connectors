@@ -1,6 +1,10 @@
 namespace StockSharp.Schwab;
 
-public partial class SchwabMessageAdapter
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
+public partial class SchwabMessageAdapter : IValidatableObject
 {
 	private SchwabClient _client;
 	private SchwabStreamerClient _streamer;
@@ -34,13 +38,17 @@ public partial class SchwabMessageAdapter
 	public override bool IsAllDownloadingSupported(DataType dataType)
 		=> dataType == DataType.Securities || dataType.IsTFCandles || dataType == DataType.Transactions || dataType == DataType.PositionChanges;
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage message, CancellationToken cancellationToken)
 	{
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
 		if (_client is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		_client = new(Address, Token);
 		_streamer = new(await _client.GetUserPreferences(cancellationToken), Token, ReConnectionSettings.AttemptCount, ReConnectionSettings.WorkingTime) { Parent = this };

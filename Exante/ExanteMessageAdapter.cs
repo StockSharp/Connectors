@@ -1,6 +1,6 @@
 namespace StockSharp.Exante;
 
-public partial class ExanteMessageAdapter
+public partial class ExanteMessageAdapter : IValidatableObject
 {
     private sealed class MarketSubscription
     {
@@ -81,6 +81,9 @@ public partial class ExanteMessageAdapter
     /// <inheritdoc />
     public override bool IsSupportTransactionLog => true;
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(a => a.Key, a => a.Secret, IsDemo ? a => a.DemoAddress : a => a.LiveAddress);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -89,6 +92,10 @@ public partial class ExanteMessageAdapter
         if (_rest is not null)
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (PollingInterval < TimeSpan.FromSeconds(1))
             throw new InvalidOperationException(
                 "EXANTE polling interval must be at least one second.");

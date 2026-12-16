@@ -1,6 +1,6 @@
 namespace StockSharp.Shioaji;
 
-public partial class ShioajiMessageAdapter
+public partial class ShioajiMessageAdapter : IValidatableObject
 {
 	private sealed class MarketSubscription
 	{
@@ -79,11 +79,20 @@ public partial class ShioajiMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = ["TWSE", "TPEX", "TAIFEX"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> !Key.IsEmpty() || !Secret.IsEmpty()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_rest != null || _sse != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (ReconnectAttempts < 0)
 			throw new ArgumentOutOfRangeException(nameof(ReconnectAttempts), ReconnectAttempts,
 				"Reconnect attempts cannot be negative.");

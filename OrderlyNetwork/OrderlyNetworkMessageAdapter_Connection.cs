@@ -1,7 +1,12 @@
 namespace StockSharp.OrderlyNetwork;
 
-public partial class OrderlyNetworkMessageAdapter
+public partial class OrderlyNetworkMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> !Secret.IsEmpty()
+			? this.ValidateRequired(a => a.AccountId)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -11,6 +16,9 @@ public partial class OrderlyNetworkMessageAdapter
 			_publicSocket is not null || _privateSocket is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		ClearState();
 		await SendOutConnectionStateAsync(ConnectionStates.Connecting,

@@ -1,23 +1,23 @@
 namespace StockSharp.CryptoCom;
 
-public partial class CryptoComMessageAdapter
+public partial class CryptoComMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.IsTransactional()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		_ = connectMsg;
 
-		if (this.IsTransactional())
-		{
-			if (Key.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.KeyNotSpecified);
-			if (Secret.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
-		}
-
 		if (_restClient is not null || _marketWsClient is not null || _userWsClient is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		var restEndpoint = IsDemo ? _demoRestEndpoint : RestEndpoint;
 		var marketWsEndpoint = IsDemo ? _demoMarketWsEndpoint : MarketWsEndpoint;

@@ -1,6 +1,6 @@
 namespace StockSharp.PaytmMoney;
 
-public partial class PaytmMoneyMessageAdapter
+public partial class PaytmMoneyMessageAdapter : IValidatableObject
 {
     private PaytmMoneyRestClient _restClient;
     private PaytmMoneyWebSocketClient _marketClient;
@@ -67,6 +67,13 @@ public partial class PaytmMoneyMessageAdapter
         "BSE_IDX",
     ];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(
+            !RequestToken.IsEmpty() ? a => a.Key : null,
+            !RequestToken.IsEmpty() ? a => a.Secret : null,
+            this.IsTransactional() && RequestToken.IsEmpty() ? a => a.Token : null,
+            a => a.Address);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -77,6 +84,10 @@ public partial class PaytmMoneyMessageAdapter
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
         }
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (PollingInterval <= TimeSpan.Zero)
         {
             throw new InvalidOperationException(
@@ -99,12 +110,6 @@ public partial class PaytmMoneyMessageAdapter
         {
             if (!RequestToken.IsEmpty())
             {
-                if (Key.IsEmpty() || Secret.IsEmpty())
-                {
-                    throw new InvalidOperationException(
-                        "API key and secret are required to exchange a Paytm Money request token.");
-                }
-
                 var tokens = await _restClient.GenerateSession(
                     Key.UnSecure(),
                     Secret.UnSecure(),

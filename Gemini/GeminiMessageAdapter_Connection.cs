@@ -1,7 +1,12 @@
 namespace StockSharp.Gemini;
 
-public partial class GeminiMessageAdapter
+public partial class GeminiMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> !Key.IsEmpty() || !Secret.IsEmpty()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -9,6 +14,9 @@ public partial class GeminiMessageAdapter
 		_ = connectMsg;
 		if (_restClient is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		ClearState();
 		_restClient = new(RestEndpoint, Key, Secret, Account) { Parent = this };

@@ -1,6 +1,10 @@
 namespace StockSharp.Upstox;
 
-public partial class UpstoxMessageAdapter
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
+public partial class UpstoxMessageAdapter : IValidatableObject
 {
 	private UpstoxRestClient _restClient;
 	private UpstoxMarketDataClient _marketClient;
@@ -41,16 +45,24 @@ public partial class UpstoxMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = ["NSE_EQ", "NSE_FO", "NSE_INDEX", "BSE_EQ", "BSE_FO", "BSE_INDEX", "MCX_FO", "NCD_FO", "BCD_FO"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Token, a => a.RestEndpoint, a => a.InstrumentEndpoint,
+			IsDemo ? a => a.DemoOrderEndpoint : a => a.OrderEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_restClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		_restClient = new(
-			RestEndpoint.ThrowIfEmpty(nameof(RestEndpoint)),
-			InstrumentEndpoint.ThrowIfEmpty(nameof(InstrumentEndpoint)),
-			(IsDemo ? DemoOrderEndpoint : OrderEndpoint).ThrowIfEmpty(IsDemo ? nameof(DemoOrderEndpoint) : nameof(OrderEndpoint)),
+			RestEndpoint,
+			InstrumentEndpoint,
+			IsDemo ? DemoOrderEndpoint : OrderEndpoint,
 			Token)
 		{
 			Parent = this,

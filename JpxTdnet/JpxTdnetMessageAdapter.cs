@@ -1,6 +1,6 @@
 namespace StockSharp.JpxTdnet;
 
-public partial class JpxTdnetMessageAdapter
+public partial class JpxTdnetMessageAdapter : IValidatableObject
 {
     private JpxTdnetRestClient _client;
 
@@ -32,6 +32,9 @@ public partial class JpxTdnetMessageAdapter
         => SafeClient().DownloadDocument(
             disclosureNumber, format, cancellationToken);
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(a => a.Token);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -42,11 +45,9 @@ public partial class JpxTdnetMessageAdapter
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
         }
-        if (Token.IsEmpty())
-        {
-            throw new InvalidOperationException(
-                LocalizedStrings.TokenNotSpecified);
-        }
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
 
         ValidateHttpsAddress(Address, nameof(Address));
         ValidateHttpsAddress(

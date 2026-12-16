@@ -1,6 +1,6 @@
 namespace StockSharp.Saxo;
 
-public partial class SaxoMessageAdapter
+public partial class SaxoMessageAdapter : IValidatableObject
 {
 	private SaxoNativeClient _client;
 	private readonly SynchronizedDictionary<long, SaxoInstrument> _instruments = [];
@@ -38,16 +38,22 @@ public partial class SaxoMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = ["SAXO"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			RefreshToken.IsEmpty() ? a => a.Token : null,
+			a => a.RestEndpoint, a => a.TokenEndpoint, a => a.StreamAuthorizeEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		var accessToken = Token?.UnSecure();
 		var refreshToken = RefreshToken?.UnSecure();
-		if (accessToken.IsEmpty() && refreshToken.IsEmpty())
-			throw new InvalidOperationException("Saxo Token or RefreshToken is required.");
-
 		_client = new(accessToken, refreshToken, Key?.UnSecure(), Secret?.UnSecure(), RedirectUri,
 			Math.Max(1, ReConnectionSettings.ReAttemptCount), RestEndpoint, TokenEndpoint,
 			StreamAuthorizeEndpoint, WebSocketEndpoint) { Parent = this };

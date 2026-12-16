@@ -6,7 +6,7 @@ internal enum CapitalComDealKinds
 	WorkingOrder,
 }
 
-public partial class CapitalComMessageAdapter
+public partial class CapitalComMessageAdapter : IValidatableObject
 {
 	private sealed class MarketSubscription
 	{
@@ -86,11 +86,20 @@ public partial class CapitalComMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = ["CAPITALCOM"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.ApiKey, a => a.Login, a => a.Password,
+			IsDemo ? a => a.DemoRestEndpoint : a => a.RestEndpoint,
+			a => a.WebSocketEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_rest != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		var restEndpoint = IsDemo ? DemoRestEndpoint : RestEndpoint;
 		_rest = new(restEndpoint, WebSocketEndpoint, ApiKey, Login, Password?.UnSecure(), IsPasswordEncryptionEnabled,

@@ -1,6 +1,6 @@
 namespace StockSharp.ActivFinancial;
 
-public partial class ActivFinancialMessageAdapter
+public partial class ActivFinancialMessageAdapter : IValidatableObject
 {
 	private sealed class LiveSubscription
 	{
@@ -31,18 +31,21 @@ public partial class ActivFinancialMessageAdapter
 	public override bool IsAllDownloadingSupported(DataType dataType)
 		=> dataType == DataType.Securities;
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Login, a => a.Password, a => a.Host, a => a.NodePath, a => a.GatewayDirectory);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		Login.ThrowIfEmpty(nameof(Login));
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		var password = Password?.UnSecure();
-		password.ThrowIfEmpty(nameof(Password));
-		Host.ThrowIfEmpty(nameof(Host));
-		NodePath.ThrowIfEmpty(nameof(NodePath));
-		GatewayDirectory.ThrowIfEmpty(nameof(GatewayDirectory));
 		ActivFinancialExtensions.ResolveTimeZone(FallbackTimeZoneId);
 		if (MaxLookupResults is <= 0 or > 100000)
 			throw new ArgumentOutOfRangeException(nameof(MaxLookupResults), MaxLookupResults,

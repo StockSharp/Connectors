@@ -1,6 +1,6 @@
 namespace StockSharp.Tradejini;
 
-public partial class TradejiniMessageAdapter
+public partial class TradejiniMessageAdapter : IValidatableObject
 {
     private TradejiniRestClient _restClient;
     private string _resolvedPortfolioName;
@@ -40,6 +40,12 @@ public partial class TradejiniMessageAdapter
     public override string[] AssociatedBoards { get; } =
         ["NSE", "BSE", "NFO", "BFO", "CDS", "MCX"];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(
+            a => a.ApiKey,
+            Token.IsEmpty() ? a => a.Password : null,
+            Token.IsEmpty() ? a => a.TwoFactorCode : null);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -48,19 +54,16 @@ public partial class TradejiniMessageAdapter
         if (_restClient != null)
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (PollingInterval <= TimeSpan.Zero)
         {
             throw new ArgumentOutOfRangeException(
                 nameof(PollingInterval),
                 PollingInterval,
                 "Polling interval must be positive.");
-        }
-
-        ApiKey.ThrowIfEmpty(nameof(ApiKey));
-        if (Token.IsEmpty())
-        {
-            Password.ThrowIfEmpty(nameof(Password));
-            TwoFactorCode.ThrowIfEmpty(nameof(TwoFactorCode));
         }
 
         _restClient = new(

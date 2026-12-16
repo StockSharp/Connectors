@@ -1,7 +1,13 @@
 namespace StockSharp.Uniswap;
 
-public partial class UniswapMessageAdapter
+public partial class UniswapMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Token, a => a.TradingEndpoint,
+			!GraphApiKey.IsEmpty() ? a => a.SubgraphId : null,
+			!GraphApiKey.IsEmpty() ? a => a.GraphGatewayEndpoint : null);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -9,6 +15,10 @@ public partial class UniswapMessageAdapter
 		if (_tradingClient is not null || _rpcClient is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (Chain == UniswapChains.ZkSync &&
 			RouterVersion != UniswapRouterVersions.Version2_0)
 			throw new InvalidOperationException(

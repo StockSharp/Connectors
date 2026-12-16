@@ -2,8 +2,13 @@ namespace StockSharp.QFEX;
 
 using Native;
 
-public partial class QFEXMessageAdapter
+public partial class QFEXMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> !Key.IsEmpty() || !Secret.IsEmpty()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -12,9 +17,10 @@ public partial class QFEXMessageAdapter
 		if (_restClient is not null || _marketSocket is not null ||
 			_tradeSocket is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Key.IsEmpty() != Secret.IsEmpty())
-			throw new InvalidOperationException(
-				"QFEX API key and secret must be configured together.");
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (!AccountId.IsEmpty() && Key.IsEmpty())
 			throw new InvalidOperationException(
 				"QFEX account ID requires API credentials.");

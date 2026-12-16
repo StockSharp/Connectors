@@ -1,6 +1,6 @@
 namespace StockSharp.AliceBlue;
 
-public partial class AliceBlueMessageAdapter
+public partial class AliceBlueMessageAdapter : IValidatableObject
 {
 	private static readonly TimeSpan[] _timeFrames =
 	[
@@ -54,17 +54,25 @@ public partial class AliceBlueMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = ["NSE", "BSE", "NFO", "BFO", "CDS", "BCD", "MCX"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.UserId, a => a.Token, a => a.RestEndpoint, a => a.InstrumentEndpoint,
+			this.IsMarketData() ? a => a.MarketWebSocketEndpoint : null,
+			this.IsTransactional() ? a => a.OrderWebSocketEndpoint : null);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_restClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (ReconnectAttempts < 0)
 			throw new ArgumentOutOfRangeException(nameof(ReconnectAttempts), ReconnectAttempts,
 				"Reconnect attempts cannot be negative.");
 
-		UserId.ThrowIfEmpty(nameof(UserId));
-		Token.ThrowIfEmpty(nameof(Token));
 		_restClient = new(RestEndpoint, InstrumentEndpoint, UserId, Token) { Parent = this };
 
 		try

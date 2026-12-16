@@ -1,21 +1,22 @@
 namespace StockSharp.CoinW;
 
-public partial class CoinWMessageAdapter
+public partial class CoinWMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.IsTransactional()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		_ = connectMsg;
-		if (this.IsTransactional())
-		{
-			if (Key.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.KeyNotSpecified);
-			if (Secret.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
-		}
 		if (_restClient is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		ClearSubscriptions();
 		_restClient = new(SpotRestEndpoint, FuturesRestEndpoint, Key, Secret) { Parent = this };

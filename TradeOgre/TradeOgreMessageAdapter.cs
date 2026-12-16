@@ -1,6 +1,6 @@
 namespace StockSharp.TradeOgre;
 
-partial class TradeOgreMessageAdapter
+partial class TradeOgreMessageAdapter : IValidatableObject
 {
 	private HttpClient _httpClient;
 	private DateTime? _lastTimeBalanceCheck;
@@ -31,20 +31,19 @@ partial class TradeOgreMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards => [BoardCodes.TradeOgre];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.IsTransactional()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
-		if (this.IsTransactional())
-		{
-			if (Key.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.KeyNotSpecified);
-
-			if (Secret.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
-		}
-
 		if (_httpClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		_httpClient = new HttpClient(RestEndpoint, Key, Secret) { Parent = this };
 

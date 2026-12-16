@@ -1,6 +1,6 @@
 namespace StockSharp.Longbridge;
 
-public partial class LongbridgeMessageAdapter
+public partial class LongbridgeMessageAdapter : IValidatableObject
 {
 	private sealed class MarketSubscription
 	{
@@ -46,11 +46,18 @@ public partial class LongbridgeMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = ["US", "HK", "SH", "SZ"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Key, a => a.Token, a => a.ApiUrl, a => a.QuoteUrl, a => a.TradeUrl);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_restClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		_restClient = new(Key?.UnSecure(), Secret?.UnSecure(), Token?.UnSecure(), ApiUrl) { Parent = this };
 		_quoteSocket = CreateSocket(QuoteUrl);
 		_tradeSocket = CreateSocket(TradeUrl);

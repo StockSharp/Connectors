@@ -1,6 +1,6 @@
 namespace StockSharp.MtNewswires;
 
-public partial class MtNewswiresMessageAdapter
+public partial class MtNewswiresMessageAdapter : IValidatableObject
 {
 	private sealed class LiveNewsSubscription
 	{
@@ -54,12 +54,19 @@ public partial class MtNewswiresMessageAdapter
 	public override string[] AssociatedBoards { get; } =
 		[MtNewswiresExtensions.BoardCode];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token, a => a.DataSource, a => a.DatasetId, a => a.Address);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		ValidateSettings();
 
 		var client = new MtNewswiresClient(Address, Token.UnSecure(),
@@ -123,10 +130,6 @@ public partial class MtNewswiresMessageAdapter
 			throw new InvalidOperationException(
 				"viaNexus address must be an absolute HTTPS URI.");
 		}
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
-		DataSource.ThrowIfEmpty(nameof(DataSource));
-		DatasetId.ThrowIfEmpty(nameof(DatasetId));
 		if (PollingInterval < TimeSpan.FromSeconds(1))
 		{
 			throw new ArgumentOutOfRangeException(nameof(PollingInterval), PollingInterval,

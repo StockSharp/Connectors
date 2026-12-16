@@ -1,6 +1,6 @@
 namespace StockSharp.KoreaInvestment;
 
-public partial class KoreaInvestmentMessageAdapter
+public partial class KoreaInvestmentMessageAdapter : IValidatableObject
 {
 	private sealed class MarketSubscription
 	{
@@ -83,19 +83,25 @@ public partial class KoreaInvestmentMessageAdapter
 
 	private string PortfolioName => $"KIS-{AccountNumber}-{ProductCode}";
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Key, a => a.Secret,
+			this.IsTransactional() ? a => a.AccountNumber : null,
+			this.IsTransactional() ? a => a.ProductCode : null,
+			IsDemo ? a => a.DemoRestEndpoint : a => a.RestEndpoint,
+			IsDemo ? a => a.DemoWebSocketEndpoint : a => a.WebSocketEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_rest != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		var appKey = Key?.UnSecure().ThrowIfEmpty(nameof(Key));
-		var appSecret = Secret?.UnSecure().ThrowIfEmpty(nameof(Secret));
-		if (this.IsTransactional())
-		{
-			AccountNumber.ThrowIfEmpty(nameof(AccountNumber));
-			ProductCode.ThrowIfEmpty(nameof(ProductCode));
-		}
 
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
+		var appKey = Key?.UnSecure();
+		var appSecret = Secret?.UnSecure();
 		var attempts = Math.Max(1, ReConnectionSettings.ReAttemptCount);
 		var restEndpoint = IsDemo ? DemoRestEndpoint : RestEndpoint;
 		_rest = new(restEndpoint, appKey, appSecret, AccountNumber, ProductCode, IsDemo, attempts) { Parent = this };

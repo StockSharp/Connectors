@@ -3,7 +3,7 @@ namespace StockSharp.Qmt;
 using Native;
 using Native.Model;
 
-public partial class QmtMessageAdapter
+public partial class QmtMessageAdapter : IValidatableObject
 {
 	private sealed class MarketSubscription
 	{
@@ -56,11 +56,18 @@ public partial class QmtMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = [BoardCodes.Sse, BoardCodes.Szse, BoardCodes.Bse];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.GatewayHost, a => a.GatewayToken);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage message, CancellationToken cancellationToken)
 	{
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (RequestTimeout <= 0)
 			throw new ArgumentOutOfRangeException(nameof(RequestTimeout));
 

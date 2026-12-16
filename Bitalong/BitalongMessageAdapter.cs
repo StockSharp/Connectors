@@ -1,7 +1,11 @@
 namespace StockSharp.Bitalong;
 
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
 [OrderCondition(typeof(BitalongOrderCondition))]
-public partial class BitalongMessageAdapter
+public partial class BitalongMessageAdapter : IValidatableObject
 {
 	private HttpClient _httpClient;
 	private DateTime? _lastTimeBalanceCheck;
@@ -58,24 +62,23 @@ public partial class BitalongMessageAdapter
 		await SendOutMessageAsync(new ResetMessage(), cancellationToken);
 	}
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.IsTransactional()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
-	protected override ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
+	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
-		if (this.IsTransactional())
-		{
-			if (Key.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.KeyNotSpecified);
-
-			if (Secret.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
-		}
-
 		if (_httpClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		_httpClient = new HttpClient(Address, Key, Secret) { Parent = this };
 
-		return SendOutMessageAsync(new ConnectMessage(), cancellationToken);
+		await SendOutMessageAsync(new ConnectMessage(), cancellationToken);
 	}
 
 	/// <inheritdoc />

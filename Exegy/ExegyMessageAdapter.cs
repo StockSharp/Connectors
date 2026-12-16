@@ -1,6 +1,6 @@
 namespace StockSharp.Exegy;
 
-public partial class ExegyMessageAdapter
+public partial class ExegyMessageAdapter : IValidatableObject
 {
 	private ExegyCatalog _catalog;
 	private TimeZoneInfo _defaultTimeZone;
@@ -22,14 +22,18 @@ public partial class ExegyMessageAdapter
 	public override bool IsAllDownloadingSupported(DataType dataType)
 		=> dataType == DataType.Securities;
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.DataDirectory);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_catalog != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (DataDirectory.IsEmpty())
-			throw new InvalidOperationException("Exegy data directory is not specified.");
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		_defaultTimeZone = ExegyExtensions.ResolveTimeZone(DefaultTimeZoneId);
 		try

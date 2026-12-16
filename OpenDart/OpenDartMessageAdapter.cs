@@ -1,6 +1,6 @@
 namespace StockSharp.OpenDart;
 
-public partial class OpenDartMessageAdapter
+public partial class OpenDartMessageAdapter : IValidatableObject
 {
     private static readonly string[] _indicatorCategories =
         ["M210000", "M220000", "M230000", "M240000"];
@@ -29,6 +29,9 @@ public partial class OpenDartMessageAdapter
     public override string[] AssociatedBoards { get; } =
         [BoardCodes.Krx];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(a => a.Token);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -39,11 +42,9 @@ public partial class OpenDartMessageAdapter
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
         }
-        if (Token.IsEmpty())
-        {
-            throw new InvalidOperationException(
-                LocalizedStrings.TokenNotSpecified);
-        }
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
 
         var token = Token.UnSecure()?.Trim();
         if (token?.Length != 40)

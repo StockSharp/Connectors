@@ -1,7 +1,11 @@
 namespace StockSharp.NinjaTrader;
 
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
 [OrderCondition(typeof(NinjaTraderOrderCondition))]
-public partial class NinjaTraderMessageAdapter
+public partial class NinjaTraderMessageAdapter : IValidatableObject
 {
 	private NinjaTraderClient _httpClient;
 	private NinjaTraderSocketClient _marketSocket;
@@ -44,11 +48,22 @@ public partial class NinjaTraderMessageAdapter
 	/// <inheritdoc />
 	public override bool IsReplaceCommandEditCurrent => true;
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Login, a => a.Password, a => a.Key, a => a.Secret, a => a.AppId, a => a.AppVersion,
+			a => a.DeviceId,
+			IsDemo ? a => a.DemoRestEndpoint : a => a.RestEndpoint,
+			this.IsMarketData() ? (IsDemo ? a => a.DemoMarketWebSocketEndpoint : a => a.MarketWebSocketEndpoint) : null,
+			this.IsTransactional() ? (IsDemo ? a => a.DemoAccountWebSocketEndpoint : a => a.AccountWebSocketEndpoint) : null);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_httpClient != null || _marketSocket != null || _accountSocket != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		var restEndpoint = IsDemo ? DemoRestEndpoint : RestEndpoint;
 		_httpClient = new(restEndpoint, Login, Password, AppId, AppVersion, DeviceId, Key?.UnSecure(), Secret) { Parent = this };

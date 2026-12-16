@@ -1,6 +1,6 @@
 namespace StockSharp.Bcs;
 
-public partial class BcsMessageAdapter
+public partial class BcsMessageAdapter : IValidatableObject
 {
 	private sealed class MarketSubscription
 	{
@@ -69,14 +69,19 @@ public partial class BcsMessageAdapter
 	/// <inheritdoc />
 	public override bool IsSupportTransactionLog => true;
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_rest is not null || _socket is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (PollingInterval < TimeSpan.FromSeconds(1))
 			throw new InvalidOperationException(
 				"BCS polling interval must be at least one second.");

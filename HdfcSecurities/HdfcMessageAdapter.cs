@@ -1,6 +1,6 @@
 namespace StockSharp.HdfcSecurities;
 
-public partial class HdfcMessageAdapter
+public partial class HdfcMessageAdapter : IValidatableObject
 {
 	private HdfcRestClient _restClient;
 	private HdfcSocketClient _socketClient;
@@ -46,6 +46,13 @@ public partial class HdfcMessageAdapter
 	public override string[] AssociatedBoards { get; } =
 		["NSE", "BSE", "NFO", "BFO", "CDS", "MCX"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Key,
+			Token.IsEmpty() ? a => a.Secret : null,
+			Token.IsEmpty() ? a => a.RequestToken : null,
+			a => a.RestAddress, a => a.InstrumentAddress, a => a.WebSocketAddress);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(
 		ConnectMessage connectMsg,
@@ -56,6 +63,10 @@ public partial class HdfcMessageAdapter
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
 		}
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (PollingInterval <= TimeSpan.Zero)
 		{
 			throw new ArgumentOutOfRangeException(
@@ -71,7 +82,6 @@ public partial class HdfcMessageAdapter
 				"Reconnect attempts cannot be negative.");
 		}
 
-		Key.ThrowIfEmpty(nameof(Key));
 		_restClient = new(
 			RestAddress,
 			InstrumentAddress,

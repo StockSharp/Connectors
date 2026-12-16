@@ -1,7 +1,10 @@
 namespace StockSharp.BitGo;
 
-public partial class BitGoMessageAdapter
+public partial class BitGoMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token, a => a.ApiEndpoint, a => a.SocketEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -9,6 +12,10 @@ public partial class BitGoMessageAdapter
 		if (_restClient is not null || _socketClient is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		ClearState();
 		await SendOutConnectionStateAsync(ConnectionStates.Connecting,
 			cancellationToken);

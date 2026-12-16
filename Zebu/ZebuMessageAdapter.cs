@@ -227,26 +227,28 @@ public class ZebuMessageAdapter : NorenMessageAdapter, IKeySecretAdapter
     protected override NorenOrderCondition CreateOrderCondition()
         => new ZebuOrderCondition();
 
+    private bool NeedsAuthorization => Token.IsEmpty() ||
+        TokenExpiresAt is { } expiresAt && expiresAt.ToUniversalTime() <= DateTime.UtcNow.AddMinutes(1);
+
+    /// <inheritdoc />
+    protected override IEnumerable<ValidationResult> ValidateCredentials()
+    {
+        if (!NeedsAuthorization)
+            return base.ValidateCredentials();
+
+        return RefreshToken.IsEmpty()
+            ? this.ValidateRequired(a => a.Key, a => a.Secret, a => a.AuthorizationCode)
+            : [];
+    }
+
     /// <inheritdoc />
     protected override async ValueTask PrepareConnectionAsync(
         CancellationToken cancellationToken)
     {
-        var expiresSoon = TokenExpiresAt is { } expiresAt &&
-            expiresAt.ToUniversalTime() <= DateTime.UtcNow.AddMinutes(1);
-        if (!Token.IsEmpty() && !expiresSoon)
+        if (!NeedsAuthorization)
             return;
 
-        if (expiresSoon &&
-            RefreshToken.IsEmpty() &&
-            AuthorizationCode.IsEmpty())
-        {
-            throw new InvalidOperationException(
-                "The Zebu access token has expired and no refresh token or " +
-                "authorization code is configured.");
-        }
-
-        var restAddress = new Uri(
-            RestEndpoint.ThrowIfEmpty(nameof(RestEndpoint)));
+        var restAddress = new Uri(RestEndpoint);
         using var oauth = new ZebuOAuthClient(restAddress)
         {
             Parent = this,

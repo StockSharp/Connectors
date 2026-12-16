@@ -1,7 +1,12 @@
 namespace StockSharp.ZondaCrypto;
 
-public partial class ZondaCryptoMessageAdapter
+public partial class ZondaCryptoMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> !Key.IsEmpty() || !Secret.IsEmpty()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(
 		ConnectMessage connectMsg,
@@ -11,16 +16,10 @@ public partial class ZondaCryptoMessageAdapter
 		if (_restClient is not null || _wsClient is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
-		var configured = new[]
-		{
-			!Key.IsEmpty(),
-			!Secret.IsEmpty(),
-		};
-		if (configured.Any(static value => value) &&
-			!configured.All(static value => value))
-			throw new InvalidOperationException(
-				"zondacrypto API key and secret must be " +
-					"configured together.");
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (PrivatePollingInterval <= TimeSpan.Zero)
 			throw new InvalidOperationException(
 				"zondacrypto polling interval must be positive.");

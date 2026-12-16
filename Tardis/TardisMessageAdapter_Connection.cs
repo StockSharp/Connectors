@@ -1,15 +1,20 @@
 namespace StockSharp.Tardis;
 
-public partial class TardisMessageAdapter
+public partial class TardisMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage message,
 		CancellationToken cancellationToken)
 	{
 		if (_rest is not null || _machine is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		Exchange = TardisExtensions.NormalizeExchange(Exchange);
 
 		var rest = new TardisRestClient(ApiEndpoint, Token, RequestInterval)

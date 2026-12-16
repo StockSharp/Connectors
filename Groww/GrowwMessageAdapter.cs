@@ -1,6 +1,6 @@
 namespace StockSharp.Groww;
 
-public partial class GrowwMessageAdapter
+public partial class GrowwMessageAdapter : IValidatableObject
 {
 	private enum FeedKinds
 	{
@@ -87,14 +87,20 @@ public partial class GrowwMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = ["NSE", "BSE", "MCX"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.RestEndpoint, a => a.InstrumentEndpoint, a => a.WebSocketEndpoint)
+			.Concat(Token.IsEmpty()
+				? this.ValidateRequired(a => a.Key).Concat(this.ValidateOneOf(a => a.Secret, a => a.TotpSecret))
+				: []);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_rest != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
-		if ((Token?.Length ?? 0) == 0 && (Key?.Length ?? 0) == 0)
-			throw new InvalidOperationException("Set either a Groww access token or API key credentials.");
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		var attempts = Math.Max(1, ReConnectionSettings.ReAttemptCount);
 		_rest = new(RestEndpoint, InstrumentEndpoint, Token, Key, Secret, TotpSecret, attempts) { Parent = this };

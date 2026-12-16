@@ -2,7 +2,7 @@ namespace StockSharp.IG;
 
 using StockSharp.IG.Native;
 
-public partial class IgMessageAdapter
+public partial class IgMessageAdapter : IValidatableObject
 {
 	private sealed class MarketSubscription
 	{
@@ -77,11 +77,20 @@ public partial class IgMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = ["IG"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.ApiKey, a => a.Login, a => a.Password,
+			Environment == IgEnvironments.Demo ? a => a.DemoRestEndpoint : a => a.RestEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_rest != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		var restEndpoint = Environment == IgEnvironments.Demo ? DemoRestEndpoint : RestEndpoint;
 		_rest = new(restEndpoint, ApiKey, Login, Password?.UnSecure(), EncryptPassword,
 			Math.Max(1, ReConnectionSettings.ReAttemptCount)) { Parent = this };

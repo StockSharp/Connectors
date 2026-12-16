@@ -1,6 +1,6 @@
 namespace StockSharp.B3Up2Data;
 
-public partial class B3Up2DataMessageAdapter
+public partial class B3Up2DataMessageAdapter : IValidatableObject
 {
     private const int _maxCertificateSize = 12 * 1024 * 1024;
 
@@ -35,6 +35,15 @@ public partial class B3Up2DataMessageAdapter
         B3Up2DataExtensions.IndexBoard,
     ];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(
+            a => a.Address,
+            SasUri.IsEmpty() ? a => a.Key : null,
+            SasUri.IsEmpty() ? a => a.Secret : null,
+            SasUri.IsEmpty() ? a => a.CertificatePath : null,
+            SasUri.IsEmpty() ? a => a.CertificatePassword : null,
+            SasUri.IsEmpty() ? a => a.ChannelName : null);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -45,6 +54,10 @@ public partial class B3Up2DataMessageAdapter
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
         }
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         ValidateSettings();
         _blobPrefix =
             B3Up2DataExtensions.NormalizeBlobPrefix(BlobPrefix);
@@ -150,34 +163,6 @@ public partial class B3Up2DataMessageAdapter
         {
             throw new InvalidOperationException(
                 "B3 UP2DATA raw file limit must be from 1 to 10000.");
-        }
-
-        if (!SasUri.IsEmpty())
-            return;
-        if (Key.IsEmpty())
-        {
-            throw new InvalidOperationException(
-                "B3 UP2DATA client ID is not specified.");
-        }
-        if (Secret.IsEmpty())
-        {
-            throw new InvalidOperationException(
-                "B3 UP2DATA client secret is not specified.");
-        }
-        if (CertificatePath.IsEmpty())
-        {
-            throw new InvalidOperationException(
-                "B3 UP2DATA certificate path is not specified.");
-        }
-        if (CertificatePassword.IsEmpty())
-        {
-            throw new InvalidOperationException(
-                "B3 UP2DATA certificate password is not specified.");
-        }
-        if (ChannelName.IsEmpty())
-        {
-            throw new InvalidOperationException(
-                "B3 UP2DATA SAS channel name is not specified.");
         }
     }
 

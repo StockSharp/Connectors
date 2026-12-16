@@ -1,6 +1,6 @@
 namespace StockSharp.PhillipPoems;
 
-public partial class PhillipPoemsMessageAdapter
+public partial class PhillipPoemsMessageAdapter : IValidatableObject
 {
 	private sealed class MarketSubscription
 	{
@@ -80,6 +80,14 @@ public partial class PhillipPoemsMessageAdapter
 	public override string[] AssociatedBoards { get; } =
 		["SGX", "NYSE", "AMEX", "NASD", "LSE", "TSE", "KLSE", "SEHK", "SSE", "SZSE"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.ApiKey,
+			RefreshToken.IsEmpty() ? a => a.Token : null,
+			!RefreshToken.IsEmpty() ? a => a.Key : null,
+			!RefreshToken.IsEmpty() ? a => a.Secret : null,
+			IsDemo ? a => a.SandboxRestEndpoint : a => a.RestEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage message,
 		CancellationToken cancellationToken)
@@ -87,20 +95,16 @@ public partial class PhillipPoemsMessageAdapter
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		ClearState();
 		var accessToken = Token?.UnSecure();
 		var refreshToken = RefreshToken?.UnSecure();
-		if (accessToken.IsEmpty() && refreshToken.IsEmpty())
-			throw new InvalidOperationException(
-				"A POEMS access token or refresh token is required.");
-		if (!refreshToken.IsEmpty() &&
-			(Key.IsEmpty() || Secret?.UnSecure().IsEmpty() != false))
-			throw new InvalidOperationException(
-				"POEMS client credentials are required when a refresh token is configured.");
 
 		var restEndpoint = IsDemo ? SandboxRestEndpoint : RestEndpoint;
 		var client = new PhillipPoemsClient(restEndpoint,
-			ApiKey?.UnSecure().ThrowIfEmpty(nameof(ApiKey)), Key?.UnSecure(),
+			ApiKey?.UnSecure(), Key?.UnSecure(),
 			Secret?.UnSecure(), accessToken, refreshToken);
 		_client = client;
 		try

@@ -1,6 +1,6 @@
 namespace StockSharp.Benzinga;
 
-public partial class BenzingaMessageAdapter
+public partial class BenzingaMessageAdapter : IValidatableObject
 {
 	private sealed class LiveNewsSubscription
 	{
@@ -33,14 +33,19 @@ public partial class BenzingaMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = [BenzingaExtensions.BoardCode];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token, a => a.Address, a => a.WebSocketAddress);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_rest != null || _newsStream != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (Address == null || !Address.IsAbsoluteUri || Address.Scheme != Uri.UriSchemeHttps)
 			throw new InvalidOperationException("Benzinga REST address must be an absolute HTTPS URI.");
 		if (WebSocketAddress == null || !WebSocketAddress.IsAbsoluteUri ||

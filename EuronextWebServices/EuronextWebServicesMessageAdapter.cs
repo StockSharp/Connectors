@@ -1,6 +1,6 @@
 namespace StockSharp.EuronextWebServices;
 
-public partial class EuronextWebServicesMessageAdapter
+public partial class EuronextWebServicesMessageAdapter : IValidatableObject
 {
     private EuronextRestClient _client;
 
@@ -34,6 +34,9 @@ public partial class EuronextWebServicesMessageAdapter
     public override string[] AssociatedBoards { get; } =
         ["XAMS", "XBRU", "XDUB", "XLIS", "XMIL", "XOSL", "XPAR"];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(a => a.Token, a => a.Address);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -44,11 +47,10 @@ public partial class EuronextWebServicesMessageAdapter
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
         }
-        if (Token.IsEmpty())
-        {
-            throw new InvalidOperationException(
-                LocalizedStrings.TokenNotSpecified);
-        }
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         var token = Token.UnSecure()?.Trim();
         if (token.IsEmpty() || token.Length > 512)
         {

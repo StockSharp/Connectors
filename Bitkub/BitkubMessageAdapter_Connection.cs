@@ -1,7 +1,12 @@
 namespace StockSharp.Bitkub;
 
-public partial class BitkubMessageAdapter
+public partial class BitkubMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> !Key.IsEmpty() || !Secret.IsEmpty()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -10,9 +15,9 @@ public partial class BitkubMessageAdapter
 		if (_restClient is not null || _publicWebSocketClient is not null ||
 			_privateWebSocketClient is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Key.IsEmpty() != Secret.IsEmpty())
-			throw new InvalidOperationException(
-				"Bitkub API key and secret must be configured together.");
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		ClearState();
 		await SendOutConnectionStateAsync(ConnectionStates.Connecting,

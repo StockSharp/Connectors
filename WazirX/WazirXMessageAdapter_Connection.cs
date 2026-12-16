@@ -1,7 +1,12 @@
 namespace StockSharp.WazirX;
 
-public partial class WazirXMessageAdapter
+public partial class WazirXMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> !Key.IsEmpty() || !Secret.IsEmpty()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(
 		ConnectMessage connectMsg,
@@ -11,6 +16,10 @@ public partial class WazirXMessageAdapter
 		if (_restClient is not null || _wsClient is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (PrivatePollingInterval <= TimeSpan.Zero)
 			throw new InvalidOperationException(
 				"WazirX private polling interval must be " +

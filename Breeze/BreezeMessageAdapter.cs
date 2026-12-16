@@ -1,6 +1,10 @@
 namespace StockSharp.Breeze;
 
-public partial class BreezeMessageAdapter
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
+public partial class BreezeMessageAdapter : IValidatableObject
 {
 	private BreezeRestClient _restClient;
 	private BreezeMarketDataClient _marketClient;
@@ -41,11 +45,21 @@ public partial class BreezeMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = ["NSE", "NFO"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Key, a => a.Secret, a => a.ApiSession, a => a.RestEndpoint, a => a.HistoryEndpoint,
+			a => a.InstrumentEndpoint,
+			this.IsMarketData() ? a => a.MarketWebSocketEndpoint : null,
+			this.IsTransactional() ? a => a.OrderWebSocketEndpoint : null);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_restClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		_restClient = new(RestEndpoint, HistoryEndpoint, InstrumentEndpoint, Key?.UnSecure(), Secret, ApiSession) { Parent = this };
 		var customer = await _restClient.Authenticate(cancellationToken);

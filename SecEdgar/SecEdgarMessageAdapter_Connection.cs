@@ -1,7 +1,10 @@
 namespace StockSharp.SecEdgar;
 
-public partial class SecEdgarMessageAdapter
+public partial class SecEdgarMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.UserAgent, a => a.DataEndpoint, a => a.WebsiteEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(
 		ConnectMessage connectMsg,
@@ -10,6 +13,10 @@ public partial class SecEdgarMessageAdapter
 		if (_restClient is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		_restClient = new(DataEndpoint, WebsiteEndpoint, UserAgent,
 			RequestInterval)
 		{

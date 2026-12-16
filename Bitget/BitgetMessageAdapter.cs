@@ -1,6 +1,6 @@
 namespace StockSharp.Bitget;
 
-public partial class BitgetMessageAdapter
+public partial class BitgetMessageAdapter : IValidatableObject
 {
 	private Authenticator _authenticator;
 	private readonly CachedSynchronizedDictionary<string, NativeAdapter> _adapters = new(StringComparer.InvariantCultureIgnoreCase);
@@ -76,20 +76,16 @@ public partial class BitgetMessageAdapter
 		await SendOutMessageAsync(new ResetMessage(), cancellationToken);
 	}
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.IsTransactional()
+			? this.ValidateRequired(a => a.Key, a => a.Secret, a => a.Passphrase)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
-		if (this.IsTransactional())
-		{
-			if (Key.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.KeyNotSpecified);
-
-			if (Secret.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
-
-			if (Passphrase.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.Passphrase);
-		}
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		if (_adapters.Count > 0)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);

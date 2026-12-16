@@ -1,6 +1,6 @@
 namespace StockSharp.OpenMarkets;
 
-public partial class OpenMarketsMessageAdapter
+public partial class OpenMarketsMessageAdapter : IValidatableObject
 {
 	private sealed class DepthSubscription
 	{
@@ -63,6 +63,11 @@ public partial class OpenMarketsMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = [BoardCodes.Asx];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Key, a => a.Secret, a => a.IdentityEndpoint, a => a.OmsEndpoint,
+			a => a.MarketDataEndpoint, a => a.MarketStreamEndpoint, a => a.OmsStreamEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage message,
 		CancellationToken cancellationToken)
@@ -70,11 +75,14 @@ public partial class OpenMarketsMessageAdapter
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		ClearState();
 		var client = new OpenMarketsClient(IsTest, IdentityEndpoint, OmsEndpoint, MarketDataEndpoint,
 			MarketStreamEndpoint, OmsStreamEndpoint,
-			Key?.UnSecure().ThrowIfEmpty(nameof(Key)),
-			Secret?.UnSecure().ThrowIfEmpty(nameof(Secret)));
+			Key?.UnSecure(),
+			Secret?.UnSecure());
 		_client = client;
 		try
 		{

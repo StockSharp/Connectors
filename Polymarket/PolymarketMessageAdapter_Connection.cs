@@ -1,7 +1,13 @@
 namespace StockSharp.Polymarket;
 
-public partial class PolymarketMessageAdapter
+public partial class PolymarketMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(!PrivateKey.IsEmpty() && SignatureType != PolymarketSignatureTypes.Eoa ? a => a.FunderAddress : null)
+			.Concat(!Key.IsEmpty() || !Secret.IsEmpty() || !Passphrase.IsEmpty()
+				? this.ValidateRequired(a => a.Key, a => a.Secret, a => a.Passphrase, PrivateKey.IsEmpty() ? a => a.SignerAddress : null)
+				: []);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -9,6 +15,10 @@ public partial class PolymarketMessageAdapter
 		if (_restClient is not null || _socketClient is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		ClearState();
 		await SendOutConnectionStateAsync(ConnectionStates.Connecting,
 			cancellationToken);

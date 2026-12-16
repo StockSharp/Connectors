@@ -1,6 +1,6 @@
 namespace StockSharp.Zerodha;
 
-public partial class ZerodhaMessageAdapter
+public partial class ZerodhaMessageAdapter : IValidatableObject
 {
 	private sealed class MarketSubscription
 	{
@@ -74,15 +74,25 @@ public partial class ZerodhaMessageAdapter
 
 	private string PortfolioName => _profile?.UserId.IsEmpty("ZERODHA");
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Key,
+			Token.IsEmpty() ? a => a.RequestToken : null,
+			Token.IsEmpty() ? a => a.Secret : null,
+			a => a.RestEndpoint, a => a.WebSocketEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_rest != null || _stream != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
-		var apiKey = Key?.UnSecure().ThrowIfEmpty(nameof(Key));
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
+		var apiKey = Key?.UnSecure();
 		var accessToken = Token?.UnSecure();
-		_rest = new(RestEndpoint.ThrowIfEmpty(nameof(RestEndpoint)), apiKey, accessToken,
+		_rest = new(RestEndpoint, apiKey, accessToken,
 			Math.Max(1, ReConnectionSettings.ReAttemptCount))
 		{
 			Parent = this,
@@ -99,7 +109,7 @@ public partial class ZerodhaMessageAdapter
 
 			_profile = await _rest.GetProfile(cancellationToken)
 				?? throw new InvalidDataException("Zerodha returned no user profile.");
-			_stream = new(WebSocketEndpoint.ThrowIfEmpty(nameof(WebSocketEndpoint)), apiKey, accessToken,
+			_stream = new(WebSocketEndpoint, apiKey, accessToken,
 				Math.Max(1, ReConnectionSettings.ReAttemptCount))
 			{
 				Parent = this,

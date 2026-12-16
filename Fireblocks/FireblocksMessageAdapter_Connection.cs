@@ -1,7 +1,10 @@
 namespace StockSharp.Fireblocks;
 
-public partial class FireblocksMessageAdapter
+public partial class FireblocksMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.ApiKey, a => a.PrivateKey, a => a.ApiEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -9,6 +12,10 @@ public partial class FireblocksMessageAdapter
 		if (_restClient is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		ClearState();
 		await SendOutConnectionStateAsync(ConnectionStates.Connecting,
 			cancellationToken);

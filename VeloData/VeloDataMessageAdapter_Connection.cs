@@ -1,15 +1,19 @@
 namespace StockSharp.VeloData;
 
-public partial class VeloDataMessageAdapter
+public partial class VeloDataMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage message,
 		CancellationToken cancellationToken)
 	{
 		if (_rest is not null || _newsSocket is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		var rest = new VeloDataRestClient(ApiEndpoint, NewsEndpoint, Token,
 			RequestInterval)

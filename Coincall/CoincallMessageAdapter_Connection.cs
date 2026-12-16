@@ -1,7 +1,12 @@
 namespace StockSharp.Coincall;
 
-public partial class CoincallMessageAdapter
+public partial class CoincallMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> !Key.IsEmpty() || !Secret.IsEmpty()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(
 		ConnectMessage connectMsg,
@@ -11,6 +16,10 @@ public partial class CoincallMessageAdapter
 		if (_restClient is not null || _wsClient is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (RequestValidityWindow <= TimeSpan.Zero)
 			throw new InvalidOperationException(
 				"Coincall request validity window must be positive.");

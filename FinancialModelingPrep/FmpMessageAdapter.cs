@@ -1,6 +1,6 @@
 namespace StockSharp.FinancialModelingPrep;
 
-public partial class FmpMessageAdapter
+public partial class FmpMessageAdapter : IValidatableObject
 {
 	private sealed class LiveSubscription
 	{
@@ -49,14 +49,21 @@ public partial class FmpMessageAdapter
 	public override bool IsAllDownloadingSupported(DataType dataType)
 		=> dataType == DataType.Securities || dataType == DataType.News || dataType.IsTFCandles;
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Token, a => a.Address, a => a.StockWebSocketAddress, a => a.ForexWebSocketAddress,
+			a => a.CryptoWebSocketAddress);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_rest != null || HasStreams())
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		ValidateUri(Address, Uri.UriSchemeHttps, "FMP REST address");
 		ValidateUri(StockWebSocketAddress, "wss", "FMP stock WebSocket address");
 		ValidateUri(ForexWebSocketAddress, "wss", "FMP forex WebSocket address");

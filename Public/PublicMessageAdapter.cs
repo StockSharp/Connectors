@@ -1,6 +1,10 @@
 namespace StockSharp.Public;
 
-public partial class PublicMessageAdapter
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
+public partial class PublicMessageAdapter : IValidatableObject
 {
 	private readonly record struct Level1Subscription(SecurityId SecurityId, PublicInstrumentTypes InstrumentType);
 
@@ -43,13 +47,18 @@ public partial class PublicMessageAdapter
 		=> dataType == DataType.Securities || dataType.IsTFCandles ||
 			dataType == DataType.Transactions || dataType == DataType.PositionChanges;
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage message, CancellationToken cancellationToken)
 	{
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
 		if (_client is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (PollingInterval <= TimeSpan.Zero)
 			throw new InvalidOperationException(LocalizedStrings.InvalidValue.Put(PollingInterval));
 

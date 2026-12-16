@@ -1,6 +1,10 @@
 namespace StockSharp.Kucoin;
 
-public partial class KucoinMessageAdapter
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
+public partial class KucoinMessageAdapter : IValidatableObject
 {
 	private INativeAdapter _spotAdapter;
 	private INativeAdapter _futuresAdapter;
@@ -78,20 +82,19 @@ public partial class KucoinMessageAdapter
 		await base.ResetAsync(resetMsg, cancellationToken);
 	}
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.IsTransactional()
+			? this.ValidateRequired(a => a.Key, a => a.Secret, a => a.Passphrase)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		var isMarketData = this.IsMarketData();
 		var isTransactional = this.IsTransactional();
-
-		if (isTransactional)
-		{
-			if (Key.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.KeyNotSpecified);
-
-			if (Secret.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
-		}
 
 		if (_spotAdapter != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);

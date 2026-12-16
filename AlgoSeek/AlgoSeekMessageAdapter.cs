@@ -1,6 +1,6 @@
 namespace StockSharp.AlgoSeek;
 
-public partial class AlgoSeekMessageAdapter
+public partial class AlgoSeekMessageAdapter : IValidatableObject
 {
 	private AlgoSeekCatalog _catalog;
 	private TimeZoneInfo _marketTimeZone;
@@ -28,14 +28,18 @@ public partial class AlgoSeekMessageAdapter
 	public override bool IsAllDownloadingSupported(DataType dataType)
 		=> dataType == DataType.Securities;
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.DataDirectory);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_catalog != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (DataDirectory.IsEmpty())
-			throw new InvalidOperationException("AlgoSeek data directory is not specified.");
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		_marketTimeZone = Extensions.ResolveMarketTimeZone(MarketTimeZoneId);
 		try

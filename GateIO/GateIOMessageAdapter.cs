@@ -1,6 +1,10 @@
 namespace StockSharp.GateIO;
 
-public partial class GateIOMessageAdapter
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
+public partial class GateIOMessageAdapter : IValidatableObject
 {
 	private Authenticator _authenticator;
 	private readonly CachedSynchronizedDictionary<string, NativeAdapter> _adapters = new(StringComparer.InvariantCultureIgnoreCase);
@@ -79,17 +83,16 @@ public partial class GateIOMessageAdapter
 		await SendOutMessageAsync(new ResetMessage(), cancellationToken);
 	}
 
-	/// <inheritdoc />
-	protected override ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
-	{
-		if (this.IsTransactional())
-		{
-			if (Key.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.KeyNotSpecified);
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.IsTransactional()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
 
-			if (Secret.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
-		}
+	/// <inheritdoc />
+	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
+	{
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		if (_adapters.Count > 0)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
@@ -119,7 +122,7 @@ public partial class GateIOMessageAdapter
 		if (Sections.Contains(GateIOSections.Options))
 			addAdapter(new Native.Options.OptionsAdapter(this, _authenticator));
 
-		return _tracker.ConnectAsync(cancellationToken);
+		await _tracker.ConnectAsync(cancellationToken);
 	}
 
 	/// <inheritdoc />

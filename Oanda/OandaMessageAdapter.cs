@@ -1,6 +1,6 @@
 namespace StockSharp.Oanda;
 
-partial class OandaMessageAdapter
+partial class OandaMessageAdapter : IValidatableObject
 {
 	private OandaRestClient _restClient;
 	private OandaStreamingClient _streamigClient;
@@ -73,11 +73,20 @@ partial class OandaMessageAdapter
 		await base.ResetAsync(resetMsg, cancellationToken);
 	}
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Token,
+			IsDemo ? a => a.DemoRestEndpoint : a => a.RestEndpoint,
+			IsDemo ? a => a.DemoStreamingEndpoint : a => a.StreamingEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_restClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		if (_streamigClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);

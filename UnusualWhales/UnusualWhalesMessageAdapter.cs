@@ -1,6 +1,6 @@
 namespace StockSharp.UnusualWhales;
 
-public partial class UnusualWhalesMessageAdapter
+public partial class UnusualWhalesMessageAdapter : IValidatableObject
 {
     private UnusualWhalesRestClient _client;
 
@@ -28,6 +28,9 @@ public partial class UnusualWhalesMessageAdapter
     public override string[] AssociatedBoards { get; } =
         [UnusualWhalesExtensions.DefaultBoard];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(a => a.Token, a => a.Address);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -38,11 +41,10 @@ public partial class UnusualWhalesMessageAdapter
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
         }
-        if (Token.IsEmpty())
-        {
-            throw new InvalidOperationException(
-                LocalizedStrings.TokenNotSpecified);
-        }
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (Address is null ||
             !Address.IsAbsoluteUri ||
             Address.Scheme != Uri.UriSchemeHttps)

@@ -1,7 +1,10 @@
 namespace StockSharp.SimFin;
 
-public partial class SimFinMessageAdapter
+public partial class SimFinMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Key, a => a.RestEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(
 		ConnectMessage connectMsg,
@@ -10,6 +13,10 @@ public partial class SimFinMessageAdapter
 		if (_restClient is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		_restClient = new(RestEndpoint, Key, RequestInterval)
 		{
 			Parent = this,

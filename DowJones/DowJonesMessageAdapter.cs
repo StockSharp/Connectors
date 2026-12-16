@@ -1,6 +1,6 @@
 namespace StockSharp.DowJones;
 
-public partial class DowJonesMessageAdapter
+public partial class DowJonesMessageAdapter : IValidatableObject
 {
 	private sealed class LiveNewsSubscription
 	{
@@ -52,12 +52,23 @@ public partial class DowJonesMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = [DowJonesExtensions.BoardCode];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Address, a => a.OAuthAddress,
+			AuthenticationMode == DowJonesAuthenticationModes.ServiceAccount ? a => a.ClientId : a => a.Token,
+			AuthenticationMode == DowJonesAuthenticationModes.ServiceAccount ? a => a.Login : null,
+			AuthenticationMode == DowJonesAuthenticationModes.ServiceAccount ? a => a.Password : null);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		ValidateSettings();
 
 		var client = new DowJonesClient(AuthenticationMode, Address, OAuthAddress,
@@ -133,24 +144,8 @@ public partial class DowJonesMessageAdapter
 				DefaultHistoryLookback, "Dow Jones history lookback must be positive.");
 		}
 
-		switch (AuthenticationMode)
-		{
-			case DowJonesAuthenticationModes.BearerToken:
-			case DowJonesAuthenticationModes.UserKey:
-				if (Token.IsEmpty())
-					throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
-				break;
-			case DowJonesAuthenticationModes.ServiceAccount:
-				ClientId.ThrowIfEmpty(nameof(ClientId));
-				if (Login.IsEmpty())
-					throw new InvalidOperationException(LocalizedStrings.LoginNotSpecified);
-				if (Password.IsEmpty())
-					throw new InvalidOperationException(LocalizedStrings.PasswordNotSpecified);
-				break;
-			default:
-				throw new ArgumentOutOfRangeException(nameof(AuthenticationMode),
-					AuthenticationMode, null);
-		}
+		if (!Enum.IsDefined(AuthenticationMode))
+			throw new ArgumentOutOfRangeException(nameof(AuthenticationMode), AuthenticationMode, null);
 	}
 
 	private async Task PollNews(CancellationToken cancellationToken)

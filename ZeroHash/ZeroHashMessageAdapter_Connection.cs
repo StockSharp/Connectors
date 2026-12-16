@@ -1,7 +1,13 @@
 namespace StockSharp.ZeroHash;
 
-public partial class ZeroHashMessageAdapter
+public partial class ZeroHashMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Key, a => a.Secret, a => a.Passphrase, a => a.ApiEndpoint,
+			!Account.IsEmpty() || !User.IsEmpty() ? a => a.Account : null,
+			!Account.IsEmpty() || !User.IsEmpty() ? a => a.User : null);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -9,9 +15,10 @@ public partial class ZeroHashMessageAdapter
 		if (_restClient is not null || _connectionCancellation is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
-		if (Account.IsEmpty() != User.IsEmpty())
-			throw new InvalidOperationException(
-				"Zero Hash account and user must be configured together.");
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		ClearState();
 		await SendOutConnectionStateAsync(ConnectionStates.Connecting,
 			cancellationToken);

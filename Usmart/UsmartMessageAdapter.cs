@@ -1,6 +1,6 @@
 namespace StockSharp.Usmart;
 
-public partial class UsmartMessageAdapter
+public partial class UsmartMessageAdapter : IValidatableObject
 {
 	private sealed class MarketSubscription
 	{
@@ -68,17 +68,27 @@ public partial class UsmartMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = ["SEHK", "US", "SSE", "SZSE"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Token, a => a.ChannelId, a => a.PrivateKey, a => a.FundAccount,
+			IsDemo ? a => a.DemoQuoteEndpoint : a => a.QuoteEndpoint,
+			IsDemo ? a => a.DemoTradeEndpoint : a => a.TradeEndpoint,
+			IsDemo ? a => a.DemoWebSocketEndpoint : a => a.WebSocketEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage message,
 		CancellationToken cancellationToken)
 	{
 		if (_rest != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		ClearState();
-		var token = Token?.UnSecure().ThrowIfEmpty(nameof(Token));
-		var channel = ChannelId.ThrowIfEmpty(nameof(ChannelId));
-		var privateKey = PrivateKey?.UnSecure().ThrowIfEmpty(nameof(PrivateKey));
-		FundAccount.ThrowIfEmpty(nameof(FundAccount));
+		var token = Token?.UnSecure();
+		var channel = ChannelId;
+		var privateKey = PrivateKey?.UnSecure();
 		DefaultMarket = DefaultMarket.IsEmpty("hk").ToLowerInvariant();
 		if (DefaultMarket is not "hk" and not "us" and not "sh" and not "sz")
 			throw new ArgumentOutOfRangeException(nameof(DefaultMarket), DefaultMarket,
@@ -88,10 +98,10 @@ public partial class UsmartMessageAdapter
 			token,
 			channel,
 			privateKey,
-			(IsDemo ? DemoQuoteEndpoint : QuoteEndpoint).ThrowIfEmpty(IsDemo ? nameof(DemoQuoteEndpoint) : nameof(QuoteEndpoint)),
-			(IsDemo ? DemoTradeEndpoint : TradeEndpoint).ThrowIfEmpty(IsDemo ? nameof(DemoTradeEndpoint) : nameof(TradeEndpoint)));
+			IsDemo ? DemoQuoteEndpoint : QuoteEndpoint,
+			IsDemo ? DemoTradeEndpoint : TradeEndpoint);
 		_stream = new(
-			(IsDemo ? DemoWebSocketEndpoint : WebSocketEndpoint).ThrowIfEmpty(IsDemo ? nameof(DemoWebSocketEndpoint) : nameof(WebSocketEndpoint)),
+			IsDemo ? DemoWebSocketEndpoint : WebSocketEndpoint,
 			token,
 			Math.Max(1, ReConnectionSettings.ReAttemptCount))
 		{

@@ -1,7 +1,12 @@
 namespace StockSharp.NovaDax;
 
-public partial class NovaDaxMessageAdapter
+public partial class NovaDaxMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> !Key.IsEmpty() || !Secret.IsEmpty()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(
 		ConnectMessage connectMsg, CancellationToken cancellationToken)
@@ -11,16 +16,9 @@ public partial class NovaDaxMessageAdapter
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
 
-		var configured = new[]
-		{
-			!Key.IsEmpty(),
-			!Secret.IsEmpty(),
-		};
-		if (configured.Any(static value => value) &&
-			!configured.All(static value => value))
-			throw new InvalidOperationException(
-				"NovaDax API key and secret must be " +
-					"configured together.");
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (EngineIoVersion is not 3 and not 4)
 			throw new ArgumentOutOfRangeException(
 				nameof(EngineIoVersion),

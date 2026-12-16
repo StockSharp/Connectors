@@ -1,6 +1,10 @@
 namespace StockSharp.TradeStation;
 
-public partial class TradeStationMessageAdapter
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
+public partial class TradeStationMessageAdapter : IValidatableObject
 {
 	private TradeStationClient _client;
 	private TradeStationAccount[] _accounts = [];
@@ -43,13 +47,17 @@ public partial class TradeStationMessageAdapter
 	/// <inheritdoc />
 	public override bool IsReplaceCommandEditCurrent => true;
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage message, CancellationToken cancellationToken)
 	{
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
 		if (_client is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		_client = new(IsDemo ? DemoRestEndpoint : RestEndpoint, Token);
 		_accounts = (await _client.GetAccounts(cancellationToken))?.Accounts ?? [];

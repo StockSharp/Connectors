@@ -1,6 +1,6 @@
 namespace StockSharp.Noren;
 
-public partial class NorenMessageAdapter
+public partial class NorenMessageAdapter : IValidatableObject
 {
 	private static readonly TimeSpan[] _timeFrames =
 	[
@@ -75,6 +75,14 @@ public partial class NorenMessageAdapter
 	/// </summary>
 	protected abstract NorenOrderCondition CreateOrderCondition();
 
+	/// <summary>Checks the credentials for the selected sign-in method.</summary>
+	protected virtual IEnumerable<ValidationResult> ValidateCredentials()
+		=> this.ValidateRequired(a => a.UserId, a => a.Token);
+
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> ValidateCredentials().Concat(this.ValidateRequired(
+			a => a.RestEndpoint, a => a.InstrumentEndpointTemplate, a => a.WebSocketEndpoint));
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
@@ -82,6 +90,9 @@ public partial class NorenMessageAdapter
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 		if (ReconnectAttempts < 0)
 			throw new ArgumentOutOfRangeException(nameof(ReconnectAttempts), ReconnectAttempts, "Reconnect attempts cannot be negative.");
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		await PrepareConnectionAsync(cancellationToken);
 		UserId.ThrowIfEmpty(nameof(UserId));

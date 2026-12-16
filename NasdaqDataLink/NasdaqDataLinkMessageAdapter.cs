@@ -1,6 +1,6 @@
 namespace StockSharp.NasdaqDataLink;
 
-public partial class NasdaqDataLinkMessageAdapter
+public partial class NasdaqDataLinkMessageAdapter : IValidatableObject
 {
 	private const string _boardCode = "NASDAQDL";
 	private static readonly DataType _dailyCandles = TimeSpan.FromDays(1).TimeFrame().Immutable();
@@ -22,14 +22,19 @@ public partial class NasdaqDataLinkMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = [_boardCode];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token, a => a.Address);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (Address == null || !Address.IsAbsoluteUri)
 			throw new InvalidOperationException("Nasdaq Data Link API address must be absolute.");
 

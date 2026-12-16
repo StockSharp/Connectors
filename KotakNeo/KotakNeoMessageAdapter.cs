@@ -1,6 +1,10 @@
 namespace StockSharp.KotakNeo;
 
-public partial class KotakNeoMessageAdapter
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
+public partial class KotakNeoMessageAdapter : IValidatableObject
 {
 	private KotakNeoRestClient _restClient;
 	private KotakNeoMarketDataClient _marketClient;
@@ -38,15 +42,25 @@ public partial class KotakNeoMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = ["NSE", "NFO", "BSE", "BFO", "MCX", "CDS", "BCD"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.ConsumerKey, a => a.MobileNumber, a => a.UserCode, a => a.TotpSecret, a => a.Mpin,
+			a => a.LoginEndpoint, a => a.ValidationEndpoint,
+			this.IsMarketData() ? a => a.MarketWebSocketEndpoint : null,
+			this.IsTransactional() ? a => a.OrderWebSocketEndpointTemplate : null);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_restClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
-		_restClient = new(LoginEndpoint, ValidationEndpoint, ConsumerKey.ThrowIfEmpty(nameof(ConsumerKey)).UnSecure()) { Parent = this };
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
+		_restClient = new(LoginEndpoint, ValidationEndpoint, ConsumerKey.UnSecure()) { Parent = this };
 		var session = await _restClient.Login(MobileNumber, UserCode,
-			KotakNeoTotp.Generate(TotpSecret.ThrowIfEmpty(nameof(TotpSecret)).UnSecure(), DateTime.UtcNow),
+			KotakNeoTotp.Generate(TotpSecret.UnSecure(), DateTime.UtcNow),
 			Mpin, cancellationToken);
 
 		if (this.IsMarketData())

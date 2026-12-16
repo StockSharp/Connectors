@@ -1,6 +1,6 @@
 namespace StockSharp.Ventura;
 
-public partial class VenturaMessageAdapter
+public partial class VenturaMessageAdapter : IValidatableObject
 {
 	private VenturaRestClient _restClient;
 	private VenturaMarketDataClient _marketDataClient;
@@ -48,6 +48,15 @@ public partial class VenturaMessageAdapter
 	public override string[] AssociatedBoards { get; } =
 		["NSE", "BSE", "NFO", "BFO"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Key,
+			Token.IsEmpty() ? a => a.Secret : null,
+			!Token.IsEmpty() || RequestToken.IsEmpty() ? a => a.ClientId : null,
+			Token.IsEmpty() && RequestToken.IsEmpty() ? a => a.Pin : null,
+			Token.IsEmpty() && RequestToken.IsEmpty() ? a => a.TotpSecret : null,
+			a => a.RestAddress);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(
 		ConnectMessage connectMsg,
@@ -58,6 +67,10 @@ public partial class VenturaMessageAdapter
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
 		}
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (PollingInterval <= TimeSpan.Zero)
 		{
 			throw new ArgumentOutOfRangeException(
@@ -73,7 +86,6 @@ public partial class VenturaMessageAdapter
 				"Reconnect attempts cannot be negative.");
 		}
 
-		Key.ThrowIfEmpty(nameof(Key));
 		_restClient = new(
 			RestAddress,
 			Key,

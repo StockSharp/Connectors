@@ -1,6 +1,6 @@
 namespace StockSharp.Nubra;
 
-public partial class NubraMessageAdapter
+public partial class NubraMessageAdapter : IValidatableObject
 {
 	private NubraRestClient _restClient;
 	private NubraMarketDataClient _marketClient;
@@ -48,6 +48,14 @@ public partial class NubraMessageAdapter
 	public override string[] AssociatedBoards { get; } =
 		["NSE", "BSE", "MCX"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.DeviceId,
+			Token.IsEmpty() ? a => a.Phone : null,
+			Token.IsEmpty() ? a => a.Mpin : null,
+			Token.IsEmpty() ? a => a.TotpSecret : null,
+			IsDemo ? a => a.UatRestAddress : a => a.RestAddress);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(
 		ConnectMessage connectMsg,
@@ -56,6 +64,10 @@ public partial class NubraMessageAdapter
 		if (_restClient != null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (PollingInterval <= TimeSpan.Zero)
 		{
 			throw new ArgumentOutOfRangeException(
@@ -71,7 +83,6 @@ public partial class NubraMessageAdapter
 				"Reconnect attempts cannot be negative.");
 		}
 
-		DeviceId.ThrowIfEmpty(nameof(DeviceId));
 		_referenceDate = DateTime.UtcNow.AddHours(5.5).Date;
 		_restClient = new(
 			EffectiveRestAddress,

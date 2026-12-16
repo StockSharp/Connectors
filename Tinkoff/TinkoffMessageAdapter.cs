@@ -1,11 +1,15 @@
 namespace StockSharp.Tinkoff;
 
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
 using Ecng.ComponentModel;
 using Ecng.Net;
 
 using Nito.AsyncEx;
 
-public partial class TinkoffMessageAdapter
+public partial class TinkoffMessageAdapter : IValidatableObject
 {
 	private GrpcChannel _channel;
 	private InvestApiClient _service;
@@ -60,17 +64,17 @@ public partial class TinkoffMessageAdapter
 	/// <inheritdoc />
 	public override string StorageName => nameof(Tinkoff);
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token, IsDemo ? a => a.DemoEndpoint : a => a.Endpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
-		if (this.IsTransactional())
-		{
-			if (Token.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
-		}
-
 		if (_channel != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		var credentials = ChannelCredentials.Create(new SslCredentials(), CallCredentials.FromInterceptor((_, metadata) =>
 		{
@@ -79,8 +83,7 @@ public partial class TinkoffMessageAdapter
 			return Task.CompletedTask;
 		}));
 
-		_channel = GrpcChannel.ForAddress((IsDemo ? DemoEndpoint : Endpoint)
-			.ThrowIfEmpty(IsDemo ? nameof(DemoEndpoint) : nameof(Endpoint)), new()
+		_channel = GrpcChannel.ForAddress(IsDemo ? DemoEndpoint : Endpoint, new()
 		{
 			Credentials = credentials,
 			MaxReceiveMessageSize = null,

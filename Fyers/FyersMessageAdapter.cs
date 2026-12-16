@@ -1,6 +1,10 @@
 namespace StockSharp.Fyers;
 
-public partial class FyersMessageAdapter
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
+public partial class FyersMessageAdapter : IValidatableObject
 {
 	private FyersRestClient _restClient;
 	private FyersMarketDataClient _marketClient;
@@ -41,11 +45,21 @@ public partial class FyersMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = ["NSE", "NFO", "CDS", "NCO", "BSE", "BFO", "MCX"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.ClientId, a => a.Token, a => a.RestEndpoint, a => a.InstrumentEndpoint,
+			a => a.TbtWebSocketEndpoint,
+			this.IsMarketData() ? a => a.MarketWebSocketEndpoint : null,
+			this.IsTransactional() ? a => a.OrderWebSocketEndpoint : null);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_restClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		_restClient = new(RestEndpoint, InstrumentEndpoint, TbtWebSocketEndpoint, ClientId, Token) { Parent = this };
 		if (this.IsTransactional())

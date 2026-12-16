@@ -1,6 +1,6 @@
 namespace StockSharp.SnapTrade;
 
-public partial class SnapTradeMessageAdapter
+public partial class SnapTradeMessageAdapter : IValidatableObject
 {
 	private SnapTradeClient _client;
 	private SnapTradeAccount _account;
@@ -51,16 +51,26 @@ public partial class SnapTradeMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = [SnapTradeExtensions.BoardCode];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Key, a => a.Secret, a => a.RestEndpoint,
+			!UserId.IsEmpty() || !UserSecret.IsEmpty() ? a => a.UserId : null,
+			!UserId.IsEmpty() || !UserSecret.IsEmpty() ? a => a.UserSecret : null);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		ClearState();
 
-		var clientId = Key?.UnSecure().ThrowIfEmpty(nameof(Key));
-		var consumerKey = Secret?.UnSecure().ThrowIfEmpty(nameof(Secret));
+		var clientId = Key?.UnSecure();
+		var consumerKey = Secret?.UnSecure();
 		var userSecret = UserSecret?.UnSecure();
 		var client = new SnapTradeClient(clientId, consumerKey, UserId, userSecret,
 			Math.Max(1, ReConnectionSettings.ReAttemptCount), RestEndpoint)

@@ -1,6 +1,8 @@
 ﻿namespace StockSharp.AlphaVantage;
 
 using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -9,7 +11,7 @@ using Ecng.Common;
 using StockSharp.Localization;
 using StockSharp.Messages;
 
-partial class AlphaVantageMessageAdapter
+partial class AlphaVantageMessageAdapter : IValidatableObject
 {
 	/// <summary>
 	/// Initializes a new instance of the <see cref="AlphaVantageMessageAdapter"/>.
@@ -28,14 +30,17 @@ partial class AlphaVantageMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = [BoardCodes.AlphaVantage];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token);
+
 	/// <inheritdoc />
-	protected override ValueTask ConnectAsync(ConnectMessage msg, CancellationToken token)
+	protected override async ValueTask ConnectAsync(ConnectMessage msg, CancellationToken token)
 	{
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
+		if (!await this.ValidateConnectionAsync(token))
+			return;
 
 		_alphaClient = new(QueryEndpoint, IterationInterval) { Parent = this };
 
-		return base.ConnectAsync(msg, token);
+		await base.ConnectAsync(msg, token);
 	}
 }

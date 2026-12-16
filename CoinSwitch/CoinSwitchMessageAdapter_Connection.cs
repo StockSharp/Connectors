@@ -1,7 +1,10 @@
 namespace StockSharp.CoinSwitch;
 
-public partial class CoinSwitchMessageAdapter
+public partial class CoinSwitchMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Key, a => a.Secret);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(
 		ConnectMessage connectMsg,
@@ -11,10 +14,10 @@ public partial class CoinSwitchMessageAdapter
 		if (_restClient is not null || _wsClient is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
-		if (Key.IsEmpty() || Secret.IsEmpty())
-			throw new InvalidOperationException(
-				"CoinSwitch API key and Ed25519 secret are required " +
-					"for REST market discovery.");
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (PollingInterval <= TimeSpan.Zero)
 			throw new ArgumentOutOfRangeException(
 				nameof(PollingInterval),

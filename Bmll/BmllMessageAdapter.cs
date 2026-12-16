@@ -1,6 +1,6 @@
 namespace StockSharp.Bmll;
 
-public partial class BmllMessageAdapter
+public partial class BmllMessageAdapter : IValidatableObject
 {
 	private BmllClient _client;
 	private HashSet<string> _datasets = new(StringComparer.OrdinalIgnoreCase);
@@ -19,12 +19,22 @@ public partial class BmllMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = [BmllExtensions.BoardCode];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Address, a => a.AuthenticationAddress, a => a.TradesDataset, a => a.Level3Dataset,
+			AuthenticationMode == BmllAuthenticationModes.SshKey ? a => a.Login : null,
+			AuthenticationMode == BmllAuthenticationModes.SshKey ? a => a.PrivateKeyPath : a => a.Token);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		ValidateSettings();
 
 		var client = new BmllClient(AuthenticationMode, Address, AuthenticationAddress,
@@ -96,8 +106,6 @@ public partial class BmllMessageAdapter
 	{
 		ValidateAddress(Address, nameof(Address));
 		ValidateAddress(AuthenticationAddress, nameof(AuthenticationAddress));
-		TradesDataset.ThrowIfEmpty(nameof(TradesDataset));
-		Level3Dataset.ThrowIfEmpty(nameof(Level3Dataset));
 		if (QueryPollingInterval < TimeSpan.FromMilliseconds(100))
 		{
 			throw new ArgumentOutOfRangeException(nameof(QueryPollingInterval),
@@ -118,23 +126,11 @@ public partial class BmllMessageAdapter
 				DefaultHistoryDays, null);
 		}
 
-		switch (AuthenticationMode)
-		{
-			case BmllAuthenticationModes.SshKey:
-				if (Login.IsEmpty())
-					throw new InvalidOperationException(LocalizedStrings.LoginNotSpecified);
-				PrivateKeyPath.ThrowIfEmpty(nameof(PrivateKeyPath));
-				if (!File.Exists(PrivateKeyPath))
-					throw new FileNotFoundException("BMLL private key was not found.", PrivateKeyPath);
-				break;
-			case BmllAuthenticationModes.BearerToken:
-				if (Token.IsEmpty())
-					throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
-				break;
-			default:
-				throw new ArgumentOutOfRangeException(nameof(AuthenticationMode),
-					AuthenticationMode, null);
-		}
+		if (!Enum.IsDefined(AuthenticationMode))
+			throw new ArgumentOutOfRangeException(nameof(AuthenticationMode), AuthenticationMode, null);
+
+		if (AuthenticationMode == BmllAuthenticationModes.SshKey && !File.Exists(PrivateKeyPath))
+			throw new FileNotFoundException("BMLL private key was not found.", PrivateKeyPath);
 	}
 
 	private static void ValidateAddress(Uri address, string name)

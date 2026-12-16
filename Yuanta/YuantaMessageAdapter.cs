@@ -1,6 +1,6 @@
 namespace StockSharp.Yuanta;
 
-public partial class YuantaMessageAdapter
+public partial class YuantaMessageAdapter : IValidatableObject
 {
 	private sealed class OrderTracker
 	{
@@ -90,12 +90,18 @@ public partial class YuantaMessageAdapter
 		"EUREX", "ASX", "CBOE",
 	];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Account, a => a.Password);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		var client = new YuantaSdkClient(SdkPath, Account, Password, CertificatePath,
 			CertificatePassword, Environment, LogPath, ReconnectAttempts)

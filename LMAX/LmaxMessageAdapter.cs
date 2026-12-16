@@ -1,6 +1,10 @@
 namespace StockSharp.LMAX;
 
-partial class LmaxMessageAdapter
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
+partial class LmaxMessageAdapter : IValidatableObject
 {
 	private Authenticator _authenticator;
 	private HttpClient _httpClient;
@@ -64,17 +68,17 @@ partial class LmaxMessageAdapter
 		await base.ResetAsync(resetMsg, cancellationToken);
 	}
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Key, a => a.Secret);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_httpClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
-		if (Key.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.LoginNotSpecified);
-
-		if (Secret.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.PasswordNotSpecified);
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		_authenticator = new Authenticator(Key, Secret);
 

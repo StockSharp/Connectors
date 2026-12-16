@@ -1,6 +1,6 @@
 namespace StockSharp.Swissquote;
 
-public partial class SwissquoteMessageAdapter
+public partial class SwissquoteMessageAdapter : IValidatableObject
 {
 	private sealed class OrderTracker
 	{
@@ -57,14 +57,19 @@ public partial class SwissquoteMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = ["SWISSQUOTE"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_rest != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		_rest = new(Token.UnSecure(), IsDemo ? DemoTradingEndpoint : TradingEndpoint,
 			CustodyEndpoint, Math.Max(1, ReConnectionSettings.ReAttemptCount))
 		{

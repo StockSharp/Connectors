@@ -1,6 +1,6 @@
 namespace StockSharp.TaseDataHub;
 
-public partial class TaseDataHubMessageAdapter
+public partial class TaseDataHubMessageAdapter : IValidatableObject
 {
     private static readonly DataType _dailyCandles =
         TimeSpan.FromDays(1).TimeFrame().Immutable();
@@ -32,6 +32,9 @@ public partial class TaseDataHubMessageAdapter
     public override string[] AssociatedBoards { get; } =
         [BoardCodes.Tase];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(a => a.Key, a => a.Secret, a => a.Address, a => a.Scope);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -42,16 +45,10 @@ public partial class TaseDataHubMessageAdapter
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
         }
-        if (Key.IsEmpty())
-        {
-            throw new InvalidOperationException(
-                "TASE Data Hub OAuth client ID is not specified.");
-        }
-        if (Secret.IsEmpty())
-        {
-            throw new InvalidOperationException(
-                "TASE Data Hub OAuth client secret is not specified.");
-        }
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (Address is null ||
             !Address.IsAbsoluteUri ||
             Address.Scheme != Uri.UriSchemeHttps)

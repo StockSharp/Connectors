@@ -1,7 +1,12 @@
 namespace StockSharp.FXOpen;
 
-public partial class FXOpenMessageAdapter
+public partial class FXOpenMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> !WebApiId.IsEmpty() || !Key.IsEmpty() || !Secret.IsEmpty() || !OneTimePassword.IsEmpty()
+			? this.ValidateRequired(a => a.WebApiId, a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -10,12 +15,10 @@ public partial class FXOpenMessageAdapter
 		if (_restClient is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		ClearState();
-		var hasAnyCredential = !WebApiId.IsEmpty() || !Key.IsEmpty() || !Secret.IsEmpty() ||
-			!OneTimePassword.IsEmpty();
-		if (hasAnyCredential && (WebApiId.IsEmpty() || Key.IsEmpty() || Secret.IsEmpty()))
-			throw new InvalidOperationException(
-				"FXOpen Web API ID, key, and secret must be configured together.");
 		_restClient = new(Address, WebApiId, Key, Secret) { Parent = this };
 		try
 		{

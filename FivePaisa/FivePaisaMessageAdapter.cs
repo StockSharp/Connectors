@@ -1,6 +1,6 @@
 namespace StockSharp.FivePaisa;
 
-public partial class FivePaisaMessageAdapter
+public partial class FivePaisaMessageAdapter : IValidatableObject
 {
 	private FivePaisaRestClient _restClient;
 	private FivePaisaFeedClient _feedClient;
@@ -40,11 +40,19 @@ public partial class FivePaisaMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = ["NSE", "NFO", "CDS", "BSE", "BFO", "BCD", "MCX"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.AppKey, a => a.ClientCode, a => a.Token, a => a.RestEndpoint, a => a.HistoryEndpoint,
+			a => a.FeedWebSocketEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_restClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		_restClient = new(RestEndpoint, HistoryEndpoint, AppKey, ClientCode, Token) { Parent = this };
 		if (this.IsTransactional())

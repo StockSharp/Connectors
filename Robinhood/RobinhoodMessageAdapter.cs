@@ -1,6 +1,10 @@
 namespace StockSharp.Robinhood;
 
-public partial class RobinhoodMessageAdapter
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
+public partial class RobinhoodMessageAdapter : IValidatableObject
 {
 	private RobinhoodMcpClient _client;
 	private RobinhoodAccount[] _accounts = [];
@@ -41,15 +45,18 @@ public partial class RobinhoodMessageAdapter
 	public override bool IsAllDownloadingSupported(DataType dataType)
 		=> dataType == DataType.Transactions || dataType == DataType.PositionChanges;
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token, a => a.Address);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage message, CancellationToken cancellationToken)
 	{
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
 		if (_client is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Address is null)
-			throw new InvalidOperationException("Robinhood MCP address is not specified.");
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (PollingInterval <= TimeSpan.Zero)
 			throw new InvalidOperationException(LocalizedStrings.InvalidValue.Put(PollingInterval));
 

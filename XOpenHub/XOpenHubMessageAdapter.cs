@@ -1,6 +1,6 @@
 namespace StockSharp.XOpenHub;
 
-public partial class XOpenHubMessageAdapter
+public partial class XOpenHubMessageAdapter : IValidatableObject
 {
 	private sealed class CandleSubscription
 	{
@@ -56,6 +56,12 @@ public partial class XOpenHubMessageAdapter
 
 	private string PortfolioName => Login.IsEmpty(LocalizedStrings.XOpenHub);
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Login, a => a.Password,
+			IsDemo ? a => a.DemoCommandEndpoint : a => a.CommandEndpoint,
+			IsDemo ? a => a.DemoStreamEndpoint : a => a.StreamEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -63,9 +69,11 @@ public partial class XOpenHubMessageAdapter
 		if (_command != null || _stream != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		ClearState();
-		var commandEndpoint = (IsDemo ? DemoCommandEndpoint : CommandEndpoint)
-			.ThrowIfEmpty(IsDemo ? nameof(DemoCommandEndpoint) : nameof(CommandEndpoint));
+		var commandEndpoint = IsDemo ? DemoCommandEndpoint : CommandEndpoint;
 		var command = new XApiCommandClient(commandEndpoint) { Parent = this };
 		_command = command;
 		try
@@ -78,8 +86,7 @@ public partial class XOpenHubMessageAdapter
 					_symbols[symbol.Symbol] = symbol;
 			}
 
-			var streamEndpoint = (IsDemo ? DemoStreamEndpoint : StreamEndpoint)
-				.ThrowIfEmpty(IsDemo ? nameof(DemoStreamEndpoint) : nameof(StreamEndpoint));
+			var streamEndpoint = IsDemo ? DemoStreamEndpoint : StreamEndpoint;
 			var stream = new XApiStreamClient(streamEndpoint, command.StreamSessionId,
 				Math.Max(1, ReConnectionSettings.ReAttemptCount)) { Parent = this };
 			_stream = stream;

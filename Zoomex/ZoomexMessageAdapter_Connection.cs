@@ -2,9 +2,14 @@ namespace StockSharp.Zoomex;
 
 using Nito.AsyncEx;
 
-public partial class ZoomexMessageAdapter
+public partial class ZoomexMessageAdapter : IValidatableObject
 {
 	private readonly AsyncLock _publicSocketSync = new();
+
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> !Key.IsEmpty() || !Secret.IsEmpty()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
 
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
@@ -13,6 +18,9 @@ public partial class ZoomexMessageAdapter
 		if (_restClient is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		ClearState();
 		_restClient = new(RestEndpoint, Key, Secret)

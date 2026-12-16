@@ -1,7 +1,10 @@
 namespace StockSharp.Anchorage;
 
-public partial class AnchorageMessageAdapter
+public partial class AnchorageMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.ApiKey);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -9,6 +12,10 @@ public partial class AnchorageMessageAdapter
 		if (_restClient is not null || _socketClient is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (!MarketDataAccount.IsEmpty() && !MarketDataSubaccount.IsEmpty())
 			throw new InvalidOperationException(
 				"Only one Anchorage market-data account scope may be configured.");

@@ -1,6 +1,6 @@
 namespace StockSharp.Tiingo;
 
-public partial class TiingoMessageAdapter
+public partial class TiingoMessageAdapter : IValidatableObject
 {
 	private sealed class LiveSubscription
 	{
@@ -42,14 +42,21 @@ public partial class TiingoMessageAdapter
 	public override bool IsAllDownloadingSupported(DataType dataType)
 		=> dataType == DataType.Securities || dataType == DataType.News || dataType.IsTFCandles;
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Token, a => a.Address, a => a.IexWebSocketAddress, a => a.ForexWebSocketAddress,
+			a => a.CryptoWebSocketAddress, a => a.SupportedTickersAddress);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_rest != null || HasStreams())
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		ValidateUri(Address, Uri.UriSchemeHttps, "Tiingo REST address");
 		ValidateUri(IexWebSocketAddress, "wss", "Tiingo IEX WebSocket address");
 		ValidateUri(ForexWebSocketAddress, "wss", "Tiingo forex WebSocket address");

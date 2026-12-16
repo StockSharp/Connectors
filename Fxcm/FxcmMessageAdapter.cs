@@ -1,6 +1,6 @@
 namespace StockSharp.Fxcm;
 
-public partial class FxcmMessageAdapter
+public partial class FxcmMessageAdapter : IValidatableObject
 {
 	private sealed class MarketSubscription
 	{
@@ -65,13 +65,19 @@ public partial class FxcmMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = [FxcmExtensions.BoardCode];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token, IsDemo ? a => a.DemoWebSocketEndpoint : a => a.WebSocketEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_stream != null || _rest != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
-		_token = Token?.UnSecure().ThrowIfEmpty(nameof(Token));
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
+		_token = Token?.UnSecure();
 		var webSocketEndpoint = IsDemo ? DemoWebSocketEndpoint : WebSocketEndpoint;
 		_stream = new(webSocketEndpoint, _token, Math.Max(1, ReConnectionSettings.ReAttemptCount)) { Parent = this };
 		_stream.SessionConnected += OnSessionConnected;

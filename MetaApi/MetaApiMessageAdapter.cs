@@ -1,6 +1,6 @@
 namespace StockSharp.MetaApi;
 
-public partial class MetaApiMessageAdapter
+public partial class MetaApiMessageAdapter : IValidatableObject
 {
 	private enum MetaApiSubscriptionKind
 	{
@@ -100,6 +100,9 @@ public partial class MetaApiMessageAdapter
 			securityId.BoardCode.EqualsIgnoreCase(MetaApiExtensions.BoardCode) ||
 			securityId.IsAssociated(MetaApiExtensions.BoardCode);
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token, a => a.AccountId, a => a.Domain);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -107,11 +110,14 @@ public partial class MetaApiMessageAdapter
 		if (_rest is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		ClearState(true);
-		var accountId = AccountId.ThrowIfEmpty(nameof(AccountId));
-		var domain = Domain.ThrowIfEmpty(nameof(Domain));
+		var accountId = AccountId;
+		var domain = Domain;
 		var rest = new MetaApiRestClient(domain,
-			Token ?? throw new InvalidOperationException("MetaApi access token is required."),
+			Token,
 			Region, Math.Max(1, ReConnectionSettings.ReAttemptCount))
 		{
 			Parent = this,

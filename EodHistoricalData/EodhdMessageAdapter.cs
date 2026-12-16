@@ -1,6 +1,6 @@
 namespace StockSharp.EodHistoricalData;
 
-public partial class EodhdMessageAdapter
+public partial class EodhdMessageAdapter : IValidatableObject
 {
 	private sealed class LiveSubscription
 	{
@@ -48,16 +48,21 @@ public partial class EodhdMessageAdapter
 	public override bool IsAllDownloadingSupported(DataType dataType)
 		=> dataType == DataType.Securities || dataType == DataType.News || dataType.IsTFCandles;
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Token, a => a.StockExchange, a => a.Address, a => a.StockTradeWebSocketAddress,
+			a => a.StockQuoteWebSocketAddress, a => a.ForexWebSocketAddress, a => a.CryptoWebSocketAddress);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_rest != null || HasStreams())
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
-		if (StockExchange.IsEmpty())
-			throw new InvalidOperationException("EODHD stock exchange is not specified.");
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (MaxWebSocketSymbols <= 0)
 			throw new InvalidOperationException("EODHD WebSocket symbol limit must be positive.");
 		ValidateUri(Address, Uri.UriSchemeHttps, "EODHD REST address");

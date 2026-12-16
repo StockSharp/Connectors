@@ -1,6 +1,6 @@
 namespace StockSharp.CQG;
 
-public partial class CqgMessageAdapter
+public partial class CqgMessageAdapter : IValidatableObject
 {
 	private sealed class ContractRecord
 	{
@@ -86,17 +86,27 @@ public partial class CqgMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = ["CQG", "CME", "CBOT", "COMEX", "NYMEX", "ICE"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			Token.IsEmpty() ? a => a.Login : null,
+			Token.IsEmpty() ? a => a.Password : null,
+			Token.IsEmpty() ? a => a.ClientId : null,
+			Token.IsEmpty() ? a => a.PrivateLabel : null,
+			a => a.ClientVersion, a => a.Endpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		var token = Token?.UnSecure();
-		if (token.IsEmpty() && (Login.IsEmpty() || Password?.UnSecure().IsEmpty() != false))
-			throw new InvalidOperationException("CQG username and password or an access token are required.");
 		var logon = new Logon
 		{
-			ClientVersion = ClientVersion.ThrowIfEmpty(nameof(ClientVersion)),
+			ClientVersion = ClientVersion,
 			ProtocolVersionMajor = (uint)ProtocolVersionMajor.ProtocolVersionMajor,
 			ProtocolVersionMinor = (uint)ProtocolVersionMinor.ProtocolVersionMinor,
 			MaxCollapsingLevel = (uint)CollapsingLevel,
@@ -110,8 +120,8 @@ public partial class CqgMessageAdapter
 			logon.UserName = Login;
 			logon.Password = Password.UnSecure();
 			logon.OneTimePassword = OneTimePassword?.UnSecure() ?? string.Empty;
-			logon.PrivateLabel = PrivateLabel.ThrowIfEmpty(nameof(PrivateLabel));
-			logon.ClientAppId = ClientId.ThrowIfEmpty(nameof(ClientId));
+			logon.PrivateLabel = PrivateLabel;
+			logon.ClientAppId = ClientId;
 		}
 		_client = new(Endpoint, logon, ReConnectionSettings.ReAttemptCount) { Parent = this };
 		_client.MessageReceived += ProcessServerMessage;

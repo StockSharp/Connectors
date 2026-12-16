@@ -1,6 +1,6 @@
 namespace StockSharp.MasterLink;
 
-public partial class MasterLinkMessageAdapter
+public partial class MasterLinkMessageAdapter : IValidatableObject
 {
     private sealed class MarketSubscription
     {
@@ -115,6 +115,11 @@ public partial class MasterLinkMessageAdapter
     public override string[] AssociatedBoards { get; } =
         ["TWSE", "TPEX", "TWEMERGING", "TWSEODD", "TPEXODD"];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(
+            a => a.Login, a => a.Password, a => a.NodePath, a => a.GatewayDirectory,
+            a => a.CertificatePath, a => a.CertificatePassword);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -125,6 +130,10 @@ public partial class MasterLinkMessageAdapter
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
         }
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (AccountPollingInterval < TimeSpan.FromSeconds(5))
         {
             throw new ArgumentOutOfRangeException(

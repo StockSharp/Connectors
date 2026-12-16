@@ -1,7 +1,12 @@
 namespace StockSharp.DeltaExchangeIndia;
 
-public partial class DeltaExchangeIndiaMessageAdapter
+public partial class DeltaExchangeIndiaMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> !Key.IsEmpty() || !Secret.IsEmpty()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(
 		ConnectMessage connectMsg,
@@ -13,6 +18,10 @@ public partial class DeltaExchangeIndiaMessageAdapter
 			_privateWsClient is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (PrivatePollingInterval <= TimeSpan.Zero)
 			throw new InvalidOperationException(
 				"Delta Exchange India private polling interval " +

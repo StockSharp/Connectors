@@ -1,6 +1,6 @@
 namespace StockSharp.LemonMarkets;
 
-public partial class LemonMarketsMessageAdapter
+public partial class LemonMarketsMessageAdapter : IValidatableObject
 {
 	private LemonClient _client;
 	private LemonAccount _account;
@@ -61,17 +61,26 @@ public partial class LemonMarketsMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = [LemonMarketsExtensions.BoardCode];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.ApiKey, a => a.DataPrivacyPrincipal, a => a.DataPrivacyJustification,
+			IsDemo ? a => a.SandboxRestEndpoint : a => a.RestEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		ClearState();
 
-		var apiKey = ApiKey?.UnSecure().ThrowIfEmpty(nameof(ApiKey));
-		var principal = DataPrivacyPrincipal.ThrowIfEmpty(nameof(DataPrivacyPrincipal));
-		var justification = DataPrivacyJustification.ThrowIfEmpty(nameof(DataPrivacyJustification));
+		var apiKey = ApiKey?.UnSecure();
+		var principal = DataPrivacyPrincipal;
+		var justification = DataPrivacyJustification;
 		var restEndpoint = IsDemo ? SandboxRestEndpoint : RestEndpoint;
 		var client = new LemonClient(restEndpoint, apiKey, principal, justification,
 			Math.Max(1, ReConnectionSettings.ReAttemptCount))

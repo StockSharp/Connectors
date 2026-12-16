@@ -1,7 +1,12 @@
 namespace StockSharp.GmoCoin;
 
-public partial class GmoCoinMessageAdapter
+public partial class GmoCoinMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> !Key.IsEmpty() || !Secret.IsEmpty()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -10,9 +15,9 @@ public partial class GmoCoinMessageAdapter
 		if (_restClient is not null || _publicSocketClient is not null ||
 			_privateSocketClient is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Key.IsEmpty() != Secret.IsEmpty())
-			throw new InvalidOperationException(
-				"GMO Coin API key and secret must be configured together.");
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		ClearState();
 		await SendOutConnectionStateAsync(ConnectionStates.Connecting,

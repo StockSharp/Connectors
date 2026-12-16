@@ -1,6 +1,6 @@
 namespace StockSharp.Tradernet;
 
-public partial class TradernetMessageAdapter
+public partial class TradernetMessageAdapter : IValidatableObject
 {
     private sealed class MarketSubscription
     {
@@ -87,6 +87,9 @@ public partial class TradernetMessageAdapter
     /// <inheritdoc />
     public override bool IsSupportTransactionLog => true;
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(a => a.Key, a => a.Secret, a => a.Address, a => a.WebSocketAddress);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -97,6 +100,10 @@ public partial class TradernetMessageAdapter
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
         }
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (PollingInterval < TimeSpan.FromSeconds(1))
         {
             throw new InvalidOperationException(

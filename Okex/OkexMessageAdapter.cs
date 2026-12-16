@@ -1,8 +1,12 @@
 namespace StockSharp.Okex;
 
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
 using Nito.AsyncEx;
 
-public partial class OkexMessageAdapter
+public partial class OkexMessageAdapter : IValidatableObject
 {
 	/// <summary>
 	/// Possible time-frames.
@@ -122,20 +126,19 @@ public partial class OkexMessageAdapter
 
 	#endregion
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.IsTransactional()
+			? this.ValidateRequired(a => a.Key, a => a.Secret, a => a.Passphrase)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage msg, CancellationToken cancellationToken)
 	{
-		if (this.IsTransactional())
-		{
-			if (Key.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.KeyNotSpecified);
-
-			if (Secret.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
-		}
-
 		if (_httpClient != null || _publicPusherClient != null || _privatePusherClient != null || _businessPusherClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		_authenticator = new(Key, Secret, Passphrase, IsDemo);
 

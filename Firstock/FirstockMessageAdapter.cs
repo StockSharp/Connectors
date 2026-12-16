@@ -1,6 +1,6 @@
 namespace StockSharp.Firstock;
 
-public partial class FirstockMessageAdapter
+public partial class FirstockMessageAdapter : IValidatableObject
 {
     private static readonly TimeSpan[] _timeFrames =
     [
@@ -63,6 +63,14 @@ public partial class FirstockMessageAdapter
     /// <inheritdoc />
     public override string[] AssociatedBoards { get; } = ["NSE", "BSE", "NFO", "BFO"];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(
+            a => a.UserId,
+            Token.IsEmpty() ? a => a.Password : null,
+            Token.IsEmpty() ? a => a.VendorCode : null,
+            Token.IsEmpty() ? a => a.ApiKey : null,
+            a => a.Address, a => a.SymbolsAddress, a => a.WebSocketAddress);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -70,6 +78,10 @@ public partial class FirstockMessageAdapter
     {
         if (_restClient != null)
             throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (ReconnectAttempts < 0)
             throw new ArgumentOutOfRangeException(
                 nameof(ReconnectAttempts), ReconnectAttempts, "Reconnect attempts cannot be negative.");
@@ -83,7 +95,6 @@ public partial class FirstockMessageAdapter
             throw new ArgumentOutOfRangeException(
                 nameof(PollingInterval), PollingInterval, "Polling interval must be positive.");
 
-        UserId.ThrowIfEmpty(nameof(UserId));
         _restClient = new(UserId, Token, Address, SymbolsAddress) { Parent = this };
 
         try

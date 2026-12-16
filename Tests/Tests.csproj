@@ -118,7 +118,9 @@
     <ProjectReference Include="..\Exante\Exante.csproj" />
     <ProjectReference Include="..\Exmo\Exmo.csproj" />
     <ProjectReference Include="..\Extended\Extended.csproj" />
+    <ProjectReference Include="..\Dhan\Dhan.csproj" />
     <ProjectReference Include="..\FivePaisa\FivePaisa.csproj" />
+    <ProjectReference Include="..\Fyers\Fyers.csproj" />
 	<ProjectReference Include="..\FinamTrade\FinamTrade.csproj" />
     <ProjectReference Include="..\Firstock\Firstock.csproj" />
     <ProjectReference Include="..\Fireblocks\Fireblocks.csproj" />

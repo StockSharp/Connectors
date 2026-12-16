@@ -1,7 +1,11 @@
 namespace StockSharp.Tradovate;
 
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
 [OrderCondition(typeof(TradovateOrderCondition))]
-public partial class TradovateMessageAdapter
+public partial class TradovateMessageAdapter : IValidatableObject
 {
 	private TradovateClient _httpClient;
 	private TradovateSocketClient _marketSocket;
@@ -44,14 +48,25 @@ public partial class TradovateMessageAdapter
 	/// <inheritdoc />
 	public override bool IsReplaceCommandEditCurrent => true;
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Login, a => a.Password, a => a.Key, a => a.Secret, a => a.AppId, a => a.AppVersion,
+			a => a.DeviceId,
+			IsDemo ? a => a.DemoRestEndpoint : a => a.RestEndpoint,
+			this.IsMarketData() ? a => a.MarketWebSocketEndpoint : null,
+			this.IsTransactional() ? (IsDemo ? a => a.DemoAccountWebSocketEndpoint : a => a.AccountWebSocketEndpoint) : null);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_httpClient != null || _marketSocket != null || _accountSocket != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		_httpClient = new(
-			(IsDemo ? DemoRestEndpoint : RestEndpoint).ThrowIfEmpty(IsDemo ? nameof(DemoRestEndpoint) : nameof(RestEndpoint)),
+			IsDemo ? DemoRestEndpoint : RestEndpoint,
 			Login, Password, AppId, AppVersion, DeviceId, Key?.UnSecure(), Secret)
 		{
 			Parent = this,
@@ -60,7 +75,7 @@ public partial class TradovateMessageAdapter
 
 		if (this.IsMarketData())
 		{
-			_marketSocket = new(MarketWebSocketEndpoint.ThrowIfEmpty(nameof(MarketWebSocketEndpoint)), _httpClient.AccessToken, ReConnectionSettings.ReAttemptCount, ReConnectionSettings.WorkingTime) { Parent = this };
+			_marketSocket = new(MarketWebSocketEndpoint, _httpClient.AccessToken, ReConnectionSettings.ReAttemptCount, ReConnectionSettings.WorkingTime) { Parent = this };
 			_marketSocket.QuoteReceived += OnQuoteReceived;
 			_marketSocket.DomReceived += OnDomReceived;
 			_marketSocket.ChartReceived += OnChartReceived;
@@ -71,8 +86,7 @@ public partial class TradovateMessageAdapter
 
 		if (this.IsTransactional())
 		{
-			var accountEndpoint = (IsDemo ? DemoAccountWebSocketEndpoint : AccountWebSocketEndpoint)
-				.ThrowIfEmpty(IsDemo ? nameof(DemoAccountWebSocketEndpoint) : nameof(AccountWebSocketEndpoint));
+			var accountEndpoint = IsDemo ? DemoAccountWebSocketEndpoint : AccountWebSocketEndpoint;
 			_accountSocket = new(accountEndpoint, _httpClient.AccessToken, ReConnectionSettings.ReAttemptCount, ReConnectionSettings.WorkingTime) { Parent = this };
 			_accountSocket.EntityReceived += OnEntityReceived;
 			_accountSocket.Error += OnSocketError;

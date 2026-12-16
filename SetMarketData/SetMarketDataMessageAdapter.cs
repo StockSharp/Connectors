@@ -1,6 +1,6 @@
 namespace StockSharp.SetMarketData;
 
-public partial class SetMarketDataMessageAdapter
+public partial class SetMarketDataMessageAdapter : IValidatableObject
 {
     private static readonly HashSet<string> _markets =
         new(["SET", "MAI"], StringComparer.OrdinalIgnoreCase);
@@ -35,6 +35,9 @@ public partial class SetMarketDataMessageAdapter
     public override string[] AssociatedBoards { get; } =
         [BoardCodes.Set, SetMarketDataExtensions.IndexBoard];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(a => a.Token);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -45,11 +48,10 @@ public partial class SetMarketDataMessageAdapter
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
         }
-        if (Token.IsEmpty())
-        {
-            throw new InvalidOperationException(
-                LocalizedStrings.TokenNotSpecified);
-        }
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         ValidateHttpsAddress(Address, nameof(Address));
         _ = DataMode.ToApiPath();
 

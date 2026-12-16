@@ -1,6 +1,6 @@
 namespace StockSharp.StocksTrader;
 
-public partial class StocksTraderMessageAdapter
+public partial class StocksTraderMessageAdapter : IValidatableObject
 {
 	private sealed class NativeTarget
 	{
@@ -66,6 +66,9 @@ public partial class StocksTraderMessageAdapter
 			securityId.BoardCode.EqualsIgnoreCase(StocksTraderExtensions.BoardCode) ||
 			securityId.IsAssociated(StocksTraderExtensions.BoardCode);
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token, a => a.Address);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -73,9 +76,12 @@ public partial class StocksTraderMessageAdapter
 		if (_client is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		ClearState();
 		var client = new StocksTraderClient(Address,
-			Token ?? throw new InvalidOperationException("StocksTrader access token is required."),
+			Token,
 			Math.Max(1, ReConnectionSettings.ReAttemptCount))
 		{
 			Parent = this,

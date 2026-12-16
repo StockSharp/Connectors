@@ -1,7 +1,12 @@
 namespace StockSharp.Korbit;
 
-public partial class KorbitMessageAdapter
+public partial class KorbitMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> !Key.IsEmpty() || !Secret.IsEmpty()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -11,9 +16,10 @@ public partial class KorbitMessageAdapter
 			_privateSocketClient is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
-		if (Key.IsEmpty() != Secret.IsEmpty())
-			throw new InvalidOperationException(
-				"Korbit API key and HMAC secret must be configured together.");
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (AccountSequence <= 0)
 			throw new InvalidOperationException(
 				"Korbit account sequence must be positive.");

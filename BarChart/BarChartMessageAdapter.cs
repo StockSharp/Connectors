@@ -1,6 +1,8 @@
 ﻿namespace StockSharp.BarChart;
 
 using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
@@ -15,7 +17,7 @@ using StockSharp.Messages;
 
 using DataType = StockSharp.Messages.DataType;
 
-partial class BarChartMessageAdapter
+partial class BarChartMessageAdapter : IValidatableObject
 {
 	private const string _defaultTimeFormatRequest = "yyyyMMddHHmmss";
 	private HttpClient _httpClient;
@@ -37,18 +39,21 @@ partial class BarChartMessageAdapter
 	/// <inheritdoc />
 	public override bool IsSupportCandlesUpdates(MarketDataMessage subscription) => true;
 
-	/// <inheritdoc />
-	protected override ValueTask ConnectAsync(ConnectMessage msg, CancellationToken cancellationToken)
-	{
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token);
 
+	/// <inheritdoc />
+	protected override async ValueTask ConnectAsync(ConnectMessage msg, CancellationToken cancellationToken)
+	{
 		if (_httpClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		_httpClient = new HttpClient();
 
-		return SendOutMessageAsync(new ConnectMessage(), cancellationToken);
+		await SendOutMessageAsync(new ConnectMessage(), cancellationToken);
 	}
 
 	/// <inheritdoc />

@@ -1,6 +1,6 @@
 namespace StockSharp.Trading212;
 
-public partial class Trading212MessageAdapter
+public partial class Trading212MessageAdapter : IValidatableObject
 {
 	private Trading212Client _client;
 	private Trading212AccountSummary _account;
@@ -47,6 +47,9 @@ public partial class Trading212MessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = [Trading212Extensions.BoardCode];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Key, a => a.Secret, IsDemo ? a => a.DemoRestEndpoint : a => a.RestEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -54,10 +57,13 @@ public partial class Trading212MessageAdapter
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
-		var apiKey = Key?.UnSecure().ThrowIfEmpty(nameof(Key));
-		var apiSecret = Secret?.UnSecure().ThrowIfEmpty(nameof(Secret));
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
+		var apiKey = Key?.UnSecure();
+		var apiSecret = Secret?.UnSecure();
 		var client = new Trading212Client(apiKey, apiSecret,
-			(IsDemo ? DemoRestEndpoint : RestEndpoint).ThrowIfEmpty(IsDemo ? nameof(DemoRestEndpoint) : nameof(RestEndpoint)),
+			IsDemo ? DemoRestEndpoint : RestEndpoint,
 			Math.Max(1, ReConnectionSettings.ReAttemptCount))
 		{
 			Parent = this,

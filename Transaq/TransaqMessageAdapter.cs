@@ -5,7 +5,7 @@ using System.Threading.Channels;
 using ConnectMessage = Messages.ConnectMessage;
 using DisconnectMessage = Messages.DisconnectMessage;
 
-partial class TransaqMessageAdapter
+partial class TransaqMessageAdapter : IValidatableObject
 {
 	static class ExtendedMessageTypes
 	{
@@ -216,9 +216,15 @@ partial class TransaqMessageAdapter
 		await SendOutMessageAsync(new ResetMessage(), cancellationToken);
 	}
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Login, a => a.Password);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		await Connect(cancellationToken);
 	}
 
@@ -272,11 +278,7 @@ partial class TransaqMessageAdapter
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
-		if (Login.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.LoginNotSpecified);
 
-		if (Password.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.PasswordNotSpecified);
 
 		var dllPath = DllPath;
 

@@ -1,6 +1,6 @@
 namespace StockSharp.DukasCopyJForex;
 
-public partial class DukasCopyJForexMessageAdapter
+public partial class DukasCopyJForexMessageAdapter : IValidatableObject
 {
 	private sealed class MarketSubscription
 	{
@@ -68,6 +68,9 @@ public partial class DukasCopyJForexMessageAdapter
 	public override IEnumerable<Level1Fields> CandlesBuildFrom { get; } =
 		[Level1Fields.BestBidPrice, Level1Fields.BestAskPrice];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Login, a => a.Password, IsDemo ? a => a.DemoAddress : a => a.LiveAddress);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -75,8 +78,11 @@ public partial class DukasCopyJForexMessageAdapter
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
-		var userName = Login.ThrowIfEmpty(nameof(Login));
-		var password = Password?.UnSecure().ThrowIfEmpty(nameof(Password));
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
+		var userName = Login;
+		var password = Password?.UnSecure();
 		_client = new(BridgePort, BridgeJarPath);
 		_client.TickReceived += ProcessTick;
 		_client.BarReceived += ProcessBar;

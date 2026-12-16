@@ -1,6 +1,6 @@
 namespace StockSharp.Primary;
 
-public partial class PrimaryMessageAdapter
+public partial class PrimaryMessageAdapter : IValidatableObject
 {
     private PrimaryRestClient _rest;
     private PrimarySocketClient _socket;
@@ -43,6 +43,13 @@ public partial class PrimaryMessageAdapter
     /// <inheritdoc />
     public override bool IsSupportTransactionLog => true;
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(
+            Token.IsEmpty() ? a => a.Login : null,
+            Token.IsEmpty() ? a => a.Password : null,
+            a => a.DefaultMarket,
+            IsDemo ? a => a.SandboxRestAddress : a => a.RestAddress);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -53,6 +60,10 @@ public partial class PrimaryMessageAdapter
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
         }
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (AccountPollingInterval < TimeSpan.FromSeconds(5))
         {
             throw new ArgumentOutOfRangeException(
@@ -74,7 +85,6 @@ public partial class PrimaryMessageAdapter
                 MarketDataLevel,
                 "Primary market-data level must be between 1 and 5.");
         }
-        DefaultMarket.ThrowIfEmpty(nameof(DefaultMarket));
 
         _rest = new(
             IsDemo ? SandboxRestAddress : RestAddress,

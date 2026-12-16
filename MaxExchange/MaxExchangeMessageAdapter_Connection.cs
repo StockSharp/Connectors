@@ -1,7 +1,12 @@
 namespace StockSharp.MaxExchange;
 
-public partial class MaxExchangeMessageAdapter
+public partial class MaxExchangeMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> !Key.IsEmpty() || !Secret.IsEmpty()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(
 		ConnectMessage connectMsg, CancellationToken cancellationToken)
@@ -11,16 +16,8 @@ public partial class MaxExchangeMessageAdapter
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
 
-		var configured = new[]
-		{
-			!Key.IsEmpty(),
-			!Secret.IsEmpty(),
-		};
-		if (configured.Any(static value => value) &&
-			!configured.All(static value => value))
-			throw new InvalidOperationException(
-				"MAX Exchange API key and secret must be " +
-					"configured together.");
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		ClearState();
 		await SendOutConnectionStateAsync(ConnectionStates.Connecting,

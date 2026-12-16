@@ -1,6 +1,6 @@
 namespace StockSharp.Ppi;
 
-public partial class PpiMessageAdapter
+public partial class PpiMessageAdapter : IValidatableObject
 {
     private PpiRestClient _rest;
     private PpiStreamingClient _stream;
@@ -45,6 +45,11 @@ public partial class PpiMessageAdapter
     public override string[] AssociatedBoards { get; } =
         ["BYMA", "ROFEX", "NYSE", "NASDAQ", "OTC"];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(
+            a => a.Key, a => a.Secret, a => a.AuthorizedClient,
+            IsDemo ? a => a.SandboxRestAddress : a => a.RestAddress);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -53,6 +58,10 @@ public partial class PpiMessageAdapter
         if (_rest != null)
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (AccountPollingInterval <= TimeSpan.Zero)
         {
             throw new ArgumentOutOfRangeException(

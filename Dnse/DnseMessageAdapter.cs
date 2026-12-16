@@ -1,6 +1,6 @@
 namespace StockSharp.Dnse;
 
-public partial class DnseMessageAdapter
+public partial class DnseMessageAdapter : IValidatableObject
 {
     private sealed class MarketSubscription
     {
@@ -93,6 +93,11 @@ public partial class DnseMessageAdapter
     public override string[] AssociatedBoards { get; } =
         ["HOSE", "HNX", "UPCOM"];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(
+            a => a.Key, a => a.Secret, a => a.DefaultBoardId, a => a.ApiVersion, a => a.DateHeaderName,
+            a => a.RestAddress, a => a.WebSocketAddress);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -103,6 +108,10 @@ public partial class DnseMessageAdapter
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
         }
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (AccountPollingInterval < TimeSpan.FromSeconds(5))
         {
             throw new ArgumentOutOfRangeException(
@@ -124,7 +133,6 @@ public partial class DnseMessageAdapter
                 MarketDataPriceMultiplier,
                 "DNSE market-data price multiplier must be positive.");
         }
-        DefaultBoardId.ThrowIfEmpty(nameof(DefaultBoardId));
 
         _rest = new(
             RestAddress,

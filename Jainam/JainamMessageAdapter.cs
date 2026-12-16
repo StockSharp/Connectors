@@ -1,6 +1,6 @@
 namespace StockSharp.Jainam;
 
-public partial class JainamMessageAdapter
+public partial class JainamMessageAdapter : IValidatableObject
 {
     private JainamRestClient _restClient;
     private JainamSocketClient _socketClient;
@@ -48,6 +48,13 @@ public partial class JainamMessageAdapter
     public override string[] AssociatedBoards { get; } =
         ["NSE", "BSE", "NFO", "BFO", "CDS", "BCD", "MCX"];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(
+            Token.IsEmpty() ? a => a.UserId : null,
+            Token.IsEmpty() ? a => a.AuthCode : null,
+            Token.IsEmpty() ? a => a.ApiSecret : null,
+            a => a.RestAddress, a => a.InstrumentAddress);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -55,6 +62,10 @@ public partial class JainamMessageAdapter
     {
         if (_restClient != null)
             throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (PollingInterval <= TimeSpan.Zero)
         {
             throw new ArgumentOutOfRangeException(
@@ -69,13 +80,6 @@ public partial class JainamMessageAdapter
                 ReconnectAttempts,
                 "Reconnect attempts cannot be negative.");
         }
-        if (Token.IsEmpty())
-        {
-            UserId.ThrowIfEmpty(nameof(UserId));
-            AuthCode.ThrowIfEmpty(nameof(AuthCode));
-            ApiSecret.ThrowIfEmpty(nameof(ApiSecret));
-        }
-
         _restClient = new(RestAddress, InstrumentAddress)
         {
             Parent = this,

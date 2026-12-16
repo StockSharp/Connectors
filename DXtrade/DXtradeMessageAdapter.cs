@@ -1,7 +1,11 @@
 namespace StockSharp.DXtrade;
 
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
 [OrderCondition(typeof(DXtradeOrderCondition))]
-public partial class DXtradeMessageAdapter
+public partial class DXtradeMessageAdapter : IValidatableObject
 {
 	private HttpClient _httpClient;
 	private PublicSocketClient _publicClient;
@@ -117,22 +121,22 @@ public partial class DXtradeMessageAdapter
 		await SendOutMessageAsync(new ResetMessage(), cancellationToken);
 	}
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Address,
+			this.IsTransactional() ? a => a.Login : null,
+			this.IsTransactional() ? a => a.Password : null);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
-		if (this.IsTransactional())
-		{
-			if (Login.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.LoginNotSpecified);
-
-			if (Password.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.PasswordNotSpecified);
-		}
-
 		if (_httpClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
-		var host = Address.ThrowIfEmpty(nameof(Address)).Trim().TrimEnd('/');
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
+		var host = Address.Trim().TrimEnd('/');
 
 		if (host.EqualsIgnoreCase(_retiredLiveAddress))
 			throw new InvalidOperationException($"The global DXtrade live address '{_retiredLiveAddress}' is retired. Specify the address provided by the broker.");

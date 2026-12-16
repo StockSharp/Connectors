@@ -2,7 +2,7 @@ namespace StockSharp.RavenPack;
 
 sealed record RavenPackResolvedSecurity(string EntityId, SecurityMessage Security);
 
-public partial class RavenPackMessageAdapter
+public partial class RavenPackMessageAdapter : IValidatableObject
 {
 	private sealed class LiveNewsSubscription
 	{
@@ -33,16 +33,20 @@ public partial class RavenPackMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = [RavenPackExtensions.BoardCode];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token, a => a.DatasetId, a => a.Address, a => a.FeedAddress);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_rest != null || _feed != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		DatasetId = DatasetId?.Trim();
-		DatasetId.ThrowIfEmpty(nameof(DatasetId));
 		ValidateAddress(Address, nameof(Address));
 		ValidateAddress(FeedAddress, nameof(FeedAddress));
 		if (MaxRecords is <= 0 or > 10000)

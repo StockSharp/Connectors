@@ -1,6 +1,6 @@
 namespace StockSharp.Marquee;
 
-public partial class MarqueeMessageAdapter
+public partial class MarqueeMessageAdapter : IValidatableObject
 {
 	private const string _boardCode = "MARQ";
 	private static readonly DataType _dailyCandles = TimeSpan.FromDays(1).TimeFrame().Immutable();
@@ -25,17 +25,21 @@ public partial class MarqueeMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = [_boardCode];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Key, a => a.Secret,
+			IsDemo ? a => a.DemoRestEndpoint : a => a.RestEndpoint,
+			IsDemo ? a => a.DemoOAuthEndpoint : a => a.OAuthEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Key.IsEmpty())
-			throw new InvalidOperationException(
-				$"{LocalizedStrings.Key}: {LocalizedStrings.InvalidValue}.");
-		if (Secret.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		var restEndpoint = IsDemo ? DemoRestEndpoint : RestEndpoint;
 		var oauthEndpoint = IsDemo ? DemoOAuthEndpoint : OAuthEndpoint;

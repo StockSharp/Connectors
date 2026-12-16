@@ -1,7 +1,12 @@
 namespace StockSharp.Coinhako;
 
-public partial class CoinhakoMessageAdapter
+public partial class CoinhakoMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> !Key.IsEmpty() || !Secret.IsEmpty()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -9,9 +14,9 @@ public partial class CoinhakoMessageAdapter
 		if (_restClient is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
-		if (Key.IsEmpty() != Secret.IsEmpty())
-			throw new InvalidOperationException(
-				"Coinhako public and private API keys must be configured together.");
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		ClearState();
 		var client = new CoinhakoRestClient(RestEndpoint, Key, Secret)

@@ -1,6 +1,10 @@
 namespace StockSharp.Dhan;
 
-public partial class DhanMessageAdapter
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
+public partial class DhanMessageAdapter : IValidatableObject
 {
 	private DhanRestClient _restClient;
 	private DhanMarketDataClient _marketClient;
@@ -41,11 +45,20 @@ public partial class DhanMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = ["IDX_I", "NSE_EQ", "NSE_FNO", "NSE_CURRENCY", "BSE_EQ", "BSE_FNO", "BSE_CURRENCY", "MCX_COMM"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.ClientId, a => a.Token, a => a.RestEndpoint, a => a.InstrumentEndpoint,
+			this.IsMarketData() ? a => a.MarketWebSocketEndpoint : null,
+			this.IsTransactional() ? a => a.OrderWebSocketEndpoint : null);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_restClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		_restClient = new(RestEndpoint, InstrumentEndpoint, ClientId, Token) { Parent = this };
 

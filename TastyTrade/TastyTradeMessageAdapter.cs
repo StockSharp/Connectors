@@ -1,6 +1,10 @@
 namespace StockSharp.TastyTrade;
 
-public partial class TastyTradeMessageAdapter
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
+public partial class TastyTradeMessageAdapter : IValidatableObject
 {
 	private TastyTradeClient _client;
 	private TastyTradeMarketStreamer _marketStreamer;
@@ -43,13 +47,17 @@ public partial class TastyTradeMessageAdapter
 	/// <inheritdoc />
 	public override bool IsReplaceCommandEditCurrent => true;
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Token, a => a.ClientSecret,
+			IsDemo ? a => a.DemoRestEndpoint : a => a.RestEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage message, CancellationToken cancellationToken)
 	{
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
-		if (ClientSecret.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (Scopes == TastyTradeScopes.None)
 			throw new InvalidOperationException("tastytrade OAuth scopes are not specified.");
 		if (_client is not null)

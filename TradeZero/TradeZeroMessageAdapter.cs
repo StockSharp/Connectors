@@ -1,7 +1,11 @@
 namespace StockSharp.TradeZero;
 
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
 [OrderCondition(typeof(TradeZeroOrderCondition))]
-public partial class TradeZeroMessageAdapter
+public partial class TradeZeroMessageAdapter : IValidatableObject
 {
 	private TradeZeroClient _httpClient;
 	private TradeZeroSocketClient _portfolioSocket;
@@ -44,11 +48,19 @@ public partial class TradeZeroMessageAdapter
 	/// <inheritdoc />
 	public override bool IsReplaceCommandEditCurrent => false;
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Key, a => a.Secret, a => a.RestEndpoint,
+			this.IsTransactional() ? a => a.WebSocketEndpoint : null);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_httpClient != null || _portfolioSocket != null || _pnlSocket != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		_httpClient = new(Key.UnSecure(), Secret, RestEndpoint) { Parent = this };
 		await _httpClient.GetAccounts(cancellationToken);

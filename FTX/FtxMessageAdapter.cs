@@ -1,6 +1,10 @@
 namespace StockSharp.FTX;
 
-public partial class FtxMessageAdapter
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
+public partial class FtxMessageAdapter : IValidatableObject
 {
 	private FtxRestClient _restClient;
 	private FtxWebSocketClient _wsClient;
@@ -93,20 +97,19 @@ public partial class FtxMessageAdapter
 		return SendOutMessageAsync(new ResetMessage(), cancellationToken);
 	}
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.IsTransactional()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
-	protected override ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
+	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
-		if (this.IsTransactional())
-		{
-			if (Key.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.KeyNotSpecified);
-
-			if (Secret.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
-		}
-
 		if (_restClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		if (_wsClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
@@ -115,7 +118,7 @@ public partial class FtxMessageAdapter
 		_wsClient = new(WebSocketEndpoint, Key, Secret, SubaccountName, ReConnectionSettings.ReAttemptCount, ReConnectionSettings.WorkingTime) { Parent = this };
 
 		SubscribeWsClient();
-		return _wsClient.Connect(cancellationToken);
+		await _wsClient.Connect(cancellationToken);
 	}
 
 	/// <inheritdoc />

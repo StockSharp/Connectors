@@ -1,6 +1,6 @@
 namespace StockSharp.FactSet;
 
-public partial class FactSetMessageAdapter
+public partial class FactSetMessageAdapter : IValidatableObject
 {
 	private const string _boardCode = "FACTSET";
 	private static readonly DataType _dailyCandles = TimeSpan.FromDays(1).TimeFrame().Immutable();
@@ -25,6 +25,12 @@ public partial class FactSetMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = [_boardCode];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			AuthenticationMode == FactSetAuthenticationModes.ApiKey ? a => a.Login : null,
+			AuthenticationMode == FactSetAuthenticationModes.ApiKey ? a => a.Password : null,
+			AuthenticationMode == FactSetAuthenticationModes.OAuth ? a => a.OAuthConfigFile : null);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -32,22 +38,11 @@ public partial class FactSetMessageAdapter
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
-		switch (AuthenticationMode)
-		{
-			case FactSetAuthenticationModes.ApiKey:
-				if (Login.IsEmpty())
-					throw new InvalidOperationException(LocalizedStrings.LoginNotSpecified);
-				if (Password.IsEmpty())
-					throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
-				break;
-			case FactSetAuthenticationModes.OAuth:
-				if (OAuthConfigFile.IsEmpty())
-					throw new InvalidOperationException(
-						$"{LocalizedStrings.File}: {LocalizedStrings.InvalidValue}.");
-				break;
-			default:
-				throw new ArgumentOutOfRangeException(nameof(AuthenticationMode), AuthenticationMode, null);
-		}
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
+		if (!Enum.IsDefined(AuthenticationMode))
+			throw new ArgumentOutOfRangeException(nameof(AuthenticationMode), AuthenticationMode, null);
 
 		var client = new FactSetClient(RestEndpoint, OAuthDiscoveryEndpoint, AuthenticationMode, Login, Password.UnSecure(), OAuthConfigFile)
 		{

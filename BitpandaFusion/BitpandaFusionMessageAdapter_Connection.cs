@@ -1,7 +1,10 @@
 namespace StockSharp.BitpandaFusion;
 
-public partial class BitpandaFusionMessageAdapter
+public partial class BitpandaFusionMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token, a => a.Address);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -9,9 +12,10 @@ public partial class BitpandaFusionMessageAdapter
 		_ = connectMsg;
 		if (_restClient is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(
-				"Bitpanda Fusion API key is not specified.");
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (Address is null || !Address.IsAbsoluteUri ||
 			!Address.Scheme.EqualsIgnoreCase(Uri.UriSchemeHttps))
 		{

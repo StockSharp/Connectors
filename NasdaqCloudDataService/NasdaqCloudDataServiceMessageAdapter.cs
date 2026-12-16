@@ -1,6 +1,6 @@
 namespace StockSharp.NasdaqCloudDataService;
 
-public partial class NasdaqCloudDataServiceMessageAdapter
+public partial class NasdaqCloudDataServiceMessageAdapter : IValidatableObject
 {
 	private const string _equityBoard = "NCDS";
 	private const string _indexBoard = "NCDSIDX";
@@ -30,16 +30,19 @@ public partial class NasdaqCloudDataServiceMessageAdapter
 	public override string[] AssociatedBoards { get; } =
 		[_equityBoard, _indexBoard, _etpBoard, _optionBoard];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Login, a => a.Password, a => a.Address);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Login.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.LoginNotSpecified);
-		if (Password.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.PasswordNotSpecified);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (Address == null || !Address.IsAbsoluteUri)
 			throw new InvalidOperationException(
 				"Nasdaq Cloud customer-specific API address must be absolute.");

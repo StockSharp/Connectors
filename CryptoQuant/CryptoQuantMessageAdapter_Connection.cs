@@ -1,15 +1,20 @@
 namespace StockSharp.CryptoQuant;
 
-public partial class CryptoQuantMessageAdapter
+public partial class CryptoQuantMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage message,
 		CancellationToken cancellationToken)
 	{
 		if (_rest is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		_ = PriceTimeFrame.ToWindow();
 
 		var client = new CryptoQuantRestClient(ApiEndpoint, Token, RequestInterval)

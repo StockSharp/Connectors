@@ -1,15 +1,22 @@
 namespace StockSharp.CoinGecko;
 
-public partial class CoinGeckoMessageAdapter
+public partial class CoinGeckoMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> Tier != CoinGeckoApiTiers.Demo
+			? this.ValidateRequired(a => a.Token)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage message,
 		CancellationToken cancellationToken)
 	{
 		if (_rest is not null || _socket is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Tier != CoinGeckoApiTiers.Demo && Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		QuoteCurrency = CoinGeckoExtensions.NormalizeCurrency(QuoteCurrency);
 		ValidateSocketEndpoint(SocketEndpoint);
 		_rest = new(ApiEndpoint, Tier, Token, RequestInterval)

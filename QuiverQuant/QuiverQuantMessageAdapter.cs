@@ -1,6 +1,6 @@
 namespace StockSharp.QuiverQuant;
 
-public partial class QuiverQuantMessageAdapter
+public partial class QuiverQuantMessageAdapter : IValidatableObject
 {
     private QuiverQuantRestClient _client;
     private string _corporateDonorCycle;
@@ -25,6 +25,9 @@ public partial class QuiverQuantMessageAdapter
     public override string[] AssociatedBoards { get; } =
         [QuiverQuantExtensions.DefaultBoard];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(a => a.Token, a => a.Address);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -35,11 +38,10 @@ public partial class QuiverQuantMessageAdapter
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
         }
-        if (Token.IsEmpty())
-        {
-            throw new InvalidOperationException(
-                LocalizedStrings.TokenNotSpecified);
-        }
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (Address is null ||
             !Address.IsAbsoluteUri ||
             Address.Scheme != Uri.UriSchemeHttps)

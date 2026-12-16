@@ -1,6 +1,6 @@
 namespace StockSharp.TradeLocker;
 
-public partial class TradeLockerMessageAdapter
+public partial class TradeLockerMessageAdapter : IValidatableObject
 {
 	private TradeLockerClient _client;
 	private TradeLockerAccount _account;
@@ -36,12 +36,20 @@ public partial class TradeLockerMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = [BoardCodes.Fxcm];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Login, a => a.Password, a => a.Server,
+			IsDemo ? a => a.DemoRestEndpoint : a => a.RestEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		ClearState();
 		var client = new TradeLockerClient(IsDemo ? DemoRestEndpoint : RestEndpoint,

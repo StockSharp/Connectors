@@ -1,7 +1,10 @@
 namespace StockSharp.Settrade;
 
-public partial class SettradeMessageAdapter
+public partial class SettradeMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Key, a => a.Secret);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(
 		ConnectMessage connectMsg, CancellationToken cancellationToken)
@@ -9,12 +12,10 @@ public partial class SettradeMessageAdapter
 		if (_restClient is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
-		if (Key.IsEmpty())
-			throw new InvalidOperationException(
-				LocalizedStrings.KeyNotSpecified);
-		if (Secret.IsEmpty())
-			throw new InvalidOperationException(
-				LocalizedStrings.SecretNotSpecified);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		await SendOutConnectionStateAsync(ConnectionStates.Connecting,
 			cancellationToken);
 		try

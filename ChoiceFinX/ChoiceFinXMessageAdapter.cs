@@ -1,6 +1,6 @@
 namespace StockSharp.ChoiceFinX;
 
-public partial class ChoiceFinXMessageAdapter
+public partial class ChoiceFinXMessageAdapter : IValidatableObject
 {
     private ChoiceFinXRestClient _restClient;
     private ChoiceFinXSocketClient _socketClient;
@@ -80,6 +80,9 @@ public partial class ChoiceFinXMessageAdapter
         "ICEX",
     ];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(a => a.Token, a => a.AuthorizationHeader, a => a.Address);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -90,11 +93,10 @@ public partial class ChoiceFinXMessageAdapter
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
         }
-        if (Token.IsEmpty())
-        {
-            throw new InvalidOperationException(
-                "Choice FinX API key or Session ID is required.");
-        }
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (PollingInterval <= TimeSpan.Zero)
         {
             throw new InvalidOperationException(

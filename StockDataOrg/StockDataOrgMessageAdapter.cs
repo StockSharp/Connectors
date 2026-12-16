@@ -1,6 +1,6 @@
 namespace StockSharp.StockDataOrg;
 
-public partial class StockDataOrgMessageAdapter
+public partial class StockDataOrgMessageAdapter : IValidatableObject
 {
     private StockDataOrgRestClient _client;
     private TimeZoneInfo _quoteTimeZone;
@@ -27,6 +27,9 @@ public partial class StockDataOrgMessageAdapter
     public override string[] AssociatedBoards { get; } =
         [StockDataOrgExtensions.DefaultBoard];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(a => a.Token, a => a.Address);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -37,11 +40,10 @@ public partial class StockDataOrgMessageAdapter
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
         }
-        if (Token.IsEmpty())
-        {
-            throw new InvalidOperationException(
-                LocalizedStrings.TokenNotSpecified);
-        }
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (Address is null ||
             !Address.IsAbsoluteUri ||
             Address.Scheme != Uri.UriSchemeHttps)

@@ -1,5 +1,6 @@
 namespace StockSharp.ETrade;
 
+using System.Collections.Generic;
 using System;
 using System.ComponentModel.DataAnnotations;
 using System.Net.Http;
@@ -32,7 +33,7 @@ using DataType = StockSharp.Messages.DataType;
 	Description = LocalizedStrings.StockConnectorKey,
 	GroupName = LocalizedStrings.AmericaKey)]
 [MessageAdapterCategory(MessageAdapterCategories.US | MessageAdapterCategories.Transactions | MessageAdapterCategories.Level1 | MessageAdapterCategories.Stock)]
-public partial class ETradeMessageAdapter : MessageAdapter, IKeySecretAdapter, IDemoAdapter, ITokenAdapter
+public partial class ETradeMessageAdapter : MessageAdapter, IKeySecretAdapter, IDemoAdapter, ITokenAdapter, IValidatableObject
 {
 	private HttpClient _client;
 
@@ -48,22 +49,51 @@ public partial class ETradeMessageAdapter : MessageAdapter, IKeySecretAdapter, I
 	}
 
 	/// <inheritdoc />
+	[Display(
+		ResourceType = typeof(LocalizedStrings),
+		Name = LocalizedStrings.ApiKeyKey,
+		GroupName = LocalizedStrings.ConnectionKey,
+		Order = 0)]
 	[BasicSetting]
 	public SecureString Key { get; set; }
+
 	/// <inheritdoc />
+	[Display(
+		ResourceType = typeof(LocalizedStrings),
+		Name = LocalizedStrings.ApiSecretKey,
+		GroupName = LocalizedStrings.ConnectionKey,
+		Order = 1)]
 	[BasicSetting]
 	public SecureString Secret { get; set; }
+
 	/// <summary>
 	/// OAuth access token.
 	/// </summary>
+	[Display(
+		ResourceType = typeof(LocalizedStrings),
+		Name = LocalizedStrings.AccessTokenKey,
+		GroupName = LocalizedStrings.ConnectionKey,
+		Order = 2)]
 	[BasicSetting]
 	public SecureString Token { get; set; }
+
 	/// <summary>
 	/// OAuth access token secret.
 	/// </summary>
+	[Display(
+		ResourceType = typeof(LocalizedStrings),
+		Name = LocalizedStrings.SecretKeyLabelKey,
+		GroupName = LocalizedStrings.ConnectionKey,
+		Order = 3)]
 	[BasicSetting]
 	public SecureString AccessSecret { get; set; }
+
 	/// <inheritdoc />
+	[Display(
+		ResourceType = typeof(LocalizedStrings),
+		Name = LocalizedStrings.DemoKey,
+		GroupName = LocalizedStrings.ConnectionKey,
+		Order = 4)]
 	[BasicSetting]
 	public bool IsDemo { get; set; }
 
@@ -87,11 +117,17 @@ public partial class ETradeMessageAdapter : MessageAdapter, IKeySecretAdapter, I
 
 	private Uri BaseAddress => new(IsDemo ? SandboxRestEndpoint : RestEndpoint);
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Key, a => a.Secret, a => a.Token, a => a.AccessSecret,
+			IsDemo ? a => a.SandboxRestEndpoint : a => a.RestEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage message, CancellationToken cancellationToken)
 	{
-		if (Key.IsEmpty() || Secret.IsEmpty() || Token.IsEmpty() || AccessSecret.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		_client = new() { BaseAddress = BaseAddress };
 		await base.ConnectAsync(message, cancellationToken);
 	}

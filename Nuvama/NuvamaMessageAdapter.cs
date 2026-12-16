@@ -1,6 +1,6 @@
 namespace StockSharp.Nuvama;
 
-public partial class NuvamaMessageAdapter
+public partial class NuvamaMessageAdapter : IValidatableObject
 {
     private NuvamaRestClient _restClient;
     private NuvamaStreamClient _streamClient;
@@ -51,6 +51,13 @@ public partial class NuvamaMessageAdapter
     public override string[] AssociatedBoards { get; } =
         ["NSE", "BSE", "NFO", "BFO", "CDS", "MCX", "NCDEX"];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(
+            a => a.Key, a => a.AppIdKey,
+            VendorToken.IsEmpty() ? a => a.Secret : null,
+            Token.IsEmpty() ? a => a.RequestId : null,
+            a => a.RestAddress, a => a.InstrumentAddress);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -59,6 +66,10 @@ public partial class NuvamaMessageAdapter
         if (_restClient != null)
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (PollingInterval <= TimeSpan.Zero)
         {
             throw new ArgumentOutOfRangeException(

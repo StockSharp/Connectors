@@ -1,15 +1,20 @@
 namespace StockSharp.Amberdata;
 
-public partial class AmberdataMessageAdapter
+public partial class AmberdataMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage message,
 		CancellationToken cancellationToken)
 	{
 		if (_rest is not null || _socket is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		ExchangeFilter = AmberdataExtensions.NormalizeExchange(ExchangeFilter);
 		ValidateSocketEndpoint(SocketEndpoint);
 		_rest = new(ApiEndpoint, Token, RequestInterval)

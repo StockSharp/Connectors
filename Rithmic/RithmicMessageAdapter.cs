@@ -1,6 +1,10 @@
 namespace StockSharp.Rithmic;
 
-public partial class RithmicMessageAdapter
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
+public partial class RithmicMessageAdapter : IValidatableObject
 {
 	private SocketClient _tickerClient;
 	private SocketClient _orderClient;
@@ -51,14 +55,14 @@ public partial class RithmicMessageAdapter
 			await _pnlClient.SendAsync(hb, cancellationToken);
 	}
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Login, a => a.Password, a => a.SystemName, a => a.ServerAddress);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
-		if (Login.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.LoginNotSpecified);
-
-		if (ServerAddress.IsEmpty())
-			throw new InvalidOperationException("Server address is not specified.");
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		// Connect Ticker Plant for market data
 		if (this.IsMarketData())

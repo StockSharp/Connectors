@@ -1,6 +1,6 @@
 namespace StockSharp.KabuStation;
 
-public partial class KabuStationMessageAdapter
+public partial class KabuStationMessageAdapter : IValidatableObject
 {
 	private sealed class MarketSubscription
 	{
@@ -70,11 +70,20 @@ public partial class KabuStationMessageAdapter
 	public override string[] AssociatedBoards { get; } =
 		[BoardCodes.Tse, "NAGOYA", "FUKUOKA", "SAPPORO", "OSE", "OSE-DAY", "OSE-NIGHT", "KABU-SOR", "TSEPLUS"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.ApiPassword,
+			IsDemo ? a => a.DemoRestEndpoint : a => a.RestEndpoint,
+			IsDemo ? a => a.DemoWebSocketEndpoint : a => a.WebSocketEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_rest != null || _socket != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		var attempts = Math.Max(1, ReConnectionSettings.ReAttemptCount);
 		_rest = new(ApiPassword, IsDemo ? DemoRestEndpoint : RestEndpoint, attempts) { Parent = this };

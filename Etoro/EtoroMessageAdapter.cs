@@ -1,6 +1,6 @@
 namespace StockSharp.Etoro;
 
-public partial class EtoroMessageAdapter
+public partial class EtoroMessageAdapter : IValidatableObject
 {
 	private sealed class MarketSubscription
 	{
@@ -63,14 +63,21 @@ public partial class EtoroMessageAdapter
 
 	private string PortfolioName => IsDemo ? "ETORO-DEMO" : "ETORO-REAL";
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.PublicApiKey, a => a.UserKey, a => a.RestEndpoint, a => a.WebSocketEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_rest != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
-		var apiKey = PublicApiKey?.UnSecure().ThrowIfEmpty(nameof(PublicApiKey));
-		var userKey = UserKey?.UnSecure().ThrowIfEmpty(nameof(UserKey));
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
+		var apiKey = PublicApiKey?.UnSecure();
+		var userKey = UserKey?.UnSecure();
 		var attempts = Math.Max(1, ReConnectionSettings.ReAttemptCount);
 
 		_rest = new(RestEndpoint, apiKey, userKey, attempts) { Parent = this };

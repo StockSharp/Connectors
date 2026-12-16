@@ -1,6 +1,6 @@
 namespace StockSharp.GuruFocus;
 
-public partial class GuruFocusMessageAdapter
+public partial class GuruFocusMessageAdapter : IValidatableObject
 {
     private GuruFocusRestClient _client;
     private string _regionCode;
@@ -30,6 +30,9 @@ public partial class GuruFocusMessageAdapter
     public override string[] AssociatedBoards { get; } =
         [GuruFocusExtensions.DefaultBoard];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(a => a.Token, a => a.Address);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -40,11 +43,10 @@ public partial class GuruFocusMessageAdapter
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
         }
-        if (Token.IsEmpty())
-        {
-            throw new InvalidOperationException(
-                LocalizedStrings.TokenNotSpecified);
-        }
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (Address is null ||
             !Address.IsAbsoluteUri ||
             Address.Scheme != Uri.UriSchemeHttps)

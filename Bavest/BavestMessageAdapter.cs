@@ -1,6 +1,6 @@
 namespace StockSharp.Bavest;
 
-public partial class BavestMessageAdapter
+public partial class BavestMessageAdapter : IValidatableObject
 {
     private BavestRestClient _client;
     private string _currency;
@@ -32,6 +32,9 @@ public partial class BavestMessageAdapter
     public override string[] AssociatedBoards { get; } =
         [BavestExtensions.DefaultBoard];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(a => a.Token, a => a.Address);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -42,11 +45,10 @@ public partial class BavestMessageAdapter
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
         }
-        if (Token.IsEmpty())
-        {
-            throw new InvalidOperationException(
-                LocalizedStrings.TokenNotSpecified);
-        }
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (Address is null ||
             !Address.IsAbsoluteUri ||
             Address.Scheme != Uri.UriSchemeHttps)

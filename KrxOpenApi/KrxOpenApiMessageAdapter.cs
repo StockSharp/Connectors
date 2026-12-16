@@ -1,6 +1,6 @@
 namespace StockSharp.KrxOpenApi;
 
-public partial class KrxOpenApiMessageAdapter
+public partial class KrxOpenApiMessageAdapter : IValidatableObject
 {
     private static readonly DataType _dailyCandles =
         TimeSpan.FromDays(1).TimeFrame().Immutable();
@@ -27,6 +27,9 @@ public partial class KrxOpenApiMessageAdapter
     public override string[] AssociatedBoards { get; } =
         [BoardCodes.Krx];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(a => a.Token, a => a.Address, a => a.SampleAddress);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -37,11 +40,10 @@ public partial class KrxOpenApiMessageAdapter
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
         }
-        if (Token.IsEmpty())
-        {
-            throw new InvalidOperationException(
-                LocalizedStrings.TokenNotSpecified);
-        }
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (Address is null || !Address.IsAbsoluteUri)
         {
             throw new InvalidOperationException(

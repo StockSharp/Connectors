@@ -1,6 +1,6 @@
 namespace StockSharp.LsSecurities;
 
-public partial class LsSecuritiesMessageAdapter
+public partial class LsSecuritiesMessageAdapter : IValidatableObject
 {
 	private sealed class MarketSubscription
 	{
@@ -68,12 +68,20 @@ public partial class LsSecuritiesMessageAdapter
 
 	private string PortfolioName => Account.IsEmpty("LS");
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Key, a => a.Secret, a => a.RestEndpoint,
+			IsDemo ? a => a.DemoWebSocketEndpoint : a => a.WebSocketEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_rest != null || _stream != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		_rest = new(RestEndpoint, Key?.UnSecure(), Secret?.UnSecure(), MacAddress,
 			Math.Max(1, ReConnectionSettings.ReAttemptCount)) { Parent = this };

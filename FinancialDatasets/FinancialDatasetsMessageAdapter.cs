@@ -1,6 +1,6 @@
 namespace StockSharp.FinancialDatasets;
 
-public partial class FinancialDatasetsMessageAdapter
+public partial class FinancialDatasetsMessageAdapter : IValidatableObject
 {
     private FinancialDatasetsRestClient _client;
 
@@ -28,6 +28,9 @@ public partial class FinancialDatasetsMessageAdapter
     public override string[] AssociatedBoards { get; } =
         [FinancialDatasetsExtensions.DefaultBoard];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(a => a.Token, a => a.Address);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -38,11 +41,10 @@ public partial class FinancialDatasetsMessageAdapter
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
         }
-        if (Token.IsEmpty())
-        {
-            throw new InvalidOperationException(
-                LocalizedStrings.TokenNotSpecified);
-        }
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (Address is null ||
             !Address.IsAbsoluteUri ||
             Address.Scheme != Uri.UriSchemeHttps)

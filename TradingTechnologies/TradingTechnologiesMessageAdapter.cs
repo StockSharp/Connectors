@@ -1,8 +1,12 @@
 namespace StockSharp.TradingTechnologies;
 
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
 using Native;
 
-public partial class TradingTechnologiesMessageAdapter
+public partial class TradingTechnologiesMessageAdapter : IValidatableObject
 {
 	private sealed class MarketSubscription
 	{
@@ -43,15 +47,19 @@ public partial class TradingTechnologiesMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = [BoardCodes.TradingTechnologies, "CME", "CBOT", "COMEX", "NYMEX", "ICE"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.AppSecretKey);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage message, CancellationToken cancellationToken)
 	{
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		var appSecretKey = AppSecretKey?.UnSecure();
-		if (appSecretKey.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.PasswordNotSpecified);
 		if (InitializationTimeout <= 0)
 			throw new ArgumentOutOfRangeException(nameof(InitializationTimeout));
 		if (MarketDepth <= 0)

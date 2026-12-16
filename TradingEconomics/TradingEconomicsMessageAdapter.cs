@@ -1,6 +1,6 @@
 namespace StockSharp.TradingEconomics;
 
-public partial class TradingEconomicsMessageAdapter
+public partial class TradingEconomicsMessageAdapter : IValidatableObject
 {
     private TradingEconomicsRestClient _client;
 
@@ -28,6 +28,9 @@ public partial class TradingEconomicsMessageAdapter
     public override string[] AssociatedBoards { get; } =
         [TradingEconomicsExtensions.DefaultBoard];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(a => a.Token, a => a.DefaultMarket, a => a.DefaultSearch, a => a.Address);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -38,11 +41,10 @@ public partial class TradingEconomicsMessageAdapter
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
         }
-        if (Token.IsEmpty())
-        {
-            throw new InvalidOperationException(
-                LocalizedStrings.TokenNotSpecified);
-        }
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (Address is null ||
             !Address.IsAbsoluteUri ||
             Address.Scheme != Uri.UriSchemeHttps)
@@ -50,21 +52,11 @@ public partial class TradingEconomicsMessageAdapter
             throw new InvalidOperationException(
                 "Trading Economics address must be an absolute HTTPS URI.");
         }
-        if (DefaultMarket.IsEmpty())
-        {
-            throw new InvalidOperationException(
-                "Trading Economics default market suffix is required.");
-        }
         if (DefaultMarket.Contains(':') ||
             DefaultMarket.Contains(','))
         {
             throw new InvalidOperationException(
                 "Trading Economics default market suffix is invalid.");
-        }
-        if (DefaultSearch.IsEmpty())
-        {
-            throw new InvalidOperationException(
-                "Trading Economics default security search is required.");
         }
         if (NewsLimit is < 1 or > 1000)
         {

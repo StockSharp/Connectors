@@ -1,6 +1,6 @@
 namespace StockSharp.Questrade;
 
-public partial class QuestradeMessageAdapter
+public partial class QuestradeMessageAdapter : IValidatableObject
 {
 	private sealed class QuoteSubscription
 	{
@@ -51,11 +51,21 @@ public partial class QuestradeMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = ["QUESTRADE"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			RefreshToken.IsEmpty() ? a => a.Token : null,
+			RefreshToken.IsEmpty() ? a => a.ApiServer : null,
+			a => a.OAuthEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		_client = new(Token?.UnSecure(), RefreshToken?.UnSecure(), ApiServer, OAuthEndpoint) { Parent = this };
 		_client.CredentialsChanged += OnCredentialsChanged;
 		try

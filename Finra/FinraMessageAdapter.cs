@@ -1,6 +1,6 @@
 namespace StockSharp.Finra;
 
-public partial class FinraMessageAdapter
+public partial class FinraMessageAdapter : IValidatableObject
 {
 	private FinraRestClient _client;
 
@@ -21,6 +21,12 @@ public partial class FinraMessageAdapter
 	public override string[] AssociatedBoards { get; } =
 		[FinraExtensions.BoardCode];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			Token.IsEmpty() ? a => a.Key : null,
+			Token.IsEmpty() ? a => a.Secret : null,
+			a => a.Address, a => a.AuthAddress);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(
 		ConnectMessage connectMsg,
@@ -29,6 +35,10 @@ public partial class FinraMessageAdapter
 		if (_client is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (Address is null || !Address.IsAbsoluteUri)
 		{
 			throw new InvalidOperationException(
@@ -58,12 +68,6 @@ public partial class FinraMessageAdapter
 		var token = Token.UnSecure();
 		var key = Key.UnSecure();
 		var secret = Secret.UnSecure();
-		if (token.IsEmpty() && (key.IsEmpty() || secret.IsEmpty()))
-		{
-			throw new InvalidOperationException(
-				"Specify a FINRA access token or both API Client ID and Client Secret.");
-		}
-
 		_client = new FinraRestClient(
 			Address,
 			AuthAddress,

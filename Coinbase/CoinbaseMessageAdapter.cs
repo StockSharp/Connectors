@@ -1,10 +1,14 @@
 namespace StockSharp.Coinbase;
 
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
 using StockSharp.Coinbase.Native;
 using StockSharp.Coinbase.Native.Model;
 
 [OrderCondition(typeof(CoinbaseOrderCondition))]
-public partial class CoinbaseMessageAdapter
+public partial class CoinbaseMessageAdapter : IValidatableObject
 {
 	private Authenticator _authenticator;
 	private HttpClient _restClient;
@@ -129,17 +133,16 @@ public partial class CoinbaseMessageAdapter
 		await SendOutMessageAsync(new ResetMessage(), cancellationToken);
 	}
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.IsTransactional()
+			? this.ValidateRequired(a => a.Key, a => a.Secret, a => a.Passphrase)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
-		if (this.IsTransactional())
-		{
-			if (Key.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.KeyNotSpecified);
-
-			if (Secret.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
-		}
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		_authenticator = new(this.IsTransactional(), Key, Secret, Passphrase);
 

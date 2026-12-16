@@ -1,7 +1,16 @@
 namespace StockSharp.MStock;
 
-public partial class MStockMessageAdapter
+public partial class MStockMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Key,
+			AccessToken.IsEmpty() && RefreshToken.IsEmpty() ? a => a.ClientCode : null,
+			AccessToken.IsEmpty() && RefreshToken.IsEmpty() ? a => a.Password : null,
+			AccessToken.IsEmpty() && !RefreshToken.IsEmpty() ? a => a.Otp : null,
+			a => a.RestEndpoint,
+			StreamingEnabled ? a => a.StreamingEndpoint : null);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(
 		ConnectMessage connectMsg,
@@ -10,6 +19,10 @@ public partial class MStockMessageAdapter
 		if (_restClient is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		_restClient = new(RestEndpoint, Key, ClientCode, Password,
 			Otp, UseTotp, RefreshToken, AccessToken)
 		{

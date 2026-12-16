@@ -1,7 +1,11 @@
 namespace StockSharp.Bitmart;
 
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
 [OrderCondition(typeof(BitmartOrderCondition))]
-public partial class BitmartMessageAdapter
+public partial class BitmartMessageAdapter : IValidatableObject
 {
 	/// <summary>
 	/// Possible time-frames.
@@ -72,17 +76,16 @@ public partial class BitmartMessageAdapter
 		}
 	}
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.IsTransactional()
+			? this.ValidateRequired(a => a.Key, a => a.Secret, a => a.Memo)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
-		if (this.IsTransactional())
-		{
-			if (Key.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.KeyNotSpecified);
-
-			if (Secret.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
-		}
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		_authenticator = new(Key, Secret, Memo);
 

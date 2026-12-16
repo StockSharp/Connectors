@@ -1,17 +1,19 @@
 namespace StockSharp.ChainlinkDataStreams;
 
-public partial class ChainlinkDataStreamsMessageAdapter
+public partial class ChainlinkDataStreamsMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Key, a => a.Secret);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage message,
 		CancellationToken cancellationToken)
 	{
 		if (_rest is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Key.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.KeyNotSpecified);
-		if (Secret.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		var rest = new ChainlinkRestClient(RestEndpoint, Key, Secret,
 			RequestInterval)

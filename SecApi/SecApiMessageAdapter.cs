@@ -1,6 +1,6 @@
 namespace StockSharp.SecApi;
 
-public partial class SecApiMessageAdapter
+public partial class SecApiMessageAdapter : IValidatableObject
 {
     private SecApiRestClient _client;
     private string[] _formTypes;
@@ -26,6 +26,9 @@ public partial class SecApiMessageAdapter
     public override string[] AssociatedBoards { get; } =
         [SecApiExtensions.DefaultBoard];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(a => a.Token, a => a.DefaultExchange, a => a.Address);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -36,22 +39,16 @@ public partial class SecApiMessageAdapter
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
         }
-        if (Token.IsEmpty())
-        {
-            throw new InvalidOperationException(
-                LocalizedStrings.TokenNotSpecified);
-        }
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (Address is null ||
             !Address.IsAbsoluteUri ||
             Address.Scheme != Uri.UriSchemeHttps)
         {
             throw new InvalidOperationException(
                 "SEC-API.io address must be an absolute HTTPS URI.");
-        }
-        if (DefaultExchange.IsEmpty())
-        {
-            throw new InvalidOperationException(
-                "SEC-API.io default exchange is required.");
         }
         if (ResultLimit is < 1 or > 50)
         {

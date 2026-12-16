@@ -1,6 +1,6 @@
 namespace StockSharp.FubonNeo;
 
-public partial class FubonNeoMessageAdapter
+public partial class FubonNeoMessageAdapter : IValidatableObject
 {
 	private sealed class OrderTracker
 	{
@@ -73,11 +73,21 @@ public partial class FubonNeoMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = ["TWSE", "TPEX", "TAIFEX", "TAIFEX-AH"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.PersonalId,
+			IsApiKeyLogin ? a => a.ApiKey : null,
+			!IsApiKeyLogin ? a => a.Password : null,
+			a => a.CertificatePath);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		var client = new FubonNeoSdkClient(SdkPath, PersonalId, Password, ApiKey, IsApiKeyLogin,
 			CertificatePath, CertificatePassword, EnvironmentUrl, RealtimeMode, ReconnectAttempts)

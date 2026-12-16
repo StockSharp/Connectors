@@ -1,7 +1,11 @@
 namespace StockSharp.Ctp;
 
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
 /// <summary>Shanghai Futures Information Technology CTP message adapter.</summary>
-public partial class CtpMessageAdapter
+public partial class CtpMessageAdapter : IValidatableObject
 {
 	private CtpNativeClient _client;
 	private Channel<Func<CancellationToken, ValueTask>> _callbackQueue;
@@ -38,29 +42,29 @@ public partial class CtpMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = ["SHFE", "DCE", "CZCE", "CFFEX", "INE", "GFEX"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Login, a => a.Password, a => a.BrokerId, a => a.DataPath,
+			this.IsMarketData() ? a => a.MarketDataAddress : null,
+			this.IsTransactional() ? a => a.TraderAddress : null,
+			this.IsTransactional() && !AuthCode.IsEmpty() ? a => a.AppId : null,
+			this.IsTransactional() && !AppId.IsEmpty() ? a => a.AuthCode : null);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if ((!OperatingSystem.IsWindows() && !OperatingSystem.IsLinux()) || RuntimeInformation.ProcessArchitecture != Architecture.X64)
 			throw new PlatformNotSupportedException("The packaged CTP 6.7.11 runtime requires Windows x64 or Linux x64.");
-		if (Login.IsEmpty() || Password.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.LoginAndPasswordMustBeSpecified);
-		if (BrokerId.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.CtpBrokerIdRequired);
-		if (DataPath.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.CtpDataDirectoryRequired);
 		if (ConnectionTimeout <= TimeSpan.Zero)
 			throw new ArgumentOutOfRangeException(nameof(ConnectionTimeout), ConnectionTimeout, "CTP connection timeout must be positive.");
 		if (QueryInterval < TimeSpan.Zero)
 			throw new ArgumentOutOfRangeException(nameof(QueryInterval), QueryInterval, "CTP query interval cannot be negative.");
-		if (this.IsMarketData() && MarketDataAddress.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.CtpMarketAddressRequired);
-		if (this.IsTransactional() && TraderAddress.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.CtpTraderAddressRequired);
-		if (this.IsTransactional() && AppId.IsEmpty() != AuthCode.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.CtpAppAuthPairRequired);
 
 		_intentionalDisconnect = false;
 		_readyChannels.Clear();

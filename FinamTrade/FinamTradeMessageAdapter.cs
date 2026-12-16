@@ -1,6 +1,6 @@
 namespace StockSharp.FinamTrade;
 
-public partial class FinamTradeMessageAdapter
+public partial class FinamTradeMessageAdapter : IValidatableObject
 {
 	private sealed class MarketSubscription
 	{
@@ -68,14 +68,19 @@ public partial class FinamTradeMessageAdapter
 	/// <inheritdoc />
 	public override bool IsSupportTransactionLog => true;
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token, a => a.AppId, a => a.RestAddress, a => a.WebSocketAddress);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_rest is not null || _socket is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (PollingInterval < TimeSpan.FromSeconds(1))
 			throw new InvalidOperationException(
 				"Finam polling interval must be at least one second.");

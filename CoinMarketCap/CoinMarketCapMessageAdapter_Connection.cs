@@ -1,18 +1,25 @@
 namespace StockSharp.CoinMarketCap;
 
-public partial class CoinMarketCapMessageAdapter
+public partial class CoinMarketCapMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> AccessMode == CoinMarketCapAccessModes.ApiKey
+			? this.ValidateRequired(a => a.Token)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage message,
 		CancellationToken cancellationToken)
 	{
 		if (_rest is not null || _socket is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (!Enum.IsDefined(AccessMode))
 			throw new InvalidOperationException(
 				$"Unsupported CoinMarketCap access mode '{AccessMode}'.");
-		if (AccessMode == CoinMarketCapAccessModes.ApiKey && Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
 		QuoteCurrency = CoinMarketCapExtensions.NormalizeCurrency(QuoteCurrency);
 		ValidateSocketEndpoint(SocketEndpoint);
 		_rest = new(ApiEndpoint, AccessMode, Token, RequestInterval)

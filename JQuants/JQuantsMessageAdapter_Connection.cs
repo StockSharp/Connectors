@@ -1,7 +1,10 @@
 namespace StockSharp.JQuants;
 
-public partial class JQuantsMessageAdapter
+public partial class JQuantsMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Key, a => a.RestEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(
 		ConnectMessage connectMsg,
@@ -10,6 +13,10 @@ public partial class JQuantsMessageAdapter
 		if (_restClient is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		_restClient = new(RestEndpoint, Key, RequestInterval,
 			MaximumPages)
 		{

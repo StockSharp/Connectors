@@ -1,6 +1,10 @@
 namespace StockSharp.Lime;
 
-public partial class LimeMessageAdapter
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
+public partial class LimeMessageAdapter : IValidatableObject
 {
 	private LimeClient _httpClient;
 	private LimeSocketClient _accountSocket;
@@ -43,11 +47,20 @@ public partial class LimeMessageAdapter
 	/// <inheritdoc />
 	public override bool IsReplaceCommandEditCurrent => false;
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Login, a => a.Password, a => a.Key, a => a.Secret, a => a.OAuthEndpoint,
+			a => a.RestEndpoint,
+			this.IsTransactional() ? a => a.WebSocketEndpoint : null);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_httpClient != null || _accountSocket != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		_httpClient = new(OAuthEndpoint, RestEndpoint, Login, Password, Key?.UnSecure(), Secret) { Parent = this };
 		await _httpClient.Authenticate(cancellationToken);

@@ -1,6 +1,6 @@
 namespace StockSharp.Comdirect;
 
-public partial class ComdirectMessageAdapter
+public partial class ComdirectMessageAdapter : IValidatableObject
 {
     private readonly SynchronizedDictionary<string, ComdirectDepot>
         _depotsByName = new(StringComparer.OrdinalIgnoreCase);
@@ -48,6 +48,11 @@ public partial class ComdirectMessageAdapter
     /// <inheritdoc />
     public override bool IsReplaceCommandEditCurrent => true;
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(
+            a => a.Key, a => a.Secret, a => a.Login, a => a.Password, a => a.Address,
+            a => a.DefaultCurrency);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
         CancellationToken cancellationToken)
@@ -55,6 +60,10 @@ public partial class ComdirectMessageAdapter
         if (_rest is not null)
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (PollingInterval < TimeSpan.FromSeconds(1))
             throw new InvalidOperationException(
                 "comdirect polling interval must be at least one second.");

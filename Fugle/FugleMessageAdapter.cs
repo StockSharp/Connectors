@@ -1,6 +1,6 @@
 namespace StockSharp.Fugle;
 
-public partial class FugleMessageAdapter
+public partial class FugleMessageAdapter : IValidatableObject
 {
 	private static readonly TimeSpan[] _timeFrames =
 	[
@@ -49,13 +49,18 @@ public partial class FugleMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = ["TWSE", "TPEX", "TAIFEX", "TAIFEX-AH"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_restClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (ReconnectAttempts < 0)
 			throw new ArgumentOutOfRangeException(nameof(ReconnectAttempts), ReconnectAttempts, "Reconnect attempts cannot be negative.");
 

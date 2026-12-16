@@ -1,6 +1,6 @@
 namespace StockSharp.Mastertrust;
 
-public partial class MastertrustMessageAdapter
+public partial class MastertrustMessageAdapter : IValidatableObject
 {
     private MastertrustRestClient _restClient;
     private MastertrustSocketClient _socketClient;
@@ -47,6 +47,15 @@ public partial class MastertrustMessageAdapter
     public override string[] AssociatedBoards { get; } =
         ["NSE", "BSE", "NFO", "BFO", "MCX", "CDS", "BCD"];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(
+            a => a.ClientId,
+            Token.IsEmpty() ? a => a.OAuthClientId : null,
+            Token.IsEmpty() ? a => a.OAuthClientSecret : null,
+            Token.IsEmpty() ? a => a.AuthorizationCode : null,
+            Token.IsEmpty() ? a => a.RedirectUri : null,
+            a => a.Address, a => a.MasterAddress, a => a.WebSocketAddress);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -54,6 +63,10 @@ public partial class MastertrustMessageAdapter
     {
         if (_restClient != null)
             throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (ReconnectAttempts < 0)
         {
             throw new ArgumentOutOfRangeException(
@@ -67,15 +80,6 @@ public partial class MastertrustMessageAdapter
                 nameof(PollingInterval),
                 PollingInterval,
                 "Polling interval must be positive.");
-        }
-
-        ClientId.ThrowIfEmpty(nameof(ClientId));
-        if (Token.IsEmpty())
-        {
-            OAuthClientId.ThrowIfEmpty(nameof(OAuthClientId));
-            OAuthClientSecret.ThrowIfEmpty(nameof(OAuthClientSecret));
-            AuthorizationCode.ThrowIfEmpty(nameof(AuthorizationCode));
-            _ = RedirectUri ?? throw new ArgumentNullException(nameof(RedirectUri));
         }
 
         _restClient = new(

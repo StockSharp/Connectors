@@ -1,6 +1,6 @@
 namespace StockSharp.Marketaux;
 
-public partial class MarketauxMessageAdapter
+public partial class MarketauxMessageAdapter : IValidatableObject
 {
     private MarketauxRestClient _client;
     private string _languages;
@@ -27,6 +27,9 @@ public partial class MarketauxMessageAdapter
     public override string[] AssociatedBoards { get; } =
         [MarketauxExtensions.DefaultBoard];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(a => a.Token, a => a.Address);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -37,11 +40,10 @@ public partial class MarketauxMessageAdapter
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
         }
-        if (Token.IsEmpty())
-        {
-            throw new InvalidOperationException(
-                LocalizedStrings.TokenNotSpecified);
-        }
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (Address is null ||
             !Address.IsAbsoluteUri ||
             Address.Scheme != Uri.UriSchemeHttps)

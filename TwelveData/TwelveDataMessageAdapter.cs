@@ -1,6 +1,6 @@
 namespace StockSharp.TwelveData;
 
-public partial class TwelveDataMessageAdapter
+public partial class TwelveDataMessageAdapter : IValidatableObject
 {
 	private sealed class LiveSubscription
 	{
@@ -40,14 +40,19 @@ public partial class TwelveDataMessageAdapter
 	public override bool IsAllDownloadingSupported(DataType dataType)
 		=> dataType == DataType.Securities || dataType.IsTFCandles;
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token, a => a.Address, a => a.WebSocketAddress);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_rest != null || _stream != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (Address == null || !Address.IsAbsoluteUri || Address.Scheme != Uri.UriSchemeHttps)
 			throw new InvalidOperationException(
 				"Twelve Data REST address must be an absolute HTTPS URI.");

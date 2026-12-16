@@ -1,8 +1,11 @@
 namespace StockSharp.Binance;
 
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
 using System.Threading.Channels;
 
-public partial class BinanceMessageAdapter
+public partial class BinanceMessageAdapter : IValidatableObject
 {
 	private readonly Func<Uri, Uri> _resolveEndpoint;
 	private HttpClient _httpClient;
@@ -162,19 +165,18 @@ public partial class BinanceMessageAdapter
 		}
 	}
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.IsTransactional()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		var isTransactional = this.IsTransactional();
-		if (isTransactional)
-		{
-			if (Key.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.KeyNotSpecified);
-
-			if (Secret.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
-		}
-
 		if (_httpClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 

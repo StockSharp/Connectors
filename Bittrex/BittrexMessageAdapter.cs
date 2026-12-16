@@ -1,6 +1,6 @@
 namespace StockSharp.Bittrex;
 
-public partial class BittrexMessageAdapter
+public partial class BittrexMessageAdapter : IValidatableObject
 {
 	private HttpClient _httpClient;
 	private PusherClient _pusherClient;
@@ -57,21 +57,18 @@ public partial class BittrexMessageAdapter
 		_pusherClient.OrderChanged -= SessionOnOrderChanged;
 	}
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.IsTransactional()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage msg, CancellationToken cancellationToken)
 	{
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		var canSign = false;
-
-		if (this.IsTransactional())
-		{
-			if (Key.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.KeyNotSpecified);
-
-			if (Secret.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
-
-			canSign = true;
-		}
 
 		if (_httpClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);

@@ -1,6 +1,6 @@
 namespace StockSharp.CoinCap;
 
-public partial class CoinCapMessageAdapter
+public partial class CoinCapMessageAdapter : IValidatableObject
 {
 	private HttpClient _httpClient;
 
@@ -29,17 +29,20 @@ public partial class CoinCapMessageAdapter
 	protected override bool ValidateSecurityId(SecurityId secId)
 		=> secId.IsAssociated(BoardCodes.CoinCap);
 
-	/// <inheritdoc />
-	protected override ValueTask ConnectAsync(ConnectMessage msg, CancellationToken cancellationToken)
-	{
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token);
 
+	/// <inheritdoc />
+	protected override async ValueTask ConnectAsync(ConnectMessage msg, CancellationToken cancellationToken)
+	{
 		if (_httpClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		_httpClient = new HttpClient(Address, Token) { Parent = this };
-		return SendOutMessageAsync(new ConnectMessage(), cancellationToken);
+		await SendOutMessageAsync(new ConnectMessage(), cancellationToken);
 	}
 
 	/// <inheritdoc />

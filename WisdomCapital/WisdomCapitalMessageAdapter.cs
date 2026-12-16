@@ -1,6 +1,6 @@
 namespace StockSharp.WisdomCapital;
 
-public partial class WisdomCapitalMessageAdapter
+public partial class WisdomCapitalMessageAdapter : IValidatableObject
 {
     private static readonly TimeSpan[] _timeFrames =
     [
@@ -73,6 +73,17 @@ public partial class WisdomCapitalMessageAdapter
     public override string[] AssociatedBoards { get; } =
         ["NSE", "NFO", "CDS", "BSE", "BFO", "MCX"];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(
+            a => a.Source,
+            this.IsTransactional() && Token.IsEmpty() ? a => a.Key : null,
+            this.IsTransactional() && Token.IsEmpty() ? a => a.Secret : null,
+            this.IsTransactional() && !Token.IsEmpty() ? a => a.UserId : null,
+            this.IsMarketData() && MarketDataToken.IsEmpty() ? a => a.MarketDataKey : null,
+            this.IsMarketData() && MarketDataToken.IsEmpty() ? a => a.MarketDataSecret : null,
+            this.IsMarketData() && !MarketDataToken.IsEmpty() ? a => a.MarketDataUserId : null,
+            a => a.RestAddress);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -83,6 +94,10 @@ public partial class WisdomCapitalMessageAdapter
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
         }
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (PollingInterval <= TimeSpan.Zero)
         {
             throw new ArgumentOutOfRangeException(
@@ -104,7 +119,6 @@ public partial class WisdomCapitalMessageAdapter
                 EngineIoVersion,
                 "Engine.IO version must be 3 or 4.");
         }
-        Source.ThrowIfEmpty(nameof(Source));
 
         _restClient = new(RestAddress) { Parent = this };
         try
@@ -123,7 +137,6 @@ public partial class WisdomCapitalMessageAdapter
                 }
                 else
                 {
-                    UserId.ThrowIfEmpty(nameof(UserId));
                     _restClient.SetInteractiveToken(Token);
                 }
                 await _restClient.GetProfile(cancellationToken);
@@ -146,8 +159,6 @@ public partial class WisdomCapitalMessageAdapter
                 }
                 else
                 {
-                    MarketDataUserId.ThrowIfEmpty(
-                        nameof(MarketDataUserId));
                     _restClient.SetMarketDataToken(MarketDataToken);
                 }
                 _marketSocket = new(

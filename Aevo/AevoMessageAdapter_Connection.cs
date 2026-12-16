@@ -1,7 +1,12 @@
 namespace StockSharp.Aevo;
 
-public partial class AevoMessageAdapter
+public partial class AevoMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> !Key.IsEmpty() || !Secret.IsEmpty()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -10,6 +15,10 @@ public partial class AevoMessageAdapter
 			_signer is not null || _authenticator is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (!System.Enum.IsDefined(Environment))
 			throw new ArgumentOutOfRangeException(nameof(Environment), Environment,
 				null);

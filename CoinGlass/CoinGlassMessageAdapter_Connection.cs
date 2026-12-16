@@ -1,7 +1,10 @@
 namespace StockSharp.CoinGlass;
 
-public partial class CoinGlassMessageAdapter
+public partial class CoinGlassMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token, a => a.RestEndpoint, a => a.Exchange, a => a.Symbol);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(
 		ConnectMessage connectMsg,
@@ -11,6 +14,10 @@ public partial class CoinGlassMessageAdapter
 		if (_restClient is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		RestEndpoint = NormalizeEndpoint(RestEndpoint);
 		Exchange = NormalizeRequired(
 			Exchange, nameof(Exchange));

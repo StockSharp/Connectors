@@ -1,6 +1,6 @@
 namespace StockSharp.MotilalOswal;
 
-public partial class MotilalOswalMessageAdapter
+public partial class MotilalOswalMessageAdapter : IValidatableObject
 {
 	private MotilalOswalRestClient _restClient;
 	private MotilalOswalMarketDataClient _marketClient;
@@ -41,11 +41,23 @@ public partial class MotilalOswalMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = ["NSE", "BSE", "NFO", "CDS", "MCX", "NCDEX", "BFO", "BCD"];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Key, a => a.Secret, a => a.Token, a => a.AccessToken, a => a.ClientCode,
+			a => a.InstalledAppId, a => a.LocalIp, a => a.PublicIp, a => a.MacAddress,
+			IsDemo ? a => a.DemoRestEndpoint : a => a.RestEndpoint,
+			this.IsMarketData() ? a => a.MarketWebSocketEndpoint : null,
+			this.IsTransactional() ? (IsDemo ? a => a.DemoOrderWebSocketEndpoint : a => a.OrderWebSocketEndpoint) : null);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
 		if (_restClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (ReconnectAttempts < 0)
 			throw new ArgumentOutOfRangeException(nameof(ReconnectAttempts), ReconnectAttempts, "Reconnect attempts cannot be negative.");
 

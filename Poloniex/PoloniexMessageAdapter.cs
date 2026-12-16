@@ -1,6 +1,6 @@
 namespace StockSharp.Poloniex;
 
-partial class PoloniexMessageAdapter
+partial class PoloniexMessageAdapter : IValidatableObject
 {
 	private PoloniexRestClient _restClient;
 	private PoloniexSocketClient _publicSocket;
@@ -36,6 +36,11 @@ partial class PoloniexMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards => [BoardCodes.Poloniex];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.IsTransactional()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -45,13 +50,8 @@ partial class PoloniexMessageAdapter
 		if (_restClient is not null || _publicSocket is not null || _privateSocket is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
-		if (this.IsTransactional())
-		{
-			if (Key.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.KeyNotSpecified);
-			if (Secret.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
-		}
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		ClearState();
 		_authenticator = new(this.IsTransactional(), Key, Secret);

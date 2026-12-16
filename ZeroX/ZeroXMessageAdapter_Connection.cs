@@ -1,7 +1,10 @@
 namespace StockSharp.ZeroX;
 
-public partial class ZeroXMessageAdapter
+public partial class ZeroXMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.ApiKey, a => a.ApiEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -9,6 +12,10 @@ public partial class ZeroXMessageAdapter
 		if (_rpcClient is not null || _httpClient is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (!System.Enum.IsDefined(Chain))
 			throw new InvalidOperationException(
 				$"Unsupported 0x chain '{Chain}'.");

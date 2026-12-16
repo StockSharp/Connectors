@@ -1,6 +1,6 @@
 namespace StockSharp.Quodd;
 
-public partial class QuoddMessageAdapter
+public partial class QuoddMessageAdapter : IValidatableObject
 {
 	private sealed class LiveSubscription
 	{
@@ -27,12 +27,26 @@ public partial class QuoddMessageAdapter
 	public override string[] AssociatedBoards { get; } =
 		[QuoddExtensions.BoardCode, QuoddExtensions.OptionsBoardCode];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Address,
+			AuthenticationMode == QuoddAuthenticationModes.Token ? a => a.Token : null,
+			AuthenticationMode == QuoddAuthenticationModes.Trial ? a => a.Password : null,
+			AuthenticationMode != QuoddAuthenticationModes.Token ? a => a.Login : null,
+			AuthenticationMode == QuoddAuthenticationModes.Firm ? a => a.FirmLogin : null,
+			AuthenticationMode == QuoddAuthenticationModes.Firm ? a => a.FirmPassword : null,
+			AuthenticationMode != QuoddAuthenticationModes.Token ? a => a.AuthenticationAddress : null);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (Address == null || !Address.IsAbsoluteUri || Address.Scheme != Uri.UriSchemeHttps)
 			throw new InvalidOperationException("QUODD gRPC address must be an absolute HTTPS URI.");
 
@@ -42,17 +56,9 @@ public partial class QuoddMessageAdapter
 		switch (AuthenticationMode)
 		{
 			case QuoddAuthenticationModes.Token:
-				token.ThrowIfEmpty(nameof(Token));
 				break;
 			case QuoddAuthenticationModes.Trial:
-				Login.ThrowIfEmpty(nameof(Login));
-				password.ThrowIfEmpty(nameof(Password));
-				ValidateAuthenticationAddress();
-				break;
 			case QuoddAuthenticationModes.Firm:
-				Login.ThrowIfEmpty(nameof(Login));
-				FirmLogin.ThrowIfEmpty(nameof(FirmLogin));
-				firmPassword.ThrowIfEmpty(nameof(FirmPassword));
 				ValidateAuthenticationAddress();
 				break;
 			default:

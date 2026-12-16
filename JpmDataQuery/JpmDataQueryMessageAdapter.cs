@@ -1,6 +1,6 @@
 namespace StockSharp.JpmDataQuery;
 
-public partial class JpmDataQueryMessageAdapter
+public partial class JpmDataQueryMessageAdapter : IValidatableObject
 {
 	private const string _boardCode = "JPMDQ";
 
@@ -23,23 +23,20 @@ public partial class JpmDataQueryMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = [_boardCode];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Key, a => a.Secret, a => a.GroupId, a => a.Attribute, a => a.RestEndpoint,
+			a => a.OAuthEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Key.IsEmpty())
-			throw new InvalidOperationException(
-				$"{LocalizedStrings.Key}: {LocalizedStrings.InvalidValue}.");
-		if (Secret.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
-		if (GroupId.IsEmpty())
-			throw new InvalidOperationException(
-				$"{LocalizedStrings.GroupId}: {LocalizedStrings.InvalidValue}.");
-		if (Attribute.IsEmpty())
-			throw new InvalidOperationException(
-				$"{LocalizedStrings.Field}: {LocalizedStrings.InvalidValue}.");
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		var client = new JpmDataQueryClient(RestEndpoint, OAuthEndpoint, Key?.UnSecure(), Secret.UnSecure()) { Parent = this };
 		_client = client;

@@ -1,7 +1,10 @@
 namespace StockSharp.DexScreener;
 
-public partial class DexScreenerMessageAdapter
+public partial class DexScreenerMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(TokenAddress.IsEmptyOrWhiteSpace() ? a => a.SearchQuery : a => a.ChainId);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(
 		ConnectMessage connectMsg,
@@ -11,16 +14,14 @@ public partial class DexScreenerMessageAdapter
 		if (_restClient is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		RestEndpoint = NormalizeEndpoint(RestEndpoint);
 		ChainId = ChainId?.Trim();
 		TokenAddress = TokenAddress?.Trim();
 		SearchQuery = SearchQuery?.Trim();
-		if (!TokenAddress.IsEmpty() && ChainId.IsEmpty())
-			throw new InvalidOperationException(
-				"ChainId is required when TokenAddress is set.");
-		if (TokenAddress.IsEmpty() && SearchQuery.IsEmpty())
-			throw new InvalidOperationException(
-				"SearchQuery is required when TokenAddress is empty.");
 		ClearState();
 		await SendOutConnectionStateAsync(
 			ConnectionStates.Connecting, cancellationToken);

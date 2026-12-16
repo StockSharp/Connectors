@@ -1,7 +1,16 @@
 namespace StockSharp.IIFL;
 
-public partial class IIFLMessageAdapter
+public partial class IIFLMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			SessionToken.IsEmpty() ? a => a.ClientId : null,
+			SessionToken.IsEmpty() ? a => a.AuthorizationCode : null,
+			SessionToken.IsEmpty() ? a => a.Secret : null,
+			a => a.RestEndpoint,
+			StreamingEnabled ? a => a.TokenValidationEndpoint : null,
+			StreamingEnabled ? a => a.BridgeHost : null);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(
 		ConnectMessage connectMsg,
@@ -10,6 +19,9 @@ public partial class IIFLMessageAdapter
 		if (_restClient is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		_restClient = new(RestEndpoint, ClientId, AuthorizationCode,
 			Secret, SessionToken)

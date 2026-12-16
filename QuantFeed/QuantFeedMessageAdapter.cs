@@ -1,6 +1,6 @@
 namespace StockSharp.QuantFeed;
 
-public partial class QuantFeedMessageAdapter
+public partial class QuantFeedMessageAdapter : IValidatableObject
 {
 	private QuantFeedCatalog _catalog;
 	private TimeZoneInfo _defaultTimeZone;
@@ -21,14 +21,18 @@ public partial class QuantFeedMessageAdapter
 	public override bool IsAllDownloadingSupported(DataType dataType)
 		=> dataType == DataType.Securities;
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.DataDirectory);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_catalog != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (DataDirectory.IsEmpty())
-			throw new InvalidOperationException("QuantHouse data directory is not specified.");
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		_defaultTimeZone = QuantFeedExtensions.ResolveTimeZone(DefaultTimeZoneId);
 		try

@@ -1,6 +1,10 @@
 namespace StockSharp.Webull;
 
-partial class WebullMessageAdapter
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
+partial class WebullMessageAdapter : IValidatableObject
 {
 	private HttpClient _client;
 	private WebullMqttClient _mqtt;
@@ -24,17 +28,24 @@ partial class WebullMessageAdapter
 		this.AddSupportedMarketDataType(DataType.Ticks);
 	}
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Key, a => a.Secret,
+			IsDemo ? a => a.DemoRestEndpoint : a => a.RestEndpoint,
+			IsDemo ? a => a.DemoMarketDataHost : a => a.MarketDataHost,
+			IsDemo ? a => a.DemoEventsEndpoint : a => a.EventsEndpoint);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage message, CancellationToken cancellationToken)
 	{
-		if (Key.IsEmpty() || Secret.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.KeyNotSpecified);
 		if (_client is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		_client = new() { BaseAddress = BaseAddress };
-		var marketDataHost = (IsDemo ? DemoMarketDataHost : MarketDataHost)
-			.ThrowIfEmpty(IsDemo ? nameof(DemoMarketDataHost) : nameof(MarketDataHost));
+		var marketDataHost = IsDemo ? DemoMarketDataHost : MarketDataHost;
 		_mqtt = new(marketDataHost, MarketDataPort, Key.UnSecure(), _streamSessionId);
 		_mqtt.MessageReceived += OnMqttMessage;
 		_mqtt.Error += OnStreamError;
@@ -49,8 +60,7 @@ partial class WebullMessageAdapter
 
 		if (accounts.Length > 0)
 		{
-			var eventsEndpoint = (IsDemo ? DemoEventsEndpoint : EventsEndpoint)
-				.ThrowIfEmpty(IsDemo ? nameof(DemoEventsEndpoint) : nameof(EventsEndpoint));
+			var eventsEndpoint = IsDemo ? DemoEventsEndpoint : EventsEndpoint;
 			_events = new(eventsEndpoint, Key.UnSecure(), Secret.UnSecure(), accounts);
 			_events.EventReceived += OnTradeEvent;
 			_events.Error += OnStreamError;

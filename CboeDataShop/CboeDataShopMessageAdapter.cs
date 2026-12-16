@@ -1,6 +1,6 @@
 namespace StockSharp.CboeDataShop;
 
-public partial class CboeDataShopMessageAdapter
+public partial class CboeDataShopMessageAdapter : IValidatableObject
 {
 	private const string _stockBoardCode = "CBOE";
 	private const string _optionBoardCode = "CBOEOPT";
@@ -25,16 +25,19 @@ public partial class CboeDataShopMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = [_stockBoardCode, _optionBoardCode];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Login, a => a.Password, a => a.Address, a => a.TokenAddress);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Login.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.LoginNotSpecified);
-		if (Password.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (Address == null || !Address.IsAbsoluteUri)
 			throw new InvalidOperationException("Cboe API address must be absolute.");
 		if (TokenAddress == null || !TokenAddress.IsAbsoluteUri)

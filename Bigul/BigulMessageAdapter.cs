@@ -1,6 +1,6 @@
 namespace StockSharp.Bigul;
 
-public partial class BigulMessageAdapter
+public partial class BigulMessageAdapter : IValidatableObject
 {
     private BigulRestClient _restClient;
     private BigulSocketClient _socketClient;
@@ -47,6 +47,12 @@ public partial class BigulMessageAdapter
     public override string[] AssociatedBoards { get; } =
         ["NSE", "BSE", "NFO", "BFO", "CDS", "MCX", "NCDEX"];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(
+            a => a.ClientCode, a => a.ApiKey, a => a.ApiSecret, a => a.Source,
+            Token.IsEmpty() ? a => a.OneTimePassword : null,
+            a => a.Address, a => a.MasterAddress, a => a.WebSocketAddress);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -54,6 +60,10 @@ public partial class BigulMessageAdapter
     {
         if (_restClient != null)
             throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (ReconnectAttempts < 0)
         {
             throw new ArgumentOutOfRangeException(
@@ -76,8 +86,6 @@ public partial class BigulMessageAdapter
                 "Polling interval must be positive.");
         }
 
-        ClientCode.ThrowIfEmpty(nameof(ClientCode));
-        Source.ThrowIfEmpty(nameof(Source));
         _restClient = new(
             ClientCode,
             ApiKey,

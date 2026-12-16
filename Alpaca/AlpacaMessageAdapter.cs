@@ -1,6 +1,10 @@
 ﻿namespace StockSharp.Alpaca;
 
-partial class AlpacaMessageAdapter
+using System.ComponentModel.DataAnnotations;
+
+using DataType = StockSharp.Messages.DataType;
+
+partial class AlpacaMessageAdapter : IValidatableObject
 {
 	private RestTradingClient _tradingClient;
 	private RestStockClient _stockClient;
@@ -93,17 +97,17 @@ partial class AlpacaMessageAdapter
 		client.NewsReceived -= OnNewsReceived;
 	}
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Key, a => a.Secret);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage msg, CancellationToken cancellationToken)
 	{
-		if (Key.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.KeyNotSpecified);
-
-		if (Secret.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
-
 		if (_tradingClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		if (_socketTradingClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);

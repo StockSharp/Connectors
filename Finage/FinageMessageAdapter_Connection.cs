@@ -1,7 +1,12 @@
 namespace StockSharp.Finage;
 
-public partial class FinageMessageAdapter
+public partial class FinageMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateOneOf(a => a.ApiKey, a => a.StreamingToken).Concat(this.ValidateRequired(
+			!ApiKey.IsEmpty() ? a => a.RestEndpoint : null,
+			!StreamingToken.IsEmpty() ? a => a.StreamingEndpoint : null));
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(
 		ConnectMessage connectMsg,
@@ -11,9 +16,8 @@ public partial class FinageMessageAdapter
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
 
-		if (ApiKey.IsEmpty() && StreamingToken.IsEmpty())
-			throw new InvalidOperationException(
-				"Configure a Finage REST API key or streaming token.");
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		try
 		{

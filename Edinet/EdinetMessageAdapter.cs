@@ -1,6 +1,6 @@
 namespace StockSharp.Edinet;
 
-public partial class EdinetMessageAdapter
+public partial class EdinetMessageAdapter : IValidatableObject
 {
     private readonly SemaphoreSlim _companiesLock = new(1, 1);
     private EdinetRestClient _client;
@@ -36,6 +36,9 @@ public partial class EdinetMessageAdapter
         => SafeClient().DownloadDocument(
             documentId, format, cancellationToken);
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(a => a.Token);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -46,11 +49,9 @@ public partial class EdinetMessageAdapter
             throw new InvalidOperationException(
                 LocalizedStrings.NotDisconnectPrevTime);
         }
-        if (Token.IsEmpty())
-        {
-            throw new InvalidOperationException(
-                LocalizedStrings.TokenNotSpecified);
-        }
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
 
         ValidateHttpsAddress(Address, nameof(Address));
         ValidateHttpsAddress(

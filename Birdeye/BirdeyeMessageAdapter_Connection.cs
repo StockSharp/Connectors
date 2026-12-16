@@ -1,7 +1,10 @@
 namespace StockSharp.Birdeye;
 
-public partial class BirdeyeMessageAdapter
+public partial class BirdeyeMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(
 		ConnectMessage connectMsg,
@@ -11,6 +14,10 @@ public partial class BirdeyeMessageAdapter
 		if (_restClient is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		RestEndpoint = NormalizeEndpoint(
 			RestEndpoint, _defaultRestEndpoint);
 		WebSocketEndpoint = NormalizeEndpoint(

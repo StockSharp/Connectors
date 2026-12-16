@@ -1,6 +1,6 @@
 namespace StockSharp.Finnhub;
 
-public partial class FinnhubMessageAdapter
+public partial class FinnhubMessageAdapter : IValidatableObject
 {
 	private sealed class LiveSubscription
 	{
@@ -38,22 +38,26 @@ public partial class FinnhubMessageAdapter
 		=> dataType == DataType.Securities || dataType == DataType.Ticks ||
 			dataType == DataType.News || dataType.IsTFCandles;
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.Token, a => a.Address, a => a.WebSocketAddress, a => a.StockExchange,
+			a => a.ForexExchange, a => a.CryptoExchange);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_rest != null || _stream != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (Address == null || !Address.IsAbsoluteUri || Address.Scheme != Uri.UriSchemeHttps)
 			throw new InvalidOperationException("Finnhub REST address must be an absolute HTTPS URI.");
 		if (WebSocketAddress == null || !WebSocketAddress.IsAbsoluteUri ||
 			!WebSocketAddress.Scheme.EqualsIgnoreCase("wss"))
 			throw new InvalidOperationException("Finnhub WebSocket address must be an absolute WSS URI.");
-		StockExchange.ThrowIfEmpty(nameof(StockExchange));
-		ForexExchange.ThrowIfEmpty(nameof(ForexExchange));
-		CryptoExchange.ThrowIfEmpty(nameof(CryptoExchange));
 
 		var token = Token.UnSecure();
 		var attempts = Math.Max(1, ReConnectionSettings.ReAttemptCount);

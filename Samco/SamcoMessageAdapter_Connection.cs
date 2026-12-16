@@ -1,7 +1,14 @@
 namespace StockSharp.Samco;
 
-public partial class SamcoMessageAdapter
+public partial class SamcoMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			SessionToken.IsEmpty() ? a => a.Key : null,
+			SessionToken.IsEmpty() ? a => a.Secret : null,
+			a => a.RestEndpoint, a => a.InstrumentEndpoint,
+			StreamingEnabled ? a => a.StreamingEndpoint : null);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(
 		ConnectMessage connectMsg,
@@ -10,6 +17,10 @@ public partial class SamcoMessageAdapter
 		if (_restClient is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		_restClient = new(RestEndpoint, InstrumentEndpoint,
 			Key, Secret, SessionToken)
 		{

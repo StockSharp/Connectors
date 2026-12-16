@@ -1,7 +1,12 @@
 namespace StockSharp.Kalshi;
 
-public partial class KalshiMessageAdapter
+public partial class KalshiMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> !ApiKey.IsEmpty() || !PrivateKey.IsEmpty()
+			? this.ValidateRequired(a => a.ApiKey, a => a.PrivateKey)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -9,6 +14,10 @@ public partial class KalshiMessageAdapter
 		if (_restClient is not null || _socketClient is not null)
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		ClearState();
 		await SendOutConnectionStateAsync(ConnectionStates.Connecting,
 			cancellationToken);

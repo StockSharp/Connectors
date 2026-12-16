@@ -1,6 +1,6 @@
 namespace StockSharp.Rupeezy;
 
-public partial class RupeezyMessageAdapter
+public partial class RupeezyMessageAdapter : IValidatableObject
 {
     private RupeezyRestClient _restClient;
     private RupeezySocketClient _socketClient;
@@ -47,6 +47,12 @@ public partial class RupeezyMessageAdapter
     public override string[] AssociatedBoards { get; } =
         ["NSE", "BSE", "NFO", "BFO", "CDS", "MCX"];
 
+    IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        => this.ValidateRequired(
+            a => a.ApplicationId, a => a.ApiKey,
+            Token.IsEmpty() ? a => a.AuthCode : null,
+            a => a.Address, a => a.MasterAddress, a => a.WebSocketAddress);
+
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
         ConnectMessage connectMsg,
@@ -54,6 +60,10 @@ public partial class RupeezyMessageAdapter
     {
         if (_restClient != null)
             throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+        if (!await this.ValidateConnectionAsync(cancellationToken))
+            return;
+
         if (ReconnectAttempts < 0)
         {
             throw new ArgumentOutOfRangeException(
@@ -69,8 +79,6 @@ public partial class RupeezyMessageAdapter
                 "Polling interval must be positive.");
         }
 
-        ApplicationId.ThrowIfEmpty(nameof(ApplicationId));
-        ApiKey.ThrowIfEmpty(nameof(ApiKey));
         _restClient = new(
             ApplicationId,
             ApiKey,

@@ -1,6 +1,6 @@
 namespace StockSharp.HitBtc;
 
-partial class HitBtcMessageAdapter
+partial class HitBtcMessageAdapter : IValidatableObject
 {
 	private HitBtcRestClient _restClient;
 	private HitBtcSocketClient _publicSocket;
@@ -39,6 +39,11 @@ partial class HitBtcMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards => [BoardCodes.HitBtc];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.IsTransactional()
+			? this.ValidateRequired(a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
@@ -48,14 +53,8 @@ partial class HitBtcMessageAdapter
 		if (_restClient is not null || _publicSocket is not null || _tradingSocket is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
-		if (this.IsTransactional())
-		{
-			if (Key.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.KeyNotSpecified);
-
-			if (Secret.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
-		}
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		ClearState();
 		_restClient = new(RestEndpoint, Key, Secret) { Parent = this };

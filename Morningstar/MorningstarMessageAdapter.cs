@@ -1,6 +1,6 @@
 namespace StockSharp.Morningstar;
 
-public partial class MorningstarMessageAdapter
+public partial class MorningstarMessageAdapter : IValidatableObject
 {
 	private const string _boardCode = "MORNINGSTAR";
 	private static readonly DataType _dailyCandles = TimeSpan.FromDays(1).TimeFrame().Immutable();
@@ -25,16 +25,18 @@ public partial class MorningstarMessageAdapter
 	/// <inheritdoc />
 	public override string[] AssociatedBoards { get; } = [_boardCode];
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Login, a => a.Password);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_client != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Login.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.LoginNotSpecified);
-		if (Password.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		var address = RestEndpoint.IsEmpty() ? Region.ToAddress() : new Uri(RestEndpoint);
 		var client = new MorningstarClient(address, Login, Password.UnSecure())

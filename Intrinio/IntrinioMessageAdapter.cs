@@ -1,6 +1,6 @@
 namespace StockSharp.Intrinio;
 
-public partial class IntrinioMessageAdapter
+public partial class IntrinioMessageAdapter : IValidatableObject
 {
 	internal const string EquityBoard = "INTRINIO";
 	internal const string OptionBoard = "INTRINIOOPT";
@@ -43,14 +43,19 @@ public partial class IntrinioMessageAdapter
 		=> dataType == DataType.Securities || dataType == DataType.Ticks ||
 			dataType == DataType.News || dataType.IsTFCandles;
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token, a => a.Address);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_restClient != null || _realtimeClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (Address == null || !Address.IsAbsoluteUri || Address.Scheme != Uri.UriSchemeHttps)
 			throw new InvalidOperationException("Intrinio REST address must be an absolute HTTPS URI.");
 		if (EquityThreads <= 0 || OptionThreads <= 0)

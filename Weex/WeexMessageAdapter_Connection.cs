@@ -1,23 +1,22 @@
 namespace StockSharp.Weex;
 
-public partial class WeexMessageAdapter
+public partial class WeexMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.IsTransactional()
+			? this.ValidateRequired(a => a.Key, a => a.Secret, a => a.Passphrase)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		_ = connectMsg;
-		if (this.IsTransactional())
-		{
-			if (Key.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.KeyNotSpecified);
-			if (Secret.IsEmpty())
-				throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
-			if (Passphrase.IsEmpty())
-				throw new InvalidOperationException("WEEX API passphrase is not specified.");
-		}
 		if (_restClient is not null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		ClearSubscriptions();
 		_restClient = new(SpotRestEndpoint, FuturesRestEndpoint, Key, Secret, Passphrase) { Parent = this };

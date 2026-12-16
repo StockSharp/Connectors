@@ -1,6 +1,6 @@
 namespace StockSharp.Orats;
 
-public partial class OratsMessageAdapter
+public partial class OratsMessageAdapter : IValidatableObject
 {
 	private OratsRestClient _rest;
 	private TimeZoneInfo _marketTimeZone;
@@ -26,14 +26,19 @@ public partial class OratsMessageAdapter
 	public override bool IsAllDownloadingSupported(DataType dataType)
 		=> dataType == DataType.Securities || dataType.IsTFCandles;
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(a => a.Token, a => a.Address);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_rest != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		if (Token.IsEmpty())
-			throw new InvalidOperationException(LocalizedStrings.TokenNotSpecified);
+
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (Address == null || !Address.IsAbsoluteUri ||
 			!Address.Scheme.EqualsIgnoreCase(Uri.UriSchemeHttps))
 		{

@@ -1,7 +1,12 @@
 namespace StockSharp.BitoPro;
 
-public partial class BitoProMessageAdapter
+public partial class BitoProMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> !Email.IsEmpty() || !Key.IsEmpty() || !Secret.IsEmpty()
+			? this.ValidateRequired(a => a.Email, a => a.Key, a => a.Secret)
+			: [];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(
 		ConnectMessage connectMsg, CancellationToken cancellationToken)
@@ -11,17 +16,8 @@ public partial class BitoProMessageAdapter
 			throw new InvalidOperationException(
 				LocalizedStrings.NotDisconnectPrevTime);
 
-		var configured = new[]
-		{
-			!Email.IsEmpty(),
-			!Key.IsEmpty(),
-			!Secret.IsEmpty(),
-		};
-		if (configured.Any(static value => value) &&
-			!configured.All(static value => value))
-			throw new InvalidOperationException(
-				"BitoPro email, API key and secret must be " +
-					"configured together.");
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
 
 		ClearState();
 		await SendOutConnectionStateAsync(ConnectionStates.Connecting,

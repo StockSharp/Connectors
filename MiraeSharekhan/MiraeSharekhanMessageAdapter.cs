@@ -1,6 +1,6 @@
 namespace StockSharp.MiraeSharekhan;
 
-public partial class MiraeSharekhanMessageAdapter
+public partial class MiraeSharekhanMessageAdapter : IValidatableObject
 {
 	private sealed class MarketSubscription
 	{
@@ -73,17 +73,25 @@ public partial class MiraeSharekhanMessageAdapter
 
 	private string PortfolioName => CustomerId.IsEmpty("SHAREKHAN");
 
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> this.ValidateRequired(
+			a => a.ApiKey, a => a.Token,
+			this.IsTransactional() ? a => a.CustomerId : null,
+			a => a.RestEndpoint,
+			this.IsMarketData() ? a => a.WebSocketEndpoint : null);
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
 		if (_rest != null || _stream != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-		var apiKey = ApiKey.ThrowIfEmpty(nameof(ApiKey));
-		var accessToken = Token?.UnSecure().ThrowIfEmpty(nameof(Token));
-		if (this.IsTransactional())
-			CustomerId.ThrowIfEmpty(nameof(CustomerId));
 
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
+		var apiKey = ApiKey;
+		var accessToken = Token?.UnSecure();
 		_rest = new(RestEndpoint, apiKey, accessToken, VendorKey, Math.Max(1, ReConnectionSettings.ReAttemptCount))
 		{
 			Parent = this,
