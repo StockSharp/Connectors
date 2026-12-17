@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-[assembly: AssemblyTitle("S#.Lfj")]
+[assembly: AssemblyTitle("Lfj")]
 [assembly: AssemblyDescription("LFJ connector.")]
 [assembly: InternalsVisibleTo("StockSharp.Tests")]
 

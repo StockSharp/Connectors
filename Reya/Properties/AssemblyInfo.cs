@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-[assembly: AssemblyTitle("S#.Reya")]
+[assembly: AssemblyTitle("Reya")]
 [assembly: AssemblyDescription("Reya connector.")]
 [assembly: InternalsVisibleTo("StockSharp.Tests")]
 

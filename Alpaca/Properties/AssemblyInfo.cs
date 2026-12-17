@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 // General Information about an assembly is controlled through the following
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("S#.Alpaca")]
+[assembly: AssemblyTitle("Alpaca")]
 [assembly: AssemblyDescription("Alpaca connector")]
 
 [assembly: InternalsVisibleTo("StockSharp.Tests")]

@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-[assembly: AssemblyTitle("S#.PumpSwap")]
+[assembly: AssemblyTitle("PumpSwap")]
 [assembly: AssemblyDescription("PumpSwap connector.")]
 [assembly: InternalsVisibleTo("StockSharp.Tests")]
 

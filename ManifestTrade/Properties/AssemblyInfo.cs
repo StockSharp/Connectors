@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-[assembly: AssemblyTitle("S#.ManifestTrade")]
+[assembly: AssemblyTitle("ManifestTrade")]
 [assembly: InternalsVisibleTo("StockSharp.Tests")]
 [assembly: AssemblyDescription("Manifest Trade connector.")]
 

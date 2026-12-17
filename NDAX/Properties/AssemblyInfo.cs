@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-[assembly: AssemblyTitle("S#.NDAX")]
+[assembly: AssemblyTitle("NDAX")]
 [assembly: InternalsVisibleTo("StockSharp.Tests")]
 [assembly: AssemblyDescription("NDAX connector.")]
 

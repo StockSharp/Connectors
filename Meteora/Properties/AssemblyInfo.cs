@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-[assembly: AssemblyTitle("S#.Meteora")]
+[assembly: AssemblyTitle("Meteora")]
 [assembly: InternalsVisibleTo("StockSharp.Tests")]
 [assembly: AssemblyDescription("Meteora DLMM connector.")]
 

@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-[assembly: AssemblyTitle("S#.FluidDex")]
+[assembly: AssemblyTitle("FluidDex")]
 [assembly: AssemblyDescription("Fluid DEX connector.")]
 [assembly: InternalsVisibleTo("StockSharp.Tests")]
 

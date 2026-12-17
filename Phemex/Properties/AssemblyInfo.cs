@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-[assembly: AssemblyTitle("S#.Phemex")]
+[assembly: AssemblyTitle("Phemex")]
 [assembly: AssemblyDescription("Phemex connector.")]
 [assembly: InternalsVisibleTo("StockSharp.Tests")]
 

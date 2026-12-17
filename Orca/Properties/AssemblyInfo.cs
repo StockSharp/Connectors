@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-[assembly: AssemblyTitle("S#.Orca")]
+[assembly: AssemblyTitle("Orca")]
 [assembly: InternalsVisibleTo("StockSharp.Tests")]
 [assembly: AssemblyDescription("Orca Whirlpools connector.")]
 

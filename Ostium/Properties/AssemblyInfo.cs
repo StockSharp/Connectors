@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-[assembly: AssemblyTitle("S#.Ostium")]
+[assembly: AssemblyTitle("Ostium")]
 [assembly: AssemblyDescription("Ostium connector.")]
 [assembly: InternalsVisibleTo("StockSharp.Tests")]
 

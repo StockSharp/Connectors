@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-[assembly: AssemblyTitle("S#.Curve")]
+[assembly: AssemblyTitle("Curve")]
 [assembly: InternalsVisibleTo("StockSharp.Tests")]
 [assembly: AssemblyDescription("Curve connector.")]
 

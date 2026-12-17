@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-[assembly: AssemblyTitle("S#.GMO Coin")]
+[assembly: AssemblyTitle("GMO Coin")]
 [assembly: AssemblyDescription("GMO Coin connector.")]
 [assembly: InternalsVisibleTo("StockSharp.Tests")]
 
