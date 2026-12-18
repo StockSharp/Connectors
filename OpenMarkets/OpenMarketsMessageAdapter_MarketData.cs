@@ -117,8 +117,8 @@ partial class OpenMarketsMessageAdapter
 
 		if (!message.IsHistoryOnly())
 		{
-			_level1Subscriptions[message.TransactionId] = message.SecurityId;
-			await _streams.EnsureMarketSubscriptions(DataSource, true, false, cancellationToken);
+			await SubscribeStream(_level1Subscriptions, message.TransactionId, message.SecurityId,
+				() => _streams.EnsureMarketSubscriptions(DataSource, true, false, cancellationToken));
 		}
 		await SendSubscriptionResultAsync(message, cancellationToken);
 	}
@@ -141,8 +141,8 @@ partial class OpenMarketsMessageAdapter
 
 		if (!message.IsHistoryOnly())
 		{
-			_tickSubscriptions[message.TransactionId] = message.SecurityId;
-			await _streams.EnsureMarketSubscriptions(DataSource, false, true, cancellationToken);
+			await SubscribeStream(_tickSubscriptions, message.TransactionId, message.SecurityId,
+				() => _streams.EnsureMarketSubscriptions(DataSource, false, true, cancellationToken));
 		}
 		await SendSubscriptionResultAsync(message, cancellationToken);
 	}

@@ -17,7 +17,6 @@
 public partial class BittrexMessageAdapter : MessageAdapter, IKeySecretAdapter
 {
 	private const string _defaultRestEndpoint = "https://bittrex.com/api";
-	private const string _defaultSignalREndpoint = "https://socket.bittrex.com/signalr";
 
 	/// <summary>
 	/// Possible time-frames.
@@ -56,7 +55,7 @@ public partial class BittrexMessageAdapter : MessageAdapter, IKeySecretAdapter
 	public string RestEndpoint { get; set; } = _defaultRestEndpoint;
 
 	/// <summary>
-	/// SignalR endpoint.
+	/// Full ASP.NET Core SignalR hub URL for replaying the Bittrex feed.
 	/// </summary>
 	[Display(
 		ResourceType = typeof(LocalizedStrings),
@@ -64,7 +63,7 @@ public partial class BittrexMessageAdapter : MessageAdapter, IKeySecretAdapter
 		Description = LocalizedStrings.BittrexStreamingEndpointDescKey,
 		GroupName = LocalizedStrings.WebSocketAddressesKey)]
 	[BasicSetting]
-	public string SignalREndpoint { get; set; } = _defaultSignalREndpoint;
+	public string SignalREndpoint { get; set; }
 
 	/// <inheritdoc />
 	public override async Task SaveAsync(SettingsStorage storage, CancellationToken cancellationToken)

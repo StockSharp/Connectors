@@ -137,8 +137,8 @@ partial class OpenMarketsMessageAdapter
 			await SendSubscriptionFinishedAsync(message.TransactionId, cancellationToken);
 		else
 		{
-			_orderStatusSubscriptions[message.TransactionId] = message.PortfolioName;
-			await _streams.EnsureOmsSubscriptions(true, true, false, false, cancellationToken);
+			await SubscribeStream(_orderStatusSubscriptions, message.TransactionId, message.PortfolioName,
+				() => _streams.EnsureOmsSubscriptions(true, true, false, false, cancellationToken));
 			await SendSubscriptionResultAsync(message, cancellationToken);
 		}
 	}
@@ -208,8 +208,8 @@ partial class OpenMarketsMessageAdapter
 			await SendSubscriptionFinishedAsync(message.TransactionId, cancellationToken);
 		else
 		{
-			_portfolioSubscriptions[message.TransactionId] = message.PortfolioName;
-			await _streams.EnsureOmsSubscriptions(false, false, true, true, cancellationToken);
+			await SubscribeStream(_portfolioSubscriptions, message.TransactionId, message.PortfolioName,
+				() => _streams.EnsureOmsSubscriptions(false, false, true, true, cancellationToken));
 			await SendSubscriptionResultAsync(message, cancellationToken);
 		}
 	}

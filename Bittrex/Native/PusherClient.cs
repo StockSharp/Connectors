@@ -4,21 +4,38 @@ using System.IO.Compression;
 
 using Ecng.IO.Compression;
 
-using Microsoft.AspNet.SignalR.Client;
+using Microsoft.AspNetCore.SignalR.Client;
 
-class PusherClient : BaseLogReceiver
+sealed class PusherClient : IAsyncDisposable
 {
-	private enum Channels
-	{
-		Summary = 'u' + ('S' << 8), // uS
-		LiteSummary = 'u' + ('L' << 8), // uL
-		Market = 'u' + ('E' << 8), // uE
-		Balance = 'u' + ('B' << 8), // uB
-		Order = 'u' + ('O' << 8) // uO
-	}
+	private sealed record BalanceUpdate([property: JsonProperty("d")] WsBalance Balance);
+	private sealed record OrderUpdate([property: JsonProperty("TY")] int Type, [property: JsonProperty("o")] WsOrder Order);
 
-	// to get readable name after obfuscation
-	public override string Name => nameof(Bittrex) + "_" + nameof(PusherClient);
+	private readonly HubConnection _connection;
+
+	public PusherClient(string endpoint)
+	{
+		_connection = new HubConnectionBuilder()
+			.WithUrl(endpoint.ThrowIfEmpty(nameof(endpoint)))
+			.Build();
+
+		On<WsMarketSummary>("uS", async summary =>
+		{
+			foreach (var ticker in summary.Tickers ?? [])
+				await TickerChanged.InvokeAsync(ticker);
+		});
+
+		On<WsOrderBook>("uE", async book =>
+		{
+			await OrderBookChanged.InvokeAsync(book);
+
+			foreach (var fill in book.Fills ?? [])
+				await NewTrade.InvokeAsync(book.Market, fill);
+		});
+
+		On<BalanceUpdate>("uB", update => BalanceChanged.InvokeAsync(update.Balance));
+		On<OrderUpdate>("uO", update => OrderChanged.InvokeAsync(update.Type, update.Order));
+	}
 
 	public event Func<WsTicker, CancellationToken, ValueTask> TickerChanged;
 	public event Func<string, WsFill, CancellationToken, ValueTask> NewTrade;
@@ -26,173 +43,57 @@ class PusherClient : BaseLogReceiver
 	public event Func<WsBalance, CancellationToken, ValueTask> BalanceChanged;
 	public event Func<int, WsOrder, CancellationToken, ValueTask> OrderChanged;
 	public event Func<Exception, CancellationToken, ValueTask> Error;
-	public event Func<CancellationToken, ValueTask> Connected;
-	public event Func<bool, CancellationToken, ValueTask> Disconnected;
-	//public event Action<string> TradesSubscribed;
-	//public event Action<string> OrderBooksSubscribed;
 
-	private readonly Authenticator _authenticator;
-	private readonly bool _canSign;
-	private readonly string _endpoint;
-
-	private HubConnection _connection;
-	private IHubProxy _hub;
-
-	public PusherClient(string endpoint, Authenticator authenticator, bool canSign)
+	public event Func<Exception, Task> Closed
 	{
-		_endpoint = endpoint.ThrowIfEmpty(nameof(endpoint));
-		_authenticator = authenticator ?? throw new ArgumentNullException(nameof(authenticator));
-		_canSign = canSign;
+		add => _connection.Closed += value;
+		remove => _connection.Closed -= value;
 	}
 
-	public async ValueTask ConnectAsync(CancellationToken cancellationToken)
+	private void On<T>(string method, Func<T, ValueTask> handler)
 	{
-		_connection = new HubConnection(_endpoint);
-		_hub = _connection.CreateHubProxy("c2");
-
-		_hub.On<string>("uS", tzip => Invoke(Channels.Summary, tzip));
-		_hub.On<string>("uL", tzip => Invoke(Channels.LiteSummary, tzip));
-		_hub.On<string>("uE", tzip => Invoke(Channels.Market, tzip));
-		_hub.On<string>("uO", tzip => Invoke(Channels.Order, tzip));
-		_hub.On<string>("uB", tzip => Invoke(Channels.Balance, tzip));
-
-		await _connection.Start();
-
-		if (_canSign)
+		_connection.On<string>(method, async data =>
 		{
-			var auth = await GetAuthContextAsync(_authenticator.Key.UnSecure());
-
-			var sign = _authenticator.MakeSign(auth);
-			var isAuthenticated = await AuthenticateAsync(_authenticator.Key.UnSecure(), sign);
-
-			if (!isAuthenticated)
-				throw new UnauthorizedAccessException();
-		}
-
-		if (Connected is { } handler)
-			await handler.InvokeAsync(cancellationToken);
-	}
-
-	public async ValueTask DisconnectAsync(CancellationToken cancellationToken)
-	{
-		_connection.Stop(TimeSpan.FromSeconds(2));
-		_connection.Dispose();
-		_connection = null;
-		_hub = null;
-
-		if (Disconnected is { } handler)
-			await handler.InvokeAsync(true, cancellationToken);
-	}
-
-	private async void Invoke(Channels channel, string tzip)
-	{
-		try
-		{
-			var decoded = await DecodeAsync(tzip);
-
-			this.AddVerboseLog(decoded);
-
-			switch (channel)
+			try
 			{
-				case Channels.Summary:
-				{
-					var summary = decoded.DeserializeObject<WsMarketSummary>();
-
-					if (summary.Tickers != null)
-					{
-						foreach (var ticker in summary.Tickers)
-						{
-							if (TickerChanged is { } handler)
-								await handler.InvokeAsync(ticker, CancellationToken.None);
-						}
-					}
-
-					break;
-				}
-				case Channels.LiteSummary:
-					break;
-				case Channels.Market:
-				{
-					var book = decoded.DeserializeObject<WsOrderBook>();
-
-					if (OrderBookChanged is { } bookHandler)
-						await bookHandler.InvokeAsync(book, CancellationToken.None);
-
-					if (book.Fills != null)
-					{
-						foreach (var fill in book.Fills)
-						{
-							if (NewTrade is { } tradeHandler)
-								await tradeHandler.InvokeAsync(book.Market, fill, default);
-						}
-					}
-
-					break;
-				}
-				case Channels.Balance:
-				{
-					dynamic payload = decoded.DeserializeObject<object>();
-
-					if (BalanceChanged is { } handler)
-						await handler.InvokeAsync(((JToken)payload.d).DeserializeObject<WsBalance>(), CancellationToken.None);
-
-					break;
-				}
-				case Channels.Order:
-				{
-					dynamic payload = decoded.DeserializeObject<object>();
-
-					if (OrderChanged is { } handler)
-						await handler.InvokeAsync((int)payload.TY, ((JToken)payload.o).DeserializeObject<WsOrder>(), default);
-
-					break;
-				}
-				default:
-					throw new ArgumentOutOfRangeException(LocalizedStrings.UnknownEvent.Put(channel));
+				var update = await DecodeAsync<T>(data, CancellationToken.None);
+				await handler(update);
 			}
-		}
-		catch (Exception ex)
-		{
-			if (Error is { } handler)
-				await handler.InvokeAsync(ex, CancellationToken.None);
-		}
+			catch (Exception ex)
+			{
+				await Error.InvokeAsync(ex);
+			}
+		});
 	}
 
-	private static async Task<string> DecodeAsync(string tzip)
-		=> (await tzip.Base64().UncompressAsync<DeflateStream>()).UTF8();
+	private static async Task<T> DecodeAsync<T>(string data, CancellationToken cancellationToken)
+		=> (await data.Base64().UncompressAsync<DeflateStream>(cancellationToken: cancellationToken)).UTF8().DeserializeObject<T>();
 
-	public Task<bool> SubscribeToSummaryDeltasAsync()
-		=> InvokeAsync<bool>("SubscribeToSummaryDeltas");
-
-	public Task<bool> SubscribeToExchangeDeltasAsync(string market)
-		=> InvokeAsync<bool>("SubscribeToExchangeDeltas", market);
-
-	public async Task<string> QuerySummaryStateAsync()
+	public async Task ConnectAsync(Authenticator authenticator, CancellationToken cancellationToken)
 	{
-		var result = await InvokeAsync<string>("QuerySummaryState");
-		return await DecodeAsync(result);
+		await _connection.StartAsync(cancellationToken);
+
+		if (authenticator == null)
+			return;
+
+		var key = authenticator.Key.UnSecure();
+		var challenge = await _connection.InvokeAsync<string>("GetAuthContext", key, cancellationToken);
+
+		if (!await _connection.InvokeAsync<bool>("Authenticate", key, authenticator.MakeSign(challenge), cancellationToken))
+			throw new UnauthorizedAccessException();
 	}
 
-	public async Task<WsOrderBook> QueryExchangeStateAsync(string market)
+	public Task<bool> SubscribeToSummaryDeltasAsync(CancellationToken cancellationToken)
+		=> _connection.InvokeAsync<bool>("SubscribeToSummaryDeltas", cancellationToken);
+
+	public Task<bool> SubscribeToExchangeDeltasAsync(string market, CancellationToken cancellationToken)
+		=> _connection.InvokeAsync<bool>("SubscribeToExchangeDeltas", market, cancellationToken);
+
+	public async Task<WsOrderBook> QueryExchangeStateAsync(string market, CancellationToken cancellationToken)
 	{
-		var result = await InvokeAsync<string>("QueryExchangeState", market);
-		return (await DecodeAsync(result)).DeserializeObject<WsOrderBook>();
+		var data = await _connection.InvokeAsync<string>("QueryExchangeState", market, cancellationToken);
+		return await DecodeAsync<WsOrderBook>(data, cancellationToken);
 	}
 
-	private Task<string> GetAuthContextAsync(string apiKey)
-		=> InvokeAsync<string>("GetAuthContext", apiKey);
-
-	private Task<bool> AuthenticateAsync(string apiKey, string signedChallenge)
-		=> InvokeAsync<bool>("Authenticate", apiKey, signedChallenge);
-
-	private Task<T> InvokeAsync<T>(string methodName, params object[] args)
-		=> _hub.Invoke<T>(methodName, args);
-
-	protected override void DisposeManaged()
-	{
-		if (_connection != null)
-			DisconnectAsync(default).AsTask().Wait();
-
-		base.DisposeManaged();
-	}
+	public ValueTask DisposeAsync() => _connection.DisposeAsync();
 }

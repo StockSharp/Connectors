@@ -24,29 +24,29 @@ class WsTicker
 	public string Market { get; set; }
 
 	[JsonProperty("H")]
-	public double High { get; set; }
+	public decimal? High { get; set; }
 
 	[JsonProperty("L")]
-	public double Low { get; set; }
+	public decimal? Low { get; set; }
 
 	[JsonProperty("V")]
-	public double Volume { get; set; }
+	public decimal? Volume { get; set; }
 
 	[JsonProperty("l")]
-	public double Last { get; set; }
+	public decimal? Last { get; set; }
 
 	[JsonProperty("m")]
-	public double BaseVolume { get; set; }
+	public decimal? BaseVolume { get; set; }
 
 	[JsonProperty("T")]
 	[JsonConverter(typeof(JsonDateTimeMlsConverter))]
 	public DateTime TimeStamp { get; set; }
 
 	[JsonProperty("B")]
-	public double Bid { get; set; }
+	public decimal? Bid { get; set; }
 
 	[JsonProperty("A")]
-	public double Ask { get; set; }
+	public decimal? Ask { get; set; }
 
 	[JsonProperty("G")]
 	public int OpenBuyOrders { get; set; }
@@ -55,11 +55,7 @@ class WsTicker
 	public int OpenSellOrders { get; set; }
 
 	[JsonProperty("PD")]
-	public double PrevDay { get; set; }
-
-	//[JsonProperty("x")]
-	//[JsonConverter(typeof(JsonDateTimeMlsConverter))]
-	//public long Created { get; set; }
+	public decimal? PrevDay { get; set; }
 }
 
 class WsMarketSummary

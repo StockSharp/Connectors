@@ -48,7 +48,8 @@ public partial class PpiMessageAdapter : IValidatableObject
     IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         => this.ValidateRequired(
             a => a.Key, a => a.Secret, a => a.AuthorizedClient,
-            IsDemo ? a => a.SandboxRestAddress : a => a.RestAddress);
+            IsDemo ? a => a.SandboxRestAddress : a => a.RestAddress,
+            IsDemo ? a => a.SandboxRealtimeAddress : a => a.RealtimeAddress);
 
     /// <inheritdoc />
     protected override async ValueTask ConnectAsync(
@@ -194,20 +195,6 @@ public partial class PpiMessageAdapter : IValidatableObject
         CancellationToken cancellationToken)
     {
         await DisposeClients(cancellationToken);
-        _marketSubscriptions.Clear();
-        _instruments.Clear();
-        _securityIds.Clear();
-        _seenMarketTrades.Clear();
-        _orderTransactions.Clear();
-        _transactionOrders.Clear();
-        _orderSides.Clear();
-        _executedQuantities.Clear();
-        _tradeIds.Clear();
-        _orderStatusSubscriptionId = 0;
-        _portfolioSubscriptionId = 0;
-        _accountNumber = null;
-        _lastOrderPoll = default;
-        _lastPortfolioPoll = default;
         await base.ResetAsync(resetMsg, cancellationToken);
     }
 
@@ -247,5 +234,20 @@ public partial class PpiMessageAdapter : IValidatableObject
             _rest.Dispose();
             _rest = null;
         }
+
+        _marketSubscriptions.Clear();
+        _instruments.Clear();
+        _securityIds.Clear();
+        _seenMarketTrades.Clear();
+        _orderTransactions.Clear();
+        _transactionOrders.Clear();
+        _orderSides.Clear();
+        _executedQuantities.Clear();
+        _tradeIds.Clear();
+        _orderStatusSubscriptionId = 0;
+        _portfolioSubscriptionId = 0;
+        _accountNumber = null;
+        _lastOrderPoll = default;
+        _lastPortfolioPoll = default;
     }
 }

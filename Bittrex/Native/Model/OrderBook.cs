@@ -19,10 +19,10 @@ class WsOrderBookEntry
 	public int Type { get; set; }
 
 	[JsonProperty("R")]
-	public double Rate { get; set; }
+	public decimal Rate { get; set; }
 
 	[JsonProperty("Q")]
-	public double Quantity { get; set; }
+	public decimal Quantity { get; set; }
 }
 
 class WsFill
@@ -34,10 +34,10 @@ class WsFill
 	public string OrderType { get; set; }
 
 	[JsonProperty("R")]
-	public double Rate { get; set; }
+	public decimal Rate { get; set; }
 
 	[JsonProperty("Q")]
-	public double Quantity { get; set; }
+	public decimal Quantity { get; set; }
 
 	[JsonProperty("T")]
 	[JsonConverter(typeof(JsonDateTimeMlsConverter))]

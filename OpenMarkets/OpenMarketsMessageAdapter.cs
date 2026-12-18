@@ -64,9 +64,7 @@ public partial class OpenMarketsMessageAdapter : IValidatableObject
 	public override string[] AssociatedBoards { get; } = [BoardCodes.Asx];
 
 	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
-		=> this.ValidateRequired(
-			a => a.Key, a => a.Secret, a => a.IdentityEndpoint, a => a.OmsEndpoint,
-			a => a.MarketDataEndpoint, a => a.MarketStreamEndpoint, a => a.OmsStreamEndpoint);
+		=> this.ValidateRequired(a => a.Key, a => a.Secret);
 
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage message,
@@ -220,6 +218,22 @@ public partial class OpenMarketsMessageAdapter : IValidatableObject
 
 	private static string GetSecurityKey(string code, string exchange)
 		=> $"{code}.{exchange}";
+
+	// The hub may push data before the subscription call completes.
+	private static async Task SubscribeStream<T>(SynchronizedDictionary<long, T> subscriptions,
+		long transactionId, T value, Func<Task> subscribe)
+	{
+		subscriptions.Add(transactionId, value);
+		try
+		{
+			await subscribe();
+		}
+		catch
+		{
+			subscriptions.Remove(transactionId);
+			throw;
+		}
+	}
 
 	private void DisposeClients()
 	{

@@ -7,7 +7,6 @@
     <GrpcVer>2.*</GrpcVer>
     <JwtVer>11.*</JwtVer>
     <FluentFtpVer>55.*</FluentFtpVer>
-    <SignalRVer>2.4.3</SignalRVer>
     <AWSSDKVer>4.*</AWSSDKVer>
     <GoogleProtobufVer>3.*</GoogleProtobufVer>
     <NatsVer>3.*</NatsVer>

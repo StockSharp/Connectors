@@ -1,5 +1,7 @@
 namespace StockSharp.OpenMarkets.Native;
 
+using MessagePack.Resolvers;
+
 sealed class OpenMarketsStreamingClient : Disposable
 {
 	private readonly OpenMarketsClient _client;
@@ -122,15 +124,19 @@ sealed class OpenMarketsStreamingClient : Disposable
 			await _oms.StopAsync(cancellationToken);
 	}
 
+	private HubConnection CreateConnection(string address, string scope)
+		=> new HubConnectionBuilder()
+			.WithUrl(address, options =>
+				options.AccessTokenProvider = () => _client.GetAccessToken(scope, CancellationToken.None))
+			.WithAutomaticReconnect()
+			// The MessagePack contracts are internal to the connector.
+			.AddMessagePackProtocol(options => options.SerializerOptions = options.SerializerOptions
+				.WithResolver(StandardResolverAllowPrivate.Instance))
+			.Build();
+
 	private HubConnection CreateMarketConnection()
 	{
-		var connection = new HubConnectionBuilder()
-			.WithUrl(_client.GetMarketStreamAddress(_isTest), options =>
-				options.AccessTokenProvider = () => _client.GetAccessToken(
-					OpenMarketsClient.MarketDataStreamScope, CancellationToken.None))
-			.WithAutomaticReconnect()
-			.AddMessagePackProtocol()
-			.Build();
+		var connection = CreateConnection(_client.GetMarketStreamAddress(_isTest), OpenMarketsClient.MarketDataStreamScope);
 
 		connection.On<OpenMarketsStreamQuote[]>("QuotesUpdated", quotes =>
 			_quoteHandler(quotes ?? [], CancellationToken.None).AsTask());
@@ -145,13 +151,7 @@ sealed class OpenMarketsStreamingClient : Disposable
 
 	private HubConnection CreateOmsConnection()
 	{
-		var connection = new HubConnectionBuilder()
-			.WithUrl(_client.GetOmsStreamAddress(_isTest), options =>
-				options.AccessTokenProvider = () => _client.GetAccessToken(
-					OpenMarketsClient.OmsStreamScope, CancellationToken.None))
-			.WithAutomaticReconnect()
-			.AddMessagePackProtocol()
-			.Build();
+		var connection = CreateConnection(_client.GetOmsStreamAddress(_isTest), OpenMarketsClient.OmsStreamScope);
 
 		connection.On<OpenMarketsStreamOrder[]>("OrdersUpdated", orders =>
 			_orderHandler(orders ?? [], CancellationToken.None).AsTask());

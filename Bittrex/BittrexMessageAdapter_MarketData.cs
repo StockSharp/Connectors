@@ -2,8 +2,6 @@ namespace StockSharp.Bittrex;
 
 public partial class BittrexMessageAdapter
 {
-	private readonly SynchronizedSet<SecurityId> _orderBooks = [];
-
 	private readonly HashSet<SecurityId> _wsSubscriptions = [];
 	private readonly SynchronizedSet<SecurityId> _wsBookSubscriptions = [];
 	private readonly SynchronizedSet<SecurityId> _wsTradesSubscriptions = [];
@@ -13,18 +11,30 @@ public partial class BittrexMessageAdapter
 	/// <inheritdoc />
 	protected override async ValueTask OnLevel1SubscriptionAsync(MarketDataMessage mdMsg, CancellationToken cancellationToken)
 	{
+		if (mdMsg.IsSubscribe && !_summarySubscribed)
+		{
+			if (!await _pusherClient.SubscribeToSummaryDeltasAsync(cancellationToken))
+				throw new InvalidOperationException(LocalizedStrings.SubscribedError);
+
+			_summarySubscribed = true;
+		}
+
 		await SendSubscriptionReplyAsync(mdMsg.TransactionId, cancellationToken);
 
 		if (mdMsg.IsSubscribe)
-		{
-			if (!_summarySubscribed)
-			{
-				await _pusherClient.SubscribeToSummaryDeltasAsync();
-				_summarySubscribed = true;
-			}
-
 			await SendSubscriptionResultAsync(mdMsg, cancellationToken);
-		}
+	}
+
+	// Trades and order book updates share one hub subscription per market for the session.
+	private async ValueTask SubscribeToExchangeDeltasAsync(SecurityId secId, CancellationToken cancellationToken)
+	{
+		if (_wsSubscriptions.Contains(secId))
+			return;
+
+		if (!await _pusherClient.SubscribeToExchangeDeltasAsync(secId.ToSymbol(), cancellationToken))
+			throw new InvalidOperationException(LocalizedStrings.SubscribedError);
+
+		_wsSubscriptions.Add(secId);
 	}
 
 	/// <inheritdoc />
@@ -32,19 +42,20 @@ public partial class BittrexMessageAdapter
 	{
 		var secId = mdMsg.SecurityId;
 
-		await SendSubscriptionReplyAsync(mdMsg.TransactionId, cancellationToken);
-
-		if (mdMsg.IsSubscribe)
+		if (!mdMsg.IsSubscribe)
 		{
-			_wsBookSubscriptions.Add(secId);
-
-			if (_wsSubscriptions.Add(secId))
-				await SubscribeToExchangeDeltasAsync(secId, cancellationToken);
-
-			await SendSubscriptionResultAsync(mdMsg, cancellationToken);
-		}
-		else
 			_wsBookSubscriptions.Remove(secId);
+			await SendSubscriptionReplyAsync(mdMsg.TransactionId, cancellationToken);
+			return;
+		}
+
+		await SubscribeToExchangeDeltasAsync(secId, cancellationToken);
+		var book = await _pusherClient.QueryExchangeStateAsync(secId.ToSymbol(), cancellationToken);
+
+		await SendSubscriptionReplyAsync(mdMsg.TransactionId, cancellationToken);
+		await ProcessOrderBookAsync(secId, book, QuoteChangeStates.SnapshotComplete, cancellationToken);
+		_wsBookSubscriptions.TryAdd(secId);
+		await SendSubscriptionResultAsync(mdMsg, cancellationToken);
 	}
 
 	/// <inheritdoc />
@@ -53,39 +64,42 @@ public partial class BittrexMessageAdapter
 		var secId = mdMsg.SecurityId;
 		var transId = mdMsg.TransactionId;
 
+		if (!mdMsg.IsSubscribe)
+		{
+			_wsTradesSubscriptions.Remove(secId);
+			await SendSubscriptionReplyAsync(transId, cancellationToken);
+			return;
+		}
+
+		if (mdMsg.To == null)
+		{
+			await SubscribeToExchangeDeltasAsync(secId, cancellationToken);
+			_wsTradesSubscriptions.TryAdd(secId);
+		}
+
 		await SendSubscriptionReplyAsync(transId, cancellationToken);
 
-		if (mdMsg.IsSubscribe)
+		if (mdMsg.To != null)
 		{
-			if (mdMsg.To != null)
-			{
-				var trades = await _httpClient.GetMarketHistoryAsync(secId.ToSymbol(), cancellationToken);
+			var trades = await _httpClient.GetMarketHistoryAsync(secId.ToSymbol(), cancellationToken);
 
-				foreach (var trade in trades.OrderBy(t => t.Id))
+			foreach (var trade in trades.OrderBy(t => t.Id))
+			{
+				await SendOutMessageAsync(new ExecutionMessage
 				{
-					await SendOutMessageAsync(new ExecutionMessage
-					{
-						DataTypeEx = DataType.Ticks,
-						SecurityId = secId,
-						TradeId = trade.Id,
-						TradePrice = trade.Price,
-						TradeVolume = trade.Quantity,
-						ServerTime = trade.Timestamp.UtcKind(),
-						OriginSide = trade.OrderType.ToSide(),
-						OriginalTransactionId = transId,
-					}, cancellationToken);
-				}
+					DataTypeEx = DataType.Ticks,
+					SecurityId = secId,
+					TradeId = trade.Id,
+					TradePrice = trade.Price,
+					TradeVolume = trade.Quantity,
+					ServerTime = trade.Timestamp.UtcKind(),
+					OriginSide = trade.OrderType.ToSide(),
+					OriginalTransactionId = transId,
+				}, cancellationToken);
 			}
-			else
-			{
-				_wsTradesSubscriptions.Add(secId);
-
-				if (_wsSubscriptions.Add(secId))
-					await SubscribeToExchangeDeltasAsync(secId, cancellationToken);
-			}
-
-			await SendSubscriptionResultAsync(mdMsg, cancellationToken);
 		}
+
+		await SendSubscriptionResultAsync(mdMsg, cancellationToken);
 	}
 
 	/// <inheritdoc />
@@ -110,14 +124,6 @@ public partial class BittrexMessageAdapter
 
 			await SendSubscriptionFinishedAsync(transId, cancellationToken);
 		}
-	}
-
-	private async ValueTask SubscribeToExchangeDeltasAsync(SecurityId secId, CancellationToken cancellationToken)
-	{
-		var symbol = secId.ToSymbol();
-		var book = await _pusherClient.QueryExchangeStateAsync(symbol);
-		await ProcessOrderBookAsync(secId, book, cancellationToken);
-		await _pusherClient.SubscribeToExchangeDeltasAsync(symbol);
 	}
 
 	private ValueTask ProcessCandleAsync(Candle candle, SecurityId securityId, TimeSpan timeFrame, long originTransId, CancellationToken cancellationToken)
@@ -149,8 +155,8 @@ public partial class BittrexMessageAdapter
 			DataTypeEx = DataType.Ticks,
 			SecurityId = secId,
 			TradeId = trade.Id,
-			TradePrice = (decimal)trade.Rate,
-			TradeVolume = (decimal)trade.Quantity,
+			TradePrice = trade.Rate,
+			TradeVolume = trade.Quantity,
 			OriginSide = trade.OrderType.ToSide(),
 			ServerTime = CurrentTime,
 		}, cancellationToken);
@@ -158,18 +164,17 @@ public partial class BittrexMessageAdapter
 
 	private ValueTask SessionOnOrderBookChanged(WsOrderBook wsBook, CancellationToken cancellationToken)
 	{
-		return ProcessOrderBookAsync(wsBook.Market.ToStockSharp(), wsBook, cancellationToken);
+		var secId = wsBook.Market.ToStockSharp();
+
+		return _wsBookSubscriptions.Contains(secId)
+			? ProcessOrderBookAsync(secId, wsBook, QuoteChangeStates.Increment, cancellationToken)
+			: default;
 	}
 
-	private ValueTask ProcessOrderBookAsync(SecurityId secId, WsOrderBook book, CancellationToken cancellationToken)
+	private ValueTask ProcessOrderBookAsync(SecurityId secId, WsOrderBook book, QuoteChangeStates state, CancellationToken cancellationToken)
 	{
-		var state = _orderBooks.TryAdd(secId) ? QuoteChangeStates.SnapshotComplete : QuoteChangeStates.Increment;
-
-		QuoteChange ToChange(WsOrderBookEntry entry)
-			=> new((decimal)entry.Rate, entry.Type == 1 ? 0 : (decimal)entry.Quantity);
-
-		//if (!_wsBookSubscriptions.Contains(secId))
-		//	return;
+		static QuoteChange ToChange(WsOrderBookEntry entry)
+			=> new(entry.Rate, entry.Type == 1 ? 0 : entry.Quantity);
 
 		return SendOutMessageAsync(new QuoteChangeMessage
 		{
@@ -222,15 +227,13 @@ public partial class BittrexMessageAdapter
 			SecurityId = ticker.Market.ToStockSharp(),
 			ServerTime = ticker.TimeStamp,
 		}
-		.TryAdd(Level1Fields.HighPrice, ticker.High.ToDecimal())
-		.TryAdd(Level1Fields.LowPrice, ticker.Low.ToDecimal())
-		.TryAdd(Level1Fields.ClosePrice, ticker.Last.ToDecimal())
-		.TryAdd(Level1Fields.BestBidPrice, ticker.Bid.ToDecimal())
-		.TryAdd(Level1Fields.BestAskPrice, ticker.Ask.ToDecimal())
+		.TryAdd(Level1Fields.HighPrice, ticker.High)
+		.TryAdd(Level1Fields.LowPrice, ticker.Low)
+		.TryAdd(Level1Fields.ClosePrice, ticker.Last)
+		.TryAdd(Level1Fields.BestBidPrice, ticker.Bid)
+		.TryAdd(Level1Fields.BestAskPrice, ticker.Ask)
 		.TryAdd(Level1Fields.BidsCount, ticker.OpenBuyOrders)
 		.TryAdd(Level1Fields.AsksCount, ticker.OpenSellOrders)
-		.TryAdd(Level1Fields.Volume, ticker.Volume.ToDecimal())
-		.TryAdd(Level1Fields.HighPrice, ticker.High.ToDecimal())
-		, cancellationToken);
+		.TryAdd(Level1Fields.Volume, ticker.Volume), cancellationToken);
 	}
 }

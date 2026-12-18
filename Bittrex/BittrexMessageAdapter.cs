@@ -33,34 +33,10 @@ public partial class BittrexMessageAdapter : IValidatableObject
 	/// <inheritdoc />
 	public override string[] AssociatedBoards => [BoardCodes.Bittrex];
 
-	private void SubscribePusherClient()
-	{
-		_pusherClient.Connected += SessionOnPusherConnected;
-		_pusherClient.Disconnected += SessionOnPusherDisconnected;
-		_pusherClient.Error += SendOutErrorAsync;
-		_pusherClient.OrderBookChanged += SessionOnOrderBookChanged;
-		_pusherClient.NewTrade += SessionOnNewTrade;
-		_pusherClient.TickerChanged += SessionOnTickerChanged;
-		_pusherClient.BalanceChanged += SessionOnBalanceChanged;
-		_pusherClient.OrderChanged += SessionOnOrderChanged;
-	}
-
-	private void UnsubscribePusherClient()
-	{
-		_pusherClient.Connected -= SessionOnPusherConnected;
-		_pusherClient.Disconnected -= SessionOnPusherDisconnected;
-		_pusherClient.Error -= SendOutErrorAsync;
-		_pusherClient.OrderBookChanged -= SessionOnOrderBookChanged;
-		_pusherClient.NewTrade -= SessionOnNewTrade;
-		_pusherClient.TickerChanged -= SessionOnTickerChanged;
-		_pusherClient.BalanceChanged -= SessionOnBalanceChanged;
-		_pusherClient.OrderChanged -= SessionOnOrderChanged;
-	}
-
 	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
 		=> this.IsTransactional()
-			? this.ValidateRequired(a => a.Key, a => a.Secret)
-			: [];
+			? this.ValidateRequired(a => a.SignalREndpoint, a => a.Key, a => a.Secret)
+			: this.ValidateRequired(a => a.SignalREndpoint);
 
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage msg, CancellationToken cancellationToken)
@@ -68,90 +44,85 @@ public partial class BittrexMessageAdapter : IValidatableObject
 		if (!await this.ValidateConnectionAsync(cancellationToken))
 			return;
 
-		var canSign = false;
-
-		if (_httpClient != null)
-			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
-
-		if (_pusherClient != null)
+		if (_httpClient != null || _pusherClient != null)
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
 		var authenticator = new Authenticator(Key, Secret);
-
 		_httpClient = new HttpClient(RestEndpoint, authenticator) { Parent = this };
 
-		_pusherClient = new PusherClient(SignalREndpoint, authenticator, canSign) { Parent = this };
-		SubscribePusherClient();
-		await _pusherClient.ConnectAsync(cancellationToken);
+		try
+		{
+			var client = _pusherClient = new PusherClient(SignalREndpoint);
+			client.Error += SendOutErrorAsync;
+			client.OrderBookChanged += SessionOnOrderBookChanged;
+			client.NewTrade += SessionOnNewTrade;
+			client.TickerChanged += SessionOnTickerChanged;
+			client.BalanceChanged += SessionOnBalanceChanged;
+			client.OrderChanged += SessionOnOrderChanged;
+			client.Closed += async error =>
+			{
+				if (_pusherClient != client)
+					return;
+
+				await CloseSessionAsync();
+				await SendOutDisconnectMessageAsync(error ?? new InvalidOperationException(LocalizedStrings.UnexpectedDisconnection), default);
+			};
+
+			await client.ConnectAsync(this.IsTransactional() ? authenticator : null, cancellationToken);
+		}
+		catch
+		{
+			await CloseSessionAsync();
+			throw;
+		}
+
+		await SendOutMessageAsync(new ConnectMessage(), cancellationToken);
 	}
 
 	/// <inheritdoc />
-	protected override ValueTask DisconnectAsync(DisconnectMessage msg, CancellationToken cancellationToken)
+	protected override async ValueTask DisconnectAsync(DisconnectMessage msg, CancellationToken cancellationToken)
 	{
-		if (_httpClient == null)
-			throw new InvalidOperationException(LocalizedStrings.ConnectionNotOk);
-
 		if (_pusherClient == null)
 			throw new InvalidOperationException(LocalizedStrings.ConnectionNotOk);
 
-		_httpClient.Dispose();
-		_httpClient = null;
-
-		return _pusherClient.DisconnectAsync(cancellationToken);
+		await CloseSessionAsync();
+		await SendOutDisconnectMessageAsync(true, cancellationToken);
 	}
 
 	/// <inheritdoc />
 	protected override async ValueTask ResetAsync(ResetMessage msg, CancellationToken cancellationToken)
 	{
-		if (_httpClient != null)
-		{
-			try
-			{
-				_httpClient.Dispose();
-			}
-			catch (Exception ex)
-			{
-				await SendOutErrorAsync(ex, cancellationToken);
-			}
-
-			_httpClient = null;
-		}
-
-		if (_pusherClient != null)
-		{
-			try
-			{
-				UnsubscribePusherClient();
-				await _pusherClient.DisconnectAsync(cancellationToken);
-			}
-			catch (Exception ex)
-			{
-				await SendOutErrorAsync(ex, cancellationToken);
-			}
-
-			_pusherClient = null;
-		}
-
-		_orderInfo.Clear();
-
-		_orderBooks.Clear();
-
-		_wsTradesSubscriptions.Clear();
-		_wsBookSubscriptions.Clear();
-		_wsSubscriptions.Clear();
-
-		_summarySubscribed = false;
-
+		await CloseSessionAsync();
 		await SendOutMessageAsync(new ResetMessage(), cancellationToken);
 	}
 
-	private ValueTask SessionOnPusherConnected(CancellationToken cancellationToken)
+	private async ValueTask CloseSessionAsync()
 	{
-		return SendOutMessageAsync(new ConnectMessage(), cancellationToken);
+		var client = Interlocked.Exchange(ref _pusherClient, null);
+		var http = Interlocked.Exchange(ref _httpClient, null);
+
+		try
+		{
+			if (client != null)
+				await client.DisposeAsync();
+		}
+		finally
+		{
+			http?.Dispose();
+			_orderInfo.Clear();
+			_wsTradesSubscriptions.Clear();
+			_wsBookSubscriptions.Clear();
+			_wsSubscriptions.Clear();
+			_summarySubscribed = false;
+		}
 	}
 
-	private ValueTask SessionOnPusherDisconnected(bool expected, CancellationToken cancellationToken)
+	/// <inheritdoc />
+	protected override void DisposeManaged()
 	{
-		return SendOutDisconnectMessageAsync(expected, cancellationToken);
+		if (_pusherClient != null || _httpClient != null)
+			AsyncHelper.Run(CloseSessionAsync);
+
+		base.DisposeManaged();
 	}
 }
