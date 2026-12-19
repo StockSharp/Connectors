@@ -122,13 +122,12 @@ public class PumpSwapTests : LiveMarketDataTestBase
 	/// <inheritdoc />
 	protected override MessageAdapter CreateAdapter() => new PumpSwapMessageAdapter(new IncrementalIdGenerator())
 	{
-		// api.mainnet-beta.solana.com answers 429 to all but the first few getTransaction
-		// calls, and the trade history reads one transaction per pool signature
+		// The default Solana endpoint throttles repeated getTransaction calls.
 		RpcEndpoint = "https://solana-rpc.publicnode.com",
-
-		// the shipped default pool trades a few times a day, so a tick or candle request
-		// covering the last hour finds nothing at all
 		Pools = "DPzKoJVewaH1wpchD3gWKeeGm7G2mXkBW48uRniAgbVx",
+
+		// Each successful signature costs a separate getTransaction request.
+		MaximumHistoryTransactions = 20,
 	};
 
 	/// <inheritdoc />
@@ -139,9 +138,13 @@ public class PumpSwapTests : LiveMarketDataTestBase
 	};
 
 	/// <inheritdoc />
-	/// <remarks>
-	/// Trades are rebuilt from the pool transaction log, which costs one JSON-RPC round trip
-	/// per inspected signature, so a history request takes well over half a minute.
-	/// </remarks>
-	protected override TimeSpan DataTimeout => TimeSpan.FromSeconds(90);
+	protected override void ConfigureSubscription(MarketDataMessage message)
+	{
+		if (message.DataType2 == DataType.Ticks || message.DataType2.IsTFCandles)
+		{
+			// This pool can go more than an hour without a swap.
+			message.From = (message.To ?? DateTime.UtcNow).AddDays(-1);
+			message.Count = 1;
+		}
+	}
 }
