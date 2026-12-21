@@ -169,12 +169,12 @@ public partial class OkexMessageAdapter : MessageAdapter, IDemoAdapter, IKeySecr
 		}
 	}
 
-	private const string _defaultWsPublicAddr = "wss://ws.okx.com:8443/ws/v5/public";
-	private const string _defaultWsPrivateAddr = "wss://ws.okx.com:8443/ws/v5/private";
-	private const string _defaultWsBusinessAddr = "wss://ws.okx.com:8443/ws/v5/business";
-	private const string _defaultWsPublicAddrDemo = "wss://wspap.okx.com:8443/ws/v5/public?brokerId=9999";
-	private const string _defaultWsPrivateAddrDemo = "wss://wspap.okx.com:8443/ws/v5/private?brokerId=9999";
-	private const string _defaultWsBusinessAddrDemo = "wss://wspap.okx.com:8443/ws/v5/business?brokerId=9999";
+	private const string _defaultWsPublicAddr = "wss://ws.okx.com/ws/v5/public";
+	private const string _defaultWsPrivateAddr = "wss://ws.okx.com/ws/v5/private";
+	private const string _defaultWsBusinessAddr = "wss://ws.okx.com/ws/v5/business";
+	private const string _defaultWsPublicAddrDemo = "wss://wspap.okx.com/ws/v5/public";
+	private const string _defaultWsPrivateAddrDemo = "wss://wspap.okx.com/ws/v5/private";
+	private const string _defaultWsBusinessAddrDemo = "wss://wspap.okx.com/ws/v5/business";
 
 	private void ResetWebSocketAddresses()
 	{
@@ -215,15 +215,35 @@ public partial class OkexMessageAdapter : MessageAdapter, IDemoAdapter, IKeySecr
 	{
 		await base.LoadAsync(storage, cancellationToken);
 
+		string ReadWebSocketAddress(string name, string fallback)
+		{
+			const string oldPort = ":8443";
+			var address = storage.GetValue(name, fallback);
+			var index = address?.IndexOf(oldPort, StringComparison.Ordinal) ?? -1;
+
+			if (index < 0)
+				return address;
+
+			var server = address[..index];
+			if (!server.EqualsIgnoreCase("wss://ws.okx.com") && !server.EqualsIgnoreCase("wss://wspap.okx.com"))
+				return address;
+
+			// Remove only the legacy OKX port, preserving the original query string verbatim.
+			var path = address[(index + oldPort.Length)..].Split('?', '#')[0];
+			return path is "/ws/v5/public" or "/ws/v5/private" or "/ws/v5/business"
+				? address.Remove(index, oldPort.Length)
+				: address;
+		}
+
 		Key = storage.GetValue<SecureString>(nameof(Key));
 		Secret = storage.GetValue<SecureString>(nameof(Secret));
 		Passphrase = storage.GetValue<SecureString>(nameof(Passphrase));
 		IsDemo = storage.GetValue<bool>(nameof(IsDemo));
 		AdminPassword = storage.GetValue<SecureString>(nameof(AdminPassword));
 		RestAddress = storage.GetValue(nameof(RestAddress), RestAddress);
-		WebSocketAddressPublic = storage.GetValue(nameof(WebSocketAddressPublic), WebSocketAddressPublic);
-		WebSocketAddressPrivate = storage.GetValue(nameof(WebSocketAddressPrivate), WebSocketAddressPrivate);
-		WebSocketAddressBusiness = storage.GetValue(nameof(WebSocketAddressBusiness), WebSocketAddressBusiness);
+		WebSocketAddressPublic = ReadWebSocketAddress(nameof(WebSocketAddressPublic), WebSocketAddressPublic);
+		WebSocketAddressPrivate = ReadWebSocketAddress(nameof(WebSocketAddressPrivate), WebSocketAddressPrivate);
+		WebSocketAddressBusiness = ReadWebSocketAddress(nameof(WebSocketAddressBusiness), WebSocketAddressBusiness);
 		RecentOrdersRequestLimit = storage.GetValue(nameof(RecentOrdersRequestLimit), DefaultRecentOrdersRequestLimit);
 		RecentTradesRequestLimit = storage.GetValue(nameof(RecentTradesRequestLimit), DefaultRecentTradesRequestLimit);
 	}
