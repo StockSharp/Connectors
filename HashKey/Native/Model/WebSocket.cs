@@ -68,6 +68,9 @@ sealed class HashKeyWsSubscriptionParams
 
 sealed class HashKeyWsSubscriptionRequest
 {
+	[JsonProperty("site")]
+	public string Site => HashKeyExtensions.Site;
+
 	[JsonProperty("topic")]
 	[JsonConverter(typeof(StringEnumConverter))]
 	public HashKeyWsTopics Topic { get; init; }

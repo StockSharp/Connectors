@@ -317,6 +317,9 @@ sealed class HashKeyContract
 
 sealed class HashKeyExchangeInfo
 {
+	[JsonProperty("site")]
+	public string Site { get; set; }
+
 	[JsonProperty("timezone")]
 	public string TimeZone { get; set; }
 

@@ -2,6 +2,8 @@ namespace StockSharp.HashKey.Native;
 
 static class HashKeyExtensions
 {
+	public const string Site = "BMA";
+
 	private static readonly Dictionary<TimeSpan, string> _timeFrames = new()
 	{
 		[TimeSpan.FromMinutes(1)] = "1m",

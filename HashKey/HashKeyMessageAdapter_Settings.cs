@@ -43,16 +43,16 @@ public enum HashKeySections
 [OrderCondition(typeof(HashKeyOrderCondition))]
 public partial class HashKeyMessageAdapter : MessageAdapter, IKeySecretAdapter, IDemoAdapter
 {
-	private const string _productionRestEndpoint = "https://api-glb.hashkey.com";
-	private const string _sandboxRestEndpoint = "https://api-glb.sim.hashkeydev.com";
+	private const string _productionRestEndpoint = "https://api-pro.hashkey.com";
+	private const string _sandboxRestEndpoint = "https://api-pro.sim.hashkeydev.com";
 	private const string _productionPublicWsEndpoint =
-		"wss://stream-glb.hashkey.com/quote/ws/v2";
+		"wss://stream-pro.hashkey.com/quote/ws/v2";
 	private const string _sandboxPublicWsEndpoint =
-		"wss://stream-glb.sim.hashkeydev.com/quote/ws/v2";
+		"wss://stream-pro.sim.hashkeydev.com/quote/ws/v2";
 	private const string _productionPrivateWsEndpoint =
-		"wss://stream-glb.hashkey.com/api/v1/ws";
+		"wss://stream-pro.hashkey.com/api/v1/ws";
 	private const string _sandboxPrivateWsEndpoint =
-		"wss://stream-glb.sim.hashkeydev.com/api/v1/ws";
+		"wss://stream-pro.sim.hashkeydev.com/api/v1/ws";
 
 	/// <summary>
 	/// Supported candle time-frames.
@@ -206,7 +206,17 @@ public partial class HashKeyMessageAdapter : MessageAdapter, IKeySecretAdapter, 
 		endpoint = endpoint.IsEmpty() ? fallback : endpoint.Trim();
 		if (!endpoint.Contains("://", StringComparison.Ordinal))
 			endpoint = $"{scheme}://{endpoint.TrimStart('/')}";
-		return endpoint.TrimEnd('/');
+		endpoint = endpoint.TrimEnd('/');
+		return endpoint switch
+		{
+			"https://api-glb.hashkey.com" => _productionRestEndpoint,
+			"https://api-glb.sim.hashkeydev.com" => _sandboxRestEndpoint,
+			"wss://stream-glb.hashkey.com/quote/ws/v2" => _productionPublicWsEndpoint,
+			"wss://stream-glb.sim.hashkeydev.com/quote/ws/v2" => _sandboxPublicWsEndpoint,
+			"wss://stream-glb.hashkey.com/api/v1/ws" => _productionPrivateWsEndpoint,
+			"wss://stream-glb.sim.hashkeydev.com/api/v1/ws" => _sandboxPrivateWsEndpoint,
+			_ => endpoint,
+		};
 	}
 
 	/// <inheritdoc />

@@ -152,7 +152,7 @@ sealed class HashKeyRestClient : BaseLogReceiver
 		ArgumentNullException.ThrowIfNull(request);
 		var query = new StringBuilder();
 		Append(query, "symbol", request.Symbol.ThrowIfEmpty(nameof(request.Symbol)));
-		return SendAsync<HashKeyMarkPrice>(HttpMethod.Get, "quote/v1/markPrice", query,
+		return SendAsync<HashKeyMarkPrice>(HttpMethod.Get, "quote/v2/markPrice", query,
 			false, RateBuckets.Query, true, cancellationToken);
 	}
 
@@ -462,11 +462,14 @@ sealed class HashKeyRestClient : BaseLogReceiver
 		}
 	}
 
-	private Uri CreateUri(string path, string query)
+	internal Uri CreateUri(string path, string query)
 	{
 		var value = path.TrimStart('/');
 		if (!query.IsEmpty())
 			value += "?" + query;
+		// The shared API defaults to Hong Kong. Signed requests already identify the account's site.
+		if (path == "api/v1/exchangeInfo" || path.StartsWith("quote/", StringComparison.Ordinal))
+			value += (query.IsEmpty() ? "?" : "&") + "site=" + HashKeyExtensions.Site;
 		return new(_endpoint, value);
 	}
 
