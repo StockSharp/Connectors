@@ -21,6 +21,7 @@ using StockSharp.Messages;
 /// ByBit publishes market data without credentials.
 /// </summary>
 [TestClass]
+[CLSCompliant(false)]
 [RegionalLiveTests(nameof(ByBitMarketDataTests.Securities))]
 [RegionalLiveTests(nameof(ByBitMarketDataTests.Candles))]
 [RegionalLiveTests(nameof(ByBitMarketDataTests.ASpotInstrumentSaysHowManyDecimalsItsPricesHave))]

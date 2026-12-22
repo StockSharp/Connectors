@@ -1,5 +1,6 @@
 namespace StockSharp.Connectors.Tests;
 
+using System;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -17,6 +18,7 @@ using StockSharp.Okex;
 /// Okex publishes market data without credentials.
 /// </summary>
 [TestClass]
+[CLSCompliant(false)]
 public class OkexMarketDataTests : LiveMarketDataTestBase
 {
 	[TestMethod]

@@ -20,6 +20,7 @@ using StockSharp.Messages;
 /// Coinbase Advanced Trade publishes market data without credentials.
 /// </summary>
 [TestClass]
+[CLSCompliant(false)]
 public class CoinbaseMarketDataTests : LiveMarketDataTestBase
 {
 	/// <inheritdoc />
