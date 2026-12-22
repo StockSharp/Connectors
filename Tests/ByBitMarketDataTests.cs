@@ -1,10 +1,12 @@
 namespace StockSharp.Connectors.Tests;
 
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
 using Ecng.Common;
+using Ecng.Logging;
 
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -25,6 +27,44 @@ using StockSharp.Messages;
 [RegionalLiveTests(nameof(ByBitMarketDataTests.ADayOfCandlesFromDaysAgo))]
 public class ByBitMarketDataTests : LiveMarketDataTestBase
 {
+	/// <summary>An unsupported policy leaves the order visible and preserves the rest of the batch.</summary>
+	/// <param name="subscription">Order lookup id or zero for a streaming update.</param>
+	/// <param name="policy">Unsupported time in force.</param>
+	[TestMethod]
+	[DataRow(42L, "RPI")]
+	[DataRow(0L, "NewPolicy")]
+	public async Task UnrecognizedTimeInForceDoesNotInterruptOrders(long subscription, string policy)
+	{
+		using var adapter = new ByBitMessageAdapter(new IncrementalIdGenerator()) { Key = "test".Secure() };
+		var messages = new List<ExecutionMessage>();
+		var warnings = new List<string>();
+		adapter.Log += log =>
+		{
+			if (log.Level == LogLevels.Warning)
+				warnings.Add(log.Message);
+		};
+		adapter.NewOutMessageAsync += (message, _) =>
+		{
+			if (message is ExecutionMessage execution)
+				messages.Add(execution);
+			return default;
+		};
+
+		var orders = JsonConvert.DeserializeObject<Order[]>($$"""
+			[{"orderId":"a","orderLinkId":"1","symbol":"BTCUSDT","orderType":"Limit","timeInForce":"{{policy}}"},
+			 {"orderId":"b","orderLinkId":"2","symbol":"BTCUSDT","orderType":"Limit","timeInForce":"IOC"},
+			 {"orderId":"c","orderLinkId":"3","symbol":"BTCUSDT","orderType":"Limit","timeInForce":"PostOnly"}]
+			""");
+		await adapter.ProcessOrdersAsync(subscription, orders, CancellationToken);
+
+		AreEqual(3, messages.Count);
+		IsNull(messages[0].TimeInForce);
+		AreEqual("b", messages[1].OrderStringId);
+		AreEqual(TimeInForce.CancelBalance, messages[1].TimeInForce);
+		AreEqual(true, messages[2].PostOnly);
+		IsTrue(warnings.Single().Contains(policy, StringComparison.Ordinal));
+	}
+
 	[TestMethod]
 	[DataRow(20000, CandleStates.Active)]
 	[DataRow(59999, CandleStates.Active)]

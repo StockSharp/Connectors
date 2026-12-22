@@ -177,7 +177,7 @@ public partial class ByBitMessageAdapter
 		}
 	}
 
-	private async ValueTask ProcessOrdersAsync(long origTransId, IEnumerable<Order> orders, CancellationToken cancellationToken)
+	internal async ValueTask ProcessOrdersAsync(long origTransId, IEnumerable<Order> orders, CancellationToken cancellationToken)
 	{
 		if (orders is null)
 			throw new ArgumentNullException(nameof(orders));
@@ -188,8 +188,11 @@ public partial class ByBitMessageAdapter
 				continue;
 
 			var orderType = order.OrderType.ToOrderType();
-
 			var orderState = order.OrderStatus.ToOrderState();
+			var timeInForce = order.TimeInForce.ToTif(out var postOnly);
+
+			if (timeInForce is null && postOnly is null)
+				this.AddWarningLog("Unsupported timeInForce '{0}' for order {1} ({2}).", order.TimeInForce, order.OrderId, order.Symbol);
 
 			await SendOutMessageAsync(new ExecutionMessage
 			{
@@ -205,7 +208,7 @@ public partial class ByBitMessageAdapter
 				Commission = order.CumExecFee?.ToDecimal(),
 				Side = order.Side?.ToSide() ?? default,
 				OrderPrice = order.Price?.ToDecimal() ?? 0,
-				TimeInForce = order.TimeInForce.ToTif(out var postOnly),
+				TimeInForce = timeInForce,
 				PostOnly = postOnly,
 				OrderType = orderType,
 				Condition = new ByBitOrderCondition

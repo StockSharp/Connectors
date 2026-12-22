@@ -83,7 +83,7 @@ static class Extensions
 			"GTC" => TimeInForce.PutInQueue,
 			"FOK" => TimeInForce.MatchOrCancel,
 			"IOC" => TimeInForce.CancelBalance,
-			_ => throw new ArgumentOutOfRangeException(nameof(timeInForce), timeInForce, LocalizedStrings.InvalidValue),
+			_ => null,
 		};
 	}
 
