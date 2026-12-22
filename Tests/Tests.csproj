@@ -37,6 +37,7 @@
     <ProjectReference Include="..\Bitfinex\Bitfinex.csproj" />
     <ProjectReference Include="..\BitFlyer\BitFlyer.csproj" />
     <ProjectReference Include="..\Bitget\Bitget.csproj" />
+    <ProjectReference Include="..\Bitmex\Bitmex.csproj" />
     <ProjectReference Include="..\Bitkub\Bitkub.csproj" />
     <ProjectReference Include="..\BitpandaFusion\BitpandaFusion.csproj" />
     <ProjectReference Include="..\Bitrue\Bitrue.csproj" />

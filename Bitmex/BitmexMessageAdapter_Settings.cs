@@ -16,7 +16,7 @@ using Ecng.ComponentModel;
 	Description = LocalizedStrings.CryptoConnectorKey,
 	GroupName = LocalizedStrings.CryptocurrencyKey)]
 [MessageAdapterCategory(MessageAdapterCategories.Crypto | MessageAdapterCategories.RealTime |
-	MessageAdapterCategories.Free | MessageAdapterCategories.Ticks | MessageAdapterCategories.MarketDepth |
+	MessageAdapterCategories.Free | MessageAdapterCategories.Candles | MessageAdapterCategories.Ticks | MessageAdapterCategories.MarketDepth |
 	MessageAdapterCategories.Level1 | MessageAdapterCategories.Transactions | MessageAdapterCategories.OrderLog)]
 public partial class BitmexMessageAdapter : MessageAdapter, IKeySecretAdapter, IDemoAdapter
 {
