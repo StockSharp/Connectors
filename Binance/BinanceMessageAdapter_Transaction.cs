@@ -121,7 +121,7 @@ public partial class BinanceMessageAdapter
 				null, condition?.Trigger?.ToNative(), null, isolated,
 				cancellationToken, condition?.CallbackRate);
 
-			if (section == BinanceSections.Futures && type.IsStopOrderType())
+			if (section.IsCommonFutures() && type.IsStopOrderType())
 				_algoOrders.Add(regMsg.TransactionId);
 		}
 		else
@@ -381,7 +381,7 @@ public partial class BinanceMessageAdapter
 								condition.StopPrice = order.ActivationPrice;
 								condition.CallbackRate = order.CallbackRate;
 							}
-							if (section == BinanceSections.Futures)
+							if (section.IsCommonFutures())
 								_algoOrders.Add(transId);
 						}
 

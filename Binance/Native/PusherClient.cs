@@ -178,7 +178,7 @@ partial class PusherClient : BaseLogReceiver
 				case OneSymbolStreams.BookTicker:
 				case AllSymbolsStreams.Ticker:
 				case AllSymbolsStreams.BookTicker:
-					await ProcessTicker(reader, cancellationToken);
+					await ProcessTicker(reader, streamName is AllSymbolsStreams.Ticker or AllSymbolsStreams.BookTicker, cancellationToken);
 					break;
 
 				case OneSymbolStreams.Trades:
@@ -214,31 +214,37 @@ partial class PusherClient : BaseLogReceiver
 			}
 		}
 
-		private async ValueTask ProcessTicker(JsonTextReader reader, CancellationToken cancellationToken)
+		private async ValueTask ProcessTicker(JsonTextReader reader, bool allSymbols, CancellationToken cancellationToken)
 		{
+			if (Client.TickerChanged is not { } handler)
+				return;
+
+			var merged = allSymbols && Section.IsCommonFutures();
+
+			ValueTask ProcessOne()
+			{
+				var ticker = DeserializeTicker(reader, out var market);
+				var section = merged ? market : Section;
+
+				// Both futures feeds carry the same merged stream. Deliver each market only once.
+				return section == Section ? handler.InvokeAsync(section.Value, ticker, cancellationToken) : default;
+			}
+
 			if (reader.TokenType == JsonToken.StartArray)
 			{
-				if (Client.TickerChanged is { } handler)
-				{
-					while (reader.Read() && reader.TokenType != JsonToken.EndArray)
-					{
-						var ticker = DeserializeTicker(reader);
-						await handler.InvokeAsync(Section, ticker, cancellationToken);
-					}
-				}
+				while (reader.Read() && reader.TokenType != JsonToken.EndArray)
+					await ProcessOne();
 			}
 			else
 			{
-				var ticker = DeserializeTicker(reader);
-
-				if (Client.TickerChanged is { } handler)
-					await handler.InvokeAsync(Section, ticker, cancellationToken);
+				await ProcessOne();
 			}
 		}
 
-		private static Ticker DeserializeTicker(JsonTextReader reader)
+		private static Ticker DeserializeTicker(JsonTextReader reader, out BinanceSections? market)
 		{
 			var ticker = new Ticker();
+			market = null;
 
 			while (reader.Read() && reader.TokenType != JsonToken.EndObject)
 			{
@@ -250,6 +256,14 @@ partial class PusherClient : BaseLogReceiver
 					switch (propertyName)
 					{
 						case "s": ticker.Symbol = reader.Value.ToString(); break;
+						case "st":
+							market = reader.Value.To<int>() switch
+							{
+								1 => BinanceSections.Futures,
+								2 => BinanceSections.FuturesCoin,
+								_ => null,
+							};
+							break;
 						case "p": ticker.PriceChange = reader.Value.To<double>(); break;
 						case "P": ticker.PriceChangePercentage = reader.Value.To<double>(); break;
 						case "w": ticker.VWAP = reader.Value.To<double>(); break;

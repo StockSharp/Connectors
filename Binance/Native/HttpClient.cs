@@ -233,7 +233,7 @@ class HttpClient : BaseLogReceiver
 			}
 
 		IEnumerable<Order> orders = result.Values;
-		if (section == BinanceSections.Futures)
+		if (section.IsCommonFutures())
 		{
 			// Algo IDs and matching engine order IDs are allocated independently.
 			request = ApplTimestamp(CreateRequest(Method.Get));
@@ -314,7 +314,7 @@ class HttpClient : BaseLogReceiver
 		CancellationToken cancellationToken, decimal? callbackRate = null)
 	{
 		var request = CreateRequest(Method.Post);
-		var algo = section == BinanceSections.Futures && type.IsStopOrderType();
+		var algo = section.IsCommonFutures() && type.IsStopOrderType();
 		var trailing = type == "TRAILING_STOP_MARKET";
 		if (algo)
 		{
@@ -380,7 +380,7 @@ class HttpClient : BaseLogReceiver
 	public Task CancelOrder(BinanceSections section, string symbol, long? orderId, string originClientId, string clientId, bool isIsolated, CancellationToken cancellationToken, bool conditional = false)
 	{
 		var request = CreateRequest(Method.Delete);
-		if (section == BinanceSections.Futures && conditional)
+		if (section.IsCommonFutures() && conditional)
 		{
 			if (orderId is > 0)
 				request.AddParameter("algoId", orderId.Value);

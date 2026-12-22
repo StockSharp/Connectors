@@ -59,6 +59,8 @@ sealed class HistoryHttpServer : IAsyncDisposable
 
 	public ConcurrentQueue<DateTime> RequestTimes { get; } = new();
 	public Uri Address { get; }
+	/// <summary>HTTP method of the latest request.</summary>
+	public string RequestMethod { get; private set; }
 	public string RequestTarget { get; private set; }
 	public string RequestBody { get; private set; }
 	public IReadOnlyDictionary<string, string> RequestHeaders => _requestHeaders;
@@ -70,7 +72,9 @@ sealed class HistoryHttpServer : IAsyncDisposable
 			using var client = await _listener.AcceptTcpClientAsync(cancellationToken);
 			await using var stream = client.GetStream();
 			using var reader = new StreamReader(stream, Encoding.ASCII, false, 1024, true);
-			RequestTarget = (await reader.ReadLineAsync(cancellationToken))?.Split(' ')[1];
+			var request = (await reader.ReadLineAsync(cancellationToken))?.Split(' ');
+			RequestMethod = request?[0];
+			RequestTarget = request?[1];
 			_requestHeaders.Clear();
 			while (await reader.ReadLineAsync(cancellationToken) is string line && !string.IsNullOrEmpty(line))
 			{
