@@ -178,7 +178,7 @@ partial class PusherClient : BaseLogReceiver
 				case OneSymbolStreams.BookTicker:
 				case AllSymbolsStreams.Ticker:
 				case AllSymbolsStreams.BookTicker:
-					await ProcessTicker(reader, streamName is AllSymbolsStreams.Ticker or AllSymbolsStreams.BookTicker, cancellationToken);
+					await ProcessTicker(reader, streamName, cancellationToken);
 					break;
 
 				case OneSymbolStreams.Trades:
@@ -191,7 +191,7 @@ partial class PusherClient : BaseLogReceiver
 
 				case OneSymbolStreams.OrderLog:
 				case AllSymbolsStreams.OrderLog:
-					await ProcessOrderLog(reader, cancellationToken);
+					await ProcessOrderLog(reader, streamName, cancellationToken);
 					break;
 
 				case var _ when streamName.StartsWithIgnoreCase(OneSymbolStreams.Candles):
@@ -214,20 +214,29 @@ partial class PusherClient : BaseLogReceiver
 			}
 		}
 
-		private async ValueTask ProcessTicker(JsonTextReader reader, bool allSymbols, CancellationToken cancellationToken)
+		private bool MatchesMarket(string stream, int symbolType)
+		{
+			// Both futures sockets receive the same merged events. Only the matching socket may publish one.
+			if (!Section.IsCommonFutures() || stream is not (AllSymbolsStreams.BookTicker or AllSymbolsStreams.Ticker or AllSymbolsStreams.OrderLog))
+				return true;
+
+			return symbolType switch
+			{
+				1 => Section == BinanceSections.Futures,
+				2 => Section == BinanceSections.FuturesCoin,
+				_ => false,
+			};
+		}
+
+		private async ValueTask ProcessTicker(JsonTextReader reader, string stream, CancellationToken cancellationToken)
 		{
 			if (Client.TickerChanged is not { } handler)
 				return;
 
-			var merged = allSymbols && Section.IsCommonFutures();
-
 			ValueTask ProcessOne()
 			{
-				var ticker = DeserializeTicker(reader, out var market);
-				var section = merged ? market : Section;
-
-				// Both futures feeds carry the same merged stream. Deliver each market only once.
-				return section == Section ? handler.InvokeAsync(section.Value, ticker, cancellationToken) : default;
+				var ticker = DeserializeTicker(reader, out var symbolType);
+				return MatchesMarket(stream, symbolType) ? handler.InvokeAsync(Section, ticker, cancellationToken) : default;
 			}
 
 			if (reader.TokenType == JsonToken.StartArray)
@@ -241,10 +250,10 @@ partial class PusherClient : BaseLogReceiver
 			}
 		}
 
-		private static Ticker DeserializeTicker(JsonTextReader reader, out BinanceSections? market)
+		private static Ticker DeserializeTicker(JsonTextReader reader, out int symbolType)
 		{
 			var ticker = new Ticker();
-			market = null;
+			symbolType = 0;
 
 			while (reader.Read() && reader.TokenType != JsonToken.EndObject)
 			{
@@ -256,14 +265,7 @@ partial class PusherClient : BaseLogReceiver
 					switch (propertyName)
 					{
 						case "s": ticker.Symbol = reader.Value.ToString(); break;
-						case "st":
-							market = reader.Value.To<int>() switch
-							{
-								1 => BinanceSections.Futures,
-								2 => BinanceSections.FuturesCoin,
-								_ => null,
-							};
-							break;
+						case "st": symbolType = reader.Value.To<int>(); break;
 						case "p": ticker.PriceChange = reader.Value.To<double>(); break;
 						case "P": ticker.PriceChangePercentage = reader.Value.To<double>(); break;
 						case "w": ticker.VWAP = reader.Value.To<double>(); break;
@@ -375,34 +377,33 @@ partial class PusherClient : BaseLogReceiver
 			return [.. entries];
 		}
 
-		private async ValueTask ProcessOrderLog(JsonTextReader reader, CancellationToken cancellationToken)
+		private async ValueTask ProcessOrderLog(JsonTextReader reader, string stream, CancellationToken cancellationToken)
 		{
 			var orderLog = new FutOrderLog();
+			var symbolType = 0;
+
 			while (reader.Read() && reader.TokenType != JsonToken.EndObject)
 			{
 				if (reader.TokenType == JsonToken.PropertyName)
 				{
 					var propertyName = reader.Value.ToString();
+					reader.Read();
 
-					if (propertyName == "E")
+					// Binance documents st at the top level, but live liquidation events also carry it inside o.
+					switch (propertyName)
 					{
-						reader.Read();
-						orderLog.EventTime = ConvertFromUnixTimeMls(reader.Value.To<long>());
+						case "st": symbolType = reader.Value.To<int>(); break;
+						case "o": orderLog.Order = DeserializeFutOrderLogItem(reader, ref symbolType); break;
+						default: DeserializeBase(orderLog, propertyName, reader); break;
 					}
-					else if (propertyName == "o")
-					{
-						orderLog.Order = DeserializeFutOrderLogItem(reader);
-					}
-					else
-						reader.Skip();
 				}
 			}
 
-			if (Client.NewOrderLog is { } handler)
+			if (MatchesMarket(stream, symbolType) && Client.NewOrderLog is { } handler)
 				await handler.InvokeAsync(Section, orderLog, cancellationToken);
 		}
 
-		private static FutOrderLogItem DeserializeFutOrderLogItem(JsonTextReader reader)
+		private static FutOrderLogItem DeserializeFutOrderLogItem(JsonTextReader reader, ref int symbolType)
 		{
 			var item = new FutOrderLogItem();
 
@@ -416,6 +417,7 @@ partial class PusherClient : BaseLogReceiver
 					switch (propertyName)
 					{
 						case "s": item.Symbol = reader.Value.ToString(); break;
+						case "st": symbolType = reader.Value.To<int>(); break;
 						case "S": item.Side = reader.Value.ToString(); break;
 						case "o": item.Type = reader.Value.ToString(); break;
 						case "f": item.Tif = reader.Value.ToString(); break;

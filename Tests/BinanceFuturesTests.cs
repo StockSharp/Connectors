@@ -1,6 +1,7 @@
 namespace StockSharp.Connectors.Tests;
 
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 using Ecng.Common;
@@ -19,59 +20,106 @@ public class BinanceFuturesTests : BaseTestClass
 
 	private static string ServerTime() => $$"""{"serverTime":{{(long)DateTime.UtcNow.ToUnix(false)}}}""";
 
-	/// <summary>Checks both merged Level1 streams after the switch from individual symbol subscriptions.</summary>
-	/// <param name="section">Requested futures market.</param>
-	/// <param name="board">Expected StockSharp board.</param>
-	/// <param name="market">Binance symbol type for the requested market.</param>
+	/// <summary>Each futures socket must discard the other market's copy of a merged event.</summary>
 	[TestMethod]
-	[DataRow(BinanceSections.Futures, BoardCodes.BinanceFut, 1)]
-	[DataRow(BinanceSections.FuturesCoin, BoardCodes.BinanceCoin, 2)]
 	[Timeout(30000, CooperativeCancellation = true)]
-	public async Task MergedTickersStayOnTheirSubscribedBoard(BinanceSections section, string board, int market)
+	public async Task MergedFuturesStreamsDeliverEachEventOnceOnItsOwnBoard()
 	{
 		await using var rest = new HistoryHttpServer(ServerTime, CancellationToken);
-		using var books = new WebSocketTestServer();
-		using var tickers = new WebSocketTestServer();
+		using var server = new WebSocketTestServer();
 		var adapter = new BinanceMessageAdapter(new IncrementalIdGenerator(), uri => uri.Scheme == "https"
 			? new Uri(rest.Address, uri.PathAndQuery)
-			: new Uri(uri.Query == "?streams=!bookTicker" ? books.Endpoint : tickers.Endpoint))
+			: new Uri(new Uri(server.Endpoint), uri.Host + uri.PathAndQuery))
 		{
-			Sections = [section],
+			Sections = [BinanceSections.Futures, BinanceSections.FuturesCoin],
 		};
 		adapter.RemoveTransactionalSupport();
 		await using var harness = new MarketDataTestHarness(adapter);
 		await harness.ConnectAsync(_timeout, CancellationToken);
 
-		for (var i = 1; i <= 21; i++)
+		foreach (var board in new[] { BoardCodes.BinanceFut, BoardCodes.BinanceCoin })
+		foreach (var type in new[] { DataType.Level1, DataType.OrderLog })
 		{
-			await adapter.SendInMessageAsync(new MarketDataMessage
+			for (var i = 1; i <= 21; i++)
 			{
-				IsSubscribe = true, TransactionId = i, DataType2 = DataType.Level1,
-				SecurityId = new() { BoardCode = board, SecurityCode = $"PAIR{i}" },
-			}, CancellationToken);
+				await adapter.SendInMessageAsync(new MarketDataMessage
+				{
+					IsSubscribe = true,
+					TransactionId = adapter.TransactionIdGenerator.GetNextId(),
+					DataType2 = type,
+					SecurityId = new() { BoardCode = board, SecurityCode = $"PAIR{i}" },
+				}, CancellationToken);
+			}
 		}
 
-		using var book = await books.AcceptAsync(CancellationToken).WaitAsync(_timeout, CancellationToken);
-		using var ticker = await tickers.AcceptAsync(CancellationToken).WaitAsync(_timeout, CancellationToken);
 		var reader = harness.CreateReader();
+		var streams = new HashSet<(int Market, string Stream)>();
+		static bool IsData(Message message) => message is Level1ChangeMessage || message is ExecutionMessage execution && execution.DataTypeEx == DataType.OrderLog;
 
-		// The same symbol on both streams makes the payload's st the only discriminator.
-		await WebSocketTestServer.SendTextAsync(book, $$"""
-			{"stream":"!bookTicker","data":{"s":"PAIR1","b":"999","st":{{3 - market}} } }
-			""", CancellationToken);
-		await WebSocketTestServer.SendTextAsync(book, $$"""
-			{"stream":"!bookTicker","data":{"s":"PAIR1","b":"101","st":{{market}} } }
-			""", CancellationToken);
-		var quote = await reader.WaitAsync<Level1ChangeMessage>(null, _timeout, CancellationToken);
-		AreEqual(board, quote.SecurityId.BoardCode);
-		AreEqual(101m, (decimal)quote.Changes[Level1Fields.BestBidPrice]);
+		for (var i = 0; i < 6; i++)
+		{
+			Uri url = null;
+			using var peer = await server.AcceptAsync(CancellationToken, request => url = request.Url).WaitAsync(_timeout, CancellationToken);
+			var market = url.Segments[1] switch
+			{
+				"fstream.binance.com/" => 1,
+				"dstream.binance.com/" => 2,
+				_ => throw new InvalidOperationException(url.ToString()),
+			};
+			var board = market == 1 ? BoardCodes.BinanceFut : BoardCodes.BinanceCoin;
+			var stream = url.Query["?streams=".Length..];
+			IsTrue(streams.Add((market, stream)));
 
-		await WebSocketTestServer.SendTextAsync(ticker, $$"""
-			{"stream":"!ticker@arr","data":[{"s":"PAIR2","c":"999","st":{{3 - market}} },{"s":"PAIR2","c":"102","st":{{market}} }]}
-			""", CancellationToken);
-		quote = await reader.WaitAsync<Level1ChangeMessage>(null, _timeout, CancellationToken);
-		AreEqual(board, quote.SecurityId.BoardCode);
-		AreEqual(102m, (decimal)quote.Changes[Level1Fields.LastTradePrice]);
+			// Deliver the foreign copy first, then the expected one as a barrier on this socket.
+			var other = 3 - market;
+			Task Send(string data) => WebSocketTestServer.SendTextAsync(peer, $$"""{"stream":"{{stream}}","data":{{data}} }""", CancellationToken);
+
+			switch (stream)
+			{
+				case "!bookTicker":
+					await Send($$"""{"s":"PAIR1","b":"10{{other}}","st":{{other}} }""");
+					await Send($$"""{"s":"PAIR1","b":"10{{market}}","st":{{market}} }""");
+					break;
+				case "!ticker@arr":
+					await Send($$"""[{"s":"PAIR1","c":"10{{other}}","st":{{other}} },{"s":"PAIR1","c":"10{{market}}","st":{{market}} }]""");
+					break;
+				case "!forceOrder@arr":
+					foreach (var st in new[] { other, market })
+					{
+						await Send($$"""
+							{"e":"forceOrder","E":1591154240950,"o":{"s":"PAIR1","S":"SELL","o":"LIMIT","f":"IOC","p":"10{{st}}","X":"FILLED","st":{{st}} } }
+							""");
+					}
+					break;
+				default:
+					throw new InvalidOperationException(stream);
+			}
+
+			var message = await reader.WaitAsync<Message>(IsData, _timeout, CancellationToken);
+			if (stream == "!forceOrder@arr")
+			{
+				var order = (ExecutionMessage)message;
+				AreEqual(board, order.SecurityId.BoardCode);
+				AreEqual(100m + market, order.OrderPrice);
+
+				// The documented format also allows st beside o instead of inside it.
+				foreach (var st in new[] { other, market })
+					await Send($$"""{"e":"forceOrder","E":1591154240951,"o":{"s":"PAIR2","S":"BUY","o":"LIMIT","f":"IOC","p":"20{{st}}","X":"FILLED"},"st":{{st}} }""");
+
+				order = (ExecutionMessage)await reader.WaitAsync<Message>(IsData, _timeout, CancellationToken);
+				AreEqual(board, order.SecurityId.BoardCode);
+				AreEqual(200m + market, order.OrderPrice);
+			}
+			else
+			{
+				var quote = (Level1ChangeMessage)message;
+				AreEqual(board, quote.SecurityId.BoardCode);
+				var field = stream == "!bookTicker" ? Level1Fields.BestBidPrice : Level1Fields.LastTradePrice;
+				AreEqual(100m + market, quote.TryGetDecimal(field));
+			}
+		}
+
+		IsNull(await reader.TryWaitAsync<Message>(IsData, TimeSpan.FromMilliseconds(200), CancellationToken));
 	}
 
 	/// <summary>Follows a COIN-M stop through registration, lookup, cancellation and the account event.</summary>
