@@ -46,6 +46,8 @@ class SocketClient : BaseLogReceiver
 			ReconnectAttempts = reconnectAttempts,
 			WorkingTime = workingTime ?? throw new ArgumentNullException(nameof(workingTime)),
 		};
+
+		_client.PostConnect += (_, token) => Process(0, Commands.Subscribe, Channels.Heartbeats, null, token);
 	}
 
 	protected override void DisposeManaged()
@@ -81,7 +83,7 @@ class SocketClient : BaseLogReceiver
 				break;
 			}
 
-			case Channels.Heartbeat:
+			case Channels.Heartbeats:
 			{
 				if (HeartbeatReceived is { } handler)
 				{
@@ -181,7 +183,7 @@ class SocketClient : BaseLogReceiver
 		public const string Ticker = "ticker";
 		public const string Trades = "market_trades";
 		public const string OrderBook = "level2";
-		public const string Heartbeat = "heartbeat";
+		public const string Heartbeats = "heartbeats";
 		public const string Status = "status";
 		public const string User = "user";
 		public const string Subscriptions = "subscriptions";

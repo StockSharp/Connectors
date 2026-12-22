@@ -116,17 +116,16 @@ public partial class CoinbaseMessageAdapter
 
 			if (mdMsg.From is not null)
 			{
-				var from = (long)mdMsg.From.Value.ToUnix();
 				var to = (long)(mdMsg.To ?? DateTime.UtcNow).ToUnix();
 				var left = mdMsg.Count ?? long.MaxValue;
 				var step = (long)tf.Multiply(200).TotalSeconds;
-				var granularity = mdMsg.GetTimeFrame().ToNative();
+				var granularity = tf.ToNative();
+				var last = long.MinValue;
 
-				while (from < to)
+				for (var from = (long)mdMsg.From.Value.ToUnix(); from < to && left > 0; from += step)
 				{
-					var candles = await _restClient.GetCandles(symbol, from, from + step, granularity, cancellationToken);
-					var needBreak = true;
-					var last = from;
+					var end = Math.Min(from + step, to);
+					var candles = await _restClient.GetCandles(symbol, from, end, granularity, cancellationToken);
 
 					foreach (var candle in candles.OrderBy(t => t.Time))
 					{
@@ -134,14 +133,11 @@ public partial class CoinbaseMessageAdapter
 
 						var time = (long)candle.Time.ToUnix();
 
-						if (time < from)
+						if (time < from || time <= last)
 							continue;
 
-						if (time > to)
-						{
-							needBreak = true;
+						if (time > end)
 							break;
-						}
 
 						await SendOutMessageAsync(new TimeFrameCandleMessage
 						{
@@ -155,20 +151,11 @@ public partial class CoinbaseMessageAdapter
 							OriginalTransactionId = mdMsg.TransactionId,
 						}, cancellationToken);
 
-						if (--left <= 0)
-						{
-							needBreak = true;
-							break;
-						}
-
 						last = time;
-						needBreak = false;
+
+						if (--left <= 0)
+							break;
 					}
-
-					if (needBreak || candles.Length < 10)
-						break;
-
-					from = last;
 				}
 			}
 
