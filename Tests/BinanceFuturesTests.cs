@@ -2,6 +2,7 @@ namespace StockSharp.Connectors.Tests;
 
 using System;
 using System.Collections.Generic;
+using System.Net.WebSockets;
 using System.Threading.Tasks;
 
 using Ecng.Common;
@@ -10,6 +11,7 @@ using Ecng.UnitTesting;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 using StockSharp.Binance;
+using StockSharp.Binance.Native;
 using StockSharp.Messages;
 
 /// <summary>Binance futures subscriptions and orders against local REST and WebSocket servers.</summary>
@@ -19,6 +21,95 @@ public class BinanceFuturesTests : BaseTestClass
 	private static readonly TimeSpan _timeout = TimeSpan.FromSeconds(10);
 
 	private static string ServerTime() => $$"""{"serverTime":{{(long)DateTime.UtcNow.ToUnix(false)}}}""";
+
+	[TestMethod]
+	[Timeout(30000, CooperativeCancellation = true)]
+	public async Task RejectedTickerDoesNotLeaveTheDepthSocketAliveAfterDisconnect()
+	{
+		await using var rejected = new HistoryHttpServer(ServerTime, CancellationToken);
+		using var server = new WebSocketTestServer();
+		using var adapter = new BinanceMessageAdapter(new IncrementalIdGenerator(), uri =>
+			uri.Query.Contains("@ticker", StringComparison.Ordinal)
+				? new UriBuilder(rejected.Address) { Scheme = "ws" }.Uri
+				: new Uri(new Uri(server.Endpoint), uri.PathAndQuery));
+		using var client = new PusherClient(adapter.ReConnectionSettings.WorkingTime) { Parent = adapter };
+
+		// The exchange accepts the depth socket but rejects the ticker handshake.
+		client.SubscribeTicker(BinanceSections.Futures, "BTCUSDT");
+		client.SubscribeOrderBook(BinanceSections.Futures, "BTCUSDT", 100);
+		await Task.Delay(TimeSpan.FromSeconds(5.1), CancellationToken);
+		var connecting = client.ProcessSubscriptions(CancellationToken).AsTask();
+		using var peer = await server.AcceptAsync(CancellationToken).WaitAsync(_timeout, CancellationToken);
+		var rejection = await ThrowsAsync<AggregateException>(() => connecting);
+		IsTrue(rejection.GetBaseException() is WebSocketException);
+
+		await client.DisconnectAllAsync(CancellationToken);
+		var buffer = new ArraySegment<byte>(new byte[128]);
+		try
+		{
+			var reply = await peer.ReceiveAsync(buffer, CancellationToken).WaitAsync(_timeout, CancellationToken);
+			AreEqual(WebSocketMessageType.Close, reply.MessageType);
+		}
+		catch (WebSocketException ex) when (ex.WebSocketErrorCode == WebSocketError.ConnectionClosedPrematurely)
+		{
+			// Disposing the transport also terminates the old connection.
+		}
+
+		await client.DisconnectAllAsync(CancellationToken);
+	}
+
+	[TestMethod]
+	[Timeout(30000, CooperativeCancellation = true)]
+	public async Task UnsubscribedDepthDoesNotRestartFromLateSocketMessages()
+	{
+		var reply = ServerTime();
+		await using var rest = new HistoryHttpServer(() => reply, CancellationToken);
+		using var server = new WebSocketTestServer();
+		var adapter = new BinanceMessageAdapter(new IncrementalIdGenerator(), uri => uri.Scheme == "https"
+			? new Uri(rest.Address, uri.PathAndQuery)
+			: new Uri(new Uri(server.Endpoint), uri.PathAndQuery))
+		{
+			Sections = [BinanceSections.Futures],
+		};
+		adapter.RemoveTransactionalSupport();
+		await using var harness = new MarketDataTestHarness(adapter);
+		await harness.ConnectAsync(_timeout, CancellationToken);
+
+		var reader = harness.CreateReader();
+		async Task<long> ChangeDepth(string code, long originalId = 0)
+		{
+			var id = adapter.TransactionIdGenerator.GetNextId();
+			await adapter.SendInMessageAsync(new MarketDataMessage
+			{
+				IsSubscribe = originalId == 0,
+				TransactionId = id,
+				OriginalTransactionId = originalId,
+				DataType2 = DataType.MarketDepth,
+				SecurityId = new() { BoardCode = BoardCodes.BinanceFut, SecurityCode = code },
+			}, CancellationToken);
+			var response = await reader.WaitAsync<SubscriptionResponseMessage>(m => m.OriginalTransactionId == id, _timeout, CancellationToken);
+			IsNull(response.Error);
+			return id;
+		}
+
+		var btc = await ChangeDepth("BTCUSDT");
+		await ChangeDepth("ETHUSDT");
+		using var peer = await server.AcceptAsync(CancellationToken).WaitAsync(_timeout, CancellationToken);
+		await ChangeDepth("BTCUSDT", btc);
+
+		// The combined socket still sends both symbols until the next subscription batch.
+		reply = """{"lastUpdateId":10,"bids":[["1","2"]],"asks":[["2","3"]]}""";
+		foreach (var code in new[] { "BTCUSDT", "ETHUSDT" })
+		{
+			await WebSocketTestServer.SendTextAsync(peer, $$"""
+				{"stream":"{{code.ToLowerInvariant()}}@depth@0ms","data":{"e":"depthUpdate","E":1591154240950,"s":"{{code}}","U":10,"u":11,"pu":9,"b":[["1","4"]],"a":[]} }
+				""", CancellationToken);
+		}
+
+		var snapshot = await reader.WaitAsync<QuoteChangeMessage>(m => m.State == QuoteChangeStates.SnapshotComplete, _timeout, CancellationToken);
+		AreEqual("ETHUSDT", snapshot.SecurityId.SecurityCode);
+		AreEqual(10L, snapshot.SeqNum);
+	}
 
 	/// <summary>Each futures socket must discard the other market's copy of a merged event.</summary>
 	[TestMethod]

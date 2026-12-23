@@ -26,6 +26,7 @@ using StockSharp.Messages;
 using StockSharp.Algo.Storages;
 
 using BinanceHttpClient = StockSharp.Binance.Native.HttpClient;
+using DisplayAttribute = System.ComponentModel.DataAnnotations.DisplayAttribute;
 
 /// <summary>
 /// Tests for the Binance connector.
@@ -34,6 +35,64 @@ using BinanceHttpClient = StockSharp.Binance.Native.HttpClient;
 [RegionalLiveTests]
 public class BinanceTests : LiveMarketDataTestBase
 {
+	[TestMethod]
+	public void SectionChoicesHaveLocalizedNamesAndDescriptions()
+	{
+		foreach (var section in Enum.GetValues<BinanceSections>())
+		{
+			var display = typeof(BinanceSections).GetField(section.ToString()).GetCustomAttribute<DisplayAttribute>();
+			Assert.IsNotNull(display?.ResourceType, section.ToString());
+			Assert.IsFalse(string.IsNullOrWhiteSpace(display.GetName()), section.ToString());
+			Assert.IsFalse(string.IsNullOrWhiteSpace(display.GetDescription()), section.ToString());
+		}
+	}
+
+	[TestMethod]
+	public void Futures_WalletAndPositionAreDifferentUnits()
+	{
+		const string json = """
+			{"e":"ACCOUNT_UPDATE","E":1704067200000,"a":{"B":[{"a":"USDT","wb":"5000.00000001"}],
+			"P":[{"s":"BTCUSDT","pa":"0.0012","ep":"45000","cr":"1.75","up":"0","ps":"BOTH"}]}}
+			""";
+		var update = JsonConvert.DeserializeObject<AccountUpdate>(json);
+		var changes = BinanceMessageAdapter.GetFuturesChanges(BinanceSections.Futures, "account", update.EventTime, update.FuturesData).ToArray();
+		AreEqual(2, changes.Length);
+		AreEqual("USDT", changes[0].SecurityId.SecurityCode);
+		AreEqual(CurrencyTypes.USDT, (CurrencyTypes)changes[0].Changes[PositionChangeTypes.Currency]);
+		AreEqual(5000.00000001m, (decimal)changes[0].Changes[PositionChangeTypes.CurrentValue]);
+		AreEqual("BTCUSDT", changes[1].SecurityId.SecurityCode);
+		AreEqual(0.0012m, (decimal)changes[1].Changes[PositionChangeTypes.CurrentValue]);
+		AreEqual(1.75m, (decimal)changes[1].Changes[PositionChangeTypes.RealizedPnL]);
+		AreEqual(0m, (decimal)changes[1].Changes[PositionChangeTypes.UnrealizedPnL]);
+
+		update.FuturesData.Balances = null;
+		AreEqual("BTCUSDT", BinanceMessageAdapter.GetFuturesChanges(BinanceSections.Futures, "account", update.EventTime, update.FuturesData).Single().SecurityId.SecurityCode);
+	}
+
+	[TestMethod]
+	[DataRow(BinanceSections.Spot, 1000)]
+	[DataRow(BinanceSections.Futures, 500)]
+	[DataRow(BinanceSections.FuturesCoin, 500)]
+	public async Task HistoricalTradePagesAreInclusiveAndRespectSectionLimits(BinanceSections section, int pageSize)
+	{
+		var calls = 0;
+		long expected = 42;
+		var first = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+		var trades = BinanceMessageAdapter.ReadTradeHistoryAsync(section, expected, first, first.AddMinutes(1), pageSize + 1,
+			TimeSpan.Zero, (from, limit, token) =>
+			{
+				AreEqual(42L + calls * pageSize, from);
+				AreEqual(calls++ == 0 ? pageSize : 1, limit);
+				return Task.FromResult(Enumerable.Range(0, limit).Select(i => new HttpTrade { Id = from + i, Time = first }));
+			}, CancellationToken);
+
+		await foreach (var trade in trades)
+			AreEqual(expected++, trade.Id);
+
+		AreEqual(42L + pageSize + 1, expected);
+		AreEqual(2, calls);
+	}
+
 	[TestMethod]
 	[DataRow(BinanceSections.Spot, true, "LIMIT_MAKER", null)]
 	[DataRow(BinanceSections.Margin, true, "LIMIT_MAKER", null)]
@@ -260,6 +319,47 @@ public class BinanceTests : LiveMarketDataTestBase
 		AreEqual(60m, saved[0].TotalVolume);
 		AreEqual(120m, saved[0].HighPrice);
 		AreEqual(80m, saved[0].LowPrice);
+	}
+
+	[TestMethod]
+	[DataRow(0, 0, 288)]
+	[DataRow(0, 1, 1)]
+	[DataRow(1, 0, 287)]
+	public async Task CandleHistoryIncludesTheOpeningBoundaryExactlyOnce(int offsetSeconds, int count, int expected)
+	{
+		var day = new DateTime(2025, 12, 21, 0, 0, 0, DateTimeKind.Utc);
+		var step = TimeSpan.FromMinutes(5);
+		var subscription = CandleSubscription(step);
+		subscription.From = day.AddSeconds(offsetSeconds);
+		subscription.To = day.AddDays(1).AddTicks(-1);
+		subscription.Count = count == 0 ? null : count;
+
+		var calls = 0;
+		var received = 0;
+		var history = BinanceMessageAdapter.ReadCandleHistoryAsync(subscription, TimeSpan.Zero,
+			() => day.AddDays(2), (from, token) =>
+			{
+				// Return two overlapping pages in reverse order, including the next day's first bar.
+				IsTrue(++calls <= 2);
+				AreEqual(calls == 1 ? subscription.From.Value : day.AddHours(12), from);
+				return Task.FromResult(Enumerable.Range(calls == 1 ? 0 : 143, calls == 1 ? 144 : 146)
+					.Reverse().Select(i =>
+					{
+						var open = day + step * i;
+						return RestCandle(open, open + step - TimeSpan.FromMilliseconds(1));
+					}));
+			}, CancellationToken);
+
+		await foreach (var candle in history)
+		{
+			AreEqual(day + step * (received + (offsetSeconds == 0 ? 0 : 1)), candle.OpenTime);
+			AreEqual(subscription.SecurityId, candle.SecurityId);
+			AreEqual(CandleStates.Finished, candle.State);
+			received++;
+		}
+
+		AreEqual(expected, received);
+		AreEqual(count == 1 ? 1 : 2, calls);
 	}
 
 	private static MarketDataMessage CandleSubscription(TimeSpan timeFrame) => new()

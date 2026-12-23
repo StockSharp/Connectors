@@ -104,7 +104,9 @@ partial class PusherClient : BaseLogReceiver
 		public ValueTask DisconnectAsync(CancellationToken cancellationToken)
 		{
 			this.AddInfoLog(LocalizedStrings.Disconnecting);
-			return Socket.DisconnectAsync(cancellationToken);
+			return Socket.State is ConnectionStates.Failed or ConnectionStates.Disconnected
+				? default
+				: Socket.DisconnectAsync(cancellationToken);
 		}
 
 		protected override void DisposeManaged()
@@ -614,8 +616,13 @@ partial class PusherClient : BaseLogReceiver
 
 		private async ValueTask DisconnectInternalAsync(CancellationToken cancellationToken)
 		{
-			foreach (var client in _clients.CopyAndClear())
-				await client.DisconnectAsync(cancellationToken);
+			async ValueTask CloseAsync(MarketDataPusherClient client)
+			{
+				using (client)
+					await client.DisconnectAsync(cancellationToken);
+			}
+
+			await _clients.CopyAndClear().Select(CloseAsync).WhenAll();
 		}
 
 		private void ClearSubscriptions()
@@ -630,9 +637,8 @@ partial class PusherClient : BaseLogReceiver
 
 		public async ValueTask DisconnectAsync(CancellationToken cancellationToken)
 		{
-			await DisconnectInternalAsync(cancellationToken);
-
 			ClearSubscriptions();
+			await DisconnectInternalAsync(cancellationToken);
 		}
 
 		public void DisposeClients()
@@ -692,12 +698,22 @@ partial class PusherClient : BaseLogReceiver
 
 			var subscribedStreams = _subscribedStreams.Cache;
 
-			ValueTask createClient(IEnumerable<string> streams)
+			async ValueTask createClient(IEnumerable<string> streams)
 			{
 				var path = GetStreamPath(_section, _oneSymbolStream, streams);
 				var client = new MarketDataPusherClient(_parent, _parent._workingTime, _section, path);
 				_clients.Add(client);
-				return client.Connect(cancellationToken);
+				try
+				{
+					await client.Connect(cancellationToken);
+				}
+				catch
+				{
+					if (_clients.Remove(client))
+						client.Dispose();
+
+					throw;
+				}
 			}
 
 			if (subscribedStreams.Length <= 20)
@@ -726,10 +742,9 @@ partial class PusherClient : BaseLogReceiver
 
 	private async ValueTask DisconnectMarketDataAsync(CancellationToken cancellationToken)
 	{
-		foreach (var stream in _marketDataStreams.CachedValues)
-			await stream.DisconnectAsync(cancellationToken);
-
-		_marketDataStreams.Clear();
+		await _marketDataStreams.CopyAndClear()
+			.Select(pair => pair.Value.DisconnectAsync(cancellationToken))
+			.WhenAll();
 	}
 
 	private async ValueTask DisconnectAuthAsync(BinanceSections section, string isolatedSymbol, CancellationToken cancellationToken)

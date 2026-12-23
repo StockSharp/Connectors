@@ -226,7 +226,7 @@ public partial class BinanceMessageAdapter : IValidatableObject
 			SingleWriter = false
 		});
 
-		_ = StartSnapshotsThread(cancellationToken);
+		_ = StartSnapshotsThread(httpClient, _snapshotRequests.Reader, cancellationToken);
 
 		await SendOutMessageAsync(new ConnectMessage(), cancellationToken);
 	}
@@ -240,8 +240,10 @@ public partial class BinanceMessageAdapter : IValidatableObject
 		{
 			await _pusherClient.DisconnectAllAsync(cancellationToken);
 		}
-		catch
+		catch (Exception ex)
 		{
+			if (!cancellationToken.IsCancellationRequested)
+				this.AddErrorLog(ex);
 		}
 
 		if (_listenKeys.Count > 0)
@@ -267,12 +269,11 @@ public partial class BinanceMessageAdapter : IValidatableObject
 			}
 		}
 
-		_snapshotRequests?.Writer.TryComplete();
-
 		httpClient.Dispose();
 		if (ReferenceEquals(_httpClient, httpClient))
 		{
 			UnsubscribePusherClient();
+			StopSnapshots();
 			_httpClient = null;
 		}
 
@@ -311,11 +312,8 @@ public partial class BinanceMessageAdapter : IValidatableObject
 		_algoOrders.Clear();
 		_listenKeys.Clear();
 
-		_orderBooks.Clear();
 		_candleTransactions.Clear();
-
-		_snapshotRequests?.Writer.TryComplete();
-		_snapshotRequests = null;
+		StopSnapshots();
 
 		_lastSubscriptionSync = _lastTimeSync = null;
 
@@ -326,7 +324,7 @@ public partial class BinanceMessageAdapter : IValidatableObject
 	protected override void DisposeManaged()
 	{
 		UnsubscribePusherClient();
-		_snapshotRequests?.Writer.TryComplete();
+		StopSnapshots();
 		_pusherClient.Dispose();
 		_httpClient?.Dispose();
 		base.DisposeManaged();

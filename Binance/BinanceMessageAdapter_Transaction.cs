@@ -224,10 +224,11 @@ public partial class BinanceMessageAdapter
 						await SendOutMessageAsync(new PositionChangeMessage
 						{
 							PortfolioName = GetPortfolioName(section, null),
-							SecurityId = position.Symbol.IsEmpty(position.Asset).ToStockSharp(section),
+							SecurityId = position.Asset.ToStockSharp(section),
 							ServerTime = time,
 							OriginalTransactionId = lookupMsg.TransactionId,
 						}
+						.TryAdd(PositionChangeTypes.Currency, GetAssetCurrency(position.Asset))
 						.TryAdd(PositionChangeTypes.BeginValue, (decimal?)position.PositionInitialMargin, true)
 						.TryAdd(PositionChangeTypes.CurrentValue, (decimal?)position.MarginBalance, true)
 						.TryAdd(PositionChangeTypes.Leverage, (decimal?)position.Leverage)
@@ -539,31 +540,41 @@ public partial class BinanceMessageAdapter
 		}
 		else if (futData != null)
 		{
-			foreach (var balance in futData.Balances)
-			{
-				await SendOutMessageAsync(new PositionChangeMessage
-				{
-					PortfolioName = GetPortfolioName(section, isolatedSymbol),
-					SecurityId = balance.Asset.ToStockSharp(section),
-					ServerTime = time,
-				}
-				.TryAdd(PositionChangeTypes.CurrentValue, (decimal)balance.Balance, true), cancellationToken);
-			}
+			foreach (var change in GetFuturesChanges(section, GetPortfolioName(section, isolatedSymbol), time, futData))
+				await SendOutMessageAsync(change, cancellationToken);
+		}
+	}
 
-			foreach (var position in futData.Positions)
+	private static CurrencyTypes? GetAssetCurrency(string asset)
+		=> Enum.TryParse<CurrencyTypes>(asset, true, out var currency) && currency.ToString().EqualsIgnoreCase(asset) ? currency : null;
+
+	internal static IEnumerable<PositionChangeMessage> GetFuturesChanges(BinanceSections section, string portfolioName, DateTime time, BalanceFuturesData data)
+	{
+		foreach (var balance in data.Balances ?? [])
+		{
+			yield return new PositionChangeMessage
 			{
-				await SendOutMessageAsync(new PositionChangeMessage
-				{
-					PortfolioName = GetPortfolioName(section, isolatedSymbol),
-					SecurityId = position.Symbol.ToStockSharp(section),
-					ServerTime = time,
-				}
-				.TryAdd(PositionChangeTypes.CurrentValue, (decimal)position.Amount, true)
-				.TryAdd(PositionChangeTypes.AveragePrice, (decimal?)position.EntryPrice, true)
-				.TryAdd(PositionChangeTypes.RealizedPnL, (decimal?)position.RealizedPnL, true)
-				.TryAdd(PositionChangeTypes.UnrealizedPnL, (decimal?)position.UnrealizedPnL, true)
-				, cancellationToken);
+				PortfolioName = portfolioName,
+				SecurityId = balance.Asset.ToStockSharp(section),
+				ServerTime = time,
 			}
+			.TryAdd(PositionChangeTypes.Currency, GetAssetCurrency(balance.Asset))
+			.TryAdd(PositionChangeTypes.CurrentValue, balance.Balance, true);
+		}
+
+		foreach (var position in data.Positions ?? [])
+		{
+			yield return new PositionChangeMessage
+			{
+				PortfolioName = portfolioName,
+				SecurityId = position.Symbol.ToStockSharp(section),
+				ServerTime = time,
+				Side = position.Side.EqualsIgnoreCase("both") ? null : position.Side?.ToSide(),
+			}
+			.TryAdd(PositionChangeTypes.CurrentValue, position.Amount, true)
+			.TryAdd(PositionChangeTypes.AveragePrice, position.EntryPrice, true)
+			.TryAdd(PositionChangeTypes.RealizedPnL, position.RealizedPnL, true)
+			.TryAdd(PositionChangeTypes.UnrealizedPnL, position.UnrealizedPnL, true);
 		}
 	}
 

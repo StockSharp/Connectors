@@ -1,5 +1,6 @@
 namespace StockSharp.Binance;
 
+using System.Runtime.CompilerServices;
 using System.Threading.Channels;
 
 using Nito.AsyncEx;
@@ -16,7 +17,7 @@ public partial class BinanceMessageAdapter
 
 	private class DepthInfo
 	{
-		public DepthInfo(BinanceSections section, string symbol)
+		public DepthInfo(BinanceSections section, string symbol, ChannelWriter<DepthInfo> requests)
 		{
 			if (symbol.IsEmpty())
 				throw new ArgumentNullException(nameof(symbol));
@@ -24,6 +25,7 @@ public partial class BinanceMessageAdapter
 			Section = section;
 			Symbol = symbol;
 			Sequence = new(section.IsCommonFutures());
+			Requests = requests ?? throw new ArgumentNullException(nameof(requests));
 		}
 
 		public BinanceSections Section { get; }
@@ -35,6 +37,7 @@ public partial class BinanceMessageAdapter
 		public int ErrorCount { get; set; }
 
 		public DepthSequence Sequence { get; }
+		public ChannelWriter<DepthInfo> Requests { get; }
 
 		// When a book that could not be built is asked for again.
 		public DateTime RetryAfter { get; set; }
@@ -158,14 +161,59 @@ public partial class BinanceMessageAdapter
 		{
 			if (!mdMsg.IsHistoryOnly())
 			{
-				GetDepthInfo(section, symbol).State = DepthStates.None;
+				symbol = symbol.ToUpperInvariant();
+				_orderBooks[(section, symbol)] = new(section, symbol, _snapshotRequests.Writer);
 				_pusherClient.SubscribeOrderBook(section, symbol, mls);
 			}
 
 			await SendSubscriptionResultAsync(mdMsg, cancellationToken);
 		}
 		else
+		{
+			_orderBooks.Remove((section, symbol.ToUpperInvariant()));
 			_pusherClient.UnSubscribeOrderBook(section, symbol, mls);
+		}
+	}
+
+	internal static async IAsyncEnumerable<HttpTrade> ReadTradeHistoryAsync(
+		BinanceSections section, long fromId, DateTime from, DateTime to, long left, TimeSpan interval,
+		Func<long, int, CancellationToken, Task<IEnumerable<HttpTrade>>> fetch,
+		[EnumeratorCancellation] CancellationToken cancellationToken)
+	{
+		var maxTrades = section.IsCommonFutures() ? 500 : 1000;
+
+		while (left > 0 && from <= to)
+		{
+			cancellationToken.ThrowIfCancellationRequested();
+			var limit = (int)Math.Min(left, maxTrades);
+			var trades = (await fetch(fromId, limit, cancellationToken)).OrderBy(t => t.Id).ToArray();
+			var start = fromId;
+
+			foreach (var trade in trades)
+			{
+				cancellationToken.ThrowIfCancellationRequested();
+
+				if (trade.Id < fromId)
+					continue;
+
+				if (trade.Time > to)
+					yield break;
+
+				// Both the first aggregate's first trade and the REST fromId are inclusive.
+				fromId = trade.Id + 1;
+				if (trade.Time < from)
+					continue;
+
+				yield return trade;
+				if (--left == 0)
+					yield break;
+			}
+
+			if (start == fromId || trades.Length < limit)
+				yield break;
+
+			await interval.Delay(cancellationToken);
+		}
 	}
 
 	/// <inheritdoc />
@@ -188,29 +236,11 @@ public partial class BinanceMessageAdapter
 
 				var fromId = await _httpClient.GetFirstTradeIdFromTime(section, symbol, from, cancellationToken);
 
-				if (fromId == 0)
-					this.AddWarningLog("unable to find first trade id for {0}({1}), from={2}", symbol, section, from);
-
-				var needFinish = false;
-
-				while (fromId != 0 && !needFinish && left > 0)
+				if (fromId is not null)
 				{
-					var trades = (await _httpClient.GetHistoricalTrades(section, symbol, fromId, _maxFetch, cancellationToken)).ToArray();
-					var hasNew = false;
-
-					foreach (var trade in trades.OrderBy(t => t.Time))
+					await foreach (var trade in ReadTradeHistoryAsync(section, fromId.Value, from, to, left, IterationInterval,
+						(id, limit, token) => _httpClient.GetHistoricalTrades(section, symbol, id, limit, token), cancellationToken))
 					{
-						cancellationToken.ThrowIfCancellationRequested();
-
-						if (trade.Time > to)
-						{
-							needFinish = true;
-							break;
-						}
-
-						if (fromId >= trade.Id)
-							continue;
-
 						await SendOutMessageAsync(new ExecutionMessage
 						{
 							DataTypeEx = DataType.Ticks,
@@ -222,20 +252,6 @@ public partial class BinanceMessageAdapter
 							OriginSide = trade.IsBuyerMaker ? Sides.Buy : Sides.Sell,
 							OriginalTransactionId = transId,
 						}, cancellationToken);
-
-						fromId = trade.Id;
-						hasNew = true;
-
-						if (--left <= 0)
-							break;
-					}
-
-					if (left <= 0 || !hasNew || trades.Length < (_maxFetch / 2))
-						break;
-					else
-					{
-						await IterationInterval.Delay(cancellationToken);
-						fromId++;
 					}
 				}
 			}
@@ -248,6 +264,59 @@ public partial class BinanceMessageAdapter
 		else
 		{
 			_pusherClient.UnSubscribeTrades(section, symbol);
+		}
+	}
+
+	internal static async IAsyncEnumerable<TimeFrameCandleMessage> ReadCandleHistoryAsync(
+		MarketDataMessage mdMsg, TimeSpan interval, Func<DateTime> serverTime,
+		Func<DateTime, CancellationToken, Task<IEnumerable<HttpOhlc>>> fetch,
+		[EnumeratorCancellation] CancellationToken cancellationToken)
+	{
+		var tf = mdMsg.GetTimeFrame();
+		var from = mdMsg.From.Value;
+		var to = mdMsg.To ?? DateTime.UtcNow;
+		var left = mdMsg.Count ?? long.MaxValue;
+
+		while (left > 0 && from <= to)
+		{
+			cancellationToken.ThrowIfCancellationRequested();
+
+			// A response can arrive after a candle closes while still containing its earlier partial snapshot.
+			var snapshotTime = serverTime();
+			var candles = (await fetch(from, cancellationToken)).OrderBy(t => t.StartTime).ToArray();
+
+			if (candles.Length == 0)
+				from = from.AddDays(1);
+			else
+			{
+				// The requested lower bound is inclusive. Only a candle actually sent can be a duplicate.
+				DateTime? last = null;
+				foreach (var candle in candles)
+				{
+					cancellationToken.ThrowIfCancellationRequested();
+					var timestamp = candle.StartTime.FromUnix(false);
+
+					if (timestamp > to)
+						yield break;
+
+					if (timestamp < from || timestamp <= last)
+						continue;
+
+					yield return candle.ToCandleMessage(mdMsg, snapshotTime);
+					if (--left == 0)
+						yield break;
+
+					last = timestamp;
+				}
+
+				if (last is null)
+					yield break;
+
+				from = last.Value + tf;
+			}
+
+			if (from <= to)
+				await interval.Delay(cancellationToken);
 		}
 	}
 
@@ -269,62 +338,12 @@ public partial class BinanceMessageAdapter
 		{
 			if (mdMsg.From is not null)
 			{
-				var from = mdMsg.From.Value;
-				var to = mdMsg.To ?? DateTime.UtcNow;
-				var left = mdMsg.Count ?? long.MaxValue;
+				var history = ReadCandleHistoryAsync(mdMsg, IterationInterval, () => _httpClient.ServerTime,
+					(from, token) => _httpClient.GetCandles(section, symbol, tfName, (long)from.ToUnix(false), null, _maxFetch, token),
+					cancellationToken);
 
-				var last = from;
-
-				while (true)
-				{
-					// A response can arrive after a candle closes while still containing its earlier partial snapshot.
-					var snapshotTime = _httpClient.ServerTime;
-					var candles = (await _httpClient.GetCandles(section, symbol, tfName, (long)from.ToUnix(false), null, _maxFetch, cancellationToken)).ToArray();
-
-					if (candles.IsEmpty())
-					{
-						from = from.AddDays(1);
-
-						if (from > to)
-							break;
-
-						await IterationInterval.Delay(cancellationToken);
-						continue;
-					}
-
-					var needFinish = false;
-					var hasNew = false;
-
-					foreach (var candle in candles.OrderBy(t => t.StartTime))
-					{
-						cancellationToken.ThrowIfCancellationRequested();
-
-						var timestamp = candle.StartTime.FromUnix(false);
-
-						if (timestamp > to)
-						{
-							needFinish = true;
-							break;
-						}
-
-						if (timestamp <= last)
-							continue;
-
-						await SendOutMessageAsync(candle.ToCandleMessage(mdMsg, snapshotTime), cancellationToken);
-
-						last = timestamp;
-						hasNew = true;
-
-						if (--left <= 0)
-							break;
-					}
-
-					if (left <= 0 || !hasNew || needFinish)
-						break;
-
-					from = last + tf;
-					await IterationInterval.Delay(cancellationToken);
-				}
+				await foreach (var candle in history)
+					await SendOutMessageAsync(candle, cancellationToken);
 			}
 
 			if (!mdMsg.IsHistoryOnly())
@@ -432,14 +451,23 @@ public partial class BinanceMessageAdapter
 		info.RetryAfter = CurrentTime + _depthRetryPause;
 	}
 
-	private Task StartSnapshotsThread(CancellationToken cancellationToken)
+	private void StopSnapshots()
+	{
+		_orderBooks.Clear();
+		_snapshotRequests?.Writer.TryComplete();
+		_snapshotRequests = null;
+	}
+
+	private bool IsActive(DepthInfo info)
+		=> _orderBooks.TryGetValue((info.Section, info.Symbol), out var active) && ReferenceEquals(info, active);
+
+	private Task StartSnapshotsThread(HttpClient httpClient, ChannelReader<DepthInfo> reader, CancellationToken cancellationToken)
 	{
 		return Task.Run(async () =>
 		{
 			try
 			{
 				var sleep = TimeSpan.FromSeconds(0.6);
-				var reader = _snapshotRequests.Reader;
 
 				await foreach (var info in reader.ReadAllAsync(cancellationToken).WithEnforcedCancellation(cancellationToken))
 				{
@@ -447,13 +475,16 @@ public partial class BinanceMessageAdapter
 
 					const int maxError = 10;
 
-					for (var i = 0; i < maxError; i++)
+					for (var i = 0; i < maxError && IsActive(info); i++)
 					{
 						try
 						{
 							var section = info.Section;
 
-							var depth = await _httpClient.GetDepth(section, info.Symbol, 1000, cancellationToken);
+							var depth = await httpClient.GetDepth(section, info.Symbol, 1000, cancellationToken);
+
+							if (!IsActive(info))
+								break;
 
 							await SendOutMessageAsync(new QuoteChangeMessage
 							{
@@ -514,7 +545,7 @@ public partial class BinanceMessageAdapter
 						}
 						catch (Exception ex)
 						{
-							if (cancellationToken.IsCancellationRequested)
+							if (cancellationToken.IsCancellationRequested || !IsActive(info))
 								break;
 
 							this.AddErrorLog(ex);
@@ -544,12 +575,11 @@ public partial class BinanceMessageAdapter
 		}, cancellationToken);
 	}
 
-	private DepthInfo GetDepthInfo(BinanceSections section, string symbol)
-		=> _orderBooks.SafeAdd((section, symbol.ToUpperInvariant()), key => new(key.Item1, key.Item2));
-
 	private async ValueTask SessionOnOrderBookChanged(BinanceSections section, OrderBook book, CancellationToken cancellationToken)
 	{
-		var info = GetDepthInfo(section, book.Symbol);
+		// Subscriptions are batched. A socket may still deliver updates after unsubscribe.
+		if (!_orderBooks.TryGetValue((section, book.Symbol.ToUpperInvariant()), out var info))
+			return;
 
 		void ToSnapshot(bool isWarning)
 		{
@@ -561,11 +591,14 @@ public partial class BinanceMessageAdapter
 			info.State = DepthStates.Snapshot;
 			info.Increments.Add(book);
 
-			_snapshotRequests.Writer.TryWrite(info);
+			info.Requests.TryWrite(info);
 		}
 
 		using (await info.Sync.LockAsync(cancellationToken))
 		{
+			if (!IsActive(info))
+				return;
+
 			switch (info.State)
 			{
 				case DepthStates.None:

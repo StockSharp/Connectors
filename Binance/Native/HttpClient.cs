@@ -79,7 +79,7 @@ class HttpClient : BaseLogReceiver
 
 	private static readonly TimeSpan _maxFirstTradeLookupPeriod = TimeSpan.FromDays(2);
 
-	public async Task<long> GetFirstTradeIdFromTime(BinanceSections section, string symbol, DateTime fromTime, CancellationToken cancellationToken)
+	public async Task<long?> GetFirstTradeIdFromTime(BinanceSections section, string symbol, DateTime fromTime, CancellationToken cancellationToken)
 	{
 		var step = TimeSpan.FromHours(1);
 
@@ -104,7 +104,7 @@ class HttpClient : BaseLogReceiver
 			this.AddWarningLog("server returned no trades for '{0}' one hour from {1}", symbol, fromTime + shift);
 		}
 
-		return 0;
+		return null;
 	}
 
 	public Task<IEnumerable<HttpTrade>> GetHistoricalTrades(BinanceSections section, string symbol, long? fromId, int? limit, CancellationToken cancellationToken)
@@ -119,7 +119,9 @@ class HttpClient : BaseLogReceiver
 		if (limit != null)
 			request.AddParameter("limit", limit.Value);
 
-		ApplyKey(request);
+		// Spot history is public. Futures history requires the API key even for read-only subscriptions.
+		if (section != BinanceSections.Spot)
+			ApplyKey(request);
 
 		return MakeRequest<IEnumerable<HttpTrade>>(CreateUrl(section, "historicalTrades"), request, cancellationToken);
 	}

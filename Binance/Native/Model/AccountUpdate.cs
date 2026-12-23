@@ -18,10 +18,10 @@ class BalanceFuturesBalance
 	public string Asset { get; set; }
 
 	[JsonProperty("wb")]
-	public double Balance { get; set; }
+	public decimal Balance { get; set; }
 
 	[JsonProperty("cw")]
-	public double? CrossBalance { get; set; }
+	public decimal? CrossBalance { get; set; }
 }
 
 class BalanceFuturesPosition
@@ -29,23 +29,26 @@ class BalanceFuturesPosition
 	[JsonProperty("s")]
 	public string Symbol { get; set; }
 
+	[JsonProperty("ps")]
+	public string Side { get; set; }
+
 	[JsonProperty("pa")]
-	public double Amount { get; set; }
+	public decimal Amount { get; set; }
 
 	[JsonProperty("ep")]
-	public double? EntryPrice { get; set; }
+	public decimal? EntryPrice { get; set; }
 
 	[JsonProperty("cr")]
-	public double? RealizedPnL { get; set; }
+	public decimal? RealizedPnL { get; set; }
 
 	[JsonProperty("up")]
-	public double? UnrealizedPnL { get; set; }
+	public decimal? UnrealizedPnL { get; set; }
 
 	[JsonProperty("mt")]
 	public string MarginType { get; set; }
 
 	[JsonProperty("iw")]
-	public double? IsolatedWallet { get; set; }
+	public decimal? IsolatedWallet { get; set; }
 }
 
 class BalanceFuturesData

@@ -44,6 +44,10 @@ public enum BinanceSections
 	/// Futures-coin.
 	/// </summary>
 	[EnumMember]
+	[Display(
+		ResourceType = typeof(LocalizedStrings),
+		Name = LocalizedStrings.FuturesCoinSectionKey,
+		Description = LocalizedStrings.FuturesCoinSectionKey)]
 	FuturesCoin,
 }
 
