@@ -68,7 +68,7 @@ public partial class RssMessageAdapter
 				Source = feed.Authors.Select(a => a.Name).JoinComma(),
 				ServerTime = item.PublishDate.UtcDateTime,
 				Headline = item.Title.Text,
-				Story = item.Summary == null ? string.Empty : item.Summary.Text,
+				Story = item.Summary?.Text ?? (item.Content as TextSyndicationContent)?.Text ?? string.Empty,
 				Url = item.Links.Any() ? item.Links[0].Uri.ToString() : null,
 				OriginalTransactionId = mdMsg.TransactionId,
 			}, cancellationToken);
