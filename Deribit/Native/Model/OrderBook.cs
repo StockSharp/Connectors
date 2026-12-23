@@ -4,12 +4,15 @@ namespace StockSharp.Deribit.Native.Model;
 class OrderBookEntry
 {
 	public string Command { get; set; }
-	public double Price { get; set; }
-	public double Quantity { get; set; }
+	public decimal Price { get; set; }
+	public decimal Quantity { get; set; }
 }
 
 class OrderBook
 {
+	[JsonProperty("type")]
+	public string Type { get; set; }
+
 	[JsonProperty("instrument_name")]
 	public string Instrument { get; set; }
 

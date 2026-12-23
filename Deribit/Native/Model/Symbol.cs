@@ -18,7 +18,7 @@ class Symbol
 	public string OptionType { get; set; }
 
 	[JsonProperty("min_trade_amount")]
-	public double? MinTradeAmount { get; set; }
+	public decimal? MinTradeAmount { get; set; }
 
 	[JsonProperty("kind")]
 	public string Kind { get; set; }
@@ -38,10 +38,15 @@ class Symbol
 	public DateTime? Creation { get; set; }
 
 	[JsonProperty("contract_size")]
-	public double? ContractSize { get; set; }
+	public decimal? ContractSize { get; set; }
 
 	[JsonProperty("base_currency")]
 	public string BaseCurrency { get; set; }
+
+	[JsonProperty("underlying_index")]
+	public string UnderlyingIndex { get; set; }
+
+	public string UnderlyingCode => UnderlyingIndex.IsEmpty(BaseCurrency);
 
 	[JsonProperty("taker_commission")]
 	public double? TakerCommission { get; set; }

@@ -2,7 +2,20 @@ namespace StockSharp.Deribit;
 
 public partial class DeribitMessageAdapter
 {
-	private readonly SynchronizedSet<SecurityId> _orderBooks = [];
+	internal SecurityMessage CreateSecurityMessage(Symbol symbol, long transactionId)
+		=> new SecurityMessage
+		{
+			SecurityId = symbol.Instrument.ToStockSharp(),
+			SecurityType = symbol.Kind.ToSecurityType(this),
+			Strike = symbol.Strike?.ToDecimal(),
+			OptionType = symbol.OptionType.IsEmpty() ? null : symbol.OptionType.ToOptionType(),
+			MinVolume = symbol.MinTradeAmount,
+			PriceStep = symbol.TickSize?.ToDecimal(),
+			// Deribit quotes fractional amounts even when one contract represents one unit.
+			VolumeStep = symbol.MinTradeAmount ?? symbol.ContractSize,
+			ExpiryDate = symbol.Expiration,
+			OriginalTransactionId = transactionId,
+		}.TryFillUnderlyingId(symbol.UnderlyingCode.ToUpperInvariant());
 
 	/// <inheritdoc />
 	protected override async ValueTask SecurityLookupAsync(SecurityLookupMessage lookupMsg, CancellationToken cancellationToken)
@@ -23,20 +36,7 @@ public partial class DeribitMessageAdapter
 
 			foreach (var symbol in await _httpClient.GetInstruments(currency.Currency, cancellationToken))
 			{
-				var secMsg = new SecurityMessage
-				{
-					SecurityId = symbol.Instrument.ToStockSharp(),
-					SecurityType = symbol.Kind.ToSecurityType(this),
-					//Currency = symbol.Currency.FromMicexCurrencyName(SendOutError),
-					Strike = symbol.Strike?.ToDecimal(),
-					OptionType = symbol.OptionType.IsEmpty() ? null : symbol.OptionType.ToOptionType(),
-					MinVolume = symbol.MinTradeAmount?.ToDecimal(),
-					PriceStep = symbol.TickSize?.ToDecimal(),
-					//Decimals = symbol.PricePrecision,
-					VolumeStep = symbol.ContractSize?.ToDecimal(),
-					ExpiryDate = symbol.Expiration,
-					OriginalTransactionId = lookupMsg.TransactionId,
-				}.TryFillUnderlyingId(symbol.BaseCurrency.ToUpperInvariant());
+				var secMsg = CreateSecurityMessage(symbol, lookupMsg.TransactionId);
 
 				if (!secMsg.IsMatch(lookupMsg, secTypes))
 					continue;
@@ -244,22 +244,30 @@ public partial class DeribitMessageAdapter
 	}
 
 	private ValueTask SessionOnOrderBookChanged(OrderBook book, CancellationToken cancellationToken)
+		=> SendOutMessageAsync(CreateBookMessage(book), cancellationToken);
+
+	internal QuoteChangeMessage CreateBookMessage(OrderBook book)
 	{
 		var secId = book.Instrument.ToStockSharp();
 
-		var state = _orderBooks.TryAdd(secId) ? QuoteChangeStates.SnapshotComplete : QuoteChangeStates.Increment;
+		var state = book.Type switch
+		{
+			"snapshot" => QuoteChangeStates.SnapshotComplete,
+			"change" => QuoteChangeStates.Increment,
+			_ => throw new ArgumentOutOfRangeException(nameof(book), book.Type, LocalizedStrings.InvalidValue),
+		};
 
 		static QuoteChange ToChange(OrderBookEntry entry)
-			=> new((decimal)entry.Price, (decimal)entry.Quantity);
+			=> new(entry.Price, entry.Command == "delete" ? 0m : entry.Quantity);
 
-		return SendOutMessageAsync(new QuoteChangeMessage
+		return new QuoteChangeMessage
 		{
 			SecurityId = secId,
 			ServerTime = book.Timestamp,
 			Bids = book.Bids?.Select(ToChange).ToArray() ?? [],
 			Asks = book.Asks?.Select(ToChange).ToArray() ?? [],
 			State = state,
-		}, cancellationToken);
+		};
 	}
 
 	private ValueTask SessionOnNewNewAnnouncement(Announcement announcement, CancellationToken cancellationToken)

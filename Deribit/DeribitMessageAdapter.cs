@@ -125,7 +125,6 @@ public partial class DeribitMessageAdapter : IValidatableObject
 			_authenticator = null;
 		}
 
-		_orderBooks.Clear();
 		_requesIdMap.Clear();
 
 		await base.ResetAsync(resetMsg, cancellationToken);

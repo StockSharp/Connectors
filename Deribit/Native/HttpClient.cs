@@ -12,9 +12,27 @@ class HttpClient(Uri endpoint) : BaseLogReceiver
 		return MakeRequest<IEnumerable<DeribitCurrency>>(CreateUrl("public/get_currencies"), CreateRequest(Method.Get), cancellationToken);
 	}
 
-	public Task<IEnumerable<Symbol>> GetInstruments(string currency, CancellationToken cancellationToken)
+	public async Task<IEnumerable<Symbol>> GetInstruments(string currency, CancellationToken cancellationToken)
 	{
-		return MakeRequest<IEnumerable<Symbol>>(CreateUrl($"public/get_instruments?currency={currency}"), CreateRequest(Method.Get), cancellationToken);
+		var instruments = await MakeRequest<Symbol[]>(CreateUrl("public/get_instruments"),
+			CreateRequest(Method.Get).AddParameter("currency", currency), cancellationToken);
+
+		// The instrument catalogue only supplies the base currency. The option summary identifies
+		// the dated underlying used for pricing, including weekly and daily expiries.
+		if (instruments.Any(symbol => symbol.Kind == "option" && symbol.UnderlyingIndex.IsEmpty()))
+		{
+			var summaries = await MakeRequest<Symbol[]>(CreateUrl("public/get_book_summary_by_currency"),
+				CreateRequest(Method.Get).AddParameter("currency", currency).AddParameter("kind", "option"), cancellationToken);
+			var byName = summaries.ToDictionary(summary => summary.Instrument, summary => summary.UnderlyingIndex, StringComparer.OrdinalIgnoreCase);
+
+			foreach (var symbol in instruments)
+			{
+				if (symbol.Kind == "option" && byName.TryGetValue(symbol.Instrument, out var underlying) && !underlying.IsEmpty())
+					symbol.UnderlyingIndex = underlying;
+			}
+		}
+
+		return instruments;
 	}
 
 	private sealed class TradePage
