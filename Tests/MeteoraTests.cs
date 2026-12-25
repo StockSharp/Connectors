@@ -179,8 +179,8 @@ public class MeteoraTests : LiveMarketDataTestBase
 	protected override MessageAdapter CreateAdapter() => new MeteoraMessageAdapter(new IncrementalIdGenerator())
 	{
 		RpcEndpoint = "https://api.mainnet.solana.com",
-		// pin the pool instead of taking whatever tops the volume ranking today
-		Pools = "BGm1tav58oGcsQJehL9WXBFXF7D27vZsKefj4xJKD5Y|SOL|USDC",
+		// Pin an active SOL/USDC pool. The public RPC also returns non-swap transactions.
+		Pools = "HTvjzsfX3yU6BUodCjZ5vZkUrAxMDTrBs3CJaq43ashR|SOL|USDC",
 		MaximumDiscoveredPools = 0,
 	};
 
@@ -195,8 +195,8 @@ public class MeteoraTests : LiveMarketDataTestBase
 		BoardCode = BoardCodes.Meteora,
 	};
 
-	/// <inheritdoc />
-	protected override int CandlesDepth => 2;
+	// Look back one hour for a five-minute bar, as the API can return an empty range between swaps.
+	protected override int CandlesDepth => 12;
 
 	/// <inheritdoc />
 	protected override void ConfigureSubscription(MarketDataMessage message)
