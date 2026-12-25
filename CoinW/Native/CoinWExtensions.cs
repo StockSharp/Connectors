@@ -121,10 +121,12 @@ static class CoinWExtensions
 	{
 		if (long.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var timestamp))
 			return timestamp.ToUtcTime();
-		if (DateTime.TryParse(value, CultureInfo.InvariantCulture,
-			DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out var time))
-			return DateTime.SpecifyKind(time, DateTimeKind.Utc);
-		return DateTime.UtcNow;
+
+		// CoinW spot REST reports zone-less trade times in China Standard Time.
+		var time = DateTime.Parse(value, CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal);
+		return time.Kind == DateTimeKind.Unspecified
+			? TimeZoneInfo.ConvertTimeToUtc(time, TimeHelper.China)
+			: time;
 	}
 
 	public static long ToUnixMilliseconds(this DateTime value)
