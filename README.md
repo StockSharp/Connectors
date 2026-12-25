@@ -2,11 +2,11 @@
 
 This repository contains all the open connectors for StockSharp (S#).
 
-## Earn STSH for your contributions
+## 🔥 Earn STSH for your contributions 💰
 
 [![100 STSH for a bug fix, 500 STSH for an improvement, 1,000 STSH for a new connector](.github/stsh-rewards.svg)](CONTRIBUTING.md#stsh-rewards)
 
-**[How to claim a reward →](CONTRIBUTING.md#stsh-rewards)** · [About StockSharp Coin](https://stocksharp.com/en/stsh/)
+**[🎁 How to claim a reward →](CONTRIBUTING.md#stsh-rewards)** · [💎 About StockSharp Coin](https://stocksharp.com/en/stsh/)
 
 ## Documentation
 
