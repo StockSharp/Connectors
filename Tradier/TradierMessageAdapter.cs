@@ -3,8 +3,18 @@ namespace StockSharp.Tradier;
 using Ecng.Configuration;
 
 [OrderCondition(typeof(TradierOrderCondition))]
-public partial class TradierMessageAdapter
+public partial class TradierMessageAdapter : IOAuthAdapter
 {
+	private const long _socialId = 10;
+
+	/// <inheritdoc />
+	async Task IOAuthAdapter.AuthorizeAsync(IOAuthBrowser browser, CancellationToken cancellationToken)
+	{
+		await browser.AuthorizeAsync(_socialId, IsDemo, cancellationToken);
+		// Connect through the approved provider instead of the manually entered credential.
+		Token = null;
+	}
+
 	private HttpClient _httpClient;
 	private MarketDataClient _mdClient;
 	private AccountClient _accClient;
@@ -53,10 +63,9 @@ public partial class TradierMessageAdapter
 		if (token.IsEmpty())
 		{
 			var provider = ConfigManager.GetService<IOAuthProvider>();
-			var socialId = 10; // https://admin.stocksharp.com/settings/socials/10/
 
 			var authToken = await provider.RequestToken(
-				socialId,
+				_socialId,
 				IsDemo,
 				cancellationToken);
 

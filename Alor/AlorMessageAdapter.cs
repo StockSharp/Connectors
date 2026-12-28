@@ -2,8 +2,18 @@ namespace StockSharp.Alor;
 
 using Ecng.Configuration;
 
-public partial class AlorMessageAdapter
+public partial class AlorMessageAdapter : IOAuthAdapter
 {
+	private const long _socialId = 16;
+
+	/// <inheritdoc />
+	async Task IOAuthAdapter.AuthorizeAsync(IOAuthBrowser browser, CancellationToken cancellationToken)
+	{
+		await browser.AuthorizeAsync(_socialId, IsDemo, cancellationToken);
+		// Connect through the approved provider instead of the manually entered credential.
+		Token = null;
+	}
+
 	private HttpClient _httpClient;
 	private DataSocketClient _dataSocketClient;
 	private OrderSocketClient _orderSocketClient;
@@ -60,10 +70,9 @@ public partial class AlorMessageAdapter
 		if (token.IsEmpty())
 		{
 			var provider = ConfigManager.GetService<IOAuthProvider>();
-			var socialId = 16; // https://admin.stocksharp.com/settings/socials/16/
 
 			var authToken = await provider.RequestToken(
-				socialId,
+				_socialId,
 				IsDemo,
 				cancellationToken);
 

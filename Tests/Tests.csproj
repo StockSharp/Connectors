@@ -5,6 +5,7 @@
     <ProjectReference Include="..\Aerodrome\Aerodrome.csproj" />
 	<ProjectReference Include="..\Velodrome\Velodrome.csproj" />
     <ProjectReference Include="..\Aevo\Aevo.csproj" />
+    <ProjectReference Include="..\Alor\Alor.csproj" />
     <ProjectReference Include="..\AlorHistory\AlorHistory.csproj" />
     <ProjectReference Include="..\Alpaca\Alpaca.csproj" />
     <ProjectReference Include="..\AlphaVantage\AlphaVantage.csproj" />
@@ -245,6 +246,7 @@
     <ProjectReference Include="..\Rain\Rain.csproj" />
     <ProjectReference Include="..\Tapbit\Tapbit.csproj" />
     <ProjectReference Include="..\Tpex\Tpex.csproj" />
+    <ProjectReference Include="..\Tradier\Tradier.csproj" />
     <ProjectReference Include="..\Twse\Twse.csproj" />
     <ProjectReference Include="..\Uniswap\Uniswap.csproj" />
     <ProjectReference Include="..\Zaif\Zaif.csproj" />

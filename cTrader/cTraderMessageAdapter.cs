@@ -2,8 +2,14 @@ namespace StockSharp.cTrader;
 
 using Ecng.Configuration;
 
-public partial class cTraderMessageAdapter
+public partial class cTraderMessageAdapter : IOAuthAdapter
 {
+	private const long _socialId = 14;
+
+	/// <inheritdoc />
+	Task IOAuthAdapter.AuthorizeAsync(IOAuthBrowser browser, CancellationToken cancellationToken)
+		=> browser.AuthorizeAsync(_socialId, IsDemo, cancellationToken);
+
 	private readonly ProtoHeartbeatEvent _heartbeatEvent = new();
 	private OpenClient _client;
 	private IOAuthToken _token;
@@ -57,10 +63,9 @@ public partial class cTraderMessageAdapter
 			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
 		var provider = ConfigManager.GetService<IOAuthProvider>();
-		var socialId = 14; // https://admin.stocksharp.com/settings/socials/14/
 
 		var token = await provider.RequestToken(
-			socialId,
+			_socialId,
 			IsDemo,
 			cancellationToken);
 

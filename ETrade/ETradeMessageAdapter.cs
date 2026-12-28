@@ -33,7 +33,7 @@ using DataType = StockSharp.Messages.DataType;
 	Description = LocalizedStrings.StockConnectorKey,
 	GroupName = LocalizedStrings.AmericaKey)]
 [MessageAdapterCategory(MessageAdapterCategories.US | MessageAdapterCategories.Transactions | MessageAdapterCategories.Level1 | MessageAdapterCategories.Stock)]
-public partial class ETradeMessageAdapter : MessageAdapter, IKeySecretAdapter, IDemoAdapter, ITokenAdapter, IValidatableObject
+public partial class ETradeMessageAdapter : MessageAdapter, IKeySecretAdapter, IDemoAdapter, ITokenAdapter, IValidatableObject, IOAuthAdapter
 {
 	private HttpClient _client;
 
@@ -114,6 +114,53 @@ public partial class ETradeMessageAdapter : MessageAdapter, IKeySecretAdapter, I
 		GroupName = LocalizedStrings.AddressesKey)]
 	[BasicSetting]
 	public string SandboxRestEndpoint { get; set; } = "https://apisb.etrade.com/";
+
+	/// <inheritdoc />
+	async Task IOAuthAdapter.AuthorizeAsync(IOAuthBrowser browser, CancellationToken cancellationToken)
+	{
+		using var http = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false })
+		{
+			MaxResponseContentBufferSize = 32 * 1024,
+		};
+		await AuthorizeAsync(browser, http, cancellationToken);
+	}
+
+	internal async Task AuthorizeAsync(IOAuthBrowser browser, HttpClient http, CancellationToken cancellationToken)
+	{
+		if (Key.IsEmpty())
+			throw new InvalidOperationException(LocalizedStrings.KeyNotSpecified);
+		if (Secret.IsEmpty())
+			throw new InvalidOperationException(LocalizedStrings.SecretNotSpecified);
+
+		var key = Key.UnSecure();
+		var secret = Secret.UnSecure();
+		async Task<(string Token, string Secret)> ExchangeAsync(string endpoint, string token = null, string tokenSecret = "", string verifier = null)
+		{
+			// E*TRADE uses its production authorization host also for sandbox consumer keys.
+			using var request = new HttpRequestMessage(HttpMethod.Get, new Uri("https://api.etrade.com/oauth/" + endpoint));
+			request.Headers.TryAddWithoutValidation("Authorization", ETradeSigner.CreateHeader("GET", request.RequestUri, key, secret, token, tokenSecret, verifier));
+			using var response = await http.SendAsync(request, cancellationToken);
+			response.EnsureSuccessStatusCode();
+			var result = System.Web.HttpUtility.ParseQueryString(await response.Content.ReadAsStringAsync(cancellationToken));
+			if (result["oauth_token"] is not { Length: > 0 } id || result["oauth_token_secret"] is not { Length: > 0 } value)
+				throw new InvalidOperationException(LocalizedStrings.AuthFailed);
+			return (id, value);
+		}
+
+		var temporary = await ExchangeAsync("request_token");
+		var page = new Uri($"https://us.etrade.com/e/t/etws/authorize?key={key.DataEscape()}&token={temporary.Token.DataEscape()}");
+		var pin = await browser.RequestVerifierAsync(page, cancellationToken);
+		if (string.IsNullOrWhiteSpace(pin))
+			throw new OperationCanceledException(cancellationToken);
+
+		var access = await ExchangeAsync("access_token", temporary.Token, temporary.Secret, pin.Trim());
+		cancellationToken.ThrowIfCancellationRequested();
+		if (Key?.UnSecure() != key || Secret?.UnSecure() != secret)
+			throw new InvalidOperationException(LocalizedStrings.AuthFailed);
+
+		Token = access.Token.Secure();
+		AccessSecret = access.Secret.Secure();
+	}
 
 	private Uri BaseAddress => new(IsDemo ? SandboxRestEndpoint : RestEndpoint);
 
