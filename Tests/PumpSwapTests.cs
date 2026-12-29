@@ -124,7 +124,8 @@ public class PumpSwapTests : LiveMarketDataTestBase
 	{
 		// The default Solana endpoint throttles repeated getTransaction calls.
 		RpcEndpoint = "https://solana-rpc.publicnode.com",
-		Pools = "DPzKoJVewaH1wpchD3gWKeeGm7G2mXkBW48uRniAgbVx",
+		// PUMP/USDC has frequent swaps within the bounded signature history.
+		Pools = "2uF4Xh61rDwxnG9woyxsVQP7zuA6kLFpb3NvnRQeoiSd",
 
 		// Each successful signature costs a separate getTransaction request.
 		MaximumHistoryTransactions = 20,
@@ -133,7 +134,7 @@ public class PumpSwapTests : LiveMarketDataTestBase
 	/// <inheritdoc />
 	protected override SecurityId TestSecurityId => new()
 	{
-		SecurityCode = "CUPSEY-WSOL",
+		SecurityCode = "PUMP-USDC",
 		BoardCode = BoardCodes.PumpSwap,
 	};
 
@@ -142,7 +143,6 @@ public class PumpSwapTests : LiveMarketDataTestBase
 	{
 		if (message.DataType2 == DataType.Ticks || message.DataType2.IsTFCandles)
 		{
-			// This pool can go more than an hour without a swap.
 			message.From = (message.To ?? DateTime.UtcNow).AddDays(-1);
 			message.Count = 1;
 		}
