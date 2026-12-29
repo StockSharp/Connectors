@@ -1,6 +1,7 @@
 namespace StockSharp.Connectors.Tests;
 
 using System;
+using System.Net.WebSockets;
 using System.Threading.Tasks;
 
 using Ecng.Common;
@@ -159,6 +160,13 @@ public class WooXMarketDataTests : LiveMarketDataTestBase
 
 	/// <inheritdoc />
 	protected override MessageAdapter CreateAdapter() => new WooXMessageAdapter(new IncrementalIdGenerator());
+
+	private protected override bool IsPublicFeedBlocked(Exception error)
+		=> IsHtmlForbidden(error) ||
+			// ClientWebSocket reports the HTTP upgrade status only in the exception text.
+			error is WebSocketException { WebSocketErrorCode: WebSocketError.NotAWebSocket } &&
+			error.Message.Contains("'403'", StringComparison.Ordinal) &&
+			error.Message.Contains("'101'", StringComparison.Ordinal);
 
 	/// <inheritdoc />
 	protected override SecurityId TestSecurityId => new()

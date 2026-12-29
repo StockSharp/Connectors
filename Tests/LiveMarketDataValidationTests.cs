@@ -3,6 +3,7 @@ namespace StockSharp.Connectors.Tests;
 using System;
 using System.Net;
 using System.Net.Http;
+using System.Net.WebSockets;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
@@ -188,17 +189,38 @@ public class LiveMarketDataValidationTests : BaseTestClass
 	[DataRow(HttpStatusCode.Forbidden, "<!doctype html><title>403</title>403 Forbidden", true)]
 	[DataRow(HttpStatusCode.Forbidden, "{\"message\":\"Access denied\"}", false)]
 	[DataRow(HttpStatusCode.NotFound, "<!doctype html><title>404</title>", false)]
-	public async Task OrderlyOnlyReportsAnHtmlAccessDenialAsRestricted(HttpStatusCode status, string body, bool restricted)
+	public async Task OnlyHtmlAccessDenialsRestrictPublicRestFeeds(HttpStatusCode status, string body, bool restricted)
 	{
-		var error = new HttpRequestException($"Orderly Network HTTP {(int)status} ({status}): {body}", null, status);
-		var fixture = new Mock<OrderlyNetworkMarketDataTests> { CallBase = true };
+		var error = new HttpRequestException(body, null, status);
+		await CheckConnection<OrderlyNetworkMarketDataTests, HttpRequestException>(error, restricted);
+		await CheckConnection<WooXMarketDataTests, HttpRequestException>(error, restricted);
+		await CheckConnection<KucoinTests, HttpRequestException>(error, false);
+	}
+
+	[TestMethod]
+	[Timeout(10000, CooperativeCancellation = true)]
+	[DataRow(403, true)]
+	[DataRow(401, false)]
+	[DataRow(404, false)]
+	public async Task WooXOnlyReportsForbiddenWebSocketUpgradesAsRestricted(int status, bool restricted)
+	{
+		var error = new WebSocketException(WebSocketError.NotAWebSocket, $"The server returned status code '{status}' when status code '101' was expected.");
+		await CheckConnection<WooXMarketDataTests, WebSocketException>(error, restricted);
+		await CheckConnection<OrderlyNetworkMarketDataTests, WebSocketException>(error, false);
+	}
+
+	private async Task CheckConnection<TFixture, TError>(TError error, bool restricted)
+		where TFixture : LiveMarketDataTestBase
+		where TError : Exception
+	{
+		var fixture = new Mock<TFixture> { CallBase = true };
 		fixture.Protected().Setup<MessageAdapter>("CreateAdapter").Returns(new FailureAdapter("connect", error));
 		fixture.Object.TestContext = TestContext;
 
 		if (restricted && Env(LiveTestAccess.RegionalOptInVariable) != "1")
 			await ThrowsAsync<AssertInconclusiveException>(fixture.Object.Securities);
 		else
-			AreEqual(error, await ThrowsAsync<HttpRequestException>(fixture.Object.Securities));
+			AreEqual(error, await ThrowsAsync<TError>(fixture.Object.Securities));
 	}
 
 	[TestMethod]

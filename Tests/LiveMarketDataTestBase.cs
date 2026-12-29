@@ -3,6 +3,8 @@ namespace StockSharp.Connectors.Tests;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
+using System.Net.Http;
 using System.Runtime.ExceptionServices;
 using System.Threading.Tasks;
 
@@ -95,8 +97,11 @@ public abstract class LiveMarketDataTestBase : HistoryTestBase
 		return new(adapter);
 	}
 
-	private protected virtual Task ConnectAsync(MarketDataTestHarness harness)
-		=> harness.ConnectAsync(ConnectTimeout, CancellationToken);
+	private protected virtual bool IsPublicFeedBlocked(Exception error) => false;
+
+	private protected static bool IsHtmlForbidden(Exception error)
+		=> error is HttpRequestException { StatusCode: HttpStatusCode.Forbidden } &&
+			error.Message.Contains("<!doctype html>", StringComparison.OrdinalIgnoreCase);
 
 	/// <summary>
 	/// Runs a check against a session of its own with the venue.
@@ -109,7 +114,14 @@ public abstract class LiveMarketDataTestBase : HistoryTestBase
 
 		await using (harness)
 		{
-			await ConnectAsync(harness);
+			try
+			{
+				await harness.ConnectAsync(ConnectTimeout, CancellationToken);
+			}
+			catch (Exception ex) when (IsPublicFeedBlocked(ex) && Env(LiveTestAccess.RegionalOptInVariable) != "1")
+			{
+				Inconclusive($"{TestSecurityId.BoardCode} denied this runner access to the public feed (403). Set {LiveTestAccess.RegionalOptInVariable}=1 to require access.");
+			}
 
 			try
 			{
