@@ -95,6 +95,9 @@ public abstract class LiveMarketDataTestBase : HistoryTestBase
 		return new(adapter);
 	}
 
+	private protected virtual Task ConnectAsync(MarketDataTestHarness harness)
+		=> harness.ConnectAsync(ConnectTimeout, CancellationToken);
+
 	/// <summary>
 	/// Runs a check against a session of its own with the venue.
 	/// </summary>
@@ -106,7 +109,7 @@ public abstract class LiveMarketDataTestBase : HistoryTestBase
 
 		await using (harness)
 		{
-			await harness.ConnectAsync(ConnectTimeout, CancellationToken);
+			await ConnectAsync(harness);
 
 			try
 			{

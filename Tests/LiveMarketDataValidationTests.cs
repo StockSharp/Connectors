@@ -1,6 +1,8 @@
 namespace StockSharp.Connectors.Tests;
 
 using System;
+using System.Net;
+using System.Net.Http;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
@@ -10,6 +12,9 @@ using Ecng.Common;
 using Ecng.UnitTesting;
 
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+using Moq;
+using Moq.Protected;
 
 using StockSharp.Messages;
 
@@ -176,6 +181,24 @@ public class LiveMarketDataValidationTests : BaseTestClass
 
 		protected override ValueTask SecurityLookupAsync(SecurityLookupMessage message, CancellationToken cancellationToken)
 			=> SendSubscriptionReplyAsync(message.TransactionId, cancellationToken, error);
+	}
+
+	[TestMethod]
+	[Timeout(10000, CooperativeCancellation = true)]
+	[DataRow(HttpStatusCode.Forbidden, "<!doctype html><title>403</title>403 Forbidden", true)]
+	[DataRow(HttpStatusCode.Forbidden, "{\"message\":\"Access denied\"}", false)]
+	[DataRow(HttpStatusCode.NotFound, "<!doctype html><title>404</title>", false)]
+	public async Task OrderlyOnlyReportsAnHtmlAccessDenialAsRestricted(HttpStatusCode status, string body, bool restricted)
+	{
+		var error = new HttpRequestException($"Orderly Network HTTP {(int)status} ({status}): {body}", null, status);
+		var fixture = new Mock<OrderlyNetworkMarketDataTests> { CallBase = true };
+		fixture.Protected().Setup<MessageAdapter>("CreateAdapter").Returns(new FailureAdapter("connect", error));
+		fixture.Object.TestContext = TestContext;
+
+		if (restricted && Env(LiveTestAccess.RegionalOptInVariable) != "1")
+			await ThrowsAsync<AssertInconclusiveException>(fixture.Object.Securities);
+		else
+			AreEqual(error, await ThrowsAsync<HttpRequestException>(fixture.Object.Securities));
 	}
 
 	[TestMethod]
