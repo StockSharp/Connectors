@@ -7,6 +7,7 @@ using System.Reflection;
 using System.Threading.Tasks;
 
 using Ecng.Common;
+using Ecng.Serialization;
 
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -40,6 +41,21 @@ public class CoinGeckoTests : HistoryTestBase
 	}
 
 	[TestMethod]
+	[Timeout(10000, CooperativeCancellation = true)]
+	public async Task RestAndSocketUseNoAdapterHeartbeat()
+	{
+		using var adapter = new CoinGeckoMessageAdapter(new IncrementalIdGenerator());
+		AreEqual(TimeSpan.Zero, adapter.HeartbeatInterval);
+
+		// Older profiles scheduled TimeMessage even though the adapter has no time handler.
+		adapter.HeartbeatInterval = TimeSpan.FromSeconds(20);
+		var settings = new SettingsStorage();
+		await adapter.SaveAsync(settings, CancellationToken);
+		await adapter.LoadAsync(settings, CancellationToken);
+		AreEqual(TimeSpan.Zero, adapter.HeartbeatInterval);
+	}
+
+	[TestMethod]
 	public void ProStillRequiresCredentials()
 	{
 		Assert.Throws<ArgumentNullException>(() =>
@@ -53,7 +69,8 @@ public class CoinGeckoTests : HistoryTestBase
 	{
 		SkipUnlessLive();
 		await using var harness = new MarketDataTestHarness(new CoinGeckoMessageAdapter(new IncrementalIdGenerator()));
-		var timeout = TimeSpan.FromSeconds(30);
+		// A single Retry-After can consume 30 seconds before the next request.
+		var timeout = TimeSpan.FromSeconds(60);
 		await harness.ConnectAsync(timeout, CancellationToken);
 		var result = await harness.LookupSecuritiesAsync(new SecurityLookupMessage
 		{

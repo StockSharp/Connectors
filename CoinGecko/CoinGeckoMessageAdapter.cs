@@ -52,7 +52,6 @@ public partial class CoinGeckoMessageAdapter : MessageAdapter, ITokenAdapter
 	public CoinGeckoMessageAdapter(IdGenerator transactionIdGenerator)
 		: base(transactionIdGenerator)
 	{
-		HeartbeatInterval = TimeSpan.FromSeconds(20);
 		ReConnectionSettings.TimeOutInterval = TimeSpan.FromMinutes(2);
 		this.AddMarketDataSupport();
 		this.RemoveTransactionalSupport();

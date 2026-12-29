@@ -178,6 +178,8 @@ public partial class CoinGeckoMessageAdapter
 	public override async Task LoadAsync(SettingsStorage storage, CancellationToken cancellationToken)
 	{
 		await base.LoadAsync(storage, cancellationToken);
+		// Profiles saved with a heartbeat would send unsupported TimeMessage requests.
+		HeartbeatInterval = TimeSpan.Zero;
 		Tier = storage.GetValue(nameof(Tier), Tier);
 		Token = storage.GetValue<SecureString>(nameof(Token));
 		ApiEndpoint = storage.GetValue(nameof(ApiEndpoint), ApiEndpoint);
