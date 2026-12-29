@@ -45,12 +45,11 @@ sealed class TpexRestClient : BaseLogReceiver, IDisposable
     {
         _address = EnsureTrailingSlash(
             address ?? throw new ArgumentNullException(nameof(address)));
-        _http = handler is null
-            ? new HttpClient(new HttpRateLimitHandler(new HttpClientHandler
-            {
-                AutomaticDecompression = DecompressionMethods.All,
-            }))
-            : new HttpClient(new HttpRateLimitHandler(handler));
+        _http = new HttpClient(new HttpRateLimitHandler(handler ?? new SocketsHttpHandler
+        {
+            AutomaticDecompression = DecompressionMethods.All,
+            ConnectTimeout = TimeSpan.FromSeconds(10),
+        }));
         _http.Timeout = TimeSpan.FromMinutes(3);
         _http.DefaultRequestHeaders.Accept.Add(
             new MediaTypeWithQualityHeaderValue("application/json"));
@@ -364,8 +363,9 @@ sealed class TpexRestClient : BaseLogReceiver, IDisposable
                         $"TPEx returned invalid JSON for '{path}'.", ex);
                 }
             }
-            catch (HttpRequestException ex)
-                when (ex.StatusCode is null && attempt < 3)
+            catch (Exception ex) when (attempt < 3 && !cancellationToken.IsCancellationRequested &&
+                ex is HttpRequestException { StatusCode: null } or
+                    OperationCanceledException { InnerException: TimeoutException })
             {
                 await Task.Delay(
                     TimeSpan.FromSeconds(Math.Pow(2, attempt)),

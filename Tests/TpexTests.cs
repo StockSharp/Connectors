@@ -19,17 +19,25 @@ using StockSharp.Messages;
 public class TpexTests : LiveMarketDataTestBase
 {
 	[TestMethod]
+	[DataRow(false)]
+	[DataRow(true)]
 	[Timeout(10000, CooperativeCancellation = true)]
-	public async Task SnapshotRetriesAnOriginTlsFailure()
+	public async Task SnapshotRetriesTransientConnectionFailures(bool connectTimeout)
 	{
 		var quoteRequests = 0;
 		using var client = new TpexRestClient(new("https://tpex.example.test"), new HistoryHttpHandler(request =>
 		{
 			if (request.RequestUri.AbsolutePath == "/openapi/v1/tpex_mainboard_daily_close_quotes")
 			{
-				return ++quoteRequests == 1
-					? new((HttpStatusCode)525) { Content = new StringContent("error code: 525") }
-					: new(HttpStatusCode.OK) { Content = new StringContent("""[{"SecuritiesCompanyCode":"6488","Close":"123"}]""") };
+				if (++quoteRequests == 1)
+				{
+					if (connectTimeout)
+						throw new TaskCanceledException("Connection timed out.", new TimeoutException());
+
+					return new((HttpStatusCode)525) { Content = new StringContent("error code: 525") };
+				}
+
+				return new(HttpStatusCode.OK) { Content = new StringContent("""[{"SecuritiesCompanyCode":"6488","Close":"123"}]""") };
 			}
 
 			AreEqual("/openapi/v1/mopsfin_t187ap03_O", request.RequestUri.AbsolutePath);
@@ -92,8 +100,11 @@ public class TpexTests : LiveMarketDataTestBase
 		BoardCode = "TPEX",
 	};
 
+	// Leave room for the second attempt and teardown within the three-minute test host watchdog.
+	protected override TimeSpan DataTimeout => TimeSpan.FromSeconds(75);
+
 	/// <inheritdoc />
-	protected override TimeSpan DataTimeout => TimeSpan.FromSeconds(90);
+	protected override TimeSpan SecuritiesTimeout => DataTimeout;
 
 	/// <inheritdoc />
 	protected override int CandlesDepth => 7;
