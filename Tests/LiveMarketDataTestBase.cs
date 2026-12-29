@@ -200,7 +200,7 @@ public abstract class LiveMarketDataTestBase : HistoryTestBase
 	[TestCategory("Integration")]
 	[Retry(1, MillisecondsDelayBetweenRetries = 1000)]
 	[Timeout(120000, CooperativeCancellation = true)]
-	public Task Securities() => RunAsync(async harness =>
+	public virtual Task Securities() => RunAsync(async harness =>
 	{
 		var result = await harness.LookupSecuritiesAsync(SecuritiesLookup, SecuritiesLimit,
 			SecuritiesTimeout, CancellationToken);

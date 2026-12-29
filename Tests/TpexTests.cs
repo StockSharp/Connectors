@@ -100,11 +100,26 @@ public class TpexTests : LiveMarketDataTestBase
 		BoardCode = "TPEX",
 	};
 
-	// Leave room for the second attempt and teardown within the three-minute test host watchdog.
-	protected override TimeSpan DataTimeout => TimeSpan.FromSeconds(75);
+	// Both checks download the full company directory. Allow one uninterrupted download
+	// within the three-minute host watchdog. The REST client retries individual requests.
+	/// <inheritdoc />
+	[TestMethod]
+	[TestCategory("Integration")]
+	[Timeout(165000, CooperativeCancellation = true)]
+	public override Task Securities() => base.Securities();
 
 	/// <inheritdoc />
-	protected override TimeSpan SecuritiesTimeout => DataTimeout;
+	[TestMethod]
+	[TestCategory("Integration")]
+	[Timeout(165000, CooperativeCancellation = true)]
+	public override Task Level1() => base.Level1();
+
+	/// <inheritdoc />
+	protected override TimeSpan SecuritiesTimeout => TimeSpan.FromSeconds(150);
+
+	/// <inheritdoc />
+	protected override TimeSpan DataTimeout
+		=> TestContext?.TestName == nameof(Level1) ? SecuritiesTimeout : TimeSpan.FromSeconds(75);
 
 	/// <inheritdoc />
 	protected override int CandlesDepth => 7;
