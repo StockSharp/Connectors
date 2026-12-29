@@ -223,7 +223,7 @@ public partial class BinanceHistoryMessageAdapter
 				reader.Skip();
 
 				msg.ServerTime = reader.ReadLong().ToTime();
-				msg.OriginSide = reader.ReadBool() ? Sides.Buy : Sides.Sell;
+				msg.OriginSide = reader.ReadBool() ? Sides.Sell : Sides.Buy;
 
 				if (msg.ServerTime < from)
 					return true;

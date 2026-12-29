@@ -249,7 +249,7 @@ public partial class BinanceMessageAdapter
 							TradePrice = (decimal)trade.Price,
 							TradeVolume = (decimal)trade.Quantity,
 							ServerTime = trade.Time,
-							OriginSide = trade.IsBuyerMaker ? Sides.Buy : Sides.Sell,
+							OriginSide = trade.IsBuyerMaker ? Sides.Sell : Sides.Buy,
 							OriginalTransactionId = transId,
 						}, cancellationToken);
 					}

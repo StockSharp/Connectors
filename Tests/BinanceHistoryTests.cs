@@ -430,7 +430,46 @@ public class BinanceHistoryTests : HistoryTestBase
 		IsTrue(error.Message.Contains(expectedError));
 	}
 
-	private async Task<QuoteChangeMessage[]> ReadDepth(bool inverse, string csv)
+	[TestMethod]
+	[Timeout(10000, CooperativeCancellation = true)]
+	public async Task TradeArchiveReportsTheAggressorOppositeTheMaker()
+	{
+		const string csv = "id,price,qty,quote_qty,time,is_buyer_maker\n"
+			+ "100,2.815,10.6,29.839,1709296296504,true\n"
+			+ "200,2.7778,208.7,579.72686,1709296310803,false\n";
+		var zip = CreateArchive(csv);
+		using var http = new HttpClient(new HistoryHttpHandler(_ => new(HttpStatusCode.OK) { Content = new ByteArrayContent(zip) }));
+		using var adapter = CreateAdapter<BinanceHistoryMessageAdapter>(a => a.CheckDates = false);
+		HistoryHttpHandler.ReplaceClient(adapter.FindAdapter<BinanceHistoryMessageAdapter>(), http);
+		var id = $"TONUSDT@{BoardCodes.BinanceFut}".ToSecurityId();
+		var from = new DateTime(2024, 3, 1).UtcKind();
+		var trades = await DownloadTicks(adapter, id, from, from.EndOfDay(), 2, SecurityTypes.Future).ToArrayAsync(CancellationToken);
+
+		AreEqual(2, trades.Length);
+		AreEqual(100L, trades[0].TradeId);
+		AreEqual(Sides.Sell, trades[0].OriginSide);
+		AreEqual(Sides.Buy, trades[1].OriginSide);
+	}
+
+	[TestMethod]
+	[Timeout(10000, CooperativeCancellation = true)]
+	public async Task MarchDepthUsesThePriceAndVolumeOfEachBand()
+	{
+		const string rows = "timestamp,percentage,depth,notional\n"
+			+ "2024-03-01 00:00:09,-2,3978.172,240609140.50895\n"
+			+ "2024-03-01 00:00:09,-1,1422.882,86655558.63244\n"
+			+ "2024-03-01 00:00:09,1,994.440,61130300.82184\n"
+			+ "2024-03-01 00:00:09,2,2489.701,154029151.52097\n";
+		var book = (await ReadDepth(false, rows, new DateTime(2024, 3, 1).UtcKind())).Single();
+
+		AreEqual(86655558.63244m / 1422.882m, book.Bids[0].Price);
+		AreEqual(61130300.82184m / 994.440m, book.Asks[0].Price);
+		AreEqual(2555.290m, book.Bids[1].Volume);
+		AreEqual(1495.261m, book.Asks[1].Volume);
+		IsTrue(book.Bids[0].Price < book.Asks[0].Price);
+	}
+
+	private async Task<QuoteChangeMessage[]> ReadDepth(bool inverse, string csv, DateTime? day = null)
 	{
 		var zip = CreateArchive(csv);
 
@@ -447,7 +486,7 @@ public class BinanceHistoryTests : HistoryTestBase
 			SecurityCode = inverse ? "BTCUSD_PERP" : "BTCUSDT",
 			BoardCode = inverse ? BoardCodes.BinanceCoin : BoardCodes.BinanceFut,
 		};
-		var from = new DateTime(2024, 1, 1).UtcKind();
+		var from = day ?? new DateTime(2024, 1, 1).UtcKind();
 		return await DownloadOrderBook(adapter, secId, from, from.AddHours(1), 1, SecurityTypes.Future)
 			.ToArrayAsync(CancellationToken);
 	}
