@@ -366,16 +366,39 @@ public partial class MetaApiMessageAdapter
 				item.Symbol.EqualsIgnoreCase(symbol))];
 	}
 
-	private ValueTask SendPriceAsync(long transactionId, SecurityId securityId,
+	internal ValueTask SendPriceAsync(long transactionId, SecurityId securityId,
 		MetaApiSymbolPrice price, CancellationToken cancellationToken)
-		=> SendOutMessageAsync(new Level1ChangeMessage
+	{
+		MetaApiSymbolSpecification specification;
+		using (_sync.EnterScope())
+			_specifications.TryGetValue(securityId.ToSymbol(), out specification);
+
+		var quote = new Level1ChangeMessage
 		{
 			OriginalTransactionId = transactionId,
 			SecurityId = securityId,
 			ServerTime = NormalizeTime(price.Time),
 		}
 		.TryAdd(Level1Fields.BestBidPrice, Positive(price.Bid))
-		.TryAdd(Level1Fields.BestAskPrice, Positive(price.Ask)), cancellationToken);
+		.TryAdd(Level1Fields.BestAskPrice, Positive(price.Ask));
+
+		if (specification != null)
+		{
+			// A tick can span several points. Explicit zero means the broker lifted the restriction.
+			void AddDistance(Level1Fields field, decimal? points)
+			{
+				if (points == 0m)
+					quote.Add(field, 0m);
+				else if (points > 0m && specification.Point > 0m)
+					quote.Add(field, points.Value * specification.Point.Value);
+			}
+
+			AddDistance(Level1Fields.MinStopDistance, specification.StopsLevel);
+			AddDistance(Level1Fields.FreezeDistance, specification.FreezeLevel);
+		}
+
+		return SendOutMessageAsync(quote, cancellationToken);
+	}
 
 	private ValueTask SendTickAsync(long transactionId, SecurityId securityId,
 		MetaApiTick tick, CancellationToken cancellationToken)

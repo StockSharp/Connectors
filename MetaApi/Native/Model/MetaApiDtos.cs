@@ -60,6 +60,7 @@ sealed class MetaApiSymbolSpecification
 	public string Description { get; set; }
 	public string Path { get; set; }
 	public decimal TickSize { get; set; }
+	public decimal? Point { get; set; }
 	public decimal MinVolume { get; set; }
 	public decimal MaxVolume { get; set; }
 	public decimal VolumeStep { get; set; }

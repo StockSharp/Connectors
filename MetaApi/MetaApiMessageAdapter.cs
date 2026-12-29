@@ -292,7 +292,7 @@ public partial class MetaApiMessageAdapter : IValidatableObject
 				AccountId, cancellationToken), cancellationToken);
 	}
 
-	private void ProcessSpecifications(MetaApiSynchronizationPacket packet)
+	internal void ProcessSpecifications(MetaApiSynchronizationPacket packet)
 	{
 		var specifications = packet.Specifications ?? [];
 		var removed = packet.RemovedSymbols ?? [];

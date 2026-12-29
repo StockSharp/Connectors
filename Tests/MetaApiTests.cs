@@ -106,6 +106,52 @@ public class MetaApiTests : BaseTestClass
 	}
 
 	[TestMethod]
+	public async Task QuotesUseTheLatestBrokerDistancesInPriceUnits()
+	{
+		using var adapter = new MetaApiMessageAdapter(new IncrementalIdGenerator());
+		var security = new SecurityId { SecurityCode = "EURUSD", Native = "EURUSD.pro" };
+		Level1ChangeMessage quote = null;
+		adapter.NewOutMessageAsync += (message, _) =>
+		{
+			quote = (Level1ChangeMessage)message;
+			return default;
+		};
+
+		async Task Check(decimal? stop, decimal? freeze)
+		{
+			quote = null;
+			await adapter.SendPriceAsync(17, security, new() { Bid = 1.01m, Ask = 1.02m }, CancellationToken);
+			IsNotNull(quote);
+			AreEqual(17L, quote.OriginalTransactionId);
+			AreEqual(1.01m, quote.TryGetDecimal(Level1Fields.BestBidPrice));
+			AreEqual(1.02m, quote.TryGetDecimal(Level1Fields.BestAskPrice));
+			AreEqual(stop, quote.TryGetDecimal(Level1Fields.MinStopDistance));
+			AreEqual(freeze, quote.TryGetDecimal(Level1Fields.FreezeDistance));
+		}
+
+		await Check(null, null);
+		adapter.ProcessSpecifications(MetaApiJsonSerializer.Deserialize<MetaApiSynchronizationPacket>("""
+			{"specifications":[
+				{"symbol":"EURUSD","point":0.001,"stopsLevel":200},
+				{"symbol":"EURUSD.pro","point":0.00001,"tickSize":0.00005,"stopsLevel":13,"freezeLevel":7}
+			]}
+			"""));
+		await Check(0.00013m, 0.00007m);
+		adapter.ProcessSpecifications(MetaApiJsonSerializer.Deserialize<MetaApiSynchronizationPacket>("""
+			{"specifications":[{"symbol":"EURUSD.pro","point":0.00001,"stopsLevel":0}]}
+			"""));
+		await Check(0m, null);
+		adapter.ProcessSpecifications(MetaApiJsonSerializer.Deserialize<MetaApiSynchronizationPacket>("""
+			{"specifications":[{"symbol":"EURUSD.pro","point":0.00001,"freezeLevel":0}]}
+			"""));
+		await Check(null, 0m);
+		adapter.ProcessSpecifications(new() { RemovedSymbols = ["EURUSD.pro"] });
+		await Check(null, null);
+		adapter.ProcessSpecifications(new() { Specifications = [new() { Symbol = "EURUSD.pro", TickSize = 0.00005m, StopsLevel = 5 }] });
+		await Check(null, null);
+	}
+
+	[TestMethod]
 	public void SymbolSpecificationMapsForexTradingRules()
 	{
 		var specification = new MetaApiSymbolSpecification
