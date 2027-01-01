@@ -2,6 +2,7 @@ namespace StockSharp.Connectors.Tests;
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Threading.Tasks;
@@ -11,14 +12,27 @@ using Ecng.UnitTesting;
 
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
+using StockSharp.Localization;
 using StockSharp.Messages;
 using StockSharp.ZondaCrypto;
 
 using DataType = StockSharp.Messages.DataType;
 
+/// <summary>Checks archive identification and protection of stored ZondaCrypto profiles.</summary>
 [TestClass]
 public class ZondaCryptoArchiveTests : BaseTestClass
 {
+	/// <summary>Checks the archived status shown in the connection selector.</summary>
+	[TestMethod]
+	public void DisplayIdentifiesTheArchivedConnection()
+	{
+		var attributes = TypeDescriptor.GetAttributes(typeof(ZondaCryptoMessageAdapter));
+		var display = (DisplayAttribute)attributes[typeof(DisplayAttribute)];
+		AreEqual(LocalizedStrings.ZondaCrypto, display.GetName());
+		AreEqual(LocalizedStrings.Archives, display.GetDescription());
+	}
+
+	/// <summary>Checks the stored adapter ID, board, storage name and recorded data types after migration.</summary>
 	[TestMethod]
 	public async Task HistoricalIdentityAndDataTypesSurviveLoadingALegacyTradingProfile()
 	{
@@ -44,6 +58,8 @@ public class ZondaCryptoArchiveTests : BaseTestClass
 		IsFalse(restored.IsTransactional());
 	}
 
+	/// <summary>Checks that the adapter rejects live connections before opening a network client.</summary>
+	/// <param name="credentials">Whether the stored profile includes API credentials.</param>
 	[TestMethod]
 	[DataRow(false)]
 	[DataRow(true)]

@@ -10,7 +10,7 @@ using MessageExtensions = StockSharp.Messages.Extensions;
 [Display(
 	ResourceType = typeof(LocalizedStrings),
 	Name = LocalizedStrings.ZondaCryptoKey,
-	Description = LocalizedStrings.CryptoConnectorKey,
+	Description = LocalizedStrings.ArchivesKey,
 	GroupName = LocalizedStrings.CryptocurrencyKey)]
 [MessageAdapterCategory(MessageAdapterCategories.Crypto |
 	MessageAdapterCategories.Ticks |
