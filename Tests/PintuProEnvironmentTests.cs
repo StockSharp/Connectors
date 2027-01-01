@@ -1,5 +1,6 @@
 namespace StockSharp.Connectors.Tests;
 
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Threading.Tasks;
 
@@ -12,6 +13,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using StockSharp.Messages;
 using StockSharp.PintuPro;
 
+/// <summary>Checks Pintu Pro environment selection and credential separation.</summary>
 [TestClass]
 public class PintuProEnvironmentTests : BaseTestClass
 {
@@ -25,6 +27,7 @@ public class PintuProEnvironmentTests : BaseTestClass
 	private static bool IsValid(PintuProMessageAdapter adapter)
 		=> Validator.TryValidateObject(adapter, new(adapter), [], true);
 
+	/// <summary>Checks both directions of the switch and validation of incomplete profiles.</summary>
 	[TestMethod]
 	public void ModeSwitchDoesNotCarryEndpointsOrCredentialsAcrossEnvironments()
 	{
@@ -60,6 +63,9 @@ public class PintuProEnvironmentTests : BaseTestClass
 		IsTrue(adapter.Secret.IsEmpty());
 	}
 
+	/// <summary>Checks that unsafe or mismatched live endpoints fail validation.</summary>
+	/// <param name="rest">REST endpoint under test.</param>
+	/// <param name="socket">WebSocket endpoint under test.</param>
 	[TestMethod]
 	[DataRow(_demoRest, _productionSocket)]
 	[DataRow(_productionRest, _demoSocket)]
@@ -73,6 +79,7 @@ public class PintuProEnvironmentTests : BaseTestClass
 	[DataRow("https://user@api.example.invalid", _liveSocket)]
 	[DataRow(_liveRest, "wss://stream.example.invalid/?key=example")]
 	[DataRow("https://api.example.invalid/#test", _liveSocket)]
+	[CLSCompliant(false)]
 	public void LiveRejectsMixedOrUnsafePairs(string rest, string socket)
 	{
 		using var adapter = new PintuProMessageAdapter(new IncrementalIdGenerator());
@@ -82,6 +89,7 @@ public class PintuProEnvironmentTests : BaseTestClass
 		IsFalse(IsValid(adapter));
 	}
 
+	/// <summary>Checks that the production endpoint pair survives saving and loading.</summary>
 	[TestMethod]
 	public async Task ProductionUsesBothPublishedAddressesAfterReload()
 	{
@@ -98,6 +106,7 @@ public class PintuProEnvironmentTests : BaseTestClass
 		IsFalse(IsValid(restored));
 	}
 
+	/// <summary>Checks that a custom live profile retains its endpoints and credentials.</summary>
 	[TestMethod]
 	public async Task ExplicitLiveConfigurationSurvivesJsonRoundTrip()
 	{
@@ -118,6 +127,7 @@ public class PintuProEnvironmentTests : BaseTestClass
 		IsTrue(IsValid(restored));
 	}
 
+	/// <summary>Verifies that a profile without an environment selection cannot connect to live endpoints.</summary>
 	[TestMethod]
 	public async Task LegacySettingsNeverSelectProductionImplicitly()
 	{

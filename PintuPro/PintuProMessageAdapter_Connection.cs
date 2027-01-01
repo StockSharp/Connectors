@@ -13,11 +13,11 @@ public partial class PintuProMessageAdapter : IValidatableObject
 		if (productionRest != productionSocket)
 			yield return new("Use the Pintu Pro production addresses together.", [nameof(RestEndpoint), nameof(WebSocketEndpoint)]);
 
-		if (!Key.IsEmpty() || !Secret.IsEmpty())
-		{
-			foreach (var error in this.ValidateRequired(a => a.Key, a => a.Secret))
-				yield return error;
-		}
+		if (Key.IsEmpty() && Secret.IsEmpty())
+			yield break;
+
+		foreach (var error in this.ValidateRequired(a => a.Key, a => a.Secret))
+			yield return error;
 	}
 
 	private bool IsValidEndpoint(string address, string scheme, string demoAddress, string productionAddress,
