@@ -12,9 +12,11 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using StockSharp.Messages;
 using StockSharp.Tradovate;
 
+/// <summary>Checks authentication retries on isolated Tradovate endpoints.</summary>
 [TestClass]
 public class TradovateAccessTests : BaseTestClass
 {
+	/// <summary>Ensures both sign-in attempts reach the demo server and report the broker error.</summary>
 	[TestMethod]
 	public async Task RejectedCredentialsDoNotBlockTheNextAttemptOrChangeEnvironments()
 	{
