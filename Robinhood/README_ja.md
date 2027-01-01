@@ -1,12 +1,12 @@
 # Robinhood Trading MCP
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md)
 
-**米国株には Robinhood の専用エージェント口座を使用します。** Trading MCP にはエージェントトークンが必要です。Crypto Trading API には Robinhood Crypto を選択してください。
+**米国株には Robinhood の専用エージェント口座を使用します。**
 
 :::cards
 ### 口座の接続
 
-[証券会社で利用を申し込み](https://stocksharp.com/s/J4tnnSWi/)、**Terminal** に口座を接続して取扱銘柄を確認しましょう。
+[エージェント口座を設定](https://stocksharp.com/s/J4tnnSWi/)し、`Token` に [Trading MCP](https://robinhood.com/us/en/support/articles/agentic-trading-overview/) のエージェントトークンを入力します。Crypto Trading API を使用する場合は **Robinhood Crypto** を選択してください。
 
 ### 逆指値
 

@@ -1,12 +1,12 @@
 # Robinhood Trading MCP
 [English](README.md) | [Русский](README_ru.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**通过单独的 Robinhood 代理账户交易美股。** Trading MCP 需要代理令牌。使用 Crypto Trading API 时请选择 Robinhood Crypto。
+**通过单独的 Robinhood 代理账户交易美股。**
 
 :::cards
 ### 账户接入
 
-[向券商申请访问权限](https://stocksharp.com/s/J4tnnSWi/)，在 **Terminal** 连接账户，查看可用的交易品种。
+[设置代理账户](https://stocksharp.com/s/J4tnnSWi/)，在 `Token` 中输入 [Trading MCP](https://robinhood.com/us/en/support/articles/agentic-trading-overview/) 的代理令牌。使用 Crypto Trading API 时请选择 **Robinhood Crypto**。
 
 ### 止损单
 

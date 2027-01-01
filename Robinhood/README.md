@@ -1,12 +1,12 @@
 # Robinhood Trading MCP
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Use the dedicated Robinhood agent account for US stocks.** Trading MCP requires an agent token. For the Crypto Trading API, select Robinhood Crypto.
+**Use the dedicated Robinhood agent account for US stocks.**
 
 :::cards
 ### Account access
 
-[Set up access with your broker](https://stocksharp.com/s/J4tnnSWi/). Connect your account to **Terminal** and check the available instruments.
+[Set up the agent account](https://stocksharp.com/s/J4tnnSWi/). Enter the agent token for [Trading MCP](https://robinhood.com/us/en/support/articles/agentic-trading-overview/) in `Token`. For the Crypto Trading API, choose **Robinhood Crypto**.
 
 ### Stop orders
 
