@@ -1,7 +1,7 @@
 # OpenMarkets コネクター
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md)
 
-**OpenMarkets で豪州株の直近の約定価格と当日の出来高加重平均を比較できます。**
+接続には Openmarkets 発行の OAuth クライアント ID とシークレットが必要です。[Openmarkets は法人向け](https://openmarkets.com.au/retail/)で、個人投資家には [Marketech Focus](https://marketech.com.au/focus/) などの提携先を案内しています。Focus のログイン情報だけでは Openmarkets API の利用権限を確認できません。
 
 :::cards
 ### 直近の価格

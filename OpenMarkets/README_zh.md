@@ -1,7 +1,7 @@
 # OpenMarkets 连接器
 [English](README.md) | [Русский](README_ru.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**在 OpenMarkets 对比澳股最新成交价和当日成交量加权均价。**
+此连接需要 Openmarkets 签发的 OAuth 客户端 ID 和密钥。[Openmarkets 面向企业](https://openmarkets.com.au/retail/)，个人投资者可通过 [Marketech Focus](https://marketech.com.au/focus/) 等合作伙伴交易。拥有 Focus 登录账户并不表示已获 Openmarkets API 访问权限。
 
 :::cards
 ### 最新价

@@ -1,7 +1,7 @@
 # OpenMarkets-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Vergleichen Sie den letzten Kurs einer australischen Aktie bei OpenMarkets mit dem volumengewichteten Tageskurs.**
+Dieser Anschluss erfordert eine OAuth-Client-ID und ein Client-Secret von Openmarkets. [Openmarkets betreut Geschäftskunden](https://openmarkets.com.au/retail/) und verweist Privatanleger an Partner wie [Marketech Focus](https://marketech.com.au/focus/). Ein Focus-Login belegt keinen Zugriff auf die Openmarkets-API.
 
 :::cards
 ### Letzter Kurs

@@ -1,7 +1,7 @@
 # Коннектор OpenMarkets
 [English](README.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Сравните последнюю сделку с австралийской акцией и средневзвешенную цену за день в OpenMarkets.**
+Для подключения нужны идентификатор клиента OAuth и секрет, выданные Openmarkets. [Openmarkets работает с бизнесом](https://openmarkets.com.au/retail/) и направляет частных инвесторов к партнёрам, в том числе в [Marketech Focus](https://marketech.com.au/focus/). Логин Focus не подтверждает доступ к API Openmarkets.
 
 :::cards
 ### Последняя цена
