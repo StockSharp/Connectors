@@ -1,18 +1,18 @@
 # Drift コネクター
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md)
 
-**Velocity 対応の Drift コネクターで Solana の無期限先物と建玉を管理できます。**
+**ローカルに保存した Drift の市場データで戦略を検証できます。**
 
 :::cards
-### 未決済建玉
+### アーカイブ接続
 
-値動きの開始時と終了時の未決済建玉を比較し、市場全体の建玉が増減したかを確認します。
+Velocity は 2026 年 12 月 31 日に[取引アプリの提供を終了しました](https://velocity.exchange/blog/velocity-perpetuals-exchange-orderly-wind-down)。Drift アダプターから Velocity への接続と注文の送信はできません。
 
-### リアルタイム気配
+### 保存済みプロファイル
 
-直近約定値と指数を並べ、取引が集中する前後に両者の差がどう変わるか確認します。
+設定と取引所コード `DRIFT` は保持されます。以前のプロファイルを読み込んでも取引は無効のままです。
 
-### 注文管理
+### 再生
 
-デリバティブの一部決済には **Reduce Only** を使います。反対方向の建玉を作らずにポジションを減らせます。
+**Hydra** で `SOL-PERP@DRIFT` のデータを記録した日付を確認します。**Designer** で保存済みの板、約定、ローソク足を再生します。
 :::

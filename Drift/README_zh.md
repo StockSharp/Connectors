@@ -1,18 +1,18 @@
 # Drift 连接器
 [English](README.md) | [Русский](README_ru.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**通过适配 Velocity 的 Drift 连接器跟踪 Solana 永续合约并管理仓位。**
+**使用保存在本地的 Drift 历史行情测试策略。**
 
 :::cards
-### 未平仓量
+### 已归档的连接
 
-比较一段价格走势开始与结束时的未平仓量，观察市场总持仓是增加还是减少。
+Velocity 于 2026 年 12 月 31 日[关闭了交易应用](https://velocity.exchange/blog/velocity-perpetuals-exchange-orderly-wind-down)。Drift 适配器不再连接 Velocity，也不再发送订单。
 
-### 实时报价
+### 已保存的配置
 
-并排查看最新成交价和指数。比较成交活跃前后的价差。
+原有设置和市场代码 `DRIFT` 保持不变。加载旧配置后，交易功能仍处于禁用状态。
 
-### 订单管理
+### 回放
 
-部分平仓时开启 **Reduce Only**，让订单只能减仓，避免反向开仓。
+在 **Hydra** 中查看 `SOL-PERP@DRIFT` 的历史数据涵盖哪些日期。在 **Designer** 中回放已保存的订单簿、成交记录和 K 线。
 :::

@@ -1,18 +1,18 @@
 # Drift-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Verfolgen Sie Solana-Perpetuals und steuern Sie die Positionsgröße mit dem Drift-Konnektor für Velocity.**
+**Testen Sie Strategien mit lokal aufgezeichneten Drift-Marktdaten.**
 
 :::cards
-### Open Interest
+### Archivierte Verbindung
 
-Vergleichen Sie das Open Interest am Anfang und Ende einer Kursbewegung. Hat sich die Gesamtposition des Marktes vergrößert oder verkleinert?
+Velocity hat die [Handelsanwendung am 31. Dezember 2026 eingestellt](https://velocity.exchange/blog/velocity-perpetuals-exchange-orderly-wind-down). Der Drift-Adapter verbindet sich nicht mehr mit Velocity und sendet keine Aufträge mehr.
 
-### Live-Kurse
+### Gespeicherte Profile
 
-Zeigen Sie letzten Abschluss und Index nebeneinander an. Vergleichen Sie die Differenz vor und nach einer Umsatzspitze.
+Die Einstellungen und der Handelsplatzcode `DRIFT` bleiben erhalten. Auch nach dem Laden eines alten Profils bleibt der Handel deaktiviert.
 
-### Orderverwaltung
+### Wiedergabe
 
-Nutzen Sie **Reduce Only** für einen Teilverkauf bei Derivaten. Die Order kann die Position verkleinern, ohne die Gegenposition zu eröffnen.
+Prüfen Sie in **Hydra**, für welche Tage Daten zu `SOL-PERP@DRIFT` vorliegen. Geben Sie die gespeicherten Orderbücher, Abschlüsse und Kerzen in **Designer** wieder.
 :::

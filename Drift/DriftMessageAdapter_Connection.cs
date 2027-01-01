@@ -1,11 +1,17 @@
 namespace StockSharp.Drift;
 
-public partial class DriftMessageAdapter
+public partial class DriftMessageAdapter : IValidatableObject
 {
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> [new($"{LocalizedStrings.Drift} ({LocalizedStrings.Archives}). {LocalizedStrings.TradingDisabled}")];
+
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
 		CancellationToken cancellationToken)
 	{
+		if (!await this.ValidateConnectionAsync(cancellationToken))
+			return;
+
 		if (_restClient is not null || _dataSocket is not null ||
 			_dlobSocket is not null || _signer is not null)
 			throw new InvalidOperationException(

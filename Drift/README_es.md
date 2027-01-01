@@ -1,18 +1,18 @@
 # Conector de Drift
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Sigue perpetuos de Solana y gestiona posiciones con el conector Drift para Velocity.**
+**Prueba estrategias con los datos de mercado de Drift guardados localmente.**
 
 :::cards
-### Interés abierto
+### Conexión archivada
 
-Compara el interés abierto al principio y al final del movimiento para ver si creció o disminuyó la exposición total.
+Velocity [cerró su aplicación de negociación](https://velocity.exchange/blog/velocity-perpetuals-exchange-orderly-wind-down) el 31 de diciembre de 2026. El adaptador de Drift ya no se conecta a Velocity ni envía órdenes.
 
-### Cotizaciones en vivo
+### Perfiles guardados
 
-Observa el último cruce junto al índice. Compara la diferencia antes y después de un pico de actividad.
+Se conservan los ajustes y el código de mercado `DRIFT`. La negociación sigue desactivada al cargar un perfil anterior.
 
-### Gestión de órdenes
+### Reproducción
 
-Activa **Reduce Only** para cerrar parte de una posición en derivados. La orden reduce la exposición sin abrir una posición contraria.
+Comprueba en **Hydra** las fechas disponibles para `SOL-PERP@DRIFT`. Reproduce en **Designer** los libros de órdenes, las operaciones y las velas guardadas.
 :::

@@ -1,18 +1,17 @@
 namespace StockSharp.Drift;
 
 /// <summary>
-/// The message adapter for Drift Protocol's Velocity-compatible relaunch.
+/// Archived Drift adapter for existing settings and recorded Velocity market data.
 /// </summary>
 [MediaIcon(Media.MediaNames.drift)]
 [Doc("topics/api/connectors/crypto_exchanges/drift.html")]
 [Display(
 	ResourceType = typeof(LocalizedStrings),
 	Name = LocalizedStrings.DriftKey,
-	Description = LocalizedStrings.CryptoConnectorKey,
+	Description = LocalizedStrings.ArchivesKey,
 	GroupName = LocalizedStrings.CryptocurrencyKey)]
 [MessageAdapterCategory(MessageAdapterCategories.Crypto |
-	MessageAdapterCategories.RealTime | MessageAdapterCategories.History |
-	MessageAdapterCategories.Free | MessageAdapterCategories.Transactions |
+	MessageAdapterCategories.History |
 	MessageAdapterCategories.Level1 | MessageAdapterCategories.MarketDepth |
 	MessageAdapterCategories.Ticks | MessageAdapterCategories.Candles)]
 [OrderCondition(typeof(DriftOrderCondition))]
@@ -116,7 +115,6 @@ public partial class DriftMessageAdapter : MessageAdapter
 	{
 		HeartbeatInterval = TimeSpan.FromSeconds(1);
 		this.AddMarketDataSupport();
-		this.AddTransactionalSupport();
 		this.AddSupportedMarketDataType(DataType.Level1);
 		this.AddSupportedMarketDataType(DataType.MarketDepth);
 		this.AddSupportedMarketDataType(DataType.Ticks);
@@ -126,13 +124,16 @@ public partial class DriftMessageAdapter : MessageAdapter
 	/// <inheritdoc />
 	public override bool IsAllDownloadingSupported(DataType dataType)
 		=> dataType == DataType.Securities ||
-			dataType == DataType.Transactions ||
-			dataType == DataType.PositionChanges ||
 			base.IsAllDownloadingSupported(dataType);
 
 	/// <inheritdoc />
-	public override bool IsSupportCandlesUpdates(MarketDataMessage subscription)
-		=> true;
+	protected override ValueTask OnSendInMessageAsync(Messages.Message message, CancellationToken cancellationToken)
+	{
+		if (Messages.Extensions.TransactionalMessageTypes.Contains(message.Type))
+			throw new NotSupportedException(LocalizedStrings.TradingDisabled);
+
+		return base.OnSendInMessageAsync(message, cancellationToken);
+	}
 
 	/// <inheritdoc />
 	public override string[] AssociatedBoards => [BoardCodes.Drift];

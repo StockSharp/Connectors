@@ -157,6 +157,7 @@ public partial class DriftMessageAdapter
 	public override async Task LoadAsync(SettingsStorage storage, CancellationToken cancellationToken)
 	{
 		await base.LoadAsync(storage, cancellationToken);
+		SupportedInMessages = [.. SupportedInMessages.Except(Messages.Extensions.TransactionalMessageTypes)];
 		WalletAddress = storage.GetValue<string>(nameof(WalletAddress));
 		PrivateKey = storage.GetValue<SecureString>(nameof(PrivateKey));
 		AccountAddress = storage.GetValue<string>(nameof(AccountAddress));

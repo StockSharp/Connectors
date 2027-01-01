@@ -320,7 +320,7 @@ public partial class DriftMessageAdapter
 		await SendSubscriptionResultAsync(mdMsg, cancellationToken);
 	}
 
-	private ValueTask SendLevel1Async(DriftMarket market, long transactionId,
+	internal ValueTask SendLevel1Async(DriftMarket market, long transactionId,
 		CancellationToken cancellationToken)
 	{
 		if (market is null)
@@ -371,7 +371,7 @@ public partial class DriftMessageAdapter
 			cancellationToken);
 	}
 
-	private ValueTask SendDepthAsync(DriftDlobBook book, DriftMarket market,
+	internal ValueTask SendDepthAsync(DriftDlobBook book, DriftMarket market,
 		long transactionId, int depth, CancellationToken cancellationToken)
 	{
 		if (book is null || market is null)
@@ -391,7 +391,7 @@ public partial class DriftMessageAdapter
 		}, cancellationToken);
 	}
 
-	private ValueTask SendTradeAsync(DriftTrade trade, string symbol,
+	internal ValueTask SendTradeAsync(DriftTrade trade, string symbol,
 		long transactionId, CancellationToken cancellationToken)
 	{
 		if (trade is null || symbol.IsEmpty() || trade.Timestamp <= 0)
@@ -416,7 +416,7 @@ public partial class DriftMessageAdapter
 		}, cancellationToken);
 	}
 
-	private ValueTask SendCandleAsync(string symbol, DriftCandle candle,
+	internal ValueTask SendCandleAsync(string symbol, DriftCandle candle,
 		TimeSpan timeFrame, long transactionId, CandleStates state,
 		CancellationToken cancellationToken)
 	{
@@ -592,7 +592,7 @@ public partial class DriftMessageAdapter
 				removed.Resolution, cancellationToken);
 	}
 
-	private static SecurityMessage CreateSecurity(DriftMarket market,
+	internal static SecurityMessage CreateSecurity(DriftMarket market,
 		long transactionId)
 	{
 		var isPerpetual = market.MarketType == DriftMarketTypes.Perpetual;

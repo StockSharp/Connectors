@@ -1,18 +1,18 @@
 # Drift Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Track Solana perpetuals and manage position size through the Drift connector for Velocity.**
+**Test strategies on locally recorded Drift market data.**
 
 :::cards
-### Open interest
+### Archived connection
 
-Compare open interest at the start and end of a price move. See whether traders added exposure or reduced it overall.
+Velocity [closed its trading app](https://velocity.exchange/blog/velocity-perpetuals-exchange-orderly-wind-down) on 31 December 2026. The Drift adapter no longer connects to Velocity or submits orders.
 
-### Live quotes
+### Saved profiles
 
-Watch the last trade alongside the index. Compare the gap before and after a burst of trading.
+Your settings and the `DRIFT` board code stay the same. Loading a saved profile keeps trading disabled.
 
-### Order management
+### Replay
 
-Use **Reduce Only** when closing part of a derivatives position. The order can cut exposure without opening a position in the opposite direction.
+In **Hydra**, check the dates available for `SOL-PERP@DRIFT`. In **Designer**, replay the saved order books, trades and candles.
 :::
