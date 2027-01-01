@@ -74,7 +74,8 @@ sealed class CetusApiClient : BaseLogReceiver
 			"&by_amount_in=" + (kind == CetusSwapKinds.ExactInput
 				? "true"
 				: "false") +
-			"&providers=CETUS&depth=1&split_count=1&v=" +
+			"&providers=CETUS&depth=1&split_count=1&include_pools=" +
+			Uri.EscapeDataString(market.PoolId) + "&v=" +
 			_routerVersion.ToString(CultureInfo.InvariantCulture);
 		var response = await GetAsync<CetusQuoteData>(request,
 			cancellationToken);
