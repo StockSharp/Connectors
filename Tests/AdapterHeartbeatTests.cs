@@ -34,6 +34,7 @@ public class AdapterHeartbeatTests : BaseTestClass
 	[DataRow(typeof(StockSharp.Orca.OrcaMessageAdapter))]
 	[DataRow(typeof(StockSharp.Meteora.MeteoraMessageAdapter))]
 	[DataRow(typeof(StockSharp.OSL.OSLMessageAdapter))]
+	[DataRow(typeof(StockSharp.OSLHK.OSLHKMessageAdapter))]
 	[Timeout(10000, CooperativeCancellation = true)]
 	public async Task HeartbeatDoesNotReportUnsupported(Type adapterType)
 	{

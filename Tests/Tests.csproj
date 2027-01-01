@@ -184,6 +184,7 @@
     <ProjectReference Include="..\Orca\Orca.csproj" />
     <ProjectReference Include="..\OrderlyNetwork\OrderlyNetwork.csproj" />
     <ProjectReference Include="..\OSL\OSL.csproj" />
+    <ProjectReference Include="..\OSLHK\OSLHK.csproj" />
     <ProjectReference Include="..\Osmosis\Osmosis.csproj" />
     <ProjectReference Include="..\Ostium\Ostium.csproj" />
     <ProjectReference Include="..\Ourbit\Ourbit.csproj" />

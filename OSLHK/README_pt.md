@@ -1,0 +1,16 @@
+# OSL Hong Kong
+[English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
+
+A OSL Hong Kong fornece cotações à vista, instantâneos do livro, negócios recentes e velas históricas em `OSLHK`. O conector consulta a API REST periodicamente. Em períodos de alta atividade, alguns negócios podem ficar fora dos instantâneos.
+
+Selecione OSL Hong Kong. Para dados públicos, deixe os dois campos de chaves vazios. Procure `BTCUSD@OSLHK` e abra o livro de ofertas.
+
+A OSL não concede acesso à API de negociação a clientes de varejo comuns. Os dados públicos e o indicador `retailAvailable` referem-se ao instrumento. Confirme a permissão da sua conta com a OSL antes de enviar ordens.
+
+Para saldos, ordens e execuções próprias, use uma chave de API da OSL Hong Kong. Ordens limitadas e a mercado exigem `SPOT_TRADE`. Indique a quantidade em unidades do ativo base. A OSL Global tem chaves próprias.
+
+- `Key` - chave da API.
+- `Secret` - segredo da API.
+- `IsProfessional` - Ative apenas para uma conta de investidor profissional. Os instrumentos serão filtrados por `piAvailable` em vez de `retailAvailable`. A opção não concede permissão para negociar.
+
+[OSL HK API](https://osl.com/reference/introduction) · [REST v5](https://osl.com/reference/rest-v5-open-api) · [SPOT_TRADE](https://osl.com/reference/post_api-v5-order)
