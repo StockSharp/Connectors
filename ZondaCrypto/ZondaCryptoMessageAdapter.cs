@@ -92,7 +92,6 @@ public partial class ZondaCryptoMessageAdapter
 	{
 		HeartbeatInterval = TimeSpan.FromSeconds(1);
 		this.AddMarketDataSupport();
-		this.AddTransactionalSupport();
 		this.AddSupportedMarketDataType(DataType.Ticks);
 		this.AddSupportedMarketDataType(DataType.MarketDepth);
 		this.AddSupportedMarketDataType(DataType.Level1);
@@ -102,8 +101,6 @@ public partial class ZondaCryptoMessageAdapter
 	public override bool IsAllDownloadingSupported(
 		DataType dataType)
 		=> dataType == DataType.Securities ||
-			dataType == DataType.Transactions ||
-			dataType == DataType.PositionChanges ||
 			base.IsAllDownloadingSupported(dataType);
 
 	/// <inheritdoc />

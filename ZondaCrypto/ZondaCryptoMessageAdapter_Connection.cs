@@ -3,9 +3,7 @@ namespace StockSharp.ZondaCrypto;
 public partial class ZondaCryptoMessageAdapter : IValidatableObject
 {
 	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
-		=> !Key.IsEmpty() || !Secret.IsEmpty()
-			? this.ValidateRequired(a => a.Key, a => a.Secret)
-			: [];
+		=> [new("ZondaCrypto is archived. Live connections are disabled. Use locally recorded market data.")];
 
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(

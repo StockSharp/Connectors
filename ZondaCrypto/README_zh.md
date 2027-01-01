@@ -1,18 +1,18 @@
 # Zonda Crypto 连接器
 [English](README.md) | [Русский](README_ru.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**估算用波兰兹罗提买币的成本，在 Zonda Crypto 管理订单未成交的部分。**
+**使用已保存的 Zonda Crypto 历史数据测试策略。**
 
 :::cards
-### 最优价的深度
+### 归档连接
 
-打开订单簿，查看第一档能满足订单的多少数量，以及下一档的价格。
+2026 年 8 月 27 日，爱沙尼亚法院[宣告交易所运营商 BB Trade Estonia OÜ 破产](https://www.gov.pl/web/sprawiedliwosc/postepowanie-upadlosciowe-zondacrypto-w-republice-estonii2)。实时连接已禁用。请为已保存的历史数据保留原交易所代码 `ZONDA`。
 
-### 盘口深度
+### 检查数据
 
-对比委托量和多个档位的可用数量，估算整笔订单的平均成交价。
+在 **Hydra** 中查看本地保存的交易品种、日期和数据类型。
 
-### 剩余委托
+### 回放
 
-跟踪限价单的成交情况。撤销未成交部分后，确认下一笔交易有多少可用资金。
+在 **Designer** 中选择已录制的交易时段，对比模拟成交与已保存的成交记录。
 :::

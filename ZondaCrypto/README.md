@@ -1,18 +1,18 @@
 # Zonda Crypto Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Estimate a crypto purchase in Polish zloty and manage the unfilled part of a Zonda Crypto order.**
+**Replay saved Zonda Crypto data and compare historical sessions.**
 
 :::cards
-### Depth behind the quote
+### Archived connection
 
-Open the book for a pair. Compare the size at the best price with the amount you want to trade.
+On August 27, 2026, an Estonian court [declared the exchange operator BB Trade Estonia OÜ bankrupt](https://www.gov.pl/web/sprawiedliwosc/postepowanie-upadlosciowe-zondacrypto-w-republice-estonii2). Live connections are disabled. Keep the existing `ZONDA` code for saved data.
 
-### Available liquidity
+### Data coverage
 
-Compare the order size with the quantities available at several price levels. Estimate the average price for the full amount.
+In **Hydra**, check which instruments, dates and data types your local archive contains.
 
-### Manage the remainder
+### Replay
 
-Follow your limit order as it fills. Cancel the outstanding quantity and check the balance available for the next order.
+Choose a recorded session in **Designer** and compare simulated fills with the saved trades.
 :::

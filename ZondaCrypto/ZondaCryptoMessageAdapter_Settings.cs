@@ -1,7 +1,9 @@
 namespace StockSharp.ZondaCrypto;
 
+using MessageExtensions = StockSharp.Messages.Extensions;
+
 /// <summary>
-/// The message adapter for the zondacrypto spot exchange.
+/// Archived zondacrypto adapter for existing settings and recorded market data.
 /// </summary>
 [MediaIcon(Media.MediaNames.zondacrypto)]
 [Doc("topics/api/connectors/crypto_exchanges/zondacrypto.html")]
@@ -11,13 +13,10 @@ namespace StockSharp.ZondaCrypto;
 	Description = LocalizedStrings.CryptoConnectorKey,
 	GroupName = LocalizedStrings.CryptocurrencyKey)]
 [MessageAdapterCategory(MessageAdapterCategories.Crypto |
-	MessageAdapterCategories.RealTime |
-	MessageAdapterCategories.Free |
 	MessageAdapterCategories.Ticks |
 	MessageAdapterCategories.MarketDepth |
 	MessageAdapterCategories.Level1 |
-	MessageAdapterCategories.History |
-	MessageAdapterCategories.Transactions)]
+	MessageAdapterCategories.History)]
 public partial class ZondaCryptoMessageAdapter : MessageAdapter,
 	IKeySecretAdapter
 {
@@ -107,6 +106,7 @@ public partial class ZondaCryptoMessageAdapter : MessageAdapter,
 	public override async Task LoadAsync(SettingsStorage storage, CancellationToken cancellationToken)
 	{
 		await base.LoadAsync(storage, cancellationToken);
+		SupportedInMessages = [.. SupportedInMessages.Except(MessageExtensions.TransactionalMessageTypes)];
 		Key = storage.GetValue<SecureString>(nameof(Key));
 		Secret = storage.GetValue<SecureString>(nameof(Secret));
 		RestEndpoint = NormalizeEndpoint(

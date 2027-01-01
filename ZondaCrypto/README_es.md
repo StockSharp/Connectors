@@ -1,18 +1,18 @@
 # Conector de Zonda Crypto
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Calcula el coste de comprar criptomonedas en eslotis polacos y gestiona el resto de la orden en Zonda Crypto.**
+**Prueba estrategias con los datos guardados de Zonda Crypto.**
 
 :::cards
-### Volumen al mejor precio
+### Conexión archivada
 
-Abre el libro del par elegido. Comprueba qué parte de tu orden cabe en el primer nivel y a qué precio está el siguiente.
+El 27 de agosto de 2026, un tribunal estonio [declaró en quiebra al operador de la bolsa BB Trade Estonia OÜ](https://www.gov.pl/web/sprawiedliwosc/postepowanie-upadlosciowe-zondacrypto-w-republice-estonii2). Las conexiones en vivo están desactivadas. Conserve el código `ZONDA` para los datos guardados.
 
-### Liquidez disponible
+### Datos disponibles
 
-Compara el tamaño de la orden con la cantidad disponible en varios niveles. Estima el precio medio de toda la operación.
+Comprueba en **Hydra** los instrumentos, las fechas y los tipos de datos guardados.
 
-### Parte pendiente
+### Reproducción
 
-Sigue la ejecución de la orden limitada. Cancela el resto si lo necesitas y revisa cuánto saldo queda libre para la siguiente operación.
+Elige una sesión en **Designer** y compara las ejecuciones simuladas con las operaciones guardadas.
 :::
