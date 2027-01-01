@@ -2,6 +2,7 @@ namespace StockSharp.Connectors.Tests;
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -19,9 +20,13 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 using Newtonsoft.Json.Linq;
 
+using StockSharp.Localization;
 using StockSharp.Messages;
 using StockSharp.RobinhoodCrypto;
 
+using DisplayAttribute = System.ComponentModel.DataAnnotations.DisplayAttribute;
+
+/// <summary>Verifies Robinhood Crypto requests, permissions and trading events without a live account.</summary>
 [TestClass]
 public class RobinhoodCryptoTests : BaseTestClass
 {
@@ -49,7 +54,7 @@ public class RobinhoodCryptoTests : BaseTestClass
 			if (request.RequestUri.GetLeftPart(UriPartial.Authority) != "https://trading.robinhood.com" ||
 				request.Headers.GetValues("x-api-key").Single() != "test" ||
 				Math.Abs(long.Parse(timestamp) - DateTime.UtcNow.ToUnix()) > 10 ||
-				!Ed25519.Verify(Convert.FromBase64String(request.Headers.GetValues("x-signature").Single()), bytes, publicKey))
+				!Ed25519.Verify(request.Headers.GetValues("x-signature").Single().Base64(), bytes, publicKey))
 				throw new InvalidOperationException("Invalid signed request.");
 
 			Requests.Add((request.Method, path, body));
@@ -113,6 +118,18 @@ public class RobinhoodCryptoTests : BaseTestClass
 		OrderType = OrderTypes.Limit, PortfolioName = "001", TransactionId = 3, UserOrderId = _clientId,
 	};
 
+	/// <summary>Checks the crypto connection name, localized category and description.</summary>
+	[TestMethod]
+	public void DisplayIdentifiesTheCryptoAccount()
+	{
+		var attributes = TypeDescriptor.GetAttributes(typeof(RobinhoodCryptoMessageAdapter));
+		var display = (DisplayAttribute)attributes[typeof(DisplayAttribute)];
+		AreEqual("Robinhood Crypto", display.GetName());
+		AreEqual(LocalizedStrings.Cryptocurrency, display.GetGroupName());
+		AreEqual(LocalizedStrings.CryptoConnector, display.GetDescription());
+	}
+
+	/// <summary>Checks the signatures of paged requests and the end of quote polling after unsubscription.</summary>
 	[TestMethod]
 	public async Task SignsPaginationAndQuotesAndStopsPollingOnUnsubscribe()
 	{
@@ -136,6 +153,8 @@ public class RobinhoodCryptoTests : BaseTestClass
 		AreEqual(1, s.Venue.Requests.Count(r => r.Path.Contains("best_bid_ask")));
 	}
 
+	/// <summary>Ensures a rejected pagination link cannot trigger a second signed request.</summary>
+	/// <param name="next">Link returned by the first page.</param>
 	[TestMethod]
 	[DataRow("https://example.invalid/api/v2/crypto/trading/trading_pairs/?cursor=2")]
 	[DataRow("https://trading.robinhood.com/api/v2/crypto/trading/accounts/")]
@@ -149,6 +168,7 @@ public class RobinhoodCryptoTests : BaseTestClass
 		AreEqual(1, s.Venue.Requests.Count);
 	}
 
+	/// <summary>Checks balances and verifies that repeated polls report each fill only once.</summary>
 	[TestMethod]
 	public async Task PositionsAndFillsAreAccountScopedAndNotRepeated()
 	{
@@ -174,6 +194,8 @@ public class RobinhoodCryptoTests : BaseTestClass
 		AreEqual(DateTimeKind.Utc, trade.ServerTime.Kind);
 	}
 
+	/// <summary>Verifies the v2 order payload and cancellation acknowledgement for the selected account.</summary>
+	/// <param name="type">Order type to submit to the simulated exchange.</param>
 	[TestMethod]
 	[DataRow(OrderTypes.Market)]
 	[DataRow(OrderTypes.Limit)]
@@ -199,7 +221,10 @@ public class RobinhoodCryptoTests : BaseTestClass
 			AreEqual("gtc", (string)config["time_in_force"]);
 		}
 		else
+		{
 			IsTrue(config["limit_price"] == null && config["time_in_force"] == null);
+		}
+
 		AreEqual(_orderId, s.Output.OfType<ExecutionMessage>().Single().OrderStringId);
 		await s.Adapter.SendInMessageAsync(new OrderCancelMessage
 		{
@@ -209,6 +234,11 @@ public class RobinhoodCryptoTests : BaseTestClass
 		AreEqual(4L, s.Output.OfType<ExecutionMessage>().Last().OriginalTransactionId);
 	}
 
+	/// <summary>Verifies that unsupported account or pair combinations cannot submit a buy order.</summary>
+	/// <param name="status">Trading status of the simulated account.</param>
+	/// <param name="tradable">Whether the account permits API trading.</param>
+	/// <param name="portfolio">Requested account number.</param>
+	/// <param name="symbol">Requested trading pair.</param>
 	[TestMethod]
 	[DataRow("active", false, "001", "BTC-USD")]
 	[DataRow("active", true, "001", "ETH-USD")]
@@ -216,6 +246,7 @@ public class RobinhoodCryptoTests : BaseTestClass
 	[DataRow("active", true, "", "BTC-USD")]
 	[DataRow("sell_only", true, "001", "BTC-USD")]
 	[DataRow("deactivated", true, "001", "BTC-USD")]
+	[CLSCompliant(false)]
 	public async Task RequiresEligibleAccountAndPairBeforePosting(string status, bool tradable, string portfolio, string symbol)
 	{
 		using var s = new Session();
@@ -230,6 +261,7 @@ public class RobinhoodCryptoTests : BaseTestClass
 		IsFalse(s.Venue.Requests.Any(r => r.Method == HttpMethod.Post));
 	}
 
+	/// <summary>Ensures a denied order is submitted only once.</summary>
 	[TestMethod]
 	public async Task DeniedPostNeverFallsBackToAnotherEndpoint()
 	{
@@ -241,6 +273,7 @@ public class RobinhoodCryptoTests : BaseTestClass
 		AreEqual(1, s.Venue.Requests.Count(r => r.Method == HttpMethod.Post));
 	}
 
+	/// <summary>Checks credential persistence and rejection of a malformed seed before any request.</summary>
 	[TestMethod]
 	public async Task CredentialsRoundTripAndInvalidSeedFailsBeforeNetwork()
 	{

@@ -25,6 +25,12 @@ sealed class RestClient : IDisposable
 	private readonly Ed25519PrivateKeyParameters _signingKey;
 	private readonly HttpClient _client;
 
+	/// <summary>Creates a client for the Robinhood Crypto v2 API.</summary>
+	/// <param name="key">Robinhood API key.</param>
+	/// <param name="secret">Base64-encoded Ed25519 seed.</param>
+	/// <param name="handler">Optional HTTP transport owned by the caller.</param>
+	/// <exception cref="FormatException">The seed is not valid Base64.</exception>
+	/// <exception cref="ArgumentException">The decoded seed has the wrong length.</exception>
 	public RestClient(SecureString key, SecureString secret, HttpMessageHandler handler)
 	{
 		var seed = secret.UnSecure().Base64();
@@ -47,6 +53,12 @@ sealed class RestClient : IDisposable
 		};
 	}
 
+	/// <summary>Reads all pages of a collection from the original endpoint.</summary>
+	/// <typeparam name="T">Item type in the response.</typeparam>
+	/// <param name="path">Relative resource path and query.</param>
+	/// <param name="token">Cancels the HTTP requests.</param>
+	/// <returns>Items in server order.</returns>
+	/// <exception cref="InvalidDataException">A page is malformed or its link is unsafe or repeated.</exception>
 	public async Task<List<T>> GetAsync<T>(string path, CancellationToken token)
 	{
 		var first = new Uri(_base, path);
@@ -69,6 +81,12 @@ sealed class RestClient : IDisposable
 		}
 	}
 
+	/// <summary>Submits or cancels an order with a single signed request.</summary>
+	/// <param name="path">Relative order endpoint and query.</param>
+	/// <param name="body">Order parameters, or null for a cancellation.</param>
+	/// <param name="token">Cancels the HTTP request.</param>
+	/// <returns>The order returned by Robinhood.</returns>
+	/// <exception cref="HttpRequestException">The request fails or the server rejects the order.</exception>
 	public Task<CryptoOrder> PostAsync(string path, JObject body, CancellationToken token)
 		=> RequestAsync<CryptoOrder>(HttpMethod.Post, new Uri(_base, path), body, token);
 
@@ -105,6 +123,7 @@ sealed class RestClient : IDisposable
 		return JsonConvert.DeserializeObject<T>(content, _settings) ?? throw new InvalidDataException("Empty Robinhood Crypto response.");
 	}
 
+	/// <inheritdoc />
 	public void Dispose()
 	{
 		_client.Dispose();

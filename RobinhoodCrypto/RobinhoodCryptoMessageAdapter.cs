@@ -3,7 +3,11 @@ namespace StockSharp.RobinhoodCrypto;
 /// <summary>Robinhood Crypto Trading API v2 for US crypto accounts.</summary>
 [MediaIcon(Media.MediaNames.robinhood)]
 [Doc("topics/api/connectors/stock_market/robinhood.html")]
-[Display(Name = "Robinhood Crypto", Description = "Robinhood Crypto Trading API v2", GroupName = "Cryptocurrency")]
+[Display(
+	ResourceType = typeof(RobinhoodCryptoDisplay),
+	Name = nameof(RobinhoodCryptoDisplay.Name),
+	Description = nameof(RobinhoodCryptoDisplay.Description),
+	GroupName = nameof(RobinhoodCryptoDisplay.GroupName))]
 [MessageAdapterCategory(MessageAdapterCategories.US | MessageAdapterCategories.Crypto |
 	MessageAdapterCategories.RealTime | MessageAdapterCategories.Level1 | MessageAdapterCategories.Transactions)]
 public sealed partial class RobinhoodCryptoMessageAdapter : MessageAdapter, IKeySecretAdapter, IValidatableObject
