@@ -1,12 +1,12 @@
 # Conector OpenMarkets
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-A conexão exige um ID de cliente OAuth e um segredo emitidos pela Openmarkets. [A Openmarkets atende empresas](https://openmarkets.com.au/retail/) e encaminha investidores individuais a parceiros como a [Marketech Focus](https://marketech.com.au/focus/). Um login do Focus não comprova o acesso à API da Openmarkets.
+**A API empresarial da Openmarkets permite negociar ações australianas e consultar dados de mercado.**
 
 :::cards
-### Último preço
+### Acesso à API
 
-Compare o último negócio com o preço médio ponderado pelo volume. Veja de que lado da média saíram os maiores negócios.
+A conexão exige um ID de cliente OAuth e um segredo emitidos pela Openmarkets. [A Openmarkets atende empresas](https://openmarkets.com.au/retail/) e encaminha investidores individuais a parceiros como a [Marketech Focus](https://marketech.com.au/focus/). Um login do Focus não comprova o acesso à API da Openmarkets.
 
 ### Liquidez disponível
 
