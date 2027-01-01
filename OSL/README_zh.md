@@ -8,7 +8,7 @@
 
 选择 **OSL**。查看公开行情时，将两个密钥字段留空。搜索 `BTCUSD@OSL` 并打开订单簿。
 
-OSL Hong Kong 在 `OSL` 板块提供现货行情、订单簿快照、最近成交和历史 K 线。连接器定期轮询 REST API。交易活跃时，快照可能无法包含两次查询之间的全部成交。
+连接器通过 WebSocket 接收报价、逐笔成交和每侧最多 15 档的订单簿快照，通过 REST 获取交易品种和 K 线，以及提交和撤销订单。余额变动、订单状态和账户成交信息通过 WebSocket 推送。
 
 ### API 访问权限
 
@@ -26,4 +26,4 @@ OSL 不向普通零售客户提供交易 API 权限。公开行情和 `retailAva
 - `Secret` - API 签名密钥。
 :::
 
-[OSL HK API](https://osl.com/reference/introduction) · [REST v5](https://osl.com/reference/rest-v5-open-api) · [SPOT_TRADE](https://osl.com/reference/post_api-v5-order)
+[OSL HK API](https://osl.com/reference/introduction) · [REST v5](https://osl.com/reference/rest-v5-open-api) · [WebSocket v5](https://osl.com/reference/stream-subscrition-api) · [SPOT_TRADE](https://osl.com/reference/post_api-v5-order)

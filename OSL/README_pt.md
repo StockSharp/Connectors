@@ -8,7 +8,7 @@
 
 Selecione **OSL**. Para dados públicos, deixe os dois campos de chaves vazios. Procure `BTCUSD@OSL` e abra o livro de ofertas.
 
-A OSL Hong Kong fornece cotações à vista, instantâneos do livro, negócios recentes e velas históricas em `OSL`. O conector consulta a API REST periodicamente. Em períodos de alta atividade, alguns negócios podem ficar fora dos instantâneos.
+As cotações, os negócios e os instantâneos do livro de ofertas com até 15 níveis de cada lado chegam por WebSocket. O conector usa REST para consultar instrumentos e velas, enviar ordens e cancelá-las. As alterações de saldo, as atualizações de ordens e as execuções da conta chegam por WebSocket.
 
 ### Acesso à API
 
@@ -26,4 +26,4 @@ Ao carregar um perfil da OSL Global, o conector mantém o ID do perfil e deixa o
 - `Secret` - segredo da API.
 :::
 
-[OSL HK API](https://osl.com/reference/introduction) · [REST v5](https://osl.com/reference/rest-v5-open-api) · [SPOT_TRADE](https://osl.com/reference/post_api-v5-order)
+[OSL HK API](https://osl.com/reference/introduction) · [REST v5](https://osl.com/reference/rest-v5-open-api) · [WebSocket v5](https://osl.com/reference/stream-subscrition-api) · [SPOT_TRADE](https://osl.com/reference/post_api-v5-order)

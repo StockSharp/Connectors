@@ -8,7 +8,7 @@
 
 Select **OSL** and leave both credentials blank for public data. Look up `BTCUSD@OSL` and subscribe to its order book.
 
-OSL Hong Kong supplies spot quotes, order book snapshots, recent trades and historical candles on the `OSL` board. The connector polls REST on each heartbeat. A busy market can produce more trades than a snapshot contains.
+WebSocket delivers quotes, trades and order book snapshots with up to 15 levels per side. The connector uses REST for instruments, candles, order placement and cancellation. Balance changes, order updates and fills arrive over WebSocket.
 
 ### API access
 
@@ -26,4 +26,4 @@ When you load an OSL Global profile, the connector keeps the profile ID and leav
 - `Secret` - API secret.
 :::
 
-[OSL HK API](https://osl.com/reference/introduction) · [REST v5](https://osl.com/reference/rest-v5-open-api) · [SPOT_TRADE](https://osl.com/reference/post_api-v5-order)
+[OSL HK API](https://osl.com/reference/introduction) · [REST v5](https://osl.com/reference/rest-v5-open-api) · [WebSocket v5](https://osl.com/reference/stream-subscrition-api) · [SPOT_TRADE](https://osl.com/reference/post_api-v5-order)

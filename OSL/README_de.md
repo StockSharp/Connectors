@@ -8,7 +8,7 @@
 
 Wählen Sie **OSL**. Lassen Sie für öffentliche Kurse beide Schlüsselfelder leer. Suchen Sie `BTCUSD@OSL` und öffnen Sie das Orderbuch.
 
-OSL Hong Kong liefert Spotkurse, Orderbuchaufnahmen, die letzten Abschlüsse und historische Kerzen für `OSL`. Der Konnektor fragt die REST-API regelmäßig ab. Bei hoher Aktivität können Abschlüsse zwischen zwei Abfragen fehlen.
+Per WebSocket erhalten Sie Kurse, Abschlüsse und Orderbuchdaten mit bis zu 15 Preisstufen je Seite. Der Konnektor nutzt REST für Instrumente, Kerzen sowie das Erteilen und Stornieren von Aufträgen. Änderungen am Guthaben, Auftragsstatus und Ausführungen werden per WebSocket übermittelt.
 
 ### API-Zugang
 
@@ -26,4 +26,4 @@ Beim Laden eines OSL Global-Profils bleibt die Profil-ID erhalten. Beide Schlüs
 - `Secret` - Geheimer API-Schlüssel.
 :::
 
-[OSL HK API](https://osl.com/reference/introduction) · [REST v5](https://osl.com/reference/rest-v5-open-api) · [SPOT_TRADE](https://osl.com/reference/post_api-v5-order)
+[OSL HK API](https://osl.com/reference/introduction) · [REST v5](https://osl.com/reference/rest-v5-open-api) · [WebSocket v5](https://osl.com/reference/stream-subscrition-api) · [SPOT_TRADE](https://osl.com/reference/post_api-v5-order)

@@ -8,7 +8,7 @@
 
 **OSL** を選択します。公開データのみの場合はキーの両欄を空にします。`BTCUSD@OSL` を検索して板を開きます。
 
-OSL Hong Kong は `OSL` で現物の気配値、板のスナップショット、直近の約定、過去のローソク足を提供します。コネクタは REST API を定期的に照会します。取引が集中すると、照会の間に発生した一部の約定が含まれない場合があります。
+気配値、約定履歴、売買それぞれ最大 15 本の板のスナップショットは WebSocket で受信します。銘柄とローソク足の取得、発注、注文の取消には REST を使用します。残高の変動、注文状況、口座の約定情報は WebSocket で配信されます。
 
 ### API の利用権限
 
@@ -26,4 +26,4 @@ OSL Global のプロファイルを読み込むと、ID は保持され、キー
 - `Secret` - API シークレット。
 :::
 
-[OSL HK API](https://osl.com/reference/introduction) · [REST v5](https://osl.com/reference/rest-v5-open-api) · [SPOT_TRADE](https://osl.com/reference/post_api-v5-order)
+[OSL HK API](https://osl.com/reference/introduction) · [REST v5](https://osl.com/reference/rest-v5-open-api) · [WebSocket v5](https://osl.com/reference/stream-subscrition-api) · [SPOT_TRADE](https://osl.com/reference/post_api-v5-order)

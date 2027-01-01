@@ -27,7 +27,7 @@ public class OSLMarketDataTests : LiveMarketDataTestBase
 	protected override MessageAdapter CreateAdapter()
 	{
 		_handler = new(TestSecurityId.SecurityCode) { AllowAutoRedirect = false };
-		return new OSLMessageAdapter(new IncrementalIdGenerator(), _handler);
+		return new OSLMessageAdapter(new IncrementalIdGenerator(), _handler, null);
 	}
 
 	/// <inheritdoc />
@@ -36,6 +36,25 @@ public class OSLMarketDataTests : LiveMarketDataTestBase
 		SecurityCode = "BTCHKD",
 		BoardCode = BoardCodes.OSL,
 	};
+
+	/// <summary>Bid and ask sizes come from the public ticker stream.</summary>
+	[TestMethod]
+	[TestCategory("Integration")]
+	[Retry(1, MillisecondsDelayBetweenRetries = 1000)]
+	[Timeout(120000, CooperativeCancellation = true)]
+	public Task StreamingLevel1() => RunAsync(async harness =>
+	{
+		var result = await harness.SubscribeAsync<Level1ChangeMessage>(
+			DataType.Level1, TestSecurityId, null,
+			m => m.Changes.ContainsKey(Level1Fields.BestBidVolume) && m.Changes.ContainsKey(Level1Fields.BestAskVolume),
+			DataTimeout, CancellationToken);
+
+		CheckData(result, "streaming ticker");
+		AreEqual(TestSecurityId, result.Data.SecurityId);
+		AreEqual(result.TransactionId, result.Data.OriginalTransactionId);
+		IsTrue((decimal)result.Data.Changes[Level1Fields.BestBidVolume] > 0);
+		IsTrue((decimal)result.Data.Changes[Level1Fields.BestAskVolume] > 0);
+	});
 
 	/// <inheritdoc />
 	[TestMethod]
@@ -65,6 +84,7 @@ public class OSLMarketDataTests : LiveMarketDataTestBase
 	private sealed class BookHandler(string symbol) : HttpClientHandler
 	{
 		public JObject Snapshot { get; private set; }
+		public int Requests { get; private set; }
 
 		protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
 		{
@@ -75,6 +95,7 @@ public class OSLMarketDataTests : LiveMarketDataTestBase
 			if (request.Method != HttpMethod.Get)
 				throw new InvalidOperationException($"Unexpected OSL request: {request.Method} {request.RequestUri}.");
 
+			Requests++;
 			var response = await base.SendAsync(request, cancellationToken);
 			if (!response.IsSuccessStatusCode)
 				return response;
@@ -111,6 +132,36 @@ public class OSLMarketDataTests : LiveMarketDataTestBase
 		CheckSnapshot(_handler.Snapshot, result.Data, result.TransactionId);
 	});
 
+	/// <summary>Live snapshots must advance beyond the single REST response.</summary>
+	[TestMethod]
+	[TestCategory("Integration")]
+	[Retry(1, MillisecondsDelayBetweenRetries = 1000)]
+	[Timeout(120000, CooperativeCancellation = true)]
+	public Task StreamingOrderBook() => RunAsync(async harness =>
+	{
+		var id = harness.Adapter.TransactionIdGenerator.GetNextId();
+		var reader = harness.CreateReader();
+		harness.Post(new MarketDataMessage
+		{
+			TransactionId = id,
+			SecurityId = TestSecurityId,
+			IsSubscribe = true,
+			DataType2 = DataType.MarketDepth,
+			MaxDepth = 15,
+		}, CancellationToken);
+
+		var first = await reader.WaitAsync<QuoteChangeMessage>(m => m.OriginalTransactionId == id, DataTimeout, CancellationToken);
+		CheckSnapshot(_handler.Snapshot, first, id);
+		var next = await reader.WaitAsync<QuoteChangeMessage>(m => m.OriginalTransactionId == id, DataTimeout, CancellationToken);
+		AreEqual(TestSecurityId, next.SecurityId);
+		AreEqual(QuoteChangeStates.SnapshotComplete, next.State);
+		IsTrue(next.ServerTime > first.ServerTime);
+		IsTrue(next.Bids.Length is > 0 and <= 15);
+		IsTrue(next.Asks.Length is > 0 and <= 15);
+		IsTrue(next.Bids[0].Price < next.Asks[0].Price);
+		AreEqual(1, _handler.Requests);
+	});
+
 	/// <summary>Both populated and empty snapshots must preserve the identity and all levels.</summary>
 	/// <param name="populated">Whether the exchange supplied both sides.</param>
 	[TestMethod]
@@ -131,7 +182,7 @@ public class OSLMarketDataTests : LiveMarketDataTestBase
 				_ => throw new InvalidOperationException(request.RequestUri.PathAndQuery),
 			}),
 		});
-		await using var harness = new MarketDataTestHarness(new OSLMessageAdapter(new IncrementalIdGenerator(), handler));
+		await using var harness = new MarketDataTestHarness(new OSLMessageAdapter(new IncrementalIdGenerator(), handler, () => new OSLTestSocket()));
 		await harness.ConnectAsync(TimeSpan.FromSeconds(3), CancellationToken);
 		var result = await harness.SubscribeAsync<QuoteChangeMessage>(
 			DataType.MarketDepth, TestSecurityId, message => message.MaxDepth = 15,

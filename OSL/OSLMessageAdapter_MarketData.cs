@@ -59,70 +59,96 @@ public partial class OSLMessageAdapter
 		await SendSubscriptionResultAsync(lookupMsg, cancellationToken);
 	}
 
-	private static void RequireSnapshot(MarketDataMessage message)
+	private string SnapshotSymbol(MarketDataMessage message)
 	{
 		if (message.From != null || message.To != null)
 			throw new NotSupportedException($"OSL HK {message.DataType2} supports current snapshots only.");
+
+		return Symbol(message.SecurityId);
 	}
 
 	/// <inheritdoc />
 	protected override ValueTask OnLevel1SubscriptionAsync(MarketDataMessage mdMsg, CancellationToken cancellationToken)
 	{
-		Ticker last = null;
-		return SubscribeAsync(mdMsg, async token =>
-		{
-			RequireSnapshot(mdMsg);
-			var symbol = Symbol(mdMsg.SecurityId);
-			var tickers = await _client.GetAsync<Ticker[]>($"/api/v5/book/ticker?symbol={symbol}", token);
-			var ticker = tickers.Single(t => t.Symbol == symbol);
-			if (ticker == last)
-				return;
-
-			await SendOutMessageAsync(new Level1ChangeMessage
+		ValueTask PublishAsync(Ticker ticker, DateTime time, decimal? bidSize, decimal? askSize, CancellationToken token)
+			=> SendOutMessageAsync(new Level1ChangeMessage
 			{
-				SecurityId = ToSecurityId(symbol),
+				SecurityId = ToSecurityId(ticker.Symbol),
 				OriginalTransactionId = mdMsg.TransactionId,
-				ServerTime = CurrentTime,
+				ServerTime = time,
 			}
 			.TryAdd(Level1Fields.BestBidPrice, ticker.Bid)
 			.TryAdd(Level1Fields.BestAskPrice, ticker.Ask)
+			.TryAdd(Level1Fields.BestBidVolume, bidSize)
+			.TryAdd(Level1Fields.BestAskVolume, askSize)
 			.TryAdd(Level1Fields.LastTradePrice, ticker.LastPrice)
 			.TryAdd(Level1Fields.HighPrice, ticker.High)
 			.TryAdd(Level1Fields.LowPrice, ticker.Low)
 			.TryAdd(Level1Fields.Volume, ticker.BaseVolume)
 			.TryAdd(Level1Fields.Turnover, ticker.QuoteVolume), token);
 
-			last = ticker;
+		async ValueTask SnapshotAsync(CancellationToken token)
+		{
+			var symbol = SnapshotSymbol(mdMsg);
+			var tickers = await _client.GetAsync<Ticker[]>($"/api/v5/book/ticker?symbol={symbol}", token);
+			await PublishAsync(tickers.Single(t => t.Symbol == symbol), CurrentTime, null, null, token);
+		}
+
+		return SubscribeAsync(mdMsg, _publicStream, () => [new(StreamChannel.Ticker, SnapshotSymbol(mdMsg))],
+			mdMsg.Count != null || mdMsg.To != null ? SnapshotAsync : null, async (channel, rows, token) =>
+		{
+			foreach (var row in rows)
+			{
+				if ((string)row["instId"] != channel.Symbol)
+					throw new InvalidDataException("Mismatched OSL HK ticker.");
+
+				var ticker = new Ticker(channel.Symbol, (decimal?)row["bidPr"], (decimal?)row["askPr"], (decimal?)row["lastPr"],
+					(decimal?)row["baseVolume"], (decimal?)row["quoteVolume"], (decimal?)row["high24h"], (decimal?)row["low24h"]);
+				await PublishAsync(ticker, Time((long)row["ts"]), (decimal?)row["bidSz"], (decimal?)row["askSz"], token);
+			}
 		}, cancellationToken);
 	}
 
 	/// <inheritdoc />
 	protected override ValueTask OnMarketDepthSubscriptionAsync(MarketDataMessage mdMsg, CancellationToken cancellationToken)
 	{
-		long? last = null;
-		return SubscribeAsync(mdMsg, async token =>
-		{
-			RequireSnapshot(mdMsg);
-			var symbol = Symbol(mdMsg.SecurityId);
-			var limit = Math.Clamp(mdMsg.MaxDepth ?? 100, 1, 1000);
-			var book = await _client.GetAsync<Book>($"/api/v5/order/depth?symbol={symbol}&limit={limit}", token);
-			if (book.Symbol != symbol)
-				throw new InvalidDataException($"OSL HK returned {book.Symbol} for {symbol}.");
-			if (book.LastUpdateId == last)
-				return;
+		var limit = Math.Clamp(mdMsg.MaxDepth ?? 100, 1, mdMsg.Count == null ? 15 : 1000);
+		var channel = limit <= 5 ? StreamChannel.Books5 : StreamChannel.Books15;
+		var last = DateTime.MinValue;
 
-			static QuoteChange[] Quotes(decimal[][] levels) => [.. levels.Select(p => new QuoteChange(p[0], p[1]))];
+		QuoteChange[] Quotes(decimal[][] levels) => [.. levels.Take(limit).Select(p => new QuoteChange(p[0], p[1]))];
 
-			await SendOutMessageAsync(new QuoteChangeMessage
+		ValueTask PublishAsync(string symbol, Book book, DateTime time, CancellationToken token)
+			=> SendOutMessageAsync(new QuoteChangeMessage
 			{
 				SecurityId = ToSecurityId(symbol),
 				OriginalTransactionId = mdMsg.TransactionId,
-				ServerTime = CurrentTime,
+				ServerTime = time,
 				State = QuoteChangeStates.SnapshotComplete,
 				Bids = Quotes(book.Bids),
 				Asks = Quotes(book.Asks),
 			}, token);
-			last = book.LastUpdateId;
+
+		return SubscribeAsync(mdMsg, _publicStream, () => [new(channel, SnapshotSymbol(mdMsg))], async token =>
+		{
+			var symbol = SnapshotSymbol(mdMsg);
+			var book = await _client.GetAsync<Book>($"/api/v5/order/depth?symbol={symbol}&limit={limit}", token);
+			if (book.Symbol != symbol)
+				throw new InvalidDataException($"OSL HK returned {book.Symbol} for {symbol}.");
+
+			last = CurrentTime;
+			await PublishAsync(symbol, book, last, token);
+		}, async (arg, rows, token) =>
+		{
+			foreach (var row in rows)
+			{
+				var time = Time((long)row["ts"]);
+				if (time <= last)
+					continue;
+
+				await PublishAsync(arg.Symbol, row.ToObject<Book>(), time, token);
+				last = time;
+			}
 		}, cancellationToken);
 	}
 
@@ -130,31 +156,44 @@ public partial class OSLMessageAdapter
 	protected override ValueTask OnTicksSubscriptionAsync(MarketDataMessage mdMsg, CancellationToken cancellationToken)
 	{
 		long last = 0;
-		return SubscribeAsync(mdMsg, async token =>
+
+		async ValueTask PublishAsync(PublicTrade trade, CancellationToken token)
 		{
-			RequireSnapshot(mdMsg);
-			var symbol = Symbol(mdMsg.SecurityId);
-			// The v5 trades endpoint is private. The public trade tape is on v4.
+			if (trade.TrdMatchId <= last)
+				return;
+
+			await SendOutMessageAsync(new ExecutionMessage
+			{
+				DataTypeEx = DataType.Ticks,
+				OriginalTransactionId = mdMsg.TransactionId,
+				SecurityId = ToSecurityId(trade.Symbol),
+				TradeId = trade.TrdMatchId,
+				TradePrice = trade.Price,
+				TradeVolume = trade.Size,
+				OriginSide = Side(trade.Side),
+				ServerTime = trade.TransactTime.ToUniversalTime(),
+			}, token);
+			last = trade.TrdMatchId;
+		}
+
+		async ValueTask SnapshotAsync(CancellationToken token)
+		{
+			var symbol = SnapshotSymbol(mdMsg);
+			// The v5 REST trades endpoint is private. Public snapshots use v4.
 			var trades = await _client.GetAsync<PublicTrade[]>($"/api/v4/trade?symbol={symbol}&reverse=true", token);
 			var limit = (int)Math.Min(trades.Length, mdMsg.Count ?? int.MaxValue);
-
 			foreach (var trade in trades.Where(t => t.Symbol == symbol).OrderBy(t => t.TrdMatchId).TakeLast(limit))
-			{
-				if (trade.TrdMatchId <= last)
-					continue;
+				await PublishAsync(trade, token);
+		}
 
-				await SendOutMessageAsync(new ExecutionMessage
-				{
-					DataTypeEx = DataType.Ticks,
-					OriginalTransactionId = mdMsg.TransactionId,
-					SecurityId = ToSecurityId(symbol),
-					TradeId = trade.TrdMatchId,
-					TradePrice = trade.Price,
-					TradeVolume = trade.Size,
-					OriginSide = Side(trade.Side),
-					ServerTime = trade.TransactTime.ToUniversalTime(),
-				}, token);
-				last = trade.TrdMatchId;
+		return SubscribeAsync(mdMsg, _publicStream, () => [new(StreamChannel.Trades, SnapshotSymbol(mdMsg))],
+			mdMsg.Count != null || mdMsg.To != null ? SnapshotAsync : null, async (channel, rows, token) =>
+		{
+			foreach (var row in rows.OrderBy(r => (long)r["tradeId"]))
+			{
+				var trade = new PublicTrade((long)row["tradeId"], channel.Symbol, (string)row["side"],
+					(decimal)row["price"], (decimal)row["size"], Time((long)row["ts"]));
+				await PublishAsync(trade, token);
 			}
 		}, cancellationToken);
 	}
@@ -163,7 +202,7 @@ public partial class OSLMessageAdapter
 	protected override ValueTask OnTFCandlesSubscriptionAsync(MarketDataMessage mdMsg, CancellationToken cancellationToken)
 	{
 		long? cursor = null;
-		return SubscribeAsync(mdMsg, async token =>
+		return SubscribeAsync(mdMsg, null, null, async token =>
 		{
 			var symbol = Symbol(mdMsg.SecurityId);
 			var frame = mdMsg.GetTimeFrame();
@@ -215,6 +254,6 @@ public partial class OSLMessageAdapter
 
 				start = until + 1;
 			}
-		}, cancellationToken);
+		}, null, cancellationToken);
 	}
 }

@@ -29,6 +29,7 @@ public class OSLProfileTests : BaseTestClass
 		AreEqual("2EA6B665-073B-4A53-A24A-E471B32E8915", assembly.GetCustomAttribute<GuidAttribute>().Value);
 		AreEqual("OSL", adapter.StorageName);
 		AreEqual("OSL", adapter.AssociatedBoards.Single());
+		AreEqual("5,15", string.Join(",", adapter.SupportedOrderBookDepths));
 		IsFalse(adapter is IPassphraseAdapter);
 		IsTrue(adapter.IsMessageSupported(MessageTypes.OrderRegister));
 		IsTrue(adapter.IsMessageSupported(MessageTypes.OrderCancel));

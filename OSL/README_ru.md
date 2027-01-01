@@ -8,7 +8,7 @@
 
 Выберите **OSL**. Для публичных данных оставьте оба поля ключей пустыми. Найдите `BTCUSD@OSL` и откройте стакан.
 
-Коннектор OSL получает спотовые котировки, снимки стакана, последние сделки и историю свечей для инструментов с кодом площадки `OSL`. Он опрашивает REST API по таймеру. При высокой активности между запросами часть сделок может не попасть в снимок.
+По WebSocket приходят котировки, сделки и снимки стакана до 15 уровней с каждой стороны. Коннектор получает список инструментов и свечи по REST. Через REST он также выставляет и отменяет заявки. По WebSocket приходят изменения баланса, статусы заявок и собственные сделки.
 
 ### Доступ к API
 
@@ -26,4 +26,4 @@
 - `Secret` - секретный ключ API.
 :::
 
-[OSL HK API](https://osl.com/reference/introduction) · [REST v5](https://osl.com/reference/rest-v5-open-api) · [SPOT_TRADE](https://osl.com/reference/post_api-v5-order)
+[OSL HK API](https://osl.com/reference/introduction) · [REST v5](https://osl.com/reference/rest-v5-open-api) · [WebSocket v5](https://osl.com/reference/stream-subscrition-api) · [SPOT_TRADE](https://osl.com/reference/post_api-v5-order)

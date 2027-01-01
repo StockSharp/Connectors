@@ -16,9 +16,13 @@ public partial class OSLMessageAdapter : MessageAdapter, IKeySecretAdapter, IVal
 	private const string _secretSetting = "ProTradeSecret";
 
 	private readonly RestClient _client;
-	private readonly ConcurrentDictionary<long, Func<CancellationToken, ValueTask>> _subscriptions = new();
+	private readonly Func<ISocketTransport> _createSocket;
+	private SocketClient _publicStream;
+	private SocketClient _privateStream;
+	private readonly ConcurrentDictionary<long, Func<CancellationToken, ValueTask>> _candles = new();
 	private readonly ConcurrentDictionary<long, (string Symbol, long OrderId)> _orders = new();
 	private readonly ConcurrentDictionary<long, long> _transactions = new();
+	private readonly ConcurrentDictionary<(string Symbol, string ClientId), TaskCompletionSource> _pendingOrders = new();
 	private Dictionary<string, Instrument> _symbols;
 	private int _polling;
 
@@ -27,14 +31,15 @@ public partial class OSLMessageAdapter : MessageAdapter, IKeySecretAdapter, IVal
 	/// </summary>
 	/// <param name="transactionIdGenerator">Transaction identifier generator.</param>
 	public OSLMessageAdapter(IdGenerator transactionIdGenerator)
-		: this(transactionIdGenerator, null)
+		: this(transactionIdGenerator, null, null)
 	{
 	}
 
-	internal OSLMessageAdapter(IdGenerator transactionIdGenerator, HttpMessageHandler handler)
+	internal OSLMessageAdapter(IdGenerator transactionIdGenerator, HttpMessageHandler handler, Func<ISocketTransport> createSocket)
 		: base(transactionIdGenerator)
 	{
 		_client = new(handler);
+		_createSocket = createSocket;
 		HeartbeatInterval = TimeSpan.FromSeconds(2);
 		this.AddMarketDataSupport();
 		this.AddTransactionalSupport();
@@ -72,6 +77,9 @@ public partial class OSLMessageAdapter : MessageAdapter, IKeySecretAdapter, IVal
 
 	/// <inheritdoc />
 	public override string[] AssociatedBoards => [BoardCodes.OSL];
+
+	/// <inheritdoc />
+	public override IEnumerable<int> SupportedOrderBookDepths => [5, 15];
 
 	/// <inheritdoc />
 	protected override bool ValidateSecurityId(SecurityId securityId)
@@ -121,6 +129,10 @@ public partial class OSLMessageAdapter : MessageAdapter, IKeySecretAdapter, IVal
 			_symbols = instruments
 				.Where(s => s.Status == SymbolStatuses.Enabled && (IsProfessional ? s.IsPiAvailable : s.IsRetailAvailable))
 				.ToDictionary(s => s.Symbol, StringComparer.OrdinalIgnoreCase);
+			_publicStream = new(_createSocket, (ex, ct) => SendOutErrorAsync(ex, ct), null, null);
+			if (!Key.IsEmpty())
+				_privateStream = new(_createSocket, (ex, ct) => SendOutErrorAsync(ex, ct), Key, Secret);
+
 			connectMsg.SessionId = Key.IsEmpty() ? "OSL public" : Portfolio;
 			await SendOutConnectionStateAsync(ConnectionStates.Connected, cancellationToken);
 		}
@@ -134,8 +146,12 @@ public partial class OSLMessageAdapter : MessageAdapter, IKeySecretAdapter, IVal
 
 	private void Clear()
 	{
+		_publicStream?.Dispose();
+		_publicStream = null;
+		_privateStream?.Dispose();
+		_privateStream = null;
 		_symbols = null;
-		_subscriptions.Clear();
+		_candles.Clear();
 		_orders.Clear();
 		_transactions.Clear();
 	}
@@ -166,21 +182,50 @@ public partial class OSLMessageAdapter : MessageAdapter, IKeySecretAdapter, IVal
 		return item.Symbol;
 	}
 
-	private async ValueTask SubscribeAsync(ISubscriptionMessage request, Func<CancellationToken, ValueTask> poll, CancellationToken token)
+	private async ValueTask SubscribeAsync(ISubscriptionMessage request, SocketClient stream,
+		Func<StreamChannel[]> channels, Func<CancellationToken, ValueTask> snapshot,
+		Func<StreamChannel, JArray, CancellationToken, ValueTask> process, CancellationToken token)
 	{
 		if (!request.IsSubscribe)
 		{
-			_subscriptions.TryRemove(request.OriginalTransactionId, out _);
+			if (channels == null)
+				_candles.TryRemove(request.OriginalTransactionId, out _);
+			else if (stream != null)
+				await stream.UnsubscribeAsync(request.OriginalTransactionId, token);
+
 			await SendSubscriptionReplyAsync(request.TransactionId, token);
 			return;
 		}
 
-		await SendSubscriptionReplyAsync(request.TransactionId, token);
-		if (request.Count is not <= 0)
-			await poll(token);
+		var history = request.IsHistoryOnly();
+		if (history || channels == null)
+		{
+			await SendSubscriptionReplyAsync(request.TransactionId, token);
+			if (request.Count is not <= 0)
+				await snapshot(token);
 
-		if (!request.IsHistoryOnly())
-			_subscriptions[request.TransactionId] = poll;
+			if (!history)
+				_candles[request.TransactionId] = snapshot;
+		}
+		else
+		{
+			var args = channels();
+			if (stream == null)
+				throw new InvalidOperationException(LocalizedStrings.ConnectionNotOk);
+
+			var acknowledged = false;
+			await stream.SubscribeAsync(request.TransactionId, args, async ct =>
+			{
+				if (!acknowledged)
+				{
+					await SendSubscriptionReplyAsync(request.TransactionId, ct);
+					acknowledged = true;
+				}
+
+				if (snapshot != null)
+					await snapshot(ct);
+			}, process, token);
+		}
 
 		await SendSubscriptionResultAsync(request, token);
 	}
@@ -193,17 +238,24 @@ public partial class OSLMessageAdapter : MessageAdapter, IKeySecretAdapter, IVal
 
 		try
 		{
-			foreach (var pair in _subscriptions)
+			async ValueTask RunAsync(Func<CancellationToken, ValueTask> action)
 			{
 				try
 				{
-					await pair.Value(cancellationToken);
+					await action(cancellationToken);
 				}
 				catch (Exception ex) when (ex is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
 				{
 					await SendOutErrorAsync(ex, cancellationToken);
 				}
 			}
+
+			if (_publicStream is { } publicStream)
+				await RunAsync(publicStream.HeartbeatAsync);
+			if (_privateStream is { } privateStream)
+				await RunAsync(privateStream.HeartbeatAsync);
+			foreach (var pair in _candles)
+				await RunAsync(pair.Value);
 		}
 		finally
 		{

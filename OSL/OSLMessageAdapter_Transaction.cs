@@ -38,6 +38,7 @@ public partial class OSLMessageAdapter
 		if (regMsg.Volume <= 0 || (type == OrderTypes.Limit && regMsg.Price <= 0))
 			throw new ArgumentException("Expected a positive quantity and a positive limit price.", nameof(regMsg));
 
+		var clientId = regMsg.UserOrderId.IsEmpty() ? regMsg.TransactionId.ToString(CultureInfo.InvariantCulture) : regMsg.UserOrderId;
 		var request = new JObject
 		{
 			["symbol"] = symbol,
@@ -49,7 +50,7 @@ public partial class OSLMessageAdapter
 				_ => throw new ArgumentOutOfRangeException(nameof(regMsg)),
 			},
 			["quantity"] = regMsg.Volume.ToString(CultureInfo.InvariantCulture),
-			["newClientOrderId"] = regMsg.UserOrderId.IsEmpty() ? regMsg.TransactionId.ToString(CultureInfo.InvariantCulture) : regMsg.UserOrderId,
+			["newClientOrderId"] = clientId,
 			["newOrderRespType"] = "RESULT",
 		};
 
@@ -68,13 +69,25 @@ public partial class OSLMessageAdapter
 		else if (regMsg.PostOnly == true || regMsg.TimeInForce != null)
 			throw new NotSupportedException("OSL HK market orders do not accept time in force.");
 
-		var order = await _client.SendAsync<SpotOrder>(HttpMethod.Post, "/api/v5/order", request, Key, Secret, cancellationToken);
-		if (order.OrderId <= 0 || !symbol.EqualsIgnoreCase(order.Symbol))
-			throw new InvalidDataException("Invalid OSL HK order acknowledgement.");
+		var pending = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		if (!_pendingOrders.TryAdd((symbol, clientId), pending))
+			throw new InvalidOperationException("An OSL HK order with the same client identifier is pending.");
 
-		_orders[regMsg.TransactionId] = (symbol, order.OrderId);
-		_transactions[order.OrderId] = regMsg.TransactionId;
-		await SendOrderAsync(order, regMsg.TransactionId, cancellationToken);
+		try
+		{
+			var order = await _client.SendAsync<SpotOrder>(HttpMethod.Post, "/api/v5/order", request, Key, Secret, cancellationToken);
+			if (order.OrderId <= 0 || !symbol.EqualsIgnoreCase(order.Symbol))
+				throw new InvalidDataException("Invalid OSL HK order acknowledgement.");
+
+			_orders[regMsg.TransactionId] = (symbol, order.OrderId);
+			_transactions[order.OrderId] = regMsg.TransactionId;
+			await SendOrderAsync(order, regMsg.TransactionId, cancellationToken);
+		}
+		finally
+		{
+			_pendingOrders.TryRemove((symbol, clientId), out _);
+			pending.TrySetResult();
+		}
 	}
 
 	/// <inheritdoc />
@@ -152,8 +165,30 @@ public partial class OSLMessageAdapter
 	protected override ValueTask PortfolioLookupAsync(PortfolioLookupMessage lookupMsg, CancellationToken cancellationToken)
 	{
 		var previous = new Dictionary<string, Balance>();
+		async ValueTask PublishAsync(Balance asset, CancellationToken token)
+		{
+			if ((previous.TryGetValue(asset.Asset, out var old) && (old == asset || old.UpdateTime > asset.UpdateTime)) ||
+				(lookupMsg.SecurityId is SecurityId id && !id.SecurityCode.IsEmpty() && id != ToSecurityId(asset.Asset)))
+				return;
+
+			await SendOutMessageAsync(new PositionChangeMessage
+			{
+				PortfolioName = Portfolio,
+				SecurityId = ToSecurityId(asset.Asset),
+				ServerTime = Time(asset.UpdateTime),
+				OriginalTransactionId = lookupMsg.TransactionId,
+			}
+			.TryAdd(PositionChangeTypes.CurrentValue, asset.Available, true)
+			.TryAdd(PositionChangeTypes.BlockedValue, asset.Total - asset.Available, true), token);
+			previous[asset.Asset] = asset;
+		}
+
 		var announced = false;
-		return SubscribeAsync(lookupMsg, async token =>
+		return SubscribeAsync(lookupMsg, _privateStream, () =>
+		{
+			ValidateAccount(lookupMsg.PortfolioName);
+			return [new(StreamChannel.Assets, "default")];
+		}, async token =>
 		{
 			ValidateAccount(lookupMsg.PortfolioName);
 			var assets = await QueryAsync<Balance[]>("user/balance", token);
@@ -169,21 +204,14 @@ public partial class OSLMessageAdapter
 			}
 
 			foreach (var asset in assets)
+				await PublishAsync(asset, token);
+		}, async (_, rows, token) =>
+		{
+			foreach (var row in rows)
 			{
-				if (previous.GetValueOrDefault(asset.Asset) == asset ||
-					(lookupMsg.SecurityId is SecurityId id && !id.SecurityCode.IsEmpty() && id != ToSecurityId(asset.Asset)))
-					continue;
-
-				await SendOutMessageAsync(new PositionChangeMessage
-				{
-					PortfolioName = Portfolio,
-					SecurityId = ToSecurityId(asset.Asset),
-					ServerTime = Time(asset.UpdateTime),
-					OriginalTransactionId = lookupMsg.TransactionId,
-				}
-				.TryAdd(PositionChangeTypes.CurrentValue, asset.Available, true)
-				.TryAdd(PositionChangeTypes.BlockedValue, asset.Total - asset.Available, true), token);
-				previous[asset.Asset] = asset;
+				var available = (decimal)row["available"];
+				var total = available + (decimal)row["frozen"] + (decimal)row["locked"];
+				await PublishAsync(new((string)row["coin"], total, available, (long)row["uTime"]), token);
 			}
 		}, cancellationToken);
 	}
@@ -212,12 +240,82 @@ public partial class OSLMessageAdapter
 	{
 		var orders = new Dictionary<long, SpotOrder>();
 		var fills = new Dictionary<long, DateTime>();
-		DateTime? since = statusMsg.From;
-		return SubscribeAsync(statusMsg, async token =>
+		var orderId = statusMsg.OrderId?.ToString(CultureInfo.InvariantCulture) ?? statusMsg.OrderStringId;
+		var symbol = statusMsg.IsSubscribe && !statusMsg.SecurityId.SecurityCode.IsEmpty() ? Symbol(statusMsg.SecurityId) : null;
+		var since = statusMsg.From;
+		var nextCleanup = CurrentTime.AddMinutes(1);
+		var skip = statusMsg.Skip ?? 0;
+		var left = statusMsg.Count ?? long.MaxValue;
+
+		bool Matches(string code, string side, long id) =>
+			(orderId.IsEmpty() || orderId == id.ToString(CultureInfo.InvariantCulture)) &&
+			(symbol == null || symbol == code) &&
+			(statusMsg.SecurityIds.Length == 0 || statusMsg.SecurityIds.Contains(ToSecurityId(code))) &&
+			(statusMsg.Side == null || statusMsg.Side == Side(side));
+
+		StreamChannel[] Channels()
 		{
 			ValidateAccount(statusMsg.PortfolioName);
-			var symbol = statusMsg.SecurityId.SecurityCode.IsEmpty() ? null : Symbol(statusMsg.SecurityId);
-			var orderId = statusMsg.OrderId?.ToString(CultureInfo.InvariantCulture) ?? statusMsg.OrderStringId;
+			IEnumerable<string> pairs = symbol == null ? Symbols.Keys : [symbol];
+			if (statusMsg.SecurityIds.Length != 0)
+				pairs = pairs.Intersect(statusMsg.SecurityIds.Select(Symbol));
+
+			return [.. pairs.Select(s => new StreamChannel(StreamChannel.Orders, s)), new(StreamChannel.Fills, "default")];
+		}
+
+		async ValueTask PublishOrderAsync(SpotOrder order, CancellationToken token)
+		{
+			if (!Matches(order.Symbol, order.Side, order.OrderId) || left <= 0)
+				return;
+
+			if (orders.TryGetValue(order.OrderId, out var old) &&
+				(old.UpdateTime > order.UpdateTime || old.UpdateTime == order.UpdateTime &&
+					State(old) == State(order) && old.ExecutedQty == order.ExecutedQty))
+				return;
+
+			if (skip-- <= 0 && (statusMsg.States.Length == 0 || statusMsg.States.Contains(State(order))))
+			{
+				await SendOrderAsync(order, statusMsg.TransactionId, token);
+				left--;
+			}
+
+			orders[order.OrderId] = order;
+		}
+
+		async ValueTask PublishFillAsync(Fill fill, DateTime seen, CancellationToken token)
+		{
+			if (!Matches(fill.Symbol, fill.Side, fill.OrderId))
+				return;
+
+			if (fills.ContainsKey(fill.TradeId))
+			{
+				fills[fill.TradeId] = seen;
+				return;
+			}
+
+			await SendOutMessageAsync(new ExecutionMessage
+			{
+				DataTypeEx = DataType.Transactions,
+				TransactionId = _transactions.GetValueOrDefault(fill.OrderId),
+				OriginalTransactionId = statusMsg.TransactionId,
+				PortfolioName = Portfolio,
+				SecurityId = ToSecurityId(fill.Symbol),
+				ServerTime = Time(fill.TransactTime),
+				OrderId = fill.OrderId,
+				TradeId = fill.TradeId,
+				Side = Side(fill.Side),
+				TradePrice = fill.Price,
+				TradeVolume = fill.Qty,
+				Commission = -fill.TransactFee,
+				CommissionCurrency = fill.FeeAsset,
+				IsMarketMaker = fill.IsMaker,
+			}, token);
+			fills.Add(fill.TradeId, seen);
+		}
+
+		async ValueTask SnapshotAsync(CancellationToken token)
+		{
+			ValidateAccount(statusMsg.PortfolioName);
 			var filter = symbol == null ? "" : $"&symbol={symbol}";
 			if (!orderId.IsEmpty())
 				filter += $"&orderId={Uri.EscapeDataString(orderId)}";
@@ -240,70 +338,50 @@ public partial class OSLMessageAdapter
 					history.Add(await QueryAsync<SpotOrder>($"order?symbol={old.Symbol}&orderId={old.OrderId}", token));
 			}
 
-			bool Matches(string code, string side, long id) =>
-				(orderId.IsEmpty() || orderId == id.ToString(CultureInfo.InvariantCulture)) &&
-				(symbol == null || symbol == code) &&
-				(statusMsg.SecurityIds.Length == 0 || statusMsg.SecurityIds.Contains(ToSecurityId(code))) &&
-				(statusMsg.Side == null || statusMsg.Side == Side(side));
-
-			var updates = history.Where(o => Matches(o.Symbol, o.Side, o.OrderId))
-				.GroupBy(o => o.OrderId).Select(g => g.MaxBy(o => o.UpdateTime)).OrderBy(o => o.UpdateTime);
-			var skip = statusMsg.Skip ?? 0;
-			var left = statusMsg.Count ?? long.MaxValue;
+			var updates = history.GroupBy(o => o.OrderId).Select(g => g.MaxBy(o => o.UpdateTime)).OrderBy(o => o.UpdateTime);
 			foreach (var order in updates)
-			{
-				if (order == orders.GetValueOrDefault(order.OrderId) || skip-- > 0)
-					continue;
-
-				if (statusMsg.States.Length == 0 || statusMsg.States.Contains(State(order)))
-				{
-					if (left-- <= 0)
-						break;
-					await SendOrderAsync(order, statusMsg.TransactionId, token);
-				}
-
-				orders[order.OrderId] = order;
-			}
+				await PublishOrderAsync(order, token);
 
 			var trades = await PagesAsync<Fill>($"trades?{range}", t => t.Id, token);
 			foreach (var fill in trades.OrderBy(t => t.TransactTime))
+				await PublishFillAsync(fill, until, token);
+
+			since = until.AddMinutes(-1);
+		}
+
+		return SubscribeAsync(statusMsg, _privateStream, Channels, SnapshotAsync, async (channel, rows, token) =>
+		{
+			if (CurrentTime >= nextCleanup)
 			{
-				if (!Matches(fill.Symbol, fill.Side, fill.OrderId))
-					continue;
-
-				if (fills.ContainsKey(fill.TradeId))
-				{
-					fills[fill.TradeId] = until;
-					continue;
-				}
-
-				await SendOutMessageAsync(new ExecutionMessage
-				{
-					DataTypeEx = DataType.Transactions,
-					TransactionId = _transactions.GetValueOrDefault(fill.OrderId),
-					OriginalTransactionId = statusMsg.TransactionId,
-					PortfolioName = Portfolio,
-					SecurityId = ToSecurityId(fill.Symbol),
-					ServerTime = Time(fill.TransactTime),
-					OrderId = fill.OrderId,
-					TradeId = fill.TradeId,
-					Side = Side(fill.Side),
-					TradePrice = fill.Price,
-					TradeVolume = fill.Qty,
-					Commission = -fill.TransactFee,
-					CommissionCurrency = fill.FeeAsset,
-					IsMarketMaker = fill.IsMaker,
-				}, token);
-				fills.Add(fill.TradeId, until);
+				since = CurrentTime.AddMinutes(-1);
+				var cutoff = Milliseconds(since.Value);
+				foreach (var pair in fills.Where(p => p.Value < since.Value).ToArray())
+					fills.Remove(pair.Key);
+				foreach (var pair in orders.Where(p => p.Value.UpdateTime < cutoff && State(p.Value) != OrderStates.Active).ToArray())
+					orders.Remove(pair.Key);
+				nextCleanup = CurrentTime.AddMinutes(1);
 			}
 
-			// Overlap consecutive snapshots to tolerate delayed reporting.
-			since = until.AddMinutes(-1);
-			var cutoff = Milliseconds(since.Value);
-			foreach (var pair in fills.Where(p => p.Value < since.Value).ToArray())
-				fills.Remove(pair.Key);
-			foreach (var pair in orders.Where(p => p.Value.UpdateTime < cutoff && State(p.Value) != OrderStates.Active).ToArray())
-				orders.Remove(pair.Key);
+			foreach (var row in rows)
+			{
+				// The exchange can push an execution before the placement response assigns its order ID.
+				var pair = channel.Name == StreamChannel.Fills ? (string)row["symbol"] : channel.Symbol;
+				if (_pendingOrders.TryGetValue((pair, (string)row["clientOid"]), out var pending))
+					await pending.Task.WaitAsync(token);
+
+				if (channel.Name == StreamChannel.Fills)
+				{
+					await PublishFillAsync(Fill.FromStream(row), CurrentTime, token);
+				}
+				else
+				{
+					var order = SpotOrder.FromStream(row);
+					if (order.Symbol != channel.Symbol)
+						throw new InvalidDataException("Mismatched OSL HK order symbol.");
+
+					await PublishOrderAsync(order, token);
+				}
+			}
 		}, cancellationToken);
 	}
 }
