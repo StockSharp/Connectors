@@ -1,18 +1,29 @@
-# OSL Global コネクター
+# OSL コネクタ
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md)
 
-**OSL Global で現物注文時の気配と実際の約定価格を照合できます。**
+**OSL Hong Kong ProTrade で BTC/USD の板を開きます。**
 
 :::cards
-### リアルタイム気配
+### 公開市場データ
 
-**Terminal** の同じ行に最良売買気配と直近の約定値を表示し、取引が活発になるとどの値が先に動くか確認します。
+**OSL** を選択します。公開データのみの場合はキーの両欄を空にします。`BTCUSD@OSL` を検索して板を開きます。
 
-### 板の厚み
+OSL Hong Kong は `OSL` で現物の気配値、板のスナップショット、直近の約定、過去のローソク足を提供します。コネクタは REST API を定期的に照会します。取引が集中すると、照会の間に発生した一部の約定が含まれない場合があります。
 
-**Terminal** で板と歩み値を並べ、希望価格でどの程度の頻度で約定しているかを確認します。
+### API の利用権限
 
-### 約定を振り返る
+一般の個人投資家には OSL の取引 API の利用権限が付与されません。公開相場と `retailAvailable` は銘柄に関する情報です。注文前に口座の API 利用権限を OSL にご確認ください。
 
-約定価格と発注時の気配値を比較します。同じ時刻に成立した他の取引も歩み値で確認できます。
+- **PI** (`IsProfessional`) - プロ投資家の口座に限り有効にします。銘柄の判定に `retailAvailable` の代わりに `piAvailable` を使います。取引権限は付与されません。
+
+### 注文とプロファイル
+
+残高、注文、自分の約定の照会には OSL Hong Kong 発行の API キーが必要です。指値注文と成行注文には `SPOT_TRADE` 権限が必要です。数量は基軸資産の単位で指定します。
+
+OSL Global のプロファイルを読み込むと、ID は保持され、キーの両欄は空になります。口座の操作には OSL Hong Kong のキーを入力してください。
+
+- `Key` - API キー。
+- `Secret` - API シークレット。
 :::
+
+[OSL HK API](https://osl.com/reference/introduction) · [REST v5](https://osl.com/reference/rest-v5-open-api) · [SPOT_TRADE](https://osl.com/reference/post_api-v5-order)

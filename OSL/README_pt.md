@@ -1,18 +1,29 @@
-# Conector OSL Global
+# Conector OSL
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [日本語](README_ja.md)
 
-**Compare as cotações da OSL Global no envio da ordem à vista com os preços de execução.**
+**Abra o livro de ofertas de BTC/USD no OSL Hong Kong ProTrade.**
 
 :::cards
-### Cotações ao vivo
+### Dados públicos
 
-Exiba a melhor compra, a melhor venda e o último negócio na mesma linha do **Terminal**. Veja qual preço muda primeiro quando o mercado acelera.
+Selecione **OSL**. Para dados públicos, deixe os dois campos de chaves vazios. Procure `BTCUSD@OSL` e abra o livro de ofertas.
 
-### Profundidade do livro
+A OSL Hong Kong fornece cotações à vista, instantâneos do livro, negócios recentes e velas históricas em `OSL`. O conector consulta a API REST periodicamente. Em períodos de alta atividade, alguns negócios podem ficar fora dos instantâneos.
 
-Abra no **Terminal** o livro ao lado da lista de negócios. Veja com que frequência ocorrem negócios no preço desejado.
+### Acesso à API
 
-### Confira a execução
+A OSL não concede acesso à API de negociação a clientes de varejo comuns. Os dados públicos e o indicador `retailAvailable` referem-se ao instrumento. Confirme a permissão da sua conta com a OSL antes de enviar ordens.
 
-Compare seus negócios com as cotações no momento do envio. Veja também as demais negociações daquele instante.
+- **PI** (`IsProfessional`) - Ative apenas para uma conta de investidor profissional. Os instrumentos serão filtrados por `piAvailable` em vez de `retailAvailable`. A opção não concede permissão para negociar.
+
+### Ordens e perfis
+
+Para saldos, ordens e execuções próprias, use uma chave de API da OSL Hong Kong. Ordens limitadas e a mercado exigem `SPOT_TRADE`. Indique a quantidade em unidades do ativo base.
+
+Ao carregar um perfil da OSL Global, o conector mantém o ID do perfil e deixa os dois campos de chaves vazios. Para acessar a conta, insira as chaves da OSL Hong Kong.
+
+- `Key` - chave da API.
+- `Secret` - segredo da API.
 :::
+
+[OSL HK API](https://osl.com/reference/introduction) · [REST v5](https://osl.com/reference/rest-v5-open-api) · [SPOT_TRADE](https://osl.com/reference/post_api-v5-order)

@@ -1,4 +1,4 @@
-namespace StockSharp.OSLHK.Native;
+namespace StockSharp.OSL.Native;
 
 sealed class RestClient(HttpMessageHandler handler) : IDisposable
 {
@@ -30,7 +30,7 @@ sealed class RestClient(HttpMessageHandler handler) : IDisposable
 
 		if (key != null)
 		{
-			var expires = DateTimeOffset.UtcNow.AddSeconds(15).ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture);
+			var expires = ((long)DateTime.UtcNow.AddSeconds(15).ToUnix()).ToString(CultureInfo.InvariantCulture);
 			var data = Encoding.UTF8.GetBytes($"{method.Method}{path}{expires}{json}");
 			var bytes = Convert.FromBase64String(secret.UnSecure());
 			try
@@ -77,23 +77,3 @@ sealed class RestClient(HttpMessageHandler handler) : IDisposable
 
 	public void Dispose() => _client.Dispose();
 }
-
-sealed record Instrument(string Symbol, string BaseAsset, string QuoteAsset, string Status, bool RetailAvailable,
-	bool PiAvailable, decimal? TickSize, decimal? StepSize, decimal? MinQuantity, decimal? LimitMaxQuantity);
-
-sealed record Ticker(string Symbol, decimal? Bid, decimal? Ask, decimal? LastPrice, decimal? BaseVolume,
-	decimal? QuoteVolume, decimal? High, decimal? Low);
-
-sealed record Book(string Symbol, long LastUpdateId, decimal[][] Bids, decimal[][] Asks);
-
-sealed record PublicTrade(long TrdMatchId, string Symbol, string Side, decimal Price, decimal Size, DateTime TransactTime);
-
-sealed record Balance(string Asset, decimal Total, decimal Available, long UpdateTime);
-
-// Placement and cancellation use type/origQty. Queries return orderType/quantity.
-sealed record SpotOrder(long Id, long OrderId, string ClientOrderId, string Symbol, string Side,
-	string Type, string OrderType, string TimeInForce, decimal? Price, decimal? AvgPrice,
-	decimal? OrigQty, decimal? Quantity, decimal ExecutedQty, string Status, string RejectReason, long UpdateTime);
-
-sealed record Fill(long Id, long TradeId, long OrderId, string Symbol, string Side, decimal Qty,
-	decimal Price, string FeeAsset, decimal? TransactFee, bool Maker, long TransactTime);

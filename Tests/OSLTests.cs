@@ -11,6 +11,7 @@ using System.Threading;
 using System.Threading.Tasks;
 
 using Ecng.Common;
+using Ecng.Serialization;
 using Ecng.UnitTesting;
 
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -18,13 +19,14 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Newtonsoft.Json.Linq;
 
 using StockSharp.Messages;
-using StockSharp.OSLHK;
+using StockSharp.OSL;
 
+/// <summary>Exercises OSL ProTrade requests without contacting a private account.</summary>
 [TestClass]
 [CLSCompliant(false)]
-public class OSLHKTests : BaseTestClass
+public class OSLTests : BaseTestClass
 {
-	private static readonly SecurityId _btc = new() { SecurityCode = "BTCUSD", BoardCode = "OSLHK" };
+	private static readonly SecurityId _btc = new() { SecurityCode = "BTCUSD", BoardCode = "OSL" };
 
 	private sealed class Exchange : HttpMessageHandler
 	{
@@ -60,7 +62,7 @@ public class OSLHKTests : BaseTestClass
 			var expected = Convert.ToBase64String(HMACSHA512.HashData(new byte[] { 1, 2, 3 }, bytes));
 			if (request.Headers.GetValues("api-key").Single() != "test" ||
 				request.Headers.GetValues("api-signature").Single() != expected ||
-				Math.Abs(long.Parse(expires) - DateTimeOffset.UtcNow.ToUnixTimeSeconds() - 15) > 3)
+				Math.Abs(long.Parse(expires) - (long)DateTime.UtcNow.ToUnix() - 15) > 3)
 				throw new InvalidOperationException("Invalid signed request.");
 
 			if (Reject)
@@ -86,7 +88,7 @@ public class OSLHKTests : BaseTestClass
 	private sealed class Session : IDisposable
 	{
 		public readonly Exchange Venue = new();
-		public readonly OSLHKMessageAdapter Adapter;
+		public readonly OSLMessageAdapter Adapter;
 		public readonly List<Message> Output = [];
 
 		public Session(bool credentials = true)
@@ -118,6 +120,22 @@ public class OSLHKTests : BaseTestClass
 		UserOrderId = "c1",
 	};
 
+	/// <summary>Reloading a Global profile never sends its credentials to ProTrade.</summary>
+	[TestMethod]
+	public async Task GlobalProfileOnlyMakesPublicRequests()
+	{
+		using var s = new Session(false);
+		var profile = await s.Adapter.SaveAsync(CancellationToken);
+		profile.Set("Key", "test".Secure()).Set("Secret", "AQID".Secure());
+		await s.Adapter.LoadAsync(profile, CancellationToken);
+		await s.Adapter.SendInMessageAsync(new ConnectMessage(), CancellationToken);
+		await s.Adapter.SendInMessageAsync(new SecurityLookupMessage { TransactionId = 12 }, CancellationToken);
+		AreEqual(_btc, s.Output.OfType<SecurityMessage>().Single().SecurityId);
+		await s.Adapter.SendInMessageAsync(Buy(), CancellationToken);
+		IsNotNull(s.Output.OfType<ExecutionMessage>().Single().Error);
+		AreEqual("/api/v5/symbols", s.Venue.Requests.Single().Path);
+	}
+
 	[TestMethod]
 	[DataRow(false, 1)]
 	[DataRow(true, 2)]
@@ -130,7 +148,7 @@ public class OSLHKTests : BaseTestClass
 		var securities = s.Output.OfType<SecurityMessage>().ToArray();
 		AreEqual(count, securities.Length);
 		AreEqual(0.1m, securities.Single(x => x.SecurityId == _btc).PriceStep);
-		IsTrue(securities.All(x => x.SecurityId.BoardCode == "OSLHK" && x.SecurityId.SecurityCode != "OLDUSD"));
+		IsTrue(securities.All(x => x.SecurityId.BoardCode == "OSL" && x.SecurityId.SecurityCode != "OLDUSD"));
 		await s.Adapter.SendInMessageAsync(Buy(), CancellationToken);
 		IsTrue(s.Venue.Requests.All(x => x.Path == "/api/v5/symbols"));
 		IsTrue(s.Output.OfType<ExecutionMessage>().Any(x => x.Error != null));
@@ -182,9 +200,9 @@ public class OSLHKTests : BaseTestClass
 	}
 
 	[TestMethod]
-	[DataRow("BTCUSD", "OSL")]
-	[DataRow("ETHUSD", "OSLHK")]
-	[DataRow("OLDUSD", "OSLHK")]
+	[DataRow("BTCUSD", "OTHER")]
+	[DataRow("ETHUSD", "OSL")]
+	[DataRow("OLDUSD", "OSL")]
 	public async Task RejectUnavailableSymbolBeforeSending(string code, string board)
 	{
 		using var s = new Session();
@@ -214,6 +232,8 @@ public class OSLHKTests : BaseTestClass
 		await s.Adapter.SendInMessageAsync(new ConnectMessage(), CancellationToken);
 		await s.Adapter.SendInMessageAsync(new PortfolioLookupMessage { TransactionId = 40, IsSubscribe = true }, CancellationToken);
 		var balance = s.Output.OfType<PositionChangeMessage>().Single();
+		AreEqual("OSL_" + s.Adapter.Key.ToId(), balance.PortfolioName);
+		AreEqual("OSL", balance.SecurityId.BoardCode);
 		AreEqual(2.2m, balance.Changes[PositionChangeTypes.CurrentValue]);
 		AreEqual(1.3m, balance.Changes[PositionChangeTypes.BlockedValue]);
 		await s.Adapter.SendInMessageAsync(Buy(), CancellationToken);

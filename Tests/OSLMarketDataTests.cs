@@ -1,8 +1,8 @@
 namespace StockSharp.Connectors.Tests;
 
 using System;
+using System.Net;
 using System.Net.Http;
-using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -16,18 +16,24 @@ using StockSharp.Messages;
 using StockSharp.OSL;
 
 /// <summary>
-/// OSL publishes market data without credentials.
+/// Checks ProTrade HKD data, historical candles and the exact book returned by the exchange.
 /// </summary>
 [TestClass]
 public class OSLMarketDataTests : LiveMarketDataTestBase
 {
+	private BookHandler _handler;
+
 	/// <inheritdoc />
-	protected override MessageAdapter CreateAdapter() => new OSLMessageAdapter(new IncrementalIdGenerator());
+	protected override MessageAdapter CreateAdapter()
+	{
+		_handler = new(TestSecurityId.SecurityCode) { AllowAutoRedirect = false };
+		return new OSLMessageAdapter(new IncrementalIdGenerator(), _handler);
+	}
 
 	/// <inheritdoc />
 	protected override SecurityId TestSecurityId => new()
 	{
-		SecurityCode = "POLUSD",
+		SecurityCode = "BTCHKD",
 		BoardCode = BoardCodes.OSL,
 	};
 
@@ -38,7 +44,6 @@ public class OSLMarketDataTests : LiveMarketDataTestBase
 	[Timeout(120000, CooperativeCancellation = true)]
 	public override Task Candles() => RunAsync(async harness =>
 	{
-		// OSL Global ended POL/USD trading on 31 December 2026 at 08:00 UTC.
 		var end = new DateTime(2026, 12, 31, 8, 0, 0, DateTimeKind.Utc);
 		var from = end - CandleTimeFrame.Multiply(CandlesDepth);
 		var result = await harness.SubscribeAsync<TimeFrameCandleMessage>(
@@ -56,15 +61,18 @@ public class OSLMarketDataTests : LiveMarketDataTestBase
 		AreEqual(CandleStates.Finished, candle.State);
 	});
 
-	// Capture the exact REST snapshot consumed by the adapter. A second request could see a different book.
+	// Capture the REST snapshot used by the adapter. A second request may see different levels.
 	private sealed class BookHandler(string symbol) : HttpClientHandler
 	{
 		public JObject Snapshot { get; private set; }
 
 		protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
 		{
-			var endpoint = $"https://api.osl.com/openapi/v1/spot/market/orderbook?symbol={symbol}&limit=15";
-			if (request.Method != HttpMethod.Get || request.RequestUri.AbsoluteUri != endpoint)
+			var endpoint = $"https://trade-hk.osl.com/api/v5/order/depth?symbol={symbol}&limit=15";
+			if (request.RequestUri.AbsoluteUri != endpoint)
+				return await base.SendAsync(request, cancellationToken);
+
+			if (request.Method != HttpMethod.Get)
 				throw new InvalidOperationException($"Unexpected OSL request: {request.Method} {request.RequestUri}.");
 
 			var response = await base.SendAsync(request, cancellationToken);
@@ -92,41 +100,50 @@ public class OSLMarketDataTests : LiveMarketDataTestBase
 	[Timeout(120000, CooperativeCancellation = true)]
 	public override Task OrderBook() => RunAsync(async harness =>
 	{
-		var rest = typeof(OSLMessageAdapter).GetField("_restClient", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(harness.Adapter);
-		var handler = new BookHandler(TestSecurityId.SecurityCode);
-		var client = new HttpClient(handler);
-		client.DefaultRequestHeaders.UserAgent.ParseAdd("StockSharp-OSL-Connector/1.0");
-		HistoryHttpHandler.ReplaceClient(rest, client, "_http");
-
 		var result = await harness.SubscribeAsync<QuoteChangeMessage>(
 			DataType.MarketDepth, TestSecurityId, message => message.MaxDepth = 15,
 			null, DataTimeout, CancellationToken);
 
 		CheckData(result, "order book snapshot");
-		IsNotNull(handler.Snapshot);
-		AreEqual("00000", (string)handler.Snapshot["code"]);
-		CheckSnapshot((JObject)handler.Snapshot["data"], result.Data, result.TransactionId);
+		IsNotNull(_handler.Snapshot);
+		IsTrue(result.Data.Bids.Length > 0);
+		IsTrue(result.Data.Asks.Length > 0);
+		CheckSnapshot(_handler.Snapshot, result.Data, result.TransactionId);
 	});
 
+	/// <summary>Both populated and empty snapshots must preserve the identity and all levels.</summary>
+	/// <param name="populated">Whether the exchange supplied both sides.</param>
 	[TestMethod]
+	[DataRow(true)]
+	[DataRow(false)]
 	[Timeout(10000, CooperativeCancellation = true)]
-	public async Task PopulatedOrderBookPreservesBothSides()
+	public async Task OrderBookPreservesBothSides(bool populated)
 	{
-		var snapshot = JObject.Parse("""
-			{"ts":"1798704000123","bids":[["0.321","7.2"],["0.320","15"]],"asks":[["0.322","5"],["0.325","9.4"]]}
-			""");
-		await using var harness = new MarketDataTestHarness(CreateAdapter());
-		var reader = harness.CreateReader();
-		var send = typeof(OSLMessageAdapter).GetMethod("SendBookAsync", BindingFlags.Instance | BindingFlags.NonPublic);
-		var book = snapshot.ToObject(send.GetParameters()[1].ParameterType);
-		await (ValueTask)send.Invoke(harness.Adapter, [TestSecurityId.SecurityCode, book, 15, 42L, CancellationToken]);
+		var snapshot = populated
+			? """{"symbol":"BTCHKD","lastUpdateId":53,"bids":[["0.321","7.2"],["0.320","15"]],"asks":[["0.322","5"],["0.325","9.4"]]}"""
+			: """{"symbol":"BTCHKD","lastUpdateId":54,"bids":[],"asks":[]}""";
+		var handler = new HistoryHttpHandler(request => new HttpResponseMessage(HttpStatusCode.OK)
+		{
+			Content = new StringContent(request.RequestUri.PathAndQuery switch
+			{
+				"/api/v5/symbols" => """[{"symbol":"BTCHKD","status":"1","retailAvailable":true}]""",
+				"/api/v5/order/depth?symbol=BTCHKD&limit=15" => snapshot,
+				_ => throw new InvalidOperationException(request.RequestUri.PathAndQuery),
+			}),
+		});
+		await using var harness = new MarketDataTestHarness(new OSLMessageAdapter(new IncrementalIdGenerator(), handler));
+		await harness.ConnectAsync(TimeSpan.FromSeconds(3), CancellationToken);
+		var result = await harness.SubscribeAsync<QuoteChangeMessage>(
+			DataType.MarketDepth, TestSecurityId, message => message.MaxDepth = 15,
+			null, TimeSpan.FromSeconds(3), CancellationToken);
 
-		var message = await reader.WaitAsync<QuoteChangeMessage>(null, TimeSpan.FromSeconds(5), CancellationToken);
-		AreEqual(2, message.Bids.Length);
-		AreEqual(2, message.Asks.Length);
-		CheckSnapshot(snapshot, message, 42);
+		CheckData(result, "order book snapshot");
+		AreEqual(populated ? 2 : 0, result.Data.Bids.Length);
+		AreEqual(populated ? 2 : 0, result.Data.Asks.Length);
+		CheckSnapshot(JObject.Parse(snapshot), result.Data, result.TransactionId);
 	}
 
+	/// <summary>Rejects mismatched book contents or instrument identity.</summary>
 	[TestMethod]
 	public void EmptyBookRequiresAnEmptySnapshotForTheRequestedSymbol()
 	{
@@ -139,8 +156,8 @@ public class OSLMarketDataTests : LiveMarketDataTestBase
 			Bids = [],
 			Asks = [],
 		};
-		var empty = JObject.Parse("""{"ts":"0","bids":[],"asks":[]}""");
-		var populated = JObject.Parse("""{"ts":"0","bids":[["0.321","7.2"]],"asks":[]}""");
+		var empty = JObject.Parse("""{"symbol":"BTCHKD","lastUpdateId":53,"bids":[],"asks":[]}""");
+		var populated = JObject.Parse("""{"symbol":"BTCHKD","lastUpdateId":53,"bids":[["0.321","7.2"]],"asks":[]}""");
 
 		CheckSnapshot(empty, book, 42);
 		Throws<AssertFailedException>(() => CheckSnapshot(populated, book, 42));
@@ -155,10 +172,8 @@ public class OSLMarketDataTests : LiveMarketDataTestBase
 		AreEqual(QuoteChangeStates.SnapshotComplete, book.State);
 		var last = ResetTimeOrder();
 		Validate(book, TestSecurityId, DateTime.UnixEpoch, DateTime.UtcNow, ref last);
-		var timestamp = (long)snapshot["ts"];
-		IsTrue(timestamp >= 0);
-		if (timestamp > 0)
-			AreEqual(timestamp.FromUnix(false), book.ServerTime);
+		AreEqual(TestSecurityId.SecurityCode, (string)snapshot["symbol"]);
+		IsTrue((long)snapshot["lastUpdateId"] > 0);
 
 		CheckLevels((JArray)snapshot["bids"], book.Bids);
 		CheckLevels((JArray)snapshot["asks"], book.Asks);

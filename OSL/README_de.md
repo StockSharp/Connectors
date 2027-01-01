@@ -1,18 +1,29 @@
-# OSL Global-Konnektor
+# OSL-Konnektor
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Vergleichen Sie bei OSL Global die Spotkurse bei Orderaufgabe mit den Ausführungspreisen.**
+**Öffnen Sie das BTC/USD-Orderbuch von OSL Hong Kong ProTrade.**
 
 :::cards
-### Live-Kurse
+### Öffentliche Marktdaten
 
-Zeigen Sie besten Geld- und Briefkurs sowie letzten Abschluss in einer Zeile im **Terminal**. Welcher Kurs ändert sich bei steigender Aktivität zuerst?
+Wählen Sie **OSL**. Lassen Sie für öffentliche Kurse beide Schlüsselfelder leer. Suchen Sie `BTCUSD@OSL` und öffnen Sie das Orderbuch.
 
-### Tiefe im Orderbuch
+OSL Hong Kong liefert Spotkurse, Orderbuchaufnahmen, die letzten Abschlüsse und historische Kerzen für `OSL`. Der Konnektor fragt die REST-API regelmäßig ab. Bei hoher Aktivität können Abschlüsse zwischen zwei Abfragen fehlen.
 
-Öffnen Sie in **Terminal** das Orderbuch neben der Handelsliste. Wie oft wird zu Ihrem Wunschkurs gehandelt?
+### API-Zugang
 
-### Ausführung prüfen
+OSL gewährt gewöhnlichen Privatanlegern keinen Zugang zur Handels-API. Öffentliche Kurse und das Merkmal `retailAvailable` beziehen sich auf das Instrument. Klären Sie die Berechtigung Ihres Kontos vor dem Handel mit OSL.
 
-Vergleichen Sie die Abschlüsse mit den Kursen bei der Orderaufgabe. Die Handelsliste zeigt die anderen Trades zu diesem Zeitpunkt.
+- **PI** (`IsProfessional`) - Nur für professionelle Anleger aktivieren. Dann werden Instrumente nach `piAvailable` statt `retailAvailable` ausgewählt. Die Handelsberechtigung erteilt die Börse.
+
+### Aufträge und Profile
+
+Für Guthaben, Aufträge und eigene Abschlüsse benötigen Sie einen API-Schlüssel von OSL Hong Kong. Limit- und Marktaufträge erfordern `SPOT_TRADE`. Geben Sie die Menge in der Basiswährung an.
+
+Beim Laden eines OSL Global-Profils bleibt die Profil-ID erhalten. Beide Schlüsselfelder bleiben leer. Geben Sie für den Kontozugriff die Schlüssel von OSL Hong Kong ein.
+
+- `Key` - API-Schlüssel.
+- `Secret` - Geheimer API-Schlüssel.
 :::
+
+[OSL HK API](https://osl.com/reference/introduction) · [REST v5](https://osl.com/reference/rest-v5-open-api) · [SPOT_TRADE](https://osl.com/reference/post_api-v5-order)

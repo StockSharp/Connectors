@@ -1,125 +1,71 @@
 namespace StockSharp.OSL;
 
-using Nito.AsyncEx;
-
-public partial class OSLMessageAdapter
+/// <summary>
+/// Spot market data and order entry for OSL Hong Kong.
+/// </summary>
+[MediaIcon(Media.MediaNames.osl)]
+[Doc("topics/api/connectors/crypto_exchanges/osl.html")]
+[Display(ResourceType = typeof(LocalizedStrings), Name = LocalizedStrings.OSLKey,
+	Description = LocalizedStrings.CryptoConnectorKey, GroupName = LocalizedStrings.CryptocurrencyKey)]
+[MessageAdapterCategory(MessageAdapterCategories.Crypto | MessageAdapterCategories.RealTime |
+	MessageAdapterCategories.Ticks | MessageAdapterCategories.MarketDepth | MessageAdapterCategories.Level1 |
+	MessageAdapterCategories.Candles | MessageAdapterCategories.History | MessageAdapterCategories.Transactions)]
+public partial class OSLMessageAdapter : MessageAdapter, IKeySecretAdapter, IValidatableObject
 {
-	private class MarketSubscription
-	{
-		public string Symbol { get; init; }
-	}
+	private const string _keySetting = "ProTradeKey";
+	private const string _secretSetting = "ProTradeSecret";
 
-	private sealed class DepthSubscription : MarketSubscription
-	{
-		public int Depth { get; init; }
-	}
-
-	private sealed class CandleSubscription : MarketSubscription
-	{
-		public TimeSpan TimeFrame { get; init; }
-	}
-
-	private sealed class OrderSubscription
-	{
-		public string OrderId { get; init; }
-		public string ClientOrderId { get; init; }
-		public string Symbol { get; init; }
-		public Sides? Side { get; init; }
-		public DateTime? From { get; init; }
-		public DateTime? To { get; init; }
-		public int Maximum { get; init; }
-		public string[] StreamSymbols { get; set; }
-	}
-
-	private sealed class TrackedOrder
-	{
-		public long TransactionId { get; init; }
-		public string OrderId { get; set; }
-		public string ClientOrderId { get; set; }
-		public string Symbol { get; init; }
-		public Sides Side { get; init; }
-		public OrderTypes OrderType { get; init; }
-		public decimal Volume { get; init; }
-		public decimal Price { get; init; }
-		public OSLOrderCondition Condition { get; init; }
-		public OrderStates State { get; set; }
-	}
-
-	private readonly record struct CandleStreamKey(string Symbol,
-		TimeSpan TimeFrame);
-	private readonly record struct BalanceFingerprint(decimal Available,
-		decimal Frozen, decimal Locked);
-	private readonly record struct OrderFingerprint(string Status,
-		decimal? Quantity, decimal? Executed, decimal? Price,
-		decimal? AveragePrice);
-	private readonly record struct TradeDeliveryKey(long TargetId,
-		string TradeId);
-
-	private readonly Lock _sync = new();
-	private readonly Dictionary<string, OSLSymbol> _symbols =
-		new(StringComparer.OrdinalIgnoreCase);
-	private readonly Dictionary<long, MarketSubscription>
-		_level1Subscriptions = [];
-	private readonly Dictionary<long, DepthSubscription>
-		_depthSubscriptions = [];
-	private readonly Dictionary<long, MarketSubscription>
-		_tickSubscriptions = [];
-	private readonly Dictionary<long, CandleSubscription>
-		_candleSubscriptions = [];
-	private readonly Dictionary<OSLSubscriptionKey, int>
-		_publicStreamReferences = [];
-	private readonly Dictionary<OSLSubscriptionKey, int>
-		_privateStreamReferences = [];
-	private readonly Dictionary<CandleStreamKey, int>
-		_candleStreamReferences = [];
-	private readonly AsyncLock _candleStreamSync = new();
-	private readonly HashSet<long> _portfolioSubscriptions = [];
-	private readonly Dictionary<long, OrderSubscription>
-		_orderSubscriptions = [];
-	private readonly Dictionary<string, TrackedOrder> _trackedOrders =
-		new(StringComparer.OrdinalIgnoreCase);
-	private readonly HashSet<string> _transactionSymbols =
-		new(StringComparer.OrdinalIgnoreCase);
-	private readonly HashSet<string> _seenPublicTrades =
-		new(StringComparer.OrdinalIgnoreCase);
-	private readonly HashSet<TradeDeliveryKey> _seenAccountTrades = [];
-	private readonly Dictionary<string, BalanceFingerprint>
-		_balanceFingerprints = new(StringComparer.OrdinalIgnoreCase);
-	private readonly Dictionary<string, OrderFingerprint>
-		_orderFingerprints = new(StringComparer.OrdinalIgnoreCase);
-	private OSLRestClient _restClient;
-	private OSLSocketClient _publicSocket;
-	private OSLSocketClient _privateSocket;
-	private OSLSocketClient _candleSocket;
-	private bool _isTransactionFillSubscribed;
-	private DateTime _lastPing;
+	private readonly RestClient _client;
+	private readonly ConcurrentDictionary<long, Func<CancellationToken, ValueTask>> _subscriptions = new();
+	private readonly ConcurrentDictionary<long, (string Symbol, long OrderId)> _orders = new();
+	private readonly ConcurrentDictionary<long, long> _transactions = new();
+	private Dictionary<string, Instrument> _symbols;
+	private int _polling;
 
 	/// <summary>
-	/// Initializes a new instance of the <see cref="OSLMessageAdapter"/>
-	/// class.
+	/// Initializes an OSL Hong Kong connection.
 	/// </summary>
+	/// <param name="transactionIdGenerator">Transaction identifier generator.</param>
 	public OSLMessageAdapter(IdGenerator transactionIdGenerator)
-		: base(transactionIdGenerator)
+		: this(transactionIdGenerator, null)
 	{
-		HeartbeatInterval = TimeSpan.FromSeconds(1);
-		this.AddMarketDataSupport();
-		this.AddTransactionalSupport();
-		this.AddSupportedMarketDataType(DataType.Ticks);
-		this.AddSupportedMarketDataType(DataType.MarketDepth);
-		this.AddSupportedMarketDataType(DataType.Level1);
-		this.AddSupportedCandleTimeFrames(AllTimeFrames);
-		this.RemoveSupportedMessage(MessageTypes.OrderReplace);
 	}
 
-	/// <inheritdoc />
-	public override bool IsAllDownloadingSupported(DataType dataType)
-		=> dataType == DataType.Securities ||
-			dataType == DataType.Transactions ||
-			dataType == DataType.PositionChanges ||
-			base.IsAllDownloadingSupported(dataType);
+	internal OSLMessageAdapter(IdGenerator transactionIdGenerator, HttpMessageHandler handler)
+		: base(transactionIdGenerator)
+	{
+		_client = new(handler);
+		HeartbeatInterval = TimeSpan.FromSeconds(2);
+		this.AddMarketDataSupport();
+		this.AddTransactionalSupport();
+		this.RemoveSupportedMessage(MessageTypes.OrderReplace);
+		this.RemoveSupportedMessage(MessageTypes.OrderGroupCancel);
+		this.AddSupportedMarketDataType(DataType.Ticks);
+		this.AddSupportedMarketDataType(DataType.Level1);
+		this.AddSupportedMarketDataType(DataType.MarketDepth);
+		this.AddSupportedCandleTimeFrames(AllTimeFrames);
+	}
+
+	/// <summary>Supported candle time frames.</summary>
+	public static IEnumerable<TimeSpan> AllTimeFrames => _intervals.Keys;
 
 	/// <inheritdoc />
-	public override bool IsReplaceCommandEditCurrent => false;
+	[Display(ResourceType = typeof(LocalizedStrings), Name = LocalizedStrings.KeyKey, GroupName = LocalizedStrings.ConnectionKey, Order = 0)]
+	[BasicSetting]
+	public SecureString Key { get; set; }
+
+	/// <inheritdoc />
+	[Display(ResourceType = typeof(LocalizedStrings), Name = LocalizedStrings.SecretKey,
+		Description = LocalizedStrings.SecretDescKey, GroupName = LocalizedStrings.ConnectionKey, Order = 1)]
+	[BasicSetting]
+	public SecureString Secret { get; set; }
+
+	/// <summary>
+	/// Select the professional investor instrument list. This does not grant API permissions.
+	/// </summary>
+	[Display(Name = "PI", GroupName = "OSL", Order = 2)]
+	[BasicSetting]
+	public bool IsProfessional { get; set; }
 
 	/// <inheritdoc />
 	public override bool IsSupportTransactionLog => true;
@@ -129,350 +75,147 @@ public partial class OSLMessageAdapter
 
 	/// <inheritdoc />
 	protected override bool ValidateSecurityId(SecurityId securityId)
-		=> securityId.BoardCode.IsEmpty() ||
-			securityId.BoardCode.EqualsIgnoreCase(BoardCodes.OSL) ||
-			securityId.IsAssociated(BoardCodes.OSL);
+		=> securityId.BoardCode.IsEmpty() || securityId.BoardCode.EqualsIgnoreCase(BoardCodes.OSL) || securityId.IsAssociated(BoardCodes.OSL);
 
-	private OSLRestClient RestClient => _restClient ?? throw new
-		InvalidOperationException(LocalizedStrings.ConnectionNotOk);
+	/// <inheritdoc />
+	public override bool IsAllDownloadingSupported(DataType dataType)
+		=> dataType == DataType.Securities || dataType == DataType.Transactions ||
+			dataType == DataType.PositionChanges || base.IsAllDownloadingSupported(dataType);
 
-	private OSLSocketClient PublicSocket => _publicSocket ?? throw new
-		InvalidOperationException(LocalizedStrings.ConnectionNotOk);
-
-	private OSLSocketClient PrivateSocket => _privateSocket ?? throw new
-		InvalidOperationException(LocalizedStrings.ConnectionNotOk);
-
-	private OSLSocketClient CandleSocket => _candleSocket ?? throw new
-		InvalidOperationException(LocalizedStrings.ConnectionNotOk);
-
-	private void EnsureConnected()
+	/// <inheritdoc />
+	public override async Task SaveAsync(SettingsStorage storage, CancellationToken cancellationToken)
 	{
-		if (_restClient is null || _publicSocket is null ||
-			_candleSocket is null)
-			throw new InvalidOperationException(
-				LocalizedStrings.ConnectionNotOk);
+		await base.SaveAsync(storage, cancellationToken);
+		storage.Set(_keySetting, Key).Set(_secretSetting, Secret).Set(nameof(IsProfessional), IsProfessional);
 	}
 
-	private void EnsurePrivateReady()
+	/// <inheritdoc />
+	public override async Task LoadAsync(SettingsStorage storage, CancellationToken cancellationToken)
 	{
-		EnsureConnected();
-		if (!RestClient.IsPrivateAvailable || _privateSocket is null)
-			throw new InvalidOperationException(
-				"OSL API key and secret are required for private operations.");
+		await base.LoadAsync(storage, cancellationToken);
+		this.RemoveSupportedMessage(MessageTypes.OrderReplace);
+		this.RemoveSupportedMessage(MessageTypes.OrderGroupCancel);
+
+		// Global credentials must never be sent to the Hong Kong API.
+		Key = storage.GetValue<SecureString>(_keySetting);
+		Secret = storage.GetValue<SecureString>(_secretSetting);
+		IsProfessional = storage.GetValue<bool>(nameof(IsProfessional));
 	}
 
-	private string GetPortfolioName() => $"OSL_{Key.ToId()}";
+	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+		=> !Key.IsEmpty() || !Secret.IsEmpty() ? this.ValidateRequired(a => a.Key, a => a.Secret) : [];
 
-	private void ValidatePortfolio(string portfolioName)
+	/// <inheritdoc />
+	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg, CancellationToken cancellationToken)
 	{
-		if (!portfolioName.IsEmpty() &&
-			!portfolioName.EqualsIgnoreCase(GetPortfolioName()))
-			throw new InvalidOperationException(
-				$"Unknown OSL portfolio '{portfolioName}'.");
-	}
+		if (_symbols != null)
+			throw new InvalidOperationException(LocalizedStrings.NotDisconnectPrevTime);
 
-	private void RegisterSymbols(IEnumerable<OSLSymbol> symbols)
-	{
-		using (_sync.EnterScope())
-		{
-			_symbols.Clear();
-
-			foreach (var symbol in symbols ?? [])
-				if (symbol?.Symbol.IsEmpty() == false &&
-					symbol.BaseCoin.IsEmpty() == false &&
-					symbol.QuoteCoin.IsEmpty() == false)
-					_symbols[symbol.Symbol.NormalizeSymbol()] = symbol;
-		}
-	}
-
-	private OSLSymbol GetSymbol(SecurityId securityId)
-	{
-		if (!securityId.BoardCode.IsEmpty() &&
-			!securityId.BoardCode.EqualsIgnoreCase(BoardCodes.OSL) &&
-			!securityId.IsAssociated(BoardCodes.OSL))
-			throw new InvalidOperationException(
-				$"Security board '{securityId.BoardCode}' is not OSL.");
-		var symbol = securityId.SecurityCode.NormalizeSymbol();
-		using (_sync.EnterScope())
-			return _symbols.TryGetValue(symbol, out var product)
-				? product
-				: throw new InvalidOperationException(
-					$"Unknown OSL instrument '{symbol}'.");
-	}
-
-	private string[] GetOnlineSymbols()
-	{
-		using (_sync.EnterScope())
-			return [.. _symbols.Values.Where(static value =>
-					value.Status.IsEmpty() ||
-					value.Status.EqualsIgnoreCase("online"))
-				.Select(static value => value.Symbol.NormalizeSymbol())
-				.OrderBy(static value => value,
-					StringComparer.OrdinalIgnoreCase)];
-	}
-
-	private async ValueTask AcquirePublicStreamAsync(
-		OSLWsChannels channel, string selector,
-		CancellationToken cancellationToken)
-	{
-		var key = new OSLSubscriptionKey(channel, selector.NormalizeSymbol());
-		using (_sync.EnterScope())
-		{
-			if (_publicStreamReferences.TryGetValue(key, out var count))
-			{
-				_publicStreamReferences[key] = count + 1;
-				return;
-			}
-			_publicStreamReferences.Add(key, 1);
-		}
-		try
-		{
-			await PublicSocket.SubscribeAsync(channel, key.Selector,
-				cancellationToken);
-		}
-		catch
-		{
-			using (_sync.EnterScope())
-				_publicStreamReferences.Remove(key);
-			throw;
-		}
-	}
-
-	private async ValueTask ReleasePublicStreamAsync(OSLWsChannels channel,
-		string selector, CancellationToken cancellationToken)
-	{
-		var key = new OSLSubscriptionKey(channel, selector.NormalizeSymbol());
-		var release = false;
-		using (_sync.EnterScope())
-		{
-			if (!_publicStreamReferences.TryGetValue(key, out var count))
-				return;
-			if (count > 1)
-				_publicStreamReferences[key] = count - 1;
-			else
-			{
-				_publicStreamReferences.Remove(key);
-				release = true;
-			}
-		}
-		if (release && _publicSocket is not null)
-			await _publicSocket.UnsubscribeAsync(channel, key.Selector,
-				cancellationToken);
-	}
-
-	private async ValueTask AcquirePrivateStreamAsync(
-		OSLWsChannels channel, string selector,
-		CancellationToken cancellationToken)
-	{
-		EnsurePrivateReady();
-		selector = channel is OSLWsChannels.Fill or
-			OSLWsChannels.SpotAssets
-				? "default"
-				: selector.NormalizeSymbol();
-		var key = new OSLSubscriptionKey(channel, selector);
-		using (_sync.EnterScope())
-		{
-			if (_privateStreamReferences.TryGetValue(key, out var count))
-			{
-				_privateStreamReferences[key] = count + 1;
-				return;
-			}
-			_privateStreamReferences.Add(key, 1);
-		}
-		try
-		{
-			await PrivateSocket.SubscribeAsync(channel, selector,
-				cancellationToken);
-		}
-		catch
-		{
-			using (_sync.EnterScope())
-				_privateStreamReferences.Remove(key);
-			throw;
-		}
-	}
-
-	private async ValueTask ReleasePrivateStreamAsync(
-		OSLWsChannels channel, string selector,
-		CancellationToken cancellationToken)
-	{
-		selector = channel is OSLWsChannels.Fill or
-			OSLWsChannels.SpotAssets
-				? "default"
-				: selector.NormalizeSymbol();
-		var key = new OSLSubscriptionKey(channel, selector);
-		var release = false;
-		using (_sync.EnterScope())
-		{
-			if (!_privateStreamReferences.TryGetValue(key, out var count))
-				return;
-			if (count > 1)
-				_privateStreamReferences[key] = count - 1;
-			else
-			{
-				_privateStreamReferences.Remove(key);
-				release = true;
-			}
-		}
-		if (release && _privateSocket is not null)
-			await _privateSocket.UnsubscribeAsync(channel, selector,
-				cancellationToken);
-	}
-
-	private async ValueTask AcquireCandleStreamAsync(long transactionId,
-		string symbol, TimeSpan timeFrame, CancellationToken cancellationToken)
-	{
-		using var _ = await _candleStreamSync.LockAsync(cancellationToken);
-		var socket = CandleSocket;
-		var key = new CandleStreamKey(symbol.NormalizeSymbol(), timeFrame);
-		using (_sync.EnterScope())
-		{
-			_candleSubscriptions.Add(transactionId, new()
-			{
-				Symbol = symbol,
-				TimeFrame = timeFrame,
-			});
-			if (_candleStreamReferences.TryGetValue(key, out var count))
-			{
-				_candleStreamReferences[key] = count + 1;
-				return;
-			}
-			_candleStreamReferences.Add(key, 1);
-		}
-		try
-		{
-			await socket.SubscribeCandleAsync(key.Symbol,
-				key.TimeFrame, cancellationToken);
-		}
-		catch
-		{
-			using (_sync.EnterScope())
-			{
-				_candleSubscriptions.Remove(transactionId);
-				_candleStreamReferences.Remove(key);
-			}
-			throw;
-		}
-	}
-
-	private async ValueTask ReleaseCandleStreamAsync(string symbol,
-		TimeSpan timeFrame, CancellationToken cancellationToken)
-	{
-		var key = new CandleStreamKey(symbol.NormalizeSymbol(), timeFrame);
-		var release = false;
-		using (_sync.EnterScope())
-		{
-			if (!_candleStreamReferences.TryGetValue(key, out var count))
-				return;
-			if (count > 1)
-				_candleStreamReferences[key] = count - 1;
-			else
-			{
-				_candleStreamReferences.Remove(key);
-				release = true;
-			}
-		}
-		if (release && _candleSocket is not null)
-			await _candleSocket.UnsubscribeCandleAsync(key.Symbol,
-				key.TimeFrame, cancellationToken);
-	}
-
-	private void TrackOrder(TrackedOrder tracked, params string[] identifiers)
-	{
-		if (tracked is null)
+		if (!await this.ValidateConnectionAsync(cancellationToken))
 			return;
-		using (_sync.EnterScope())
-			foreach (var identifier in identifiers.Where(static value =>
-				!value.IsEmpty()))
-				_trackedOrders[identifier] = tracked;
-	}
 
-	private TrackedOrder GetTrackedOrder(string identifier)
-	{
-		if (identifier.IsEmpty())
-			return null;
-		using (_sync.EnterScope())
-			return _trackedOrders.TryGetValue(identifier, out var tracked)
-				? tracked
-				: null;
-	}
-
-	private TrackedOrder GetTrackedOrder(long transactionId)
-	{
-		using (_sync.EnterScope())
-			return _trackedOrders.Values.FirstOrDefault(order =>
-				order.TransactionId == transactionId);
-	}
-
-	private TrackedOrder MatchTrackedOrder(OSLOrder order)
-	{
-		if (order is null)
-			return null;
-		var tracked = GetTrackedOrder(order.OrderId) ??
-			GetTrackedOrder(order.EffectiveClientOrderId);
-		if (tracked is not null)
-			return tracked;
-		using (_sync.EnterScope())
-			return _trackedOrders.Values.Distinct().FirstOrDefault(value =>
-				value.Symbol.EqualsIgnoreCase(order.EffectiveSymbol) &&
-				(order.Side.IsEmpty() ||
-					order.Side.ToStockSharpSide() == value.Side) &&
-				value.State != OrderStates.Done);
-	}
-
-	private bool AddPublicTrade(string tradeId, long targetId)
-	{
-		if (tradeId.IsEmpty())
-			return true;
-		using (_sync.EnterScope())
+		await SendOutConnectionStateAsync(ConnectionStates.Connecting, cancellationToken);
+		try
 		{
-			if (_seenPublicTrades.Count > 100000)
-				_seenPublicTrades.Clear();
-			return _seenPublicTrades.Add($"{targetId}:{tradeId}");
+			var instruments = await _client.GetAsync<Instrument[]>("/api/v5/symbols", cancellationToken);
+			_symbols = instruments
+				.Where(s => s.Status == SymbolStatuses.Enabled && (IsProfessional ? s.IsPiAvailable : s.IsRetailAvailable))
+				.ToDictionary(s => s.Symbol, StringComparer.OrdinalIgnoreCase);
+			connectMsg.SessionId = Key.IsEmpty() ? "OSL public" : Portfolio;
+			await SendOutConnectionStateAsync(ConnectionStates.Connected, cancellationToken);
+		}
+		catch
+		{
+			Clear();
+			await SendOutConnectionStateAsync(ConnectionStates.Disconnected, cancellationToken);
+			throw;
 		}
 	}
 
-	private bool AddAccountTrade(string tradeId, long targetId)
+	private void Clear()
 	{
-		if (tradeId.IsEmpty())
-			return true;
-		using (_sync.EnterScope())
-		{
-			if (_seenAccountTrades.Count > 100000)
-				_seenAccountTrades.Clear();
-			return _seenAccountTrades.Add(new(targetId, tradeId));
-		}
+		_symbols = null;
+		_subscriptions.Clear();
+		_orders.Clear();
+		_transactions.Clear();
 	}
 
-	private void ClearState()
+	/// <inheritdoc />
+	protected override async ValueTask DisconnectAsync(DisconnectMessage disconnectMsg, CancellationToken cancellationToken)
 	{
-		using (_sync.EnterScope())
+		Clear();
+		await SendOutConnectionStateAsync(ConnectionStates.Disconnected, cancellationToken);
+	}
+
+	/// <inheritdoc />
+	protected override async ValueTask ResetAsync(ResetMessage resetMsg, CancellationToken cancellationToken)
+	{
+		Clear();
+		await base.ResetAsync(resetMsg, cancellationToken);
+	}
+
+	private static SecurityId ToSecurityId(string code) => new() { BoardCode = BoardCodes.OSL, SecurityCode = code };
+
+	private Dictionary<string, Instrument> Symbols => _symbols ?? throw new InvalidOperationException(LocalizedStrings.ConnectionNotOk);
+
+	private string Symbol(SecurityId id)
+	{
+		if (!ValidateSecurityId(id) || id.SecurityCode.IsEmpty() || !Symbols.TryGetValue(id.SecurityCode, out var item))
+			throw new ArgumentException($"Instrument {id} is not available on OSL HK.", nameof(id));
+
+		return item.Symbol;
+	}
+
+	private async ValueTask SubscribeAsync(ISubscriptionMessage request, Func<CancellationToken, ValueTask> poll, CancellationToken token)
+	{
+		if (!request.IsSubscribe)
 		{
-			_symbols.Clear();
-			_level1Subscriptions.Clear();
-			_depthSubscriptions.Clear();
-			_tickSubscriptions.Clear();
-			_candleSubscriptions.Clear();
-			_publicStreamReferences.Clear();
-			_privateStreamReferences.Clear();
-			_candleStreamReferences.Clear();
-			_portfolioSubscriptions.Clear();
-			_orderSubscriptions.Clear();
-			_trackedOrders.Clear();
-			_transactionSymbols.Clear();
-			_seenPublicTrades.Clear();
-			_seenAccountTrades.Clear();
-			_balanceFingerprints.Clear();
-			_orderFingerprints.Clear();
-			_isTransactionFillSubscribed = false;
-			_lastPing = default;
+			_subscriptions.TryRemove(request.OriginalTransactionId, out _);
+			await SendSubscriptionReplyAsync(request.TransactionId, token);
+			return;
+		}
+
+		await SendSubscriptionReplyAsync(request.TransactionId, token);
+		if (request.Count is not <= 0)
+			await poll(token);
+
+		if (!request.IsHistoryOnly())
+			_subscriptions[request.TransactionId] = poll;
+
+		await SendSubscriptionResultAsync(request, token);
+	}
+
+	/// <inheritdoc />
+	protected override async ValueTask TimeAsync(TimeMessage timeMsg, CancellationToken cancellationToken)
+	{
+		if (Interlocked.Exchange(ref _polling, 1) != 0)
+			return;
+
+		try
+		{
+			foreach (var pair in _subscriptions)
+			{
+				try
+				{
+					await pair.Value(cancellationToken);
+				}
+				catch (Exception ex) when (ex is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
+				{
+					await SendOutErrorAsync(ex, cancellationToken);
+				}
+			}
+		}
+		finally
+		{
+			Volatile.Write(ref _polling, 0);
 		}
 	}
 
 	/// <inheritdoc />
 	protected override void DisposeManaged()
 	{
-		DisposeClients();
+		Clear();
+		_client.Dispose();
 		base.DisposeManaged();
 	}
 }

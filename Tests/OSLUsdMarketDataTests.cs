@@ -5,21 +5,21 @@ using Ecng.Common;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 using StockSharp.Messages;
-using StockSharp.OSLHK;
+using StockSharp.OSL;
 
 /// <summary>
-/// OSLHK publishes market data without credentials.
+/// Checks USD market data from the public ProTrade feed.
 /// </summary>
 [TestClass]
-public class OSLHKMarketDataTests : LiveMarketDataTestBase
+public class OSLUsdMarketDataTests : LiveMarketDataTestBase
 {
 	/// <inheritdoc />
-	protected override MessageAdapter CreateAdapter() => new OSLHKMessageAdapter(new IncrementalIdGenerator());
+	protected override MessageAdapter CreateAdapter() => new OSLMessageAdapter(new IncrementalIdGenerator());
 
 	/// <inheritdoc />
 	protected override SecurityId TestSecurityId => new()
 	{
 		SecurityCode = "BTCUSD",
-		BoardCode = OSLHKMessageAdapter.BoardCode,
+		BoardCode = BoardCodes.OSL,
 	};
 }

@@ -1,18 +1,29 @@
-# OSL Global 连接器
+# OSL 连接器
 [English](README.md) | [Русский](README_ru.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**对照 OSL Global 现货下单时的报价与实际成交价。**
+**查看 OSL Hong Kong ProTrade 的 BTC/USD 订单簿。**
 
 :::cards
-### 实时报价
+### 公开行情
 
-在 **Terminal** 的同一行显示最优买价、卖价和最新成交价。观察交易活跃时哪一项先变动。
+选择 **OSL**。查看公开行情时，将两个密钥字段留空。搜索 `BTCUSD@OSL` 并打开订单簿。
 
-### 盘口深度
+OSL Hong Kong 在 `OSL` 板块提供现货行情、订单簿快照、最近成交和历史 K 线。连接器定期轮询 REST API。交易活跃时，快照可能无法包含两次查询之间的全部成交。
 
-在 **Terminal** 并排打开订单簿和逐笔成交，查看目标价位多久会有一笔成交。
+### API 访问权限
 
-### 复盘成交
+OSL 不向普通零售客户提供交易 API 权限。公开行情和 `retailAvailable` 标记仅说明交易品种的情况。下单前请向 OSL 确认账户的 API 权限。
 
-比较实际成交价和下单时的报价，在逐笔明细中查看当时市场上的其他成交。
+- **PI** (`IsProfessional`) - 仅专业投资者账户应开启此选项。开启后根据 `piAvailable` 而非 `retailAvailable` 筛选交易品种。此选项不会授予交易权限。
+
+### 订单与连接配置
+
+查询余额、订单和自己的成交需要 OSL Hong Kong 签发的 API 密钥。限价单和市价单需要 `SPOT_TRADE` 权限。数量以基础资产为单位。
+
+加载 OSL Global 配置时，连接器会保留配置 ID，并将两个密钥字段留空。要访问账户，请填写 OSL Hong Kong 的密钥。
+
+- `Key` - API 密钥。
+- `Secret` - API 签名密钥。
 :::
+
+[OSL HK API](https://osl.com/reference/introduction) · [REST v5](https://osl.com/reference/rest-v5-open-api) · [SPOT_TRADE](https://osl.com/reference/post_api-v5-order)
