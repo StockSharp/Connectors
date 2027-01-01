@@ -1,14 +1,19 @@
 namespace StockSharp.Connectors.Tests;
 
 using System;
+using System.Collections.Generic;
 using System.Net;
 using System.Net.Http;
+using System.Net.WebSockets;
+using System.Reflection;
 using System.Threading.Tasks;
 
 using Ecng.Common;
+using Ecng.Logging;
 
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
 using StockSharp.Messages;
@@ -22,6 +27,86 @@ using StockSharp.Raydium.Native.Model;
 [TestClass]
 public class RaydiumTests : LiveMarketDataTestBase
 {
+	/// <summary>Polling survives a closed log stream, while invalid data remains an error.</summary>
+	/// <param name="malformed">Whether to send invalid JSON instead of closing the stream.</param>
+	[TestMethod]
+	[DataRow(false)]
+	[DataRow(true)]
+	[Timeout(10000, CooperativeCancellation = true)]
+	public async Task TickPollingSurvivesStreamClosure(bool malformed)
+	{
+		const string pool = "58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2";
+		using var server = new WebSocketTestServer();
+		using var adapter = new RaydiumMessageAdapter(new IncrementalIdGenerator())
+		{
+			StreamingEndpoint = server.Endpoint,
+		};
+		var requests = new List<Task<string>>();
+		using var http = new HttpClient(new HistoryHttpHandler(request =>
+		{
+			requests.Add(request.Content.ReadAsStringAsync(CancellationToken));
+			return new(HttpStatusCode.OK)
+			{
+				Content = new StringContent($$"""{"jsonrpc":"2.0","id":{{requests.Count}},"result":[]}"""),
+			};
+		}))
+		{
+			BaseAddress = new("https://rpc.example.test/"),
+		};
+		var rpc = new RaydiumRpcClient(http.BaseAddress.AbsoluteUri, RaydiumClusters.Mainnet, null, null);
+		HistoryHttpHandler.ReplaceClient(rpc, http, "_httpClient");
+		const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
+		var type = typeof(RaydiumMessageAdapter);
+		type.GetField("_rpcClient", fields).SetValue(adapter, rpc);
+		var market = new RaydiumMarket { SecurityCode = TestSecurityId.SecurityCode, Pools = [new() { PoolAddress = pool }] };
+		((Dictionary<string, RaydiumMarket>)type.GetField("_markets", fields).GetValue(adapter)).Add(market.SecurityCode, market);
+		((Dictionary<string, RaydiumMarket>)type.GetField("_marketsByPool", fields).GetValue(adapter)).Add(pool, market);
+
+		var report = new TaskCompletionSource<Exception>(TaskCreationOptions.RunContinuationsAsynchronously);
+		var errors = new List<Exception>();
+		adapter.Log += log =>
+		{
+			if (log.Level == LogLevels.Warning && log.Message.Contains("WebSocket", StringComparison.Ordinal))
+				report.TrySetResult(null);
+		};
+		adapter.NewOutMessageAsync += (message, _) =>
+		{
+			if (message is ErrorMessage error)
+			{
+				errors.Add(error.Error);
+				report.TrySetResult(error.Error);
+			}
+			return default;
+		};
+		var connecting = adapter.SendInMessageAsync(new TimeMessage(), CancellationToken);
+		using var socket = await server.AcceptAsync(CancellationToken);
+		var subscribe = await WebSocketTestServer.ReadRequestAsync(socket, CancellationToken);
+		AreEqual("logsSubscribe", subscribe.Value<string>("method"));
+		await WebSocketTestServer.ReplyAsync(socket, subscribe.Value<long>("id"), 42, CancellationToken);
+		await connecting;
+		await adapter.SendInMessageAsync(new MarketDataMessage
+		{
+			TransactionId = 1, SecurityId = TestSecurityId, DataType2 = DataType.Ticks, IsSubscribe = true,
+		}, CancellationToken);
+		AreEqual(1, requests.Count);
+
+		if (malformed)
+		{
+			await WebSocketTestServer.SendTextAsync(socket, "{invalid", CancellationToken);
+			IsTrue(await report.Task.WaitAsync(CancellationToken) is JsonException);
+			return;
+		}
+
+		await socket.CloseOutputAsync(WebSocketCloseStatus.EndpointUnavailable, "Restart", CancellationToken);
+		IsNull(await report.Task.WaitAsync(CancellationToken));
+		await adapter.SendInMessageAsync(new TimeMessage(), CancellationToken);
+		AreEqual(0, errors.Count);
+		AreEqual(2, requests.Count);
+		var poll = JObject.Parse(await requests[1]);
+		AreEqual("getSignaturesForAddress", poll.Value<string>("method"));
+		AreEqual(pool, poll["params"][0].Value<string>());
+	}
+
 	[TestMethod]
 	[Timeout(10000, CooperativeCancellation = true)]
 	public async Task TransactionRequestAcceptsVersionOne()

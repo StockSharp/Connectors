@@ -377,11 +377,14 @@ public partial class RaydiumMessageAdapter
 			client.Dispose();
 			using (_sync.EnterScope())
 				_nextSocketReconnect = CurrentTime + TimeSpan.FromSeconds(15);
-			this.AddWarningLog(
-				"Raydium WebSocket unavailable; polling remains active: {0}",
-				error.Message);
+			LogSocketUnavailable(error);
 		}
 	}
+
+	private void LogSocketUnavailable(Exception error)
+		=> this.AddWarningLog(
+			"Raydium WebSocket unavailable. RPC polling remains active. {0}",
+			error.Message);
 
 	private ValueTask OnSocketLogsAsync(string signature, string[] logs)
 	{
@@ -399,7 +402,10 @@ public partial class RaydiumMessageAdapter
 			_nextSocketReconnect = CurrentTime + TimeSpan.FromSeconds(15);
 		}
 		client?.Dispose();
-		await SendOutErrorAsync(error, CancellationToken.None);
+		if (error is WebSocketException)
+			LogSocketUnavailable(error);
+		else
+			await SendOutErrorAsync(error, CancellationToken.None);
 	}
 
 	private async ValueTask RunSafelyAsync(
