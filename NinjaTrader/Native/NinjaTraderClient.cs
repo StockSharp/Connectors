@@ -55,11 +55,9 @@ sealed class NinjaTraderClient : BaseLogReceiver
 			throw new InvalidOperationException(result.ErrorText);
 		if (result.AccessToken.IsEmpty())
 			throw new InvalidOperationException("NinjaTrader did not return an access token.");
-		if (isMarketData && result.MarketDataAccessToken.IsEmpty())
-			throw new InvalidOperationException("NinjaTrader did not return a market-data access token.");
 
 		_accessToken = result.AccessToken.Secure();
-		_marketDataAccessToken = result.MarketDataAccessToken?.Secure();
+		_marketDataAccessToken = isMarketData ? result.MarketDataAccessToken.IsEmpty(result.AccessToken).Secure() : null;
 		UserId = result.UserId;
 	}
 

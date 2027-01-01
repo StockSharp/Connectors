@@ -1,7 +1,7 @@
-# NinjaTrader 连接器
+# NinjaTrader (Tradovate API)
 [English](README.md) | [Русский](README_ru.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**在 NinjaTrader 模拟器中测试期货开盘区间突破策略。**
+[Tradovate API](https://support.ninjatrader.com/s/article/Tradovate-API-Access?language=en_US) 需要在 Tradovate 注册的用户名、生成密钥时余额至少为 1,000 美元的真实经纪账户以及 API Access 订阅。不支持在 NinjaTrader 创建的用户名和考核账户。CME 行情流需单独授权。演示模式使用模拟交易。
 
 :::cards
 ### 价格档位

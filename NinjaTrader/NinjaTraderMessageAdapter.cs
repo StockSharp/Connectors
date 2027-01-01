@@ -65,6 +65,21 @@ public partial class NinjaTraderMessageAdapter : IValidatableObject
 		if (!await this.ValidateConnectionAsync(cancellationToken))
 			return;
 
+		try
+		{
+			await ConnectClientsAsync(cancellationToken);
+		}
+		catch
+		{
+			DisposeClients();
+			throw;
+		}
+
+		await base.ConnectAsync(connectMsg, cancellationToken);
+	}
+
+	private async Task ConnectClientsAsync(CancellationToken cancellationToken)
+	{
 		var restEndpoint = IsDemo ? DemoRestEndpoint : RestEndpoint;
 		_httpClient = new(restEndpoint, Login, Password, AppId, AppVersion, DeviceId, Key?.UnSecure(), Secret) { Parent = this };
 		await _httpClient.Authenticate(this.IsMarketData(), cancellationToken);
@@ -90,8 +105,6 @@ public partial class NinjaTraderMessageAdapter : IValidatableObject
 			_accountSocket.StateChanged += SendOutConnectionStateAsync;
 			await _accountSocket.ConnectAsync(cancellationToken);
 		}
-
-		await base.ConnectAsync(connectMsg, cancellationToken);
 	}
 
 	/// <inheritdoc />
@@ -106,11 +119,18 @@ public partial class NinjaTraderMessageAdapter : IValidatableObject
 		if (_accountSocket != null)
 			await _accountSocket.DisconnectAsync(cancellationToken);
 
+		DisposeClients();
 		await base.DisconnectAsync(disconnectMsg, cancellationToken);
 	}
 
 	/// <inheritdoc />
 	protected override async ValueTask ResetAsync(ResetMessage resetMsg, CancellationToken cancellationToken)
+	{
+		DisposeClients();
+		await base.ResetAsync(resetMsg, cancellationToken);
+	}
+
+	private void DisposeClients()
 	{
 		if (_marketSocket != null)
 		{
@@ -135,7 +155,6 @@ public partial class NinjaTraderMessageAdapter : IValidatableObject
 		_httpClient?.Dispose();
 		_httpClient = null;
 		ClearState();
-		await base.ResetAsync(resetMsg, cancellationToken);
 	}
 
 	/// <inheritdoc />

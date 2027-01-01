@@ -5,7 +5,7 @@ using System.ComponentModel.DataAnnotations;
 using Ecng.ComponentModel;
 
 /// <summary>
-/// The message adapter for NinjaTrader API.
+/// NinjaTrader connection for users with Tradovate API credentials.
 /// </summary>
 [MediaIcon(Media.MediaNames.ninjatrader)]
 [Doc("topics/api/connectors/stock_market/ninjatrader.html")]
@@ -143,7 +143,7 @@ public partial class NinjaTraderMessageAdapter : MessageAdapter, ILoginPasswordA
 		Description = LocalizedStrings.DemoMarketDataWebSocketEndpointDescKey,
 		GroupName = LocalizedStrings.AddressesKey)]
 	[BasicSetting]
-	public string DemoMarketWebSocketEndpoint { get; set; } = "wss://md-demo.tradovateapi.com/v1/websocket";
+	public string DemoMarketWebSocketEndpoint { get; set; } = "wss://md.tradovateapi.com/v1/websocket";
 
 	/// <summary>Production account WebSocket endpoint.</summary>
 	[Display(
