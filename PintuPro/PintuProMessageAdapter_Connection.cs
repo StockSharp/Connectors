@@ -3,9 +3,30 @@ namespace StockSharp.PintuPro;
 public partial class PintuProMessageAdapter : IValidatableObject
 {
 	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
-		=> !Key.IsEmpty() || !Secret.IsEmpty()
-			? this.ValidateRequired(a => a.Key, a => a.Secret)
-			: [];
+	{
+		if (!IsValidEndpoint(RestEndpoint, "https", _defaultRestEndpoint))
+			yield return new("Provide the HTTPS REST address for the selected Pintu Pro environment.", [nameof(RestEndpoint)]);
+
+		if (!IsValidEndpoint(WebSocketEndpoint, "wss", _defaultWebSocketEndpoint))
+			yield return new("Provide the WSS address for the selected Pintu Pro environment.", [nameof(WebSocketEndpoint)]);
+
+		if (!Key.IsEmpty() || !Secret.IsEmpty())
+		{
+			foreach (var error in this.ValidateRequired(a => a.Key, a => a.Secret))
+				yield return error;
+		}
+	}
+
+	private bool IsValidEndpoint(string address, string scheme, string demoAddress)
+	{
+		if (!Uri.TryCreate(address, UriKind.Absolute, out var uri) || uri.Scheme != scheme ||
+			uri.Host.IsEmpty() || !uri.UserInfo.IsEmpty() || !uri.Query.IsEmpty() || !uri.Fragment.IsEmpty())
+			return false;
+
+		return IsDemo
+			? uri.AbsoluteUri.TrimEnd('/').EqualsIgnoreCase(demoAddress)
+			: !uri.IdnHost.Split('.').Contains("uat", StringComparer.OrdinalIgnoreCase);
+	}
 
 	/// <inheritdoc />
 	protected override async ValueTask ConnectAsync(ConnectMessage connectMsg,
@@ -20,18 +41,19 @@ public partial class PintuProMessageAdapter : IValidatableObject
 			return;
 
 		ClearState();
-		await SendOutConnectionStateAsync(ConnectionStates.Connecting,
-			cancellationToken);
+		var socketEndpoint = WebSocketEndpoint;
 		try
 		{
 			_restClient = new(RestEndpoint, Key, Secret) { Parent = this };
+			await SendOutConnectionStateAsync(ConnectionStates.Connecting,
+				cancellationToken);
 			var symbols = await RestClient.GetSymbolsAsync(cancellationToken);
 			if (symbols?.Symbols is not { Length: > 0 })
 				throw new InvalidDataException(
 					"Pintu Pro returned no symbol definitions.");
 			RegisterMarkets(symbols.Symbols);
 
-			_socketClient = new(WebSocketEndpoint, RestClient,
+			_socketClient = new(socketEndpoint, RestClient,
 				ReConnectionSettings.ReAttemptCount)
 			{
 				Parent = this,

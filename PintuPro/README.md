@@ -1,7 +1,7 @@
 # Pintu Pro Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**See how many trades it takes to clear a price level on Pintu Pro.**
+Pintu Pro starts in UAT (demo). For live access, disable demo mode and enter both the HTTPS and WSS addresses supplied by Pintu for your account. Changing modes clears the key and secret and resets both addresses. Save separate profiles. [Institutional API access](https://www.pintu.co.id/en/faq/pintu-institutional-overview-how-to-register-services) requires a separate application.
 
 :::cards
 ### Who took the initiative?

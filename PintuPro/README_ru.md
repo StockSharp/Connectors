@@ -1,7 +1,7 @@
 # Коннектор Pintu Pro
 [English](README.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Сколько сделок нужно, чтобы разобрать весь объём на одном уровне стакана Pintu Pro?**
+По умолчанию Pintu Pro подключается к UAT (деморежим). Для работы с реальным счётом отключите деморежим и укажите оба адреса, HTTPS и WSS, полученные от Pintu для вашего счёта. Смена режима очищает ключ и секрет и сбрасывает оба адреса. Сохраните отдельный профиль для каждой среды. Для [институционального API](https://www.pintu.co.id/en/faq/pintu-institutional-overview-how-to-register-services) нужна отдельная заявка.
 
 :::cards
 ### Кто двигает цену

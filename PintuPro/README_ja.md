@@ -1,7 +1,7 @@
 # Pintu Pro コネクター
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md)
 
-**Pintu Pro の板の一つの価格帯が何件の約定で消化されるか確認できます。**
+Pintu Pro の初期設定は UAT（デモモード）です。実口座ではデモモードを解除し、Pintu がその口座に提供した HTTPS と WSS の両方の接続先を入力します。モードを変更するとキーとシークレットが消去され、両方の接続先がリセットされます。環境ごとに設定を保存してください。[機関向け API](https://www.pintu.co.id/en/faq/pintu-institutional-overview-how-to-register-services) は別途申請が必要です。
 
 :::cards
 ### 売りと買いの勢い

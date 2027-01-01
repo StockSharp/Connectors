@@ -1,7 +1,7 @@
 # Conector de Pintu Pro
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**¿Cuántas operaciones hacen falta para agotar un nivel del libro en Pintu Pro?**
+Pintu Pro usa UAT (modo demo) por defecto. Para operar en real, desactive el modo demo e introduzca las direcciones HTTPS y WSS que Pintu le haya proporcionado para su cuenta. Al cambiar de modo se borran la clave y el secreto y se restablecen ambas direcciones. Guarde perfiles separados. El [acceso institucional a la API](https://www.pintu.co.id/en/faq/pintu-institutional-overview-how-to-register-services) requiere una solicitud aparte.
 
 :::cards
 ### Quién inicia la operación

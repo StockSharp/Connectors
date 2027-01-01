@@ -50,6 +50,7 @@ sealed class PintuProRestClient : BaseLogReceiver
 
 		_http = new HttpClient(new HttpRateLimitHandler(new HttpClientHandler
 		{
+			AllowAutoRedirect = false,
 			AutomaticDecompression = DecompressionMethods.All,
 		}))
 		{
