@@ -1,5 +1,7 @@
 namespace StockSharp.Binance.Native;
 
+using System.Threading.Channels;
+
 partial class PusherClient : BaseLogReceiver
 {
 	private abstract class BasePusherClient : BaseLogReceiver
@@ -610,9 +612,13 @@ partial class PusherClient : BaseLogReceiver
 		private readonly PusherClient _parent = parent ?? throw new ArgumentNullException(nameof(parent));
 
 		private readonly CachedSynchronizedSet<string> _subscribedStreams = new(StringComparer.InvariantCultureIgnoreCase);
-		private DateTime? _lastSubscription;
-		private bool _subscriptionsChanged;
 		private readonly CachedSynchronizedSet<MarketDataPusherClient> _clients = [];
+		private readonly CancellationTokenSource _stop = new();
+		private readonly Channel<bool> _changes = Channel.CreateBounded<bool>(1);
+		private Task _worker;
+
+		// Coalesce a burst of instrument changes without waiting for the adapter to become idle.
+		private static readonly TimeSpan _batchWindow = TimeSpan.FromMilliseconds(250);
 
 		private async ValueTask DisconnectInternalAsync(CancellationToken cancellationToken)
 		{
@@ -625,28 +631,37 @@ partial class PusherClient : BaseLogReceiver
 			await _clients.CopyAndClear().Select(CloseAsync).WhenAll();
 		}
 
-		private void ClearSubscriptions()
+		private Task Stop()
 		{
 			using (_subscribedStreams.EnterScope())
 			{
+				_changes.Writer.TryComplete();
 				_subscribedStreams.Clear();
-				_lastSubscription = null;
-				_subscriptionsChanged = false;
 			}
+
+			_stop.Cancel();
+			return _worker ?? Task.CompletedTask;
 		}
 
 		public async ValueTask DisconnectAsync(CancellationToken cancellationToken)
 		{
-			ClearSubscriptions();
-			await DisconnectInternalAsync(cancellationToken);
+			try
+			{
+				await Stop();
+			}
+			finally
+			{
+				_stop.Dispose();
+				await DisconnectInternalAsync(cancellationToken);
+			}
 		}
 
 		public void DisposeClients()
 		{
+			_ = Stop();
+			_stop.Dispose();
 			foreach (var client in _clients.CopyAndClear())
 				client.Dispose();
-
-			ClearSubscriptions();
 		}
 
 		public void Process(bool isSubscribe, string symbol)
@@ -655,48 +670,68 @@ partial class PusherClient : BaseLogReceiver
 
 			using (_subscribedStreams.EnterScope())
 			{
-				if (isSubscribe)
-				{
-					if (!_subscribedStreams.TryAdd(stream))
-						return;
-				}
-				else
-				{
-					if (!_subscribedStreams.Remove(stream))
-						return;
-				}
+				if (!(isSubscribe ? _subscribedStreams.TryAdd(stream) : _subscribedStreams.Remove(stream)))
+					return;
 
-				_lastSubscription = DateTime.UtcNow;
-				_subscriptionsChanged = true;
+				_changes.Writer.TryWrite(true);
+				_worker ??= RunAsync(_stop.Token);
 			}
 		}
 
-		public async ValueTask ProcessSubscriptions(CancellationToken cancellationToken)
+		private BinanceMessageAdapter Adapter => (BinanceMessageAdapter)_parent.Parent;
+
+		private async Task RunAsync(CancellationToken cancellationToken)
 		{
-			bool canConnect;
-
-			using (_subscribedStreams.EnterScope())
-			{
-				if (!_subscriptionsChanged || _lastSubscription == null || (DateTime.UtcNow - _lastSubscription.Value).TotalSeconds < 5)
-					return;
-
-				_subscriptionsChanged = false;
-				canConnect = _subscribedStreams.Count > 0;
-			}
-
+			var settings = Adapter.ReConnectionSettings;
+			var failures = 0;
 			try
 			{
-				await DisconnectInternalAsync(cancellationToken);
+				while (await _changes.Reader.WaitToReadAsync(cancellationToken))
+				{
+					await _batchWindow.Delay(cancellationToken);
+					string[] streams;
+
+					using (_subscribedStreams.EnterScope())
+					{
+						if (!_changes.Reader.TryRead(out _))
+							return;
+
+						streams = _subscribedStreams.Cache;
+					}
+
+					try
+					{
+						await RebuildAsync(streams, cancellationToken);
+						failures = 0;
+					}
+					catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
+					{
+						if (settings.ReAttemptCount != -1 && failures >= settings.ReAttemptCount)
+						{
+							if (_parent.Error is { } handler)
+								await handler.InvokeAsync(ex, cancellationToken);
+
+							failures = 0;
+							continue;
+						}
+
+						failures++;
+						_parent.AddWarningLog(ex.GetBaseException().Message);
+						await settings.Interval.Delay(cancellationToken);
+						_changes.Writer.TryWrite(true);
+					}
+				}
 			}
-			catch (Exception ex)
+			catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
 			{
-				_parent.AddErrorLog(ex);
 			}
+		}
 
-			if (!canConnect)
+		private async ValueTask RebuildAsync(string[] subscribedStreams, CancellationToken cancellationToken)
+		{
+			await DisconnectInternalAsync(cancellationToken);
+			if (subscribedStreams.Length == 0)
 				return;
-
-			var subscribedStreams = _subscribedStreams.Cache;
 
 			async ValueTask createClient(IEnumerable<string> streams)
 			{
@@ -705,7 +740,12 @@ partial class PusherClient : BaseLogReceiver
 				_clients.Add(client);
 				try
 				{
-					await client.Connect(cancellationToken);
+					using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+					var interval = Adapter.ReConnectionSettings.TimeOutInterval;
+					if (interval > TimeSpan.Zero)
+						timeout.CancelAfter(interval);
+
+					await client.Connect(timeout.Token);
 				}
 				catch
 				{
@@ -865,12 +905,6 @@ partial class PusherClient : BaseLogReceiver
 
 		_marketDataStreams.SafeAdd((section, oneSymbolStream), key => new(key.section, key.Item2, allSymbolsStream, this)).Process(isSubscribe, symbol);
 	}
-
-	public ValueTask ProcessSubscriptions(CancellationToken cancellationToken)
-		=> _marketDataStreams
-			.CachedValues
-			.Select(stream => stream.ProcessSubscriptions(cancellationToken))
-			.WhenAll();
 
 	protected override void DisposeManaged()
 	{

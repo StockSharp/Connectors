@@ -18,9 +18,156 @@ using StockSharp.Messages;
 [TestClass]
 public class BinanceFuturesTests : BaseTestClass
 {
+	[TestMethod]
+	public void TrailingRateIsOnlyAvailableOnFuturesAndSurvivesCloning()
+	{
+		var stop = new BinanceOrderCondition { IsTrailing = true, CallbackRate = 0.3m };
+		var trail = (ITrailingStopOrderCondition)stop.Clone();
+		IsTrue(trail.IsTrailing);
+		AreEqual(0.3m, trail.CallbackRate);
+		IsNull(trail.GetCallbackRateRange(new SecurityId { BoardCode = BoardCodes.Binance, SecurityCode = "SOLUSDT" }));
+		foreach (var board in new[] { BoardCodes.BinanceFut, BoardCodes.BinanceCoin })
+		{
+			var range = trail.GetCallbackRateRange(new SecurityId { BoardCode = board, SecurityCode = "SOLUSDT" });
+			AreEqual(0.1m, range.Value.Min);
+			AreEqual(10m, range.Value.Max);
+		}
+	}
+
 	private static readonly TimeSpan _timeout = TimeSpan.FromSeconds(10);
 
 	private static string ServerTime() => $$"""{"serverTime":{{(long)DateTime.UtcNow.ToUnix(false)}}}""";
+
+	[TestMethod]
+	[Timeout(30000, CooperativeCancellation = true)]
+	public async Task CandleSwitchAndTradesDoNotWaitForAnIdleHeartbeat()
+	{
+		await using var rest = new HistoryHttpServer(ServerTime, CancellationToken);
+		using var depth = new WebSocketTestServer();
+		using var candles = new WebSocketTestServer();
+		using var trades = new WebSocketTestServer();
+		var adapter = new BinanceMessageAdapter(new IncrementalIdGenerator(), uri =>
+		{
+			if (uri.Scheme == "https")
+				return new Uri(rest.Address, uri.PathAndQuery);
+
+			var target = uri.Query.Contains("@depth", StringComparison.Ordinal) ? depth
+				: uri.Query.Contains("@trade", StringComparison.Ordinal) ? trades : candles;
+			return new Uri(new Uri(target.Endpoint), uri.PathAndQuery);
+		})
+		{
+			Sections = [BinanceSections.Futures],
+			// A busy HeartbeatMessageAdapter need not send any idle TimeMessage.
+			HeartbeatInterval = TimeSpan.Zero,
+		};
+		adapter.RemoveTransactionalSupport();
+		await using var harness = new MarketDataTestHarness(adapter);
+		await harness.ConnectAsync(_timeout, CancellationToken);
+		var reader = harness.CreateReader();
+
+		async Task<long> Change(DataType type, long previous = 0)
+		{
+			var id = adapter.TransactionIdGenerator.GetNextId();
+			await adapter.SendInMessageAsync(new MarketDataMessage
+			{
+				IsSubscribe = previous == 0,
+				TransactionId = id,
+				OriginalTransactionId = previous,
+				DataType2 = type,
+				SecurityId = new() { BoardCode = BoardCodes.BinanceFut, SecurityCode = "SOLUSDT" },
+			}, CancellationToken);
+			var reply = await reader.WaitAsync<SubscriptionResponseMessage>(m => m.OriginalTransactionId == id, _timeout, CancellationToken);
+			IsNull(reply.Error);
+			return id;
+		}
+
+		await Change(DataType.MarketDepth);
+		var fiveMinutes = TimeSpan.FromMinutes(5).TimeFrame();
+		var old = await Change(fiveMinutes);
+		using var book = await depth.AcceptAsync(CancellationToken).WaitAsync(_timeout, CancellationToken);
+		using var first = await candles.AcceptAsync(CancellationToken).WaitAsync(_timeout, CancellationToken);
+		await Change(fiveMinutes, old);
+		var current = await Change(TimeSpan.FromMinutes(1).TimeFrame());
+		await Change(DataType.Ticks);
+
+		Uri url = null;
+		using var second = await candles.AcceptAsync(CancellationToken, request => url = request.Url).WaitAsync(_timeout, CancellationToken);
+		using var tape = await trades.AcceptAsync(CancellationToken).WaitAsync(_timeout, CancellationToken);
+		AreEqual("?streams=solusdt@kline_1m", url.Query);
+		await WebSocketTestServer.SendTextAsync(tape, """
+			{"stream":"solusdt@trade","data":{"s":"SOLUSDT","t":17,"p":"60.17","q":"0.2","T":1798792364783,"X":"MARKET"}}
+			""", CancellationToken);
+		await WebSocketTestServer.SendTextAsync(second, """
+			{"stream":"solusdt@kline_1m","data":{"s":"SOLUSDT","k":{"t":1798792320000,"i":"1m","o":"60.11","h":"60.17","l":"60.10","c":"60.17","v":"1.0","x":false}}}
+			""", CancellationToken);
+		var tick = await reader.WaitAsync<ExecutionMessage>(m => m.TradeId == 17, _timeout, CancellationToken);
+		AreEqual(60.17m, tick.TradePrice);
+		var bar = await reader.WaitAsync<TimeFrameCandleMessage>(m => m.OriginalTransactionId == current, _timeout, CancellationToken);
+		AreEqual(60.17m, bar.ClosePrice);
+		AreEqual(WebSocketState.Open, book.State);
+
+		// A normal reconnect reuses the adapter, without an intervening ResetMessage.
+		await adapter.SendInMessageAsync(new DisconnectMessage(), CancellationToken);
+		await reader.WaitAsync<DisconnectMessage>(null, _timeout, CancellationToken);
+		await adapter.SendInMessageAsync(new ConnectMessage(), CancellationToken);
+		IsNull((await reader.WaitAsync<ConnectMessage>(null, _timeout, CancellationToken)).Error);
+		var resumed = await Change(TimeSpan.FromMinutes(1).TimeFrame());
+		using var third = await candles.AcceptAsync(CancellationToken).WaitAsync(_timeout, CancellationToken);
+		await WebSocketTestServer.SendTextAsync(third, """
+			{"stream":"solusdt@kline_1m","data":{"s":"SOLUSDT","k":{"t":1798792380000,"i":"1m","o":"60.17","h":"60.18","l":"60.15","c":"60.18","v":"1.0","x":false}}}
+			""", CancellationToken);
+		var next = await reader.WaitAsync<TimeFrameCandleMessage>(m => m.OriginalTransactionId == resumed, _timeout, CancellationToken);
+		AreEqual(60.18m, next.ClosePrice);
+	}
+
+	[TestMethod]
+	[Timeout(30000, CooperativeCancellation = true)]
+	public async Task StalledSocketDoesNotBlockAnotherPeriodOrDisconnect()
+	{
+		using var stalled = new WebSocketTestServer();
+		using var candles = new WebSocketTestServer();
+		var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		using var adapter = new BinanceMessageAdapter(new IncrementalIdGenerator(), uri =>
+		{
+			if (uri.Query.Contains("kline_5m", StringComparison.Ordinal))
+			{
+				started.TrySetResult();
+				return new Uri(stalled.Endpoint);
+			}
+
+			return new Uri(new Uri(candles.Endpoint), uri.PathAndQuery);
+		});
+		using var client = new PusherClient(adapter.ReConnectionSettings.WorkingTime) { Parent = adapter };
+		client.SubscribeCandles(BinanceSections.Futures, "SOLUSDT", "5m");
+		await started.Task.WaitAsync(_timeout, CancellationToken);
+
+		client.UnSubscribeCandles(BinanceSections.Futures, "SOLUSDT", "5m");
+		client.SubscribeCandles(BinanceSections.Futures, "SOLUSDT", "1m");
+		Uri url = null;
+		using var peer = await candles.AcceptAsync(CancellationToken, request => url = request.Url).WaitAsync(_timeout, CancellationToken);
+		AreEqual("?streams=solusdt@kline_1m", url.Query);
+		await client.DisconnectAllAsync(CancellationToken).AsTask().WaitAsync(_timeout, CancellationToken);
+	}
+
+	[TestMethod]
+	[Timeout(30000, CooperativeCancellation = true)]
+	public async Task RejectedCandleHandshakeDoesNotLoseTheRequestedStream()
+	{
+		await using var rejected = new HistoryHttpServer(ServerTime, CancellationToken);
+		using var candles = new WebSocketTestServer();
+		var attempts = 0;
+		using var adapter = new BinanceMessageAdapter(new IncrementalIdGenerator(), uri =>
+			++attempts == 1 ? new UriBuilder(rejected.Address) { Scheme = "ws" }.Uri : new Uri(new Uri(candles.Endpoint), uri.PathAndQuery));
+		adapter.ReConnectionSettings.Interval = TimeSpan.FromMilliseconds(100);
+		adapter.ReConnectionSettings.ReAttemptCount = 1;
+		using var client = new PusherClient(adapter.ReConnectionSettings.WorkingTime) { Parent = adapter };
+		client.SubscribeCandles(BinanceSections.Futures, "SOLUSDT", "1m");
+		Uri url = null;
+		using var peer = await candles.AcceptAsync(CancellationToken, request => url = request.Url).WaitAsync(_timeout, CancellationToken);
+		AreEqual(2, attempts);
+		AreEqual("?streams=solusdt@kline_1m", url.Query);
+		await client.DisconnectAllAsync(CancellationToken);
+	}
 
 	[TestMethod]
 	[Timeout(30000, CooperativeCancellation = true)]
@@ -34,13 +181,19 @@ public class BinanceFuturesTests : BaseTestClass
 				: new Uri(new Uri(server.Endpoint), uri.PathAndQuery));
 		using var client = new PusherClient(adapter.ReConnectionSettings.WorkingTime) { Parent = adapter };
 
+		adapter.ReConnectionSettings.ReAttemptCount = 0;
+		var failed = new TaskCompletionSource<Exception>(TaskCreationOptions.RunContinuationsAsynchronously);
+		client.Error += (ex, _) =>
+		{
+			failed.TrySetResult(ex);
+			return default;
+		};
+
 		// The exchange accepts the depth socket but rejects the ticker handshake.
 		client.SubscribeTicker(BinanceSections.Futures, "BTCUSDT");
 		client.SubscribeOrderBook(BinanceSections.Futures, "BTCUSDT", 100);
-		await Task.Delay(TimeSpan.FromSeconds(5.1), CancellationToken);
-		var connecting = client.ProcessSubscriptions(CancellationToken).AsTask();
 		using var peer = await server.AcceptAsync(CancellationToken).WaitAsync(_timeout, CancellationToken);
-		var rejection = await ThrowsAsync<AggregateException>(() => connecting);
+		var rejection = await failed.Task.WaitAsync(_timeout, CancellationToken);
 		IsTrue(rejection.GetBaseException() is WebSocketException);
 
 		await client.DisconnectAllAsync(CancellationToken);
@@ -211,6 +364,97 @@ public class BinanceFuturesTests : BaseTestClass
 		}
 
 		IsNull(await reader.TryWaitAsync<Message>(IsData, TimeSpan.FromMilliseconds(200), CancellationToken));
+	}
+
+	/// <summary>Binance sends working type and zero stop price even for regular futures orders.</summary>
+	[TestMethod]
+	[Timeout(30000, CooperativeCancellation = true)]
+	public async Task MovingFuturesLimitFromAccountEventDoesNotSubmitStopFields()
+	{
+		string reply = null;
+		await using var rest = new HistoryHttpServer(() => reply, CancellationToken);
+		using var socket = new WebSocketTestServer();
+		var adapter = new BinanceMessageAdapter(new IncrementalIdGenerator(), uri =>
+		{
+			if (uri.Scheme == "wss")
+				return new Uri(socket.Endpoint);
+
+			reply = uri.AbsolutePath switch
+			{
+				"/fapi/v1/time" => ServerTime(),
+				"/fapi/v1/listenKey" => """{"listenKey":"test"}""",
+				_ => "{}",
+			};
+			return new Uri(rest.Address, uri.PathAndQuery);
+		})
+		{
+			Key = "test-key".Secure(), Secret = "test-secret".Secure(), Sections = [BinanceSections.Futures],
+		};
+		await using var harness = new MarketDataTestHarness(adapter);
+		var connect = harness.ConnectAsync(_timeout, CancellationToken);
+		using var peer = await socket.AcceptAsync(CancellationToken).WaitAsync(_timeout, CancellationToken);
+		await connect;
+
+		var reader = harness.CreateReader();
+		await WebSocketTestServer.SendTextAsync(peer, """
+			{"e":"ORDER_TRADE_UPDATE","T":1750515742297,"E":1750515742303,
+			 "o":{"c":"x-an4PdtVk-11","i":42,"s":"SOLUSDT","S":"BUY","o":"LIMIT","ot":"LIMIT",
+			 "f":"GTC","q":"0.2","x":"NEW","X":"NEW","ap":"0","p":"58.4","sp":"0","wt":"CONTRACT_PRICE","T":1750515742297}}
+			""", CancellationToken);
+		var active = await reader.WaitAsync<ExecutionMessage>(null, _timeout, CancellationToken);
+		AreEqual(OrderTypes.Limit, active.OrderType);
+		AreEqual(OrderStates.Active, active.OrderState);
+
+		await adapter.SendInMessageAsync(new OrderRegisterMessage
+		{
+			TransactionId = 12, SecurityId = active.SecurityId, Side = active.Side.Value,
+			Volume = active.Balance.Value, Price = 58.5m, OrderType = active.OrderType, Condition = active.Condition,
+		}, CancellationToken);
+
+		AreEqual("/fapi/v1/order", rest.RequestTarget.Split('?')[0]);
+		var data = rest.RequestBody + rest.RequestTarget;
+		IsTrue(data.Contains("price=58.5", StringComparison.Ordinal));
+		IsFalse(data.Contains("stopPrice=", StringComparison.Ordinal));
+		IsFalse(data.Contains("workingType=", StringComparison.Ordinal));
+		IsNull(active.Condition);
+	}
+
+	[TestMethod]
+	[Timeout(30000, CooperativeCancellation = true)]
+	public async Task TrailingUpdateKeepsTheActivationRateAndCurrentStopSeparate()
+	{
+		var reply = "";
+		await using var rest = new HistoryHttpServer(() => reply, CancellationToken);
+		using var socket = new WebSocketTestServer();
+		var adapter = new BinanceMessageAdapter(new IncrementalIdGenerator(), uri =>
+		{
+			if (uri.Scheme == "wss")
+				return new Uri(socket.Endpoint);
+
+			reply = uri.AbsolutePath == "/fapi/v1/listenKey" ? """{"listenKey":"test"}""" : ServerTime();
+			return new Uri(rest.Address, uri.PathAndQuery);
+		})
+		{
+			Key = "test-key".Secure(), Secret = "test-secret".Secure(), Sections = [BinanceSections.Futures],
+		};
+		await using var harness = new MarketDataTestHarness(adapter);
+		var connect = harness.ConnectAsync(_timeout, CancellationToken);
+		using var peer = await socket.AcceptAsync(CancellationToken).WaitAsync(_timeout, CancellationToken);
+		await connect;
+
+		var reader = harness.CreateReader();
+		await WebSocketTestServer.SendTextAsync(peer, """
+			{"e":"ALGO_UPDATE","T":1750515742297,"E":1750515742303,
+			 "o":{"caid":"x-an4PdtVk-11","aid":42,"s":"SOLUSDT","S":"SELL","o":"TRAILING_STOP_MARKET",
+			 "f":"GTC","q":"0.2","X":"NEW","R":true,"p":"0","wt":"CONTRACT_PRICE","tp":"60.1697","AP":"60.23","cr":"0.1"}}
+			""", CancellationToken);
+
+		var active = await reader.WaitAsync<ExecutionMessage>(m => m.OrderId == 42, _timeout, CancellationToken);
+		var trail = (ITrailingStopOrderCondition)active.Condition;
+		IsTrue(trail.IsTrailing);
+		AreEqual(60.23m, trail.ActivationPrice);
+		AreEqual(0.1m, trail.CallbackRate);
+		AreEqual(60.1697m, trail.TrailingStopPrice);
 	}
 
 	/// <summary>Follows a COIN-M stop through registration, lookup, cancellation and the account event.</summary>

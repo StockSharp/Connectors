@@ -451,8 +451,9 @@ public partial class BinanceMessageAdapter
 		info.RetryAfter = CurrentTime + _depthRetryPause;
 	}
 
-	private void StopSnapshots()
+	private void ResetMarketData()
 	{
+		_candleTransactions.Clear();
 		_orderBooks.Clear();
 		_snapshotRequests?.Writer.TryComplete();
 		_snapshotRequests = null;

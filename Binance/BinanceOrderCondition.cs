@@ -61,7 +61,7 @@ public enum BinanceTriggerTypes
 [Display(
 	ResourceType = typeof(LocalizedStrings),
 	Name = LocalizedStrings.BinanceKey)]
-public class BinanceOrderCondition : BaseWithdrawOrderCondition, IStopLossOrderCondition, ITakeProfitOrderCondition
+public class BinanceOrderCondition : BaseWithdrawOrderCondition, ITrailingStopOrderCondition, ITakeProfitOrderCondition
 {
 	/// <summary>
 	/// Initializes a new instance of the <see cref="BinanceOrderCondition"/>.
@@ -169,6 +169,36 @@ public class BinanceOrderCondition : BaseWithdrawOrderCondition, IStopLossOrderC
 		get => (decimal?)Parameters.TryGetValue(nameof(CallbackRate));
 		set => Parameters[nameof(CallbackRate)] = value;
 	}
+
+	/// <summary>Latest trigger supplied by the venue, distinct from the initial activation price.</summary>
+	[System.ComponentModel.Browsable(false)]
+	public decimal? TrailingStopPrice
+	{
+		get => (decimal?)Parameters.TryGetValue(nameof(TrailingStopPrice));
+		internal set => Parameters[nameof(TrailingStopPrice)] = value;
+	}
+
+	internal void ApplyTrigger(decimal? trigger, decimal? activation, decimal? rate, string workingType)
+	{
+		Trigger = workingType.ToTrigger();
+		if (IsTrailing)
+		{
+			StopPrice = activation is > 0m ? activation : null;
+			TrailingStopPrice = trigger is > 0m ? trigger : null;
+			CallbackRate = rate;
+		}
+		else if (trigger is > 0m)
+			StopPrice = trigger;
+	}
+
+	/// <inheritdoc />
+	public (decimal Min, decimal Max)? GetCallbackRateRange(SecurityId securityId)
+		=> Trigger != BinanceTriggerTypes.MarkPrice && securityId.BoardCode.ToSection().IsCommonFutures()
+			? (MinCallbackRate, MaxCallbackRate)
+			: null;
+
+	internal const decimal MinCallbackRate = 0.1m;
+	internal const decimal MaxCallbackRate = 10m;
 
 	/// <inheritdoc />
 	public bool IsTrailing

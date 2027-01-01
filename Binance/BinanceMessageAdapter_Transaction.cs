@@ -375,13 +375,7 @@ public partial class BinanceMessageAdapter
 
 						if (condition != null)
 						{
-							if (order.StopPrice > 0)
-								condition.StopPrice = (decimal)order.StopPrice;
-							if (condition.IsTrailing)
-							{
-								condition.StopPrice = order.ActivationPrice;
-								condition.CallbackRate = order.CallbackRate;
-							}
+							condition.ApplyTrigger((decimal)order.StopPrice, order.ActivationPrice, order.CallbackRate, order.WorkingType);
 							if (section.IsCommonFutures())
 								_algoOrders.Add(transId);
 						}
@@ -453,18 +447,9 @@ public partial class BinanceMessageAdapter
 			return default;
 		}
 
-		if (condition == null && !report.Trigger.IsEmpty())
-			condition = new BinanceOrderCondition();
-
-		if (condition != null)
-		{
-			var stopPrice = report.FutStopPrice ?? report.StopPrice;
-
-			if (stopPrice != null)
-				condition.StopPrice = (decimal)stopPrice.Value;
-
-			condition.Trigger = report.Trigger.ToTrigger();
-		}
+		// Futures reports also include a default working type and zero stop price for plain orders.
+		condition?.ApplyTrigger((decimal?)(report.FutStopPrice ?? report.StopPrice),
+			report.ActivationPrice, report.CallbackRate, report.Trigger);
 
 		long transId = 0;
 

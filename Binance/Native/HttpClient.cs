@@ -330,7 +330,7 @@ class HttpClient : BaseLogReceiver
 
 		if (trailing)
 		{
-			if (callbackRate is null or < 0.1m or > 10m)
+			if (callbackRate is null or < BinanceOrderCondition.MinCallbackRate or > BinanceOrderCondition.MaxCallbackRate)
 				throw new ArgumentOutOfRangeException(nameof(callbackRate));
 			request.AddParameter("callbackRate", callbackRate.Value);
 			activationPrice ??= stopPrice;

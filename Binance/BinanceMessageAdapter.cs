@@ -12,7 +12,6 @@ public partial class BinanceMessageAdapter : IValidatableObject
 	private readonly PusherClient _pusherClient;
 	private readonly SynchronizedDictionary<(BinanceSections section, string symbol), (string key, DateTime keyTime)> _listenKeys = [];
 	private DateTime? _lastTimeSync;
-	private DateTime? _lastSubscriptionSync;
 
 	private static readonly TimeSpan _listenKeyUpdateInterval = TimeSpan.FromMinutes(30);
 
@@ -218,7 +217,7 @@ public partial class BinanceMessageAdapter : IValidatableObject
 			throw;
 		}
 
-		_lastSubscriptionSync = _lastTimeSync = DateTime.UtcNow;
+		_lastTimeSync = DateTime.UtcNow;
 
 		_snapshotRequests = Channel.CreateUnbounded<DepthInfo>(new UnboundedChannelOptions
 		{
@@ -273,7 +272,7 @@ public partial class BinanceMessageAdapter : IValidatableObject
 		if (ReferenceEquals(_httpClient, httpClient))
 		{
 			UnsubscribePusherClient();
-			StopSnapshots();
+			ResetMarketData();
 			_httpClient = null;
 		}
 
@@ -312,10 +311,9 @@ public partial class BinanceMessageAdapter : IValidatableObject
 		_algoOrders.Clear();
 		_listenKeys.Clear();
 
-		_candleTransactions.Clear();
-		StopSnapshots();
+		ResetMarketData();
 
-		_lastSubscriptionSync = _lastTimeSync = null;
+		_lastTimeSync = null;
 
 		await SendOutMessageAsync(new ResetMessage(), cancellationToken);
 	}
@@ -324,7 +322,7 @@ public partial class BinanceMessageAdapter : IValidatableObject
 	protected override void DisposeManaged()
 	{
 		UnsubscribePusherClient();
-		StopSnapshots();
+		ResetMarketData();
 		_pusherClient.Dispose();
 		_httpClient?.Dispose();
 		base.DisposeManaged();
@@ -374,12 +372,6 @@ public partial class BinanceMessageAdapter : IValidatableObject
 		{
 			_lastTimeSync = now;
 			await _httpClient.RefreshTimeDiff(cancellationToken);
-		}
-
-		if ((now - _lastSubscriptionSync) > TimeSpan.FromSeconds(5))
-		{
-			_lastSubscriptionSync = now;
-			await _pusherClient.ProcessSubscriptions(cancellationToken);
 		}
 	}
 }

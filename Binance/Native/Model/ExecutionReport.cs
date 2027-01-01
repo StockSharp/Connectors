@@ -26,6 +26,12 @@ class ExecutionReport : BaseEvent
 	[JsonProperty("p")]
 	public double? Price { get; set; }
 
+	[JsonProperty("AP")]
+	public decimal? ActivationPrice { get; set; }
+
+	[JsonProperty("cr")]
+	public decimal? CallbackRate { get; set; }
+
 	[JsonProperty("sp")]
 	public double? FutStopPrice { get; set; }
 
@@ -132,6 +138,8 @@ class ExecutionReport : BaseEvent
 			Quantity = order.Value<double>("q"),
 			Price = order.Value<double?>("p"),
 			FutStopPrice = order.Value<double?>("tp"),
+			ActivationPrice = order.Value<decimal?>("AP"),
+			CallbackRate = order.Value<decimal?>("cr"),
 			Trigger = order.Value<string>("wt"),
 			OrderStatus = order.Value<string>("X"),
 			CumulativeQuantity = order.Value<double>("aq"),

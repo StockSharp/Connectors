@@ -77,6 +77,9 @@ class Order
 	[JsonConverter(typeof(JsonDateTimeMlsConverter))]
 	private DateTime CreateTime { set => Time = value; }
 
+	[JsonProperty("workingType")]
+	public string WorkingType { get; set; }
+
 	[JsonProperty("activatePrice")]
 	public decimal? ActivationPrice { get; set; }
 
