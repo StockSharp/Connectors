@@ -243,7 +243,7 @@ public abstract class LiveMarketDataTestBase : HistoryTestBase
 	[TestCategory("Integration")]
 	[Retry(1, MillisecondsDelayBetweenRetries = 1000)]
 	[Timeout(120000, CooperativeCancellation = true)]
-	public Task OrderBook() => RunAsync(DataType.MarketDepth, async harness =>
+	public virtual Task OrderBook() => RunAsync(DataType.MarketDepth, async harness =>
 	{
 		if (!await IsSupportedAsync(harness, DataType.MarketDepth))
 			Inconclusive("Order book is not supported by the adapter.");
@@ -284,7 +284,7 @@ public abstract class LiveMarketDataTestBase : HistoryTestBase
 	[TestCategory("Integration")]
 	[Retry(1, MillisecondsDelayBetweenRetries = 1000)]
 	[Timeout(120000, CooperativeCancellation = true)]
-	public Task Candles() => RunAsync(DataType.CandleTimeFrame, async harness =>
+	public virtual Task Candles() => RunAsync(DataType.CandleTimeFrame, async harness =>
 	{
 		var tf = await GetTimeFrameAsync(harness);
 
