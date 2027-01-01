@@ -1,7 +1,7 @@
 # Questrade API 连接器
 [English](README.md) | [Русский](README_ru.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**追踪加拿大股票开盘跳空和 Questrade 账户持仓。**
+[Questrade 个人 API](https://www.questrade.com/api/documentation/getting-started) 提供行情和账户数据。下单需要获得交易许可的合作伙伴应用。[API 协议](https://www.questrade.com/disclosure/legal-notice-and-disclosures/api-access-agreement) 还要求自动下单须经 Questrade 许可。仅有 OAuth 令牌无法证明具备这些权限。
 
 :::cards
 ### 账户接入

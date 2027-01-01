@@ -1,7 +1,7 @@
 # Questrade API Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Track the opening gap in a Canadian stock alongside your Questrade holdings.**
+The [Questrade personal API](https://www.questrade.com/api/documentation/getting-started) provides market and account data. Orders require an approved partner application with trading permission. The [API agreement](https://www.questrade.com/disclosure/legal-notice-and-disclosures/api-access-agreement) also requires Questrade approval for automated orders. An OAuth token alone does not establish either permission.
 
 :::cards
 ### Account access

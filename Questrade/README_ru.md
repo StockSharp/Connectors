@@ -1,7 +1,7 @@
 # Коннектор Questrade API
 [English](README.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Следите за разрывом цены на открытии канадского рынка и за акциями в портфеле Questrade.**
+[Личный API Questrade](https://www.questrade.com/api/documentation/getting-started) даёт доступ к рыночным данным и сведениям о счёте. Для подачи заявок нужно одобренное партнёрское приложение с правом торговли. По [соглашению об API](https://www.questrade.com/disclosure/legal-notice-and-disclosures/api-access-agreement) на автоматическую подачу заявок также требуется разрешение Questrade. Сам по себе токен OAuth этих прав не подтверждает.
 
 :::cards
 ### Доступ к счёту
