@@ -48,8 +48,7 @@ public class SwissQuoteFixDialect : BaseFixDialect
 		TimeParser = new FastTimeSpanParser("hh:mm:ss.fff");
 		DateParser = new FastDateTimeParser("yyyyMMdd");
 
-		//HasPosition = false;
-
+		QuotesAsLevel1 = true;
 		ExchangeBoard = BoardCodes.SwSq;
 	}
 
@@ -58,10 +57,8 @@ public class SwissQuoteFixDialect : BaseFixDialect
 	public override string FeatureName => "FIX_SWISSQUOTE";
 #endif
 
-	private const int _maxDepth = 3;
-
 	/// <inheritdoc />
-	public override IEnumerable<int> SupportedOrderBookDepths { get; } = [.. Enumerable.Range(1, _maxDepth)];
+	public override IEnumerable<int> SupportedOrderBookDepths { get; } = [1];
 
 	/// <inheritdoc />
 	protected override bool LoginAsPortfolioName => true;
@@ -262,6 +259,38 @@ ZNL/USD	SWSQ	Currency
 		await RaiseNewOutMessageAsync(lookupMsg.CreateResult(), cancellationToken);
 	}
 
+	private static string GetVenueOrderId(long? id, string stringId)
+	{
+		if (!stringId.IsEmpty() && stringId != "0")
+			return stringId;
+
+		if (id is > 0)
+			return id.Value.ToString();
+
+		throw new InvalidOperationException("Swissquote requires the OrderID from the execution report.");
+	}
+
+	private static char GetOrderLifetime(OrderRegisterMessage order)
+	{
+		var type = order.GetFixType();
+		var lifetime = order.GetFixTimeInForce();
+
+		if (type == OrdType.Market && order.TimeInForce is null && order.TillDate is null)
+			lifetime = FixTimeInForce.FillOrKill;
+
+		if (order.Slippage is decimal slippage &&
+			(type != OrdType.Limit || lifetime != FixTimeInForce.FillOrKill || slippage <= 0 || slippage % 0.1m != 0))
+			throw new NotSupportedException("Swissquote slippage requires a fill-or-kill limit order and positive 0.1 pip increments.");
+
+		return (type, lifetime) switch
+		{
+			(OrdType.Limit or OrdType.Stop, FixTimeInForce.Day or FixTimeInForce.GoodTillCancel) => lifetime,
+			(OrdType.Market or OrdType.Limit, FixTimeInForce.FillOrKill) when order is not OrderReplaceMessage => lifetime,
+			(OrdType.Market, FixTimeInForce.ImmediateOrCancel) when order is not OrderReplaceMessage => lifetime,
+			_ => throw new NotSupportedException("Unsupported Swissquote order type or time in force."),
+		};
+	}
+
 	/// <inheritdoc />
 	protected override async ValueTask<string> OnWriteAsync(IFixWriter writer, Message message, CancellationToken cancellationToken)
 	{
@@ -271,16 +300,7 @@ ZNL/USD	SWSQ	Currency
 			{
 				var regMsg = (OrderRegisterMessage)message;
 
-				switch (regMsg.OrderType)
-				{
-					case null:
-					case OrderTypes.Limit:
-					case OrderTypes.Market:
-					case OrderTypes.Conditional:
-						break;
-					default:
-						throw new NotSupportedException(LocalizedStrings.OrderUnsupportedType.Put(regMsg.OrderType, regMsg.TransactionId));
-				}
+				var lifetime = GetOrderLifetime(regMsg);
 
 				await writer.WriteAsync(FixTags.ClOrdID, cancellationToken);
 				await writer.WriteAsync(regMsg.TransactionId, cancellationToken);
@@ -307,7 +327,7 @@ ZNL/USD	SWSQ	Currency
 				}
 
 				await writer.WriteAsync(FixTags.TimeInForce, cancellationToken);
-				await writer.WriteAsync(regMsg.GetFixTimeInForce(), cancellationToken);
+				await writer.WriteAsync(lifetime, cancellationToken);
 
 				if (regMsg.Slippage != null)
 				{
@@ -321,9 +341,11 @@ ZNL/USD	SWSQ	Currency
 			case MessageTypes.OrderCancel:
 			{
 				var cancelMsg = (OrderCancelMessage)message;
+				var orderId = GetVenueOrderId(cancelMsg.OrderId, cancelMsg.OrderStringId);
+				var side = cancelMsg.Side ?? throw new InvalidOperationException("Swissquote requires the original order side.");
 
 				await writer.WriteAsync(FixTags.OrigClOrdID, cancellationToken);
-				await writer.WriteAsync(cancelMsg.OrderId ?? 0, cancellationToken);
+				await writer.WriteAsync(orderId, cancellationToken);
 
 				await writer.WriteAsync(FixTags.ClOrdID, cancellationToken);
 				await writer.WriteAsync(cancelMsg.TransactionId, cancellationToken);
@@ -331,18 +353,8 @@ ZNL/USD	SWSQ	Currency
 				await writer.WriteAsync(FixTags.Symbol, cancellationToken);
 				await writer.WriteAsync(cancelMsg.SecurityId.SecurityCode, cancellationToken);
 
-				if (cancelMsg.Side != null)
-				{
-					await writer.WriteSideAsync(cancelMsg.Side.Value, cancellationToken);
-				}
-
+				await writer.WriteSideAsync(side, cancellationToken);
 				await writer.WriteTransactTimeAsync(TimeStampParser, cancellationToken);
-
-				if (cancelMsg.Volume != null)
-				{
-					await writer.WriteAsync(FixTags.OrderQty, cancellationToken);
-					await writer.WriteAsync(cancelMsg.Volume.Value, cancellationToken);
-				}
 
 				return FixMessages.OrderCancelRequest;
 			}
@@ -350,9 +362,11 @@ ZNL/USD	SWSQ	Currency
 			case MessageTypes.OrderReplace:
 			{
 				var replaceMsg = (OrderReplaceMessage)message;
+				var orderId = GetVenueOrderId(replaceMsg.OldOrderId, replaceMsg.OldOrderStringId);
+				var lifetime = GetOrderLifetime(replaceMsg);
 
 				await writer.WriteAsync(FixTags.OrigClOrdID, cancellationToken);
-				await WriteClOrdIdAsync(writer, replaceMsg.OriginalTransactionId, cancellationToken);
+				await writer.WriteAsync(orderId, cancellationToken);
 
 				await writer.WriteAsync(FixTags.ClOrdID, cancellationToken);
 				await writer.WriteAsync(replaceMsg.TransactionId, cancellationToken);
@@ -370,14 +384,11 @@ ZNL/USD	SWSQ	Currency
 				await writer.WriteAsync(FixTags.OrdType, cancellationToken);
 				await writer.WriteAsync(replaceMsg.GetFixType(), cancellationToken);
 
-				if (replaceMsg.OrderType != OrderTypes.Market)
-				{
-					await writer.WriteAsync(FixTags.Price, cancellationToken);
-					await writer.WriteAsync(replaceMsg.Price, cancellationToken);
-				}
+				await writer.WriteAsync(FixTags.Price, cancellationToken);
+				await writer.WriteAsync(replaceMsg.Price, cancellationToken);
 
 				await writer.WriteAsync(FixTags.TimeInForce, cancellationToken);
-				await writer.WriteAsync(replaceMsg.GetFixTimeInForce(), cancellationToken);
+				await writer.WriteAsync(lifetime, cancellationToken);
 
 				return FixMessages.OrderCancelReplaceRequest;
 			}
@@ -429,30 +440,19 @@ ZNL/USD	SWSQ	Currency
 			{
 				var mdMsg = (MarketDataMessage)message;
 
-				if (mdMsg.DataType2 == DataType.Level1)
-				{
-				}
-				else
-				{
-					return null;
-				}
+				if (mdMsg.DataType2 != DataType.Level1 || mdMsg.IsSubscribe && mdMsg.To != null)
+					throw new NotSupportedException("Swissquote FIX supports streaming level 1 quotes.");
 
 				await writer.WriteSubscriptionAsync(mdMsg, cancellationToken);
 
+				if (!mdMsg.IsSubscribe)
+					return FixMessages.MarketDataRequest;
+
 				await writer.WriteAsync(FixTags.MarketDepth, cancellationToken);
-				await writer.WriteAsync(mdMsg.MaxDepth ?? _maxDepth, cancellationToken);
+				await writer.WriteAsync(1, cancellationToken);
 
 				await writer.WriteAsync(FixTags.MDUpdateType, cancellationToken);
 				await writer.WriteAsync((int)MDUpdateType.FullRefresh, cancellationToken);
-
-				await writer.WriteAsync(FixTags.NoRelatedSym, cancellationToken);
-				await writer.WriteAsync(1, cancellationToken);
-
-				await writer.WriteAsync(FixTags.Symbol, cancellationToken);
-				await writer.WriteAsync(mdMsg.SecurityId.SecurityCode, cancellationToken);
-
-				//await writer.WriteAsync(FixTags.SecurityDesc, cancellationToken);
-				//await writer.WriteAsync(mdMsg.SecurityId.BoardCode, cancellationToken);
 
 				await writer.WriteAsync(FixTags.NoMDEntryTypes, cancellationToken);
 				await writer.WriteAsync(2, cancellationToken);
@@ -462,6 +462,12 @@ ZNL/USD	SWSQ	Currency
 
 				await writer.WriteAsync(FixTags.MDEntryType, cancellationToken);
 				await writer.WriteAsync(MDEntryType.Offer, cancellationToken);
+
+				await writer.WriteAsync(FixTags.NoRelatedSym, cancellationToken);
+				await writer.WriteAsync(1, cancellationToken);
+
+				await writer.WriteAsync(FixTags.Symbol, cancellationToken);
+				await writer.WriteAsync(mdMsg.SecurityId.SecurityCode, cancellationToken);
 
 				return FixMessages.MarketDataRequest;
 			}
@@ -522,7 +528,7 @@ ZNL/USD	SWSQ	Currency
 	{
 		if (report.OrdStatus == OrdStatus.New)
 		{
-			return report.Text.IsEmpty() ? OrderStates.Pending : OrderStates.Active;
+			return report.OrderId is null or "0" ? OrderStates.Pending : OrderStates.Active;
 		}
 
 		return base.GetOrderState(report);

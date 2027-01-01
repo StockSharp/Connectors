@@ -200,6 +200,7 @@
     <Project Path="SpGlobal/SpGlobal.csproj" />
     <Project Path="StocksTrader/StocksTrader.csproj" />
     <Project Path="Swissquote/Swissquote.csproj" />
+    <Project Path="SwissquoteFix/SwissquoteFix.csproj" />
     <Project Path="Tinkoff/Tinkoff.csproj" />
     <Project Path="TigerBrokers/TigerBrokers.csproj" />
     <Project Path="Tiingo/Tiingo.csproj" />
