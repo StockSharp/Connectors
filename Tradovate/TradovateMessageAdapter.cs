@@ -65,6 +65,21 @@ public partial class TradovateMessageAdapter : IValidatableObject
 		if (!await this.ValidateConnectionAsync(cancellationToken))
 			return;
 
+		try
+		{
+			await ConnectClientsAsync(cancellationToken);
+		}
+		catch
+		{
+			DisposeClients();
+			throw;
+		}
+
+		await base.ConnectAsync(connectMsg, cancellationToken);
+	}
+
+	private async Task ConnectClientsAsync(CancellationToken cancellationToken)
+	{
 		_httpClient = new(
 			IsDemo ? DemoRestEndpoint : RestEndpoint,
 			Login, Password, AppId, AppVersion, DeviceId, Key?.UnSecure(), Secret)
@@ -93,8 +108,6 @@ public partial class TradovateMessageAdapter : IValidatableObject
 			_accountSocket.StateChanged += SendOutConnectionStateAsync;
 			await _accountSocket.ConnectAsync(cancellationToken);
 		}
-
-		await base.ConnectAsync(connectMsg, cancellationToken);
 	}
 
 	/// <inheritdoc />
@@ -109,11 +122,18 @@ public partial class TradovateMessageAdapter : IValidatableObject
 		if (_accountSocket != null)
 			await _accountSocket.DisconnectAsync(cancellationToken);
 
+		DisposeClients();
 		await base.DisconnectAsync(disconnectMsg, cancellationToken);
 	}
 
 	/// <inheritdoc />
 	protected override async ValueTask ResetAsync(ResetMessage resetMsg, CancellationToken cancellationToken)
+	{
+		DisposeClients();
+		await base.ResetAsync(resetMsg, cancellationToken);
+	}
+
+	private void DisposeClients()
 	{
 		if (_marketSocket != null)
 		{
@@ -138,7 +158,6 @@ public partial class TradovateMessageAdapter : IValidatableObject
 		_httpClient?.Dispose();
 		_httpClient = null;
 		ClearState();
-		await base.ResetAsync(resetMsg, cancellationToken);
 	}
 
 	private ValueTask OnSocketError(Exception error, CancellationToken cancellationToken)

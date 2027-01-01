@@ -233,6 +233,7 @@
     <ProjectReference Include="..\Fix\Fix.csproj" />
     <ProjectReference Include="..\SwissquoteFix\SwissquoteFix.csproj" />
     <ProjectReference Include="..\NinjaTrader\NinjaTrader.csproj" />
+    <ProjectReference Include="..\Tradovate\Tradovate.csproj" />
     <ProjectReference Include="..\Bithumb\Bithumb.csproj" />
     <ProjectReference Include="..\BloFin\BloFin.csproj" />
     <ProjectReference Include="..\Bullish\Bullish.csproj" />

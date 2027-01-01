@@ -1,7 +1,7 @@
 # Tradovate コネクター
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md)
 
-**Tradovate で先物のデモ取引を行い、約定ごとの建玉の変化を追えます。**
+[Tradovate API](https://support.ninjatrader.com/s/article/Tradovate-API-Access?language=en_US) には Tradovate で作成したユーザー名、キー発行時に 1,000 米ドル以上の残高がある実口座、API Access の契約が必要です。NinjaTrader で作成したユーザー名と評価口座は対象外です。CME の相場配信には別途ライセンスが必要です。デモモードでは模擬取引を行います。
 
 :::cards
 ### 模擬取引
