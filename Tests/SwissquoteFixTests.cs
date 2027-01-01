@@ -2,6 +2,7 @@ namespace StockSharp.Connectors.Tests;
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Net;
@@ -17,14 +18,30 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using StockSharp.Fix;
 using StockSharp.Fix.Dialects;
 using StockSharp.Fix.Native;
+using StockSharp.Localization;
 using StockSharp.Messages;
 using StockSharp.SwissquoteFix;
 
+using DisplayAttribute = System.ComponentModel.DataAnnotations.DisplayAttribute;
+
+/// <summary>Checks the Swissquote FX and CFD connection profile and the FIX messages it exchanges.</summary>
 [TestClass]
 public class SwissquoteFixTests : BaseTestClass
 {
 	private static SecurityId EurUsd => new() { SecurityCode = "EUR/USD", BoardCode = BoardCodes.SwSq };
 
+	/// <summary>Checks that the FIX profile has a distinct name and uses the localized Forex group.</summary>
+	[TestMethod]
+	public void DisplayIdentifiesTheFxAndCfdSession()
+	{
+		var attributes = TypeDescriptor.GetAttributes(typeof(SwissquoteFixMessageAdapter));
+		var display = (DisplayAttribute)attributes[typeof(DisplayAttribute)];
+		AreEqual("Swissquote FX/CFD FIX", display.GetName());
+		AreEqual(LocalizedStrings.Forex, display.GetGroupName());
+		AreEqual(LocalizedStrings.FixConnector, display.GetDescription());
+	}
+
+	/// <summary>Verifies session defaults, certificate checks and cloning of the bank profile.</summary>
 	[TestMethod]
 	public async Task ProfileRequiresBankEndpointCredentialsAndVerifiedTls()
 	{
@@ -81,6 +98,7 @@ public class SwissquoteFixTests : BaseTestClass
 		return messages;
 	}
 
+	/// <summary>Checks that FIX snapshots and order reports retain the requesting transaction ID.</summary>
 	[TestMethod]
 	public async Task QuotesAndOutstandingOrdersRetainIdentifiers()
 	{
@@ -97,6 +115,7 @@ public class SwissquoteFixTests : BaseTestClass
 		AreEqual(OrderStates.Active, order.OrderState);
 	}
 
+	/// <summary>Checks default time in force and rejection of unsupported order lifetimes.</summary>
 	[TestMethod]
 	public async Task SingleAccountOrderUsesFillOrKillForMarketAndQueueForLimit()
 	{
@@ -117,6 +136,7 @@ public class SwissquoteFixTests : BaseTestClass
 		await ThrowsAsync<NotSupportedException>(() => WriteAsync(order));
 	}
 
+	/// <summary>Checks that FIX tag 41 contains the order ID assigned by Swissquote.</summary>
 	[TestMethod]
 	public async Task CancelAndReplaceUseTheVenueOrderId()
 	{
@@ -136,6 +156,7 @@ public class SwissquoteFixTests : BaseTestClass
 		IsTrue((await WriteAsync(replace)).Contains("|41=1234|11=4|"));
 	}
 
+	/// <summary>Checks single-level quote requests and cancellation by the original request ID.</summary>
 	[TestMethod]
 	public async Task LevelOneUsesTopOfBookAndUnsubscribesByRequestId()
 	{

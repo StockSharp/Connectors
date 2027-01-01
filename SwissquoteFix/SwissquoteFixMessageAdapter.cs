@@ -19,7 +19,11 @@ using StockSharp.Messages;
 /// <summary>Swissquote FX and CFD trading over a bank-provisioned FIX 4.4 session.</summary>
 [MediaIcon(Media.MediaNames.swissquote)]
 [Doc("topics/api/connectors/common/fix_protocol.html")]
-[Display(Name = "Swissquote FX/CFD FIX", Description = "Swissquote FIX 4.4", GroupName = "Forex")]
+[Display(
+	ResourceType = typeof(SwissquoteFixDisplay),
+	Name = nameof(SwissquoteFixDisplay.Name),
+	Description = nameof(SwissquoteFixDisplay.Description),
+	GroupName = nameof(SwissquoteFixDisplay.GroupName))]
 [MessageAdapterCategory(MessageAdapterCategories.FX | MessageAdapterCategories.RealTime |
 	MessageAdapterCategories.Level1 | MessageAdapterCategories.Transactions)]
 public sealed class SwissquoteFixMessageAdapter : FixMessageAdapter
