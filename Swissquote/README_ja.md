@@ -1,18 +1,18 @@
-# Swissquote コネクター
+# Swissquote OpenWealth コネクター
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md)
 
-**Swissquote の保有銘柄を ISIN で照合し、模擬注文を試せます。**
+**Swissquote OpenWealth では、プロ顧客が取引と預かり資産の情報を管理できます。**
 
 :::cards
-### 銘柄選択
+### API の利用
 
-銘柄コードで検索し、ウォッチリストの ISIN と照合します。
+[Swissquote OpenWealth](https://www.swissquote.com/en/institutional/solutions/technology/apis/securities-cryptos) 用に発行された OAuth トークンを `Token` に入力します。個人口座で FX や CFD を取引する場合は **Swissquote FX/CFD FIX** を選択してください。
 
 ### ポートフォリオ
 
 口座を選び、保有株数と有効な売り注文の数量を比較します。
 
-### テスト環境
+### 取引シミュレーター
 
-テスト注文を出し、約定前後の保有数量と現金残高を比較します。
+初期設定では `IsDemo` が有効で、取引にはシミュレーターを使用します。資産情報の取得先は別途 `CustodyEndpoint` で指定します。`IsDryRun` を有効にすると約定させずに注文を検証できます。
 :::
