@@ -440,7 +440,7 @@ sealed class TpexRestClient : BaseLogReceiver, IDisposable
 
     private static bool IsTransient(HttpStatusCode statusCode)
         => statusCode == HttpStatusCode.TooManyRequests ||
-            (int)statusCode is >= 500 and <= 511 or 525;
+            (int)statusCode is >= 500 and <= 511 or 520 or 525;
 
     private static TimeSpan GetRetryDelay(
         HttpResponseMessage response,

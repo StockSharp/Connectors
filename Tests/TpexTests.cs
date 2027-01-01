@@ -52,6 +52,50 @@ public class TpexTests : LiveMarketDataTestBase
 		AreEqual("123", quote.Close);
 	}
 
+	/// <summary>Checks TPEx valuation retries and propagation of a persistent HTTP 520.</summary>
+	/// <param name="recovers">Whether the next valuation request succeeds.</param>
+	[TestMethod]
+	[DataRow(true)]
+	[DataRow(false)]
+	[Timeout(15000, CooperativeCancellation = true)]
+	public async Task ValuationRequestsRetryHttp520WithinTheRequestLimit(bool recovers)
+	{
+		var requests = 0;
+		using var client = new TpexRestClient(new("https://tpex.example.test"), new HistoryHttpHandler(request =>
+		{
+			if (request.RequestUri.AbsolutePath != "/openapi/v1/tpex_mainboard_peratio_analysis")
+				return new(HttpStatusCode.OK) { Content = new StringContent("[]") };
+
+			if (++requests == 1 || !recovers)
+			{
+				var response = new HttpResponseMessage((HttpStatusCode)520) { Content = new StringContent("error code: 520") };
+				response.Headers.RetryAfter = new(TimeSpan.FromMilliseconds(10));
+				return response;
+			}
+
+			return new(HttpStatusCode.OK)
+			{
+				Content = new StringContent("""[{"SecuritiesCompanyCode":"6488","PriceEarningRatio":"15.3"}]"""),
+			};
+		}));
+
+		Task<TpexSnapshot> LoadAsync() => client.GetSnapshot(TpexMarkets.Mainboard, true, TimeSpan.Zero, CancellationToken);
+
+		if (recovers)
+		{
+			var row = (await LoadAsync()).Valuations.Single();
+			AreEqual(2, requests);
+			AreEqual("6488", row.Code);
+			AreEqual("15.3", row.PriceEarnings);
+		}
+		else
+		{
+			var error = await ThrowsAsync<HttpRequestException>(LoadAsync);
+			AreEqual(4, requests);
+			AreEqual((HttpStatusCode)520, error.StatusCode);
+		}
+	}
+
 	[TestMethod]
 	[Timeout(10000, CooperativeCancellation = true)]
 	public async Task SecurityCatalogUsesCompactQuotesWithoutLosingFullPriceData()
