@@ -1,7 +1,7 @@
-# Robinhood Connector
+# Robinhood Trading MCP
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Manage US stocks in your Robinhood account and track a stop-limit order from trigger to fill.**
+**Use the dedicated Robinhood agent account for US stocks.** Trading MCP requires an agent token. For the Crypto Trading API, select Robinhood Crypto.
 
 :::cards
 ### Account access

@@ -189,6 +189,7 @@
     <Project Path="Reya/Reya.csproj" />
     <Project Path="Rithmic/Rithmic.csproj" />
     <Project Path="Robinhood/Robinhood.csproj" />
+    <Project Path="RobinhoodCrypto/RobinhoodCrypto.csproj" />
     <Project Path="Rss/Rss.csproj" />
     <Project Path="Rupeezy/Rupeezy.csproj" />
     <Project Path="Saxo/Saxo.csproj" />

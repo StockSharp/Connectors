@@ -1,7 +1,7 @@
-# Robinhood 连接器
+# Robinhood Trading MCP
 [English](README.md) | [Русский](README_ru.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**管理 Robinhood 账户中的美股，追踪止损限价单从触发到成交的过程。**
+**通过单独的 Robinhood 代理账户交易美股。** Trading MCP 需要代理令牌。使用 Crypto Trading API 时请选择 Robinhood Crypto。
 
 :::cards
 ### 账户接入

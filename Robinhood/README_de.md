@@ -1,7 +1,7 @@
-# Robinhood-Konnektor
+# Robinhood Trading MCP
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-**Verwalten Sie US-Aktien bei Robinhood und verfolgen Sie eine Stop-Limit-Order vom Auslösen bis zur Ausführung.**
+**Für US-Aktien nutzen Sie das separate Robinhood-Agentenkonto.** Trading MCP erfordert ein Agententoken. Wählen Sie für die Crypto Trading API Robinhood Crypto.
 
 :::cards
 ### Kontozugang

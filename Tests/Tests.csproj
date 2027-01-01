@@ -246,6 +246,7 @@
     <ProjectReference Include="..\ProBit\ProBit.csproj" />
     <ProjectReference Include="..\QuickSwap\QuickSwap.csproj" />
     <ProjectReference Include="..\Rain\Rain.csproj" />
+    <ProjectReference Include="..\RobinhoodCrypto\RobinhoodCrypto.csproj" />
     <ProjectReference Include="..\Tapbit\Tapbit.csproj" />
     <ProjectReference Include="..\Tpex\Tpex.csproj" />
     <ProjectReference Include="..\Tradier\Tradier.csproj" />

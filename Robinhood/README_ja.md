@@ -1,7 +1,7 @@
-# Robinhood コネクター
+# Robinhood Trading MCP
 [English](README.md) | [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md)
 
-**Robinhood の米国株を管理し、逆指値の発動から指値注文の約定までを追えます。**
+**米国株には Robinhood の専用エージェント口座を使用します。** Trading MCP にはエージェントトークンが必要です。Crypto Trading API には Robinhood Crypto を選択してください。
 
 :::cards
 ### 口座の接続
