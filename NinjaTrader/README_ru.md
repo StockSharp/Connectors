@@ -1,12 +1,12 @@
 # NinjaTrader (Tradovate API)
 [English](README.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Для [API Tradovate](https://support.ninjatrader.com/s/article/Tradovate-API-Access?language=en_US) нужен логин, созданный в Tradovate, реальный брокерский счёт с суммой от 1000 долларов США на момент выпуска ключа и подписка API Access. Логин с сайта NinjaTrader и оценочные счета не подходят. Потоковые данные CME требуют отдельной лицензии. Деморежим переключает торговлю на симулятор.
+**Для подключения NinjaTrader требуется учётная запись Tradovate с доступом к API.**
 
 :::cards
-### Ценовые уровни
+### Доступ к API
 
-Отметьте максимум и минимум первых 15 минут торгов. По следующим свечам проследите, к какой границе цена подойдёт первой.
+Для [API Tradovate](https://support.ninjatrader.com/s/article/Tradovate-API-Access?language=en_US) нужен логин, созданный в Tradovate, реальный брокерский счёт с суммой от 1000 долларов США на момент выпуска ключа и подписка API Access. Логин с сайта NinjaTrader и оценочные счета не подходят. Потоковые данные CME требуют отдельной лицензии. Деморежим переключает торговлю на симулятор.
 
 ### Оценка рынка
 

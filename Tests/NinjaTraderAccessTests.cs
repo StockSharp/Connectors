@@ -1,5 +1,6 @@
 namespace StockSharp.Connectors.Tests;
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -13,9 +14,11 @@ using StockSharp.Messages;
 using StockSharp.NinjaTrader;
 using StockSharp.NinjaTrader.Native;
 
+/// <summary>Checks the NinjaTrader adapter against the Tradovate authentication and market data contracts.</summary>
 [TestClass]
 public class NinjaTraderAccessTests : BaseTestClass
 {
+	/// <summary>Verifies trading environment isolation and persistence of a custom market feed.</summary>
 	[TestMethod]
 	public async Task EnvironmentsShareMarketDataButKeepSeparateTradingEndpoints()
 	{
@@ -36,9 +39,13 @@ public class NinjaTraderAccessTests : BaseTestClass
 		AreEqual(adapter.MarketWebSocketEndpoint, restored.MarketWebSocketEndpoint);
 	}
 
+	/// <summary>Verifies token selection when the broker supplies a separate market data token or only a session token.</summary>
+	/// <param name="marketToken">Optional market data token in the response.</param>
+	/// <param name="expected">Token expected on the market data connection.</param>
 	[TestMethod]
 	[DataRow(null, "access")]
 	[DataRow("market", "market")]
+	[CLSCompliant(false)]
 	public async Task MarketSessionAcceptsDocumentedTokenResponses(string marketToken, string expected)
 	{
 		await using var server = new HistoryHttpServer(() =>
@@ -51,6 +58,7 @@ public class NinjaTraderAccessTests : BaseTestClass
 		AreEqual(expected, client.MarketDataAccessToken.UnSecure());
 	}
 
+	/// <summary>Checks that a failed login releases the previous client before another attempt.</summary>
 	[TestMethod]
 	public async Task RejectedLoginCanBeRetriedWithoutReusingAClient()
 	{
