@@ -4,7 +4,7 @@ namespace StockSharp.OSLHK;
 /// Spot market data and order entry for OSL Hong Kong.
 /// </summary>
 [MediaIcon(Media.MediaNames.osl)]
-[Doc("topics/api/connectors/crypto_exchanges/osl_hk.html")]
+[Doc("topics/api/connectors/crypto_exchanges/osl.html")]
 [Display(Name = "OSL Hong Kong", Description = "OSL Hong Kong ProTrade", GroupName = "Cryptocurrency")]
 [MessageAdapterCategory(MessageAdapterCategories.Crypto | MessageAdapterCategories.RealTime |
 	MessageAdapterCategories.Ticks | MessageAdapterCategories.MarketDepth | MessageAdapterCategories.Level1 |
