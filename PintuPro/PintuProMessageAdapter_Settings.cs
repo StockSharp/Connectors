@@ -22,6 +22,8 @@ public partial class PintuProMessageAdapter : MessageAdapter, IKeySecretAdapter,
 		"https://api.uat.pintupro.com";
 	private const string _defaultWebSocketEndpoint =
 		"wss://stream.uat.pintupro.com";
+	private const string _productionRestEndpoint = "https://api.pintu.pro";
+	private const string _productionWebSocketEndpoint = "wss://stream.pintu.pro";
 	private bool _isDemo = true;
 
 	/// <inheritdoc />
@@ -45,8 +47,8 @@ public partial class PintuProMessageAdapter : MessageAdapter, IKeySecretAdapter,
 
 			_isDemo = value;
 			Key = Secret = null;
-			RestEndpoint = value ? _defaultRestEndpoint : null;
-			WebSocketEndpoint = value ? _defaultWebSocketEndpoint : null;
+			RestEndpoint = value ? _defaultRestEndpoint : _productionRestEndpoint;
+			WebSocketEndpoint = value ? _defaultWebSocketEndpoint : _productionWebSocketEndpoint;
 		}
 	}
 

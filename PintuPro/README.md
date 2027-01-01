@@ -1,7 +1,7 @@
 # Pintu Pro Connector
 [Русский](README_ru.md) | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md) | [Português](README_pt.md) | [日本語](README_ja.md)
 
-Pintu Pro starts in UAT (demo). For live access, disable demo mode and enter both the HTTPS and WSS addresses supplied by Pintu for your account. Changing modes clears the key and secret and resets both addresses. Save separate profiles. [Institutional API access](https://www.pintu.co.id/en/faq/pintu-institutional-overview-how-to-register-services) requires a separate application.
+Pintu Pro starts in UAT (demo). Disable demo mode to use the [production endpoints](https://bugbounty.pintu.co.id/policy) `https://api.pintu.pro` and `wss://stream.pintu.pro`. Public market data needs no key. Changing modes clears both credentials and resets both addresses. Save separate profiles. Trading needs authorized keys. [Institutional API access](https://www.pintu.co.id/en/faq/pintu-institutional-overview-how-to-register-services) requires a separate application.
 
 :::cards
 ### Who took the initiative?

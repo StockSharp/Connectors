@@ -4,11 +4,14 @@ public partial class PintuProMessageAdapter : IValidatableObject
 {
 	IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
 	{
-		if (!IsValidEndpoint(RestEndpoint, "https", _defaultRestEndpoint))
+		if (!IsValidEndpoint(RestEndpoint, "https", _defaultRestEndpoint, _productionRestEndpoint, out var productionRest))
 			yield return new("Provide the HTTPS REST address for the selected Pintu Pro environment.", [nameof(RestEndpoint)]);
 
-		if (!IsValidEndpoint(WebSocketEndpoint, "wss", _defaultWebSocketEndpoint))
+		if (!IsValidEndpoint(WebSocketEndpoint, "wss", _defaultWebSocketEndpoint, _productionWebSocketEndpoint, out var productionSocket))
 			yield return new("Provide the WSS address for the selected Pintu Pro environment.", [nameof(WebSocketEndpoint)]);
+
+		if (productionRest != productionSocket)
+			yield return new("Use the Pintu Pro production addresses together.", [nameof(RestEndpoint), nameof(WebSocketEndpoint)]);
 
 		if (!Key.IsEmpty() || !Secret.IsEmpty())
 		{
@@ -17,15 +20,22 @@ public partial class PintuProMessageAdapter : IValidatableObject
 		}
 	}
 
-	private bool IsValidEndpoint(string address, string scheme, string demoAddress)
+	private bool IsValidEndpoint(string address, string scheme, string demoAddress, string productionAddress,
+		out bool production)
 	{
+		production = false;
 		if (!Uri.TryCreate(address, UriKind.Absolute, out var uri) || uri.Scheme != scheme ||
 			uri.Host.IsEmpty() || !uri.UserInfo.IsEmpty() || !uri.Query.IsEmpty() || !uri.Fragment.IsEmpty())
 			return false;
 
-		return IsDemo
-			? uri.AbsoluteUri.TrimEnd('/').EqualsIgnoreCase(demoAddress)
-			: !uri.IdnHost.Split('.').Contains("uat", StringComparer.OrdinalIgnoreCase);
+		var normalized = uri.AbsoluteUri.TrimEnd('/');
+		if (IsDemo)
+			return normalized.EqualsIgnoreCase(demoAddress);
+
+		production = normalized.EqualsIgnoreCase(productionAddress);
+		var host = uri.IdnHost.TrimEnd('.');
+		return production || (!host.EndsWith(".pintu.pro", StringComparison.OrdinalIgnoreCase) &&
+			!host.Split('.').Contains("uat", StringComparer.OrdinalIgnoreCase));
 	}
 
 	/// <inheritdoc />
