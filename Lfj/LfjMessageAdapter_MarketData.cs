@@ -231,7 +231,7 @@ public partial class LfjMessageAdapter
 			cancellationToken);
 	}
 
-	private async ValueTask<(decimal Bid, decimal Ask)> LoadLevel1Async(
+	private async ValueTask<(QuoteChange Bid, QuoteChange Ask)> LoadLevel1Async(
 		LfjMarket market, CancellationToken cancellationToken)
 	{
 		var units = ProbeVolume.ToBaseUnits(market.BaseToken.Decimals);
@@ -239,34 +239,35 @@ public partial class LfjMessageAdapter
 			throw new InvalidOperationException(
 				"The configured quote probe volume rounds to zero base " +
 				"units.");
-		var bidQuote = await RpcClient.GetQuoteAsync(market,
+		var bidQuote = await RpcClient.GetAvailableQuoteAsync(market,
 			LfjTradeTypes.ExactInput, units, cancellationToken);
-		var askQuote = await RpcClient.GetQuoteAsync(market,
+		var askQuote = await RpcClient.GetAvailableQuoteAsync(market,
 			LfjTradeTypes.ExactOutput, units, cancellationToken);
-		var bidOutput = bidQuote.OutputAmount
-			.FromBaseUnits(market.QuoteToken.Decimals);
-		var askInput = askQuote.InputAmount
-			.FromBaseUnits(market.QuoteToken.Decimals);
-		var bid = bidOutput / ProbeVolume;
-		var ask = askInput / ProbeVolume;
-		if (bid <= 0 || ask <= 0)
-			throw new InvalidDataException(
-				"LFJ returned a non-positive quote price.");
-		return (bid, ask);
+		return (ToQuote(bidQuote, Sides.Sell), ToQuote(askQuote, Sides.Buy));
+
+		QuoteChange ToQuote(LfjQuote quote, Sides side)
+		{
+			if (quote is null)
+				return default;
+
+			var volume = (side == Sides.Sell ? quote.InputAmount : quote.OutputAmount)
+				.FromBaseUnits(market.BaseToken.Decimals);
+			return new(GetSwapPrice(market, side, volume, quote.InputAmount, quote.OutputAmount), volume);
+		}
 	}
 
 	private ValueTask SendLevel1Async(LfjMarket market, long target,
-		decimal bid, decimal ask, CancellationToken cancellationToken)
+		QuoteChange bid, QuoteChange ask, CancellationToken cancellationToken)
 		=> SendOutMessageAsync(new Level1ChangeMessage
 		{
 			SecurityId = market.ToStockSharp(),
 			ServerTime = CurrentTime,
 			OriginalTransactionId = target,
 		}
-		.TryAdd(Level1Fields.BestBidPrice, bid)
-		.TryAdd(Level1Fields.BestBidVolume, ProbeVolume)
-		.TryAdd(Level1Fields.BestAskPrice, ask)
-		.TryAdd(Level1Fields.BestAskVolume, ProbeVolume),
+		.TryAdd(Level1Fields.BestBidPrice, bid.Price)
+		.TryAdd(Level1Fields.BestBidVolume, bid.Volume, isZeroAcceptable: true)
+		.TryAdd(Level1Fields.BestAskPrice, ask.Price)
+		.TryAdd(Level1Fields.BestAskVolume, ask.Volume, isZeroAcceptable: true),
 			cancellationToken);
 
 	private async ValueTask<LfjTrade[]> LoadTradesAsync(

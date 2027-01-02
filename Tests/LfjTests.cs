@@ -13,6 +13,8 @@ using Ecng.Common;
 
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
+using Newtonsoft.Json.Linq;
+
 using StockSharp.Lfj;
 using StockSharp.Lfj.Native;
 using StockSharp.Lfj.Native.Model;
@@ -26,6 +28,99 @@ using StockSharp.Messages;
 [RegionalLiveTests(nameof(Candles))]
 public class LfjTests : LiveMarketDataTestBase
 {
+	[CLSCompliant(false)]
+	[TestMethod]
+	[DataRow(2, 1)]
+	[DataRow(4, 4)]
+	[DataRow(0, 4)]
+	[DataRow(4, 0)]
+	[Timeout(10000, CooperativeCancellation = true)]
+	public async Task Level1ReportsOnlyAvailableLiquidity(int bidUnits, int askUnits)
+	{
+		const string pool = "0x1111111111111111111111111111111111111111";
+		const string tokenX = LfjExtensions.WrappedAvaxAddress;
+		const string tokenY = LfjExtensions.UsdcAddress;
+		const int requested = 4;
+		var quotes = 0;
+		var replies = new Dictionary<string, string>
+		{
+			[LfjExtensions.AbiSelector("getFactory()")] = LfjExtensions.AbiAddress(LfjExtensions.FactoryV22Address),
+			[LfjExtensions.AbiSelector("getTokenX()")] = LfjExtensions.AbiAddress(tokenX),
+			[LfjExtensions.AbiSelector("getTokenY()")] = LfjExtensions.AbiAddress(tokenY),
+			[LfjExtensions.AbiSelector("getBinStep()")] = LfjExtensions.AbiWord(10),
+			[LfjExtensions.AbiSelector("getLBPairInformation(address,address,uint256)")] =
+				LfjExtensions.AbiWord(10) + LfjExtensions.AbiAddress(pool) + LfjExtensions.AbiWord(1) + LfjExtensions.AbiWord(0),
+			[LfjExtensions.AbiSelector("decimals()")] = LfjExtensions.AbiWord(0),
+			[LfjExtensions.AbiSelector("symbol()")] = "544f4b".PadRight(64, '0'),
+			[LfjExtensions.AbiSelector("name()")] = "544f4b".PadRight(64, '0'),
+		};
+
+		HistoryHttpServer rpc = null;
+		await using var server = rpc = new HistoryHttpServer(() =>
+		{
+			var request = JObject.Parse(rpc.RequestBody);
+			var result = request.Value<string>("method") switch
+			{
+				"eth_chainId" => "0xa86a",
+				"eth_getCode" => "0x01",
+				_ => "0x" + Call(request["params"][0].Value<string>("data")[2..10]),
+			};
+			return $$"""{"jsonrpc":"2.0","id":{{request["id"]}},"result":"{{result}}"}""";
+		}, CancellationToken);
+
+		string Call(string selector)
+		{
+			if (replies.TryGetValue(selector, out var value))
+				return value;
+
+			quotes++;
+			if (selector == LfjExtensions.AbiSelector("getSwapOut(uint128,bool)"))
+				return LfjExtensions.AbiWord(requested - bidUnits) + LfjExtensions.AbiWord(bidUnits * 5) + LfjExtensions.AbiWord(0);
+			if (selector == LfjExtensions.AbiSelector("getSwapIn(uint128,bool)"))
+				return LfjExtensions.AbiWord(askUnits * 6) + LfjExtensions.AbiWord(requested - askUnits) + LfjExtensions.AbiWord(0);
+			return string.Empty;
+		}
+
+		var adapter = (LfjMessageAdapter)CreateAdapter();
+		adapter.RpcEndpoint = server.Address.AbsoluteUri;
+		adapter.Pools = $"{pool}|{tokenX}|{tokenY}|{TestSecurityId.SecurityCode}";
+		adapter.ProbeVolume = requested;
+		await using var harness = new MarketDataTestHarness(adapter);
+		var timeout = TimeSpan.FromSeconds(4);
+		await harness.ConnectAsync(timeout, CancellationToken);
+		AreEqual(0, quotes, "Pool discovery must not depend on current liquidity.");
+
+		var result = await harness.SubscribeAsync<Level1ChangeMessage>(DataType.Level1, TestSecurityId,
+			null, null, timeout, CancellationToken);
+		CheckData(result, "level1");
+		var changes = result.Data.Changes;
+		AreEqual((decimal)bidUnits, changes[Level1Fields.BestBidVolume]);
+		AreEqual((decimal)askUnits, changes[Level1Fields.BestAskVolume]);
+		AreEqual(bidUnits > 0 ? 5m : null, changes.TryGetValue(Level1Fields.BestBidPrice, out var bid) ? bid : null);
+		AreEqual(askUnits > 0 ? 6m : null, changes.TryGetValue(Level1Fields.BestAskPrice, out var ask) ? ask : null);
+	}
+
+	[TestMethod]
+	[DataRow(true)]
+	[DataRow(false)]
+	public async Task OrderQuoteRequiresTheEntireAmount(bool sell)
+	{
+		var x = new LfjToken { Address = LfjExtensions.WrappedAvaxAddress };
+		var y = new LfjToken { Address = LfjExtensions.UsdcAddress };
+		var market = new LfjMarket
+		{
+			PoolId = "0x1111111111111111111111111111111111111111",
+			PoolVersion = LfjPoolVersions.V22,
+			BaseToken = x, TokenX = x, QuoteToken = y, TokenY = y,
+		};
+		var partial = "0x" + LfjExtensions.AbiWord(1) + LfjExtensions.AbiWord(1) + LfjExtensions.AbiWord(0);
+		await using var server = new HistoryHttpServer(() =>
+			$$"""{"jsonrpc":"2.0","id":1,"result":"{{partial}}"}""", CancellationToken);
+		using var client = new LfjRpcClient(server.Address.AbsoluteUri, null, null);
+		await ThrowsAsync<InvalidOperationException>(async () => await client.GetQuoteAsync(market,
+			sell ? LfjTradeTypes.ExactInput : LfjTradeTypes.ExactOutput, 2, CancellationToken));
+	}
+
 	[TestMethod]
 	[DataRow(false)]
 	[DataRow(true)]

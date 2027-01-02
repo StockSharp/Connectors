@@ -211,14 +211,6 @@ public partial class LfjMessageAdapter
 			QuoteToken = quoteToken,
 			SecurityCode = code,
 		};
-		var probe = ProbeVolume.ToBaseUnits(baseToken.Decimals);
-		if (probe <= 0)
-			throw new InvalidOperationException(
-				"The configured LFJ quote probe volume rounds to zero.");
-		_ = await RpcClient.GetQuoteAsync(market, LfjTradeTypes.ExactInput,
-			probe, cancellationToken);
-		_ = await RpcClient.GetQuoteAsync(market, LfjTradeTypes.ExactOutput,
-			probe, cancellationToken);
 		RegisterMarket(market);
 	}
 

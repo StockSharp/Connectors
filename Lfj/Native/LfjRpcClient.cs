@@ -230,6 +230,19 @@ sealed class LfjRpcClient : BaseLogReceiver
 		LfjMarket market, LfjTradeTypes tradeType,
 		BigInteger amount, CancellationToken cancellationToken)
 	{
+		var quote = await GetAvailableQuoteAsync(market, tradeType, amount,
+			cancellationToken);
+		if (quote is null || (tradeType == LfjTradeTypes.ExactInput
+			? quote.InputAmount : quote.OutputAmount) != amount)
+			throw new InvalidOperationException(
+				"LFJ pool has insufficient liquidity for the requested quote.");
+		return quote;
+	}
+
+	public async ValueTask<LfjQuote> GetAvailableQuoteAsync(
+		LfjMarket market, LfjTradeTypes tradeType,
+		BigInteger amount, CancellationToken cancellationToken)
+	{
 		ArgumentNullException.ThrowIfNull(market);
 		if (!System.Enum.IsDefined(tradeType))
 			throw new ArgumentOutOfRangeException(nameof(tradeType), tradeType,
@@ -269,12 +282,11 @@ sealed class LfjRpcClient : BaseLogReceiver
 		var first = LfjExtensions.ReadAbiWord(response, 0);
 		var second = LfjExtensions.ReadAbiWord(response, 1);
 		var fee = LfjExtensions.ReadAbiWord(response, 2);
-		var input = isExactInput ? amount : first;
-		var output = isExactInput ? second : amount;
-		var unfilled = isExactInput ? first : second;
-		if (unfilled != 0)
-			throw new InvalidOperationException(
-				"LFJ pool has insufficient liquidity for the requested quote.");
+		// getSwapOut returns unused input first, getSwapIn returns unfilled output second.
+		var input = isExactInput ? amount - first : first;
+		var output = isExactInput ? second : amount - second;
+		if (input.IsZero && output.IsZero && fee.IsZero)
+			return null;
 		if (input <= 0 || output <= 0 || fee < 0 || fee > input)
 			throw new InvalidDataException(
 				"LFJ pool returned invalid quote amounts.");
