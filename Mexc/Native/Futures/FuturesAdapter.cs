@@ -9,7 +9,7 @@ class FuturesAdapter : NativeAdapter
 	private readonly HttpClient _httpClient;
 	private readonly SocketClient _socketClient;
 	private readonly SynchronizedDictionary<string, long> _candleTransIds = new(StringComparer.InvariantCultureIgnoreCase);
-	private readonly SynchronizedDictionary<string, BookInfo<OrderBookUpdate>> _bookInfos = new(StringComparer.InvariantCultureIgnoreCase);
+	private readonly SynchronizedDictionary<string, BookInfo<OrderBook>> _bookInfos = new(StringComparer.InvariantCultureIgnoreCase);
 	private bool _portfolioSubscribed;
 	private bool _ordersSubscribed;
 
@@ -62,6 +62,16 @@ class FuturesAdapter : NativeAdapter
 
 	private ValueTask SessionOnStateChanged(ConnectionStates state, CancellationToken cancellationToken)
 	{
+		if (state == ConnectionStates.Reconnecting)
+		{
+			// A snapshot requested by the old socket must not reach the restored subscription.
+			using (_bookInfos.EnterScope())
+			{
+				foreach (var (symbol, info) in _bookInfos.ToArray())
+					_bookInfos[symbol] = new(info.Depth);
+			}
+		}
+
 		return SendOutConnectionStateAsync(state, cancellationToken);
 	}
 
@@ -133,13 +143,13 @@ class FuturesAdapter : NativeAdapter
 		if (mdMsg.IsSubscribe)
 		{
 			_bookInfos.Add(symbol, new(depth));
-			await _socketClient.SubscribeOrderBook(mdMsg.TransactionId, symbol, depth, cancellationToken);
+			await _socketClient.SubscribeOrderBook(mdMsg.TransactionId, symbol, cancellationToken);
 			await SendSubscriptionResultAsync(mdMsg, cancellationToken);
 		}
 		else
 		{
 			_bookInfos.Remove(symbol);
-			await _socketClient.UnsubscribeOrderBook(mdMsg.OriginalTransactionId, symbol, depth, cancellationToken);
+			await _socketClient.UnsubscribeOrderBook(mdMsg.OriginalTransactionId, symbol, cancellationToken);
 		}
 	}
 
@@ -458,16 +468,27 @@ class FuturesAdapter : NativeAdapter
 		}, cancellationToken);
 	}
 
-	private ValueTask SessionOnOrderBookReceived(OrderBookUpdate book, CancellationToken cancellationToken)
+	private ValueTask SendBookAsync(OrderBook book, QuoteChangeStates state, CancellationToken cancellationToken)
+		=> SendOutMessageAsync(new QuoteChangeMessage
+		{
+			ServerTime = book.EventTime,
+			SecurityId = book.Symbol.ToStockSharp(BoardCode),
+			SeqNum = book.FinalUpdateId,
+			Bids = book.Bids,
+			Asks = book.Asks,
+			State = state,
+		}, cancellationToken);
+
+	private ValueTask SessionOnOrderBookReceived(OrderBook book, CancellationToken cancellationToken)
 	{
 		if (!_bookInfos.TryGetValue(book.Symbol, out var info))
 			return default;
 
-		bool canIncrement;
+		bool restore;
 
 		using (info.Sync.EnterScope())
 		{
-			if (info.NextId > book.FirstUpdateId)
+			if (book.FinalUpdateId < info.NextId)
 				return default;
 
 			if (info.IsRestoring)
@@ -476,101 +497,101 @@ class FuturesAdapter : NativeAdapter
 				return default;
 			}
 
-			canIncrement = info.NextId == book.FirstUpdateId;
+			restore = book.FirstUpdateId > info.NextId;
 
-			if (canIncrement)
-			{
-				info.NextId = book.FinalUpdateId + 1;
-			}
-			else
-			{
-				info.AddIncrement(book.FirstUpdateId, book.FinalUpdateId, book);
+			if (restore)
 				info.IsRestoring = true;
+			else
+				info.NextId = book.FinalUpdateId + 1;
+		}
+
+		if (!restore)
+			return SendBookAsync(book, QuoteChangeStates.Increment, cancellationToken);
+
+		// Keep reading the shared futures socket while the REST snapshot is in flight.
+		_ = RestoreOrderBookAsync(book, info, cancellationToken);
+		return default;
+	}
+
+	private async Task RestoreOrderBookAsync(OrderBook first, BookInfo<OrderBook> info, CancellationToken cancellationToken)
+	{
+		var symbol = first.Symbol;
+
+		bool isCurrent() => !cancellationToken.IsCancellationRequested && _bookInfos.TryGetValue(symbol, out var current) && current == info;
+
+		try
+		{
+			var nextId = info.NextId;
+			(long firstId, long lastId, OrderBook book)[] pending = [(first.FirstUpdateId, first.FinalUpdateId, first)];
+
+			while (isCurrent())
+			{
+				foreach (var (firstId, lastId, book) in pending)
+				{
+					if (firstId > nextId)
+					{
+						var snapshot = await GetSnapshotAsync(symbol, info.Depth, firstId, cancellationToken);
+
+						if (!isCurrent())
+							return;
+
+						nextId = snapshot.FinalUpdateId + 1;
+						await SendBookAsync(snapshot, QuoteChangeStates.SnapshotComplete, cancellationToken);
+					}
+
+					// Volumes are absolute. A batch that straddles the snapshot is still applicable.
+					if (lastId < nextId)
+						continue;
+
+					if (!isCurrent())
+						return;
+
+					await SendBookAsync(book, QuoteChangeStates.Increment, cancellationToken);
+					nextId = lastId + 1;
+				}
+
+				using (info.Sync.EnterScope())
+				{
+					if (info.Increments.Count == 0)
+					{
+						info.NextId = nextId;
+						info.FinishRestore();
+						return;
+					}
+
+					pending = info.Increments.CopyAndClear();
+				}
 			}
 		}
-
-		ValueTask sendInc(OrderBookUpdate inc, CancellationToken ct)
+		catch (Exception ex)
 		{
-			return SendOutMessageAsync(new QuoteChangeMessage
+			using (info.Sync.EnterScope())
 			{
-				ServerTime = inc.EventTime,
-				SecurityId = inc.Symbol.ToStockSharp(BoardCode),
-				Bids = [.. inc.Bids.Select(e => new QuoteChange(e.Price?.ToDecimal() ?? 0, e.Quantity?.ToDecimal() ?? 0))],
-				Asks = [.. inc.Asks.Select(e => new QuoteChange(e.Price?.ToDecimal() ?? 0, e.Quantity?.ToDecimal() ?? 0))],
-				State = QuoteChangeStates.Increment,
-			}, ct);
+				info.NextId = 0;
+				info.FinishRestore();
+			}
+
+			if (isCurrent())
+				await SendOutErrorAsync(ex, cancellationToken);
 		}
+	}
 
-		if (canIncrement)
-			return sendInc(book, cancellationToken);
-		else
+	private async Task<OrderBook> GetSnapshotAsync(string symbol, int depth, long firstId, CancellationToken cancellationToken)
+	{
+		// REST can trail the stream. Wait one batch interval before asking for a newer snapshot.
+		const int maxAttempts = 3;
+
+		for (var attempt = 1; ; attempt++)
 		{
-			this.AddDebugLog("getting snapshot for {0}", book.Symbol);
+			var snapshot = await _httpClient.GetOrderBook(symbol, depth, cancellationToken);
 
-			_httpClient
-				.GetOrderBook(book.Symbol, info.Depth, default)
-				.ContinueWith(t =>
-				{
-					if (t.IsFaulted)
-					{
-						this.AddErrorLog(t.Exception);
+			if (snapshot.FinalUpdateId >= firstId - 1)
+				return snapshot;
 
-						using (info.Sync.EnterScope())
-							info.FinishRestore();
-					}
-					else
-					{
-						this.AddDebugLog("got snapshot for {0}", book.Symbol);
+			if (attempt == maxAttempts)
+				throw new InvalidOperationException($"MEXC depth {symbol} snapshot ends at {snapshot.FinalUpdateId}, batch starts at {firstId}.");
 
-						try
-						{
-							var snapshot = t.Result;
-
-							SendOutMessageAsync(new QuoteChangeMessage
-							{
-								ServerTime = snapshot.MessageOutputTime,
-								SecurityId = book.Symbol.ToStockSharp(BoardCode),
-								Bids = [.. snapshot.Bids.Select(e => new QuoteChange(e.Price?.ToDecimal() ?? 0, e.Quantity?.ToDecimal() ?? 0))],
-								Asks = [.. snapshot.Asks.Select(e => new QuoteChange(e.Price?.ToDecimal() ?? 0, e.Quantity?.ToDecimal() ?? 0))],
-								State = QuoteChangeStates.SnapshotComplete,
-							}, default);
-
-							var nextId = snapshot.LastUpdateId + 1;
-
-							(long firstId, long lastId, OrderBookUpdate book)[] increments;
-
-							using (info.Sync.EnterScope())
-								increments = info.Increments.CopyAndClear();
-
-							foreach (var (firstId, lastId, inc) in increments.OrderBy(i => i.firstId))
-							{
-								if (nextId > firstId)
-									continue;
-								else if (nextId < firstId)
-									break;
-
-								nextId = lastId + 1;
-
-								sendInc(inc, default);
-							}
-
-							using (info.Sync.EnterScope())
-							{
-								info.NextId = nextId;
-								info.FinishRestore();
-							}
-						}
-						catch (Exception ex)
-						{
-							this.AddErrorLog(ex);
-
-							using (info.Sync.EnterScope())
-								info.FinishRestore();
-						}
-					}
-				});
-
-			return default;
+			await Task.Delay(TimeSpan.FromMilliseconds(200), cancellationToken);
 		}
 	}
 

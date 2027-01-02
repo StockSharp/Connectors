@@ -2,6 +2,7 @@ namespace StockSharp.Mexc;
 
 public partial class MexcMessageAdapter : IValidatableObject
 {
+	private readonly Func<Uri, Uri> _resolveFuturesEndpoint;
 	private Authenticator _authenticator;
 	private readonly CachedSynchronizedDictionary<string, NativeAdapter> _adapters = new(StringComparer.InvariantCultureIgnoreCase);
 	private ConnectionStateTracker _tracker;
@@ -11,8 +12,15 @@ public partial class MexcMessageAdapter : IValidatableObject
 	/// </summary>
 	/// <param name="transactionIdGenerator">Transaction id generator.</param>
 	public MexcMessageAdapter(IdGenerator transactionIdGenerator)
+		: this(transactionIdGenerator, null)
+	{
+	}
+
+	internal MexcMessageAdapter(IdGenerator transactionIdGenerator, Func<Uri, Uri> resolveFuturesEndpoint)
 		: base(transactionIdGenerator)
 	{
+		_resolveFuturesEndpoint = resolveFuturesEndpoint;
+
 		this.AddMarketDataSupport();
 		this.AddTransactionalSupport();
 
@@ -21,6 +29,8 @@ public partial class MexcMessageAdapter : IValidatableObject
 		this.AddSupportedMarketDataType(DataType.Level1);
 		this.AddSupportedCandleTimeFrames(AllTimeFrames);
 	}
+
+	internal Uri ResolveFuturesEndpoint(Uri endpoint) => _resolveFuturesEndpoint?.Invoke(endpoint) ?? endpoint;
 
 	/// <inheritdoc />
 	public override bool IsAllDownloadingSupported(DataType dataType)

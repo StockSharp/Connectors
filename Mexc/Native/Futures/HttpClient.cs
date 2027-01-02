@@ -13,7 +13,7 @@ class HttpClient : BaseLogReceiver
 		if (adapter is null)
 			throw new ArgumentNullException(nameof(adapter));
 
-		_baseUrl = $"https://{adapter.FuturesRestDomain}";
+		_baseUrl = adapter.ResolveFuturesEndpoint(new($"https://{adapter.FuturesRestDomain}")).AbsoluteUri.TrimEnd('/');
 		_authenticator = authenticator ?? throw new ArgumentNullException(nameof(authenticator));
 	}
 
@@ -42,15 +42,16 @@ class HttpClient : BaseLogReceiver
 		return MakeRequest<Candle[]>(CreateUrl("klines"), request, cancellationToken);
 	}
 
-	public Task<OrderBook> GetOrderBook(string symbol, int? limit, CancellationToken cancellationToken)
+	public async Task<OrderBook> GetOrderBook(string symbol, int limit, CancellationToken cancellationToken)
 	{
-		var request = CreateRequest(Method.Get)
-			.AddQueryParameter("symbol", symbol);
+		var request = CreateRequest(Method.Get).AddQueryParameter("limit", limit);
+		var url = CreateUrl($"contract/depth/{Uri.EscapeDataString(symbol)}");
+		var response = await MakeRequest<JObject>(url, request, cancellationToken);
 
-		if (limit.HasValue)
-			request.AddQueryParameter("limit", limit.Value);
+		if ((bool?)response["success"] != true || response["data"] is not JObject data)
+			throw new InvalidOperationException($"MEXC depth {symbol} ({response["code"]}): {response["message"]}");
 
-		return MakeRequest<OrderBook>(CreateUrl("depth"), request, cancellationToken);
+		return WsHelpers.ToOrderBook(symbol, data, data["timestamp"]);
 	}
 
 	public Task<AccountInfo> GetAccountInfo(CancellationToken cancellationToken)

@@ -38,18 +38,23 @@ static class WsHelpers
 		return null;
 	}
 
-	public static OrderBookEntry[] ToBookEntries(JToken token)
+	public static OrderBook ToOrderBook(string symbol, JObject data, JToken timestamp)
 	{
-		if (token is not JArray arr || arr.Count == 0)
-			return [];
+		var begin = (long?)data["begin"];
+		var end = (long?)data["end"];
 
-		return [.. arr
-			.OfType<JArray>()
-			.Select(level => new OrderBookEntry
-			{
-				Price = ToDouble(level.ElementAtOrDefault(0)),
-				Quantity = ToDouble(level.ElementAtOrDefault(1)),
-			})];
+		if (begin is null && end is null)
+			begin = end = (long?)data["version"];
+
+		if (begin is not > 0 || end is null || end < begin)
+			throw new JsonException($"Invalid MEXC depth range for {symbol}.");
+
+		static QuoteChange[] levels(JToken token)
+			=> token is JArray entries
+				? [.. entries.Select(level => new QuoteChange((decimal)level[0], (decimal)level[1]))]
+				: [];
+
+		return new(symbol, begin.Value, end.Value, ToDateTime(timestamp ?? data["cts"]), levels(data["bids"]), levels(data["asks"]));
 	}
 
 	public static string ToWsKlineInterval(string interval)

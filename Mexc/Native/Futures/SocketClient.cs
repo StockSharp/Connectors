@@ -9,7 +9,7 @@ class SocketClient : BaseLogReceiver
 	public override string Name => nameof(Mexc) + "_" + nameof(Futures) + nameof(SocketClient);
 
 	public event Func<Ticker, CancellationToken, ValueTask> TickerReceived;
-	public event Func<OrderBookUpdate, CancellationToken, ValueTask> OrderBookReceived;
+	public event Func<OrderBook, CancellationToken, ValueTask> OrderBookReceived;
 	public event Func<Trade, CancellationToken, ValueTask> TradeReceived;
 	public event Func<CandleStream, CancellationToken, ValueTask> CandleReceived;
 	public event Func<Position[], CancellationToken, ValueTask> PositionsReceived;
@@ -37,7 +37,7 @@ class SocketClient : BaseLogReceiver
 		if (adapter is null)
 			throw new ArgumentNullException(nameof(adapter));
 
-		_url = $"wss://{adapter.FuturesWsDomain}";
+		_url = adapter.ResolveFuturesEndpoint(new($"wss://{adapter.FuturesWsDomain}")).AbsoluteUri;
 		_authenticator = authenticator ?? throw new ArgumentNullException(nameof(authenticator));
 
 		_client = new(
@@ -185,16 +185,8 @@ class SocketClient : BaseLogReceiver
 			if (data is null || OrderBookReceived is not { } handler)
 				return;
 
-			var version = data["version"]?.To<long?>() ?? 0;
-
-			await handler.InvokeAsync(new OrderBookUpdate
-			{
-				Symbol = WsHelpers.ResolveSymbol(obj, data),
-				FirstUpdateId = version,
-				FinalUpdateId = version,
-				Bids = WsHelpers.ToBookEntries(data["bids"]),
-				Asks = WsHelpers.ToBookEntries(data["asks"]),
-			}, cancellationToken);
+			var book = WsHelpers.ToOrderBook(WsHelpers.ResolveSymbol(obj, data), data, obj["ts"]);
+			await handler.InvokeAsync(book, cancellationToken);
 			return;
 		}
 
@@ -300,11 +292,11 @@ class SocketClient : BaseLogReceiver
 	public ValueTask UnsubscribeTicker(long originTransId, string symbol, CancellationToken cancellationToken)
 		=> Unsubscribe(originTransId, "unsub.ticker", symbol, cancellationToken);
 
-	public ValueTask SubscribeOrderBook(long transId, string symbol, int levels, CancellationToken cancellationToken)
-		=> Subscribe(transId, "sub.depth", symbol, cancellationToken, new { compress = false });
+	public ValueTask SubscribeOrderBook(long transId, string symbol, CancellationToken cancellationToken)
+		=> _client.SendAsync(new { method = "sub.depth", param = new { symbol, compress = true } }, cancellationToken, transId);
 
-	public ValueTask UnsubscribeOrderBook(long originTransId, string symbol, int levels, CancellationToken cancellationToken)
-		=> Unsubscribe(originTransId, "unsub.depth", symbol, cancellationToken);
+	public ValueTask UnsubscribeOrderBook(long originTransId, string symbol, CancellationToken cancellationToken)
+		=> _client.SendAsync(new { method = "unsub.depth", param = new { symbol } }, cancellationToken, -originTransId);
 
 	public ValueTask SubscribeTrades(long transId, string symbol, CancellationToken cancellationToken)
 		=> Subscribe(transId, "sub.deal", symbol, cancellationToken);
