@@ -1,5 +1,7 @@
 namespace StockSharp.PumpSwap.Native;
 
+using System.Runtime.CompilerServices;
+
 using Ecng.Net;
 
 sealed class PumpSwapRpcClient : BaseLogReceiver
@@ -136,22 +138,51 @@ sealed class PumpSwapRpcClient : BaseLogReceiver
 			}, cancellationToken)).Value;
 	}
 
-	public ValueTask<PumpSwapRpcSignatureInfo[]> GetSignaturesAsync(
-		string address, string before, int limit,
-		CancellationToken cancellationToken)
+	public async IAsyncEnumerable<string> GetHistorySignaturesAsync(
+		string address, DateTime from, DateTime to, int limit,
+		[EnumeratorCancellation] CancellationToken cancellationToken)
 	{
 		if (limit is < 1 or > 1000)
 			throw new ArgumentOutOfRangeException(nameof(limit));
-		return SendAsync<PumpSwapRpcSignatureInfo[]>(
-			"getSignaturesForAddress", new PumpSwapRpcSignaturesParameters
-			{
-				Address = address.NormalizePublicKey(),
-				Config = new()
+
+		// Bound the scan even when every transaction failed. Only successful
+		// signatures in the requested time range cost a getTransaction call.
+		const int pageSize = 100;
+		const int maxSignatures = 1000;
+		address = address.NormalizePublicKey();
+		string before = null;
+		for (var scanned = 0; scanned < maxSignatures; scanned += pageSize)
+		{
+			var page = await SendAsync<PumpSwapRpcSignatureInfo[]>(
+				"getSignaturesForAddress", new PumpSwapRpcSignaturesParameters
 				{
-					Before = before,
-					Limit = limit,
-				},
-			}, cancellationToken);
+					Address = address,
+					Config = new() { Before = before, Limit = pageSize },
+				}, cancellationToken);
+			if (page is not { Length: > 0 })
+				yield break;
+
+			foreach (var entry in page)
+			{
+				if (entry.BlockTime is long seconds)
+				{
+					var time = seconds.FromUnix();
+					if (time < from)
+						yield break;
+					if (time > to)
+						continue;
+				}
+				if (entry.Error is not null)
+					continue;
+				yield return entry.Signature;
+				if (--limit == 0)
+					yield break;
+			}
+
+			if (page.Length < pageSize || page[^1].Signature == before)
+				yield break;
+			before = page[^1].Signature;
+		}
 	}
 
 	public ValueTask<PumpSwapRpcTransaction> GetTransactionAsync(

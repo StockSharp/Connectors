@@ -27,6 +27,45 @@ public class PumpSwapTests : LiveMarketDataTestBase
 {
 	[TestMethod]
 	[Timeout(10000, CooperativeCancellation = true)]
+	public async Task RejectedSignaturesDoNotExhaustTransactionHistory()
+	{
+		const string pool = "2uF4Xh61rDwxnG9woyxsVQP7zuA6kLFpb3NvnRQeoiSd";
+		var failed = Enumerable.Range(1, 100).Select(i => new JObject
+		{
+			["signature"] = $"failed-{i}",
+			["err"] = new JObject { ["InstructionError"] = new JArray(0, "InvalidArgument") },
+		});
+		var recent = new DateTime(2026, 12, 31, 12, 0, 0, DateTimeKind.Utc);
+		var successful = Enumerable.Range(0, 4).Select(i => new JObject
+		{
+			["signature"] = $"success-{i}",
+			["blockTime"] = (long)recent.AddSeconds(-i).ToUnix(),
+		});
+		HistoryHttpServer rpc = null;
+		await using var server = rpc = new HistoryHttpServer(() =>
+		{
+			var request = JObject.Parse(rpc.RequestBody);
+			var config = request["params"][1];
+			var page = config.Value<string>("before") == "failed-100" ? successful : failed;
+			var data = new JArray(page.Take(config.Value<int>("limit")));
+			return $$"""{"jsonrpc":"2.0","id":{{request["id"]}},"result":{{data}}}""";
+		}, CancellationToken);
+		using var client = new PumpSwapRpcClient(server.Address.AbsoluteUri, PumpSwapClusters.Mainnet, null, null);
+
+		var signatures = await client.GetHistorySignaturesAsync(pool, recent.AddMinutes(-1), recent.AddSeconds(-1), 2, CancellationToken)
+			.ToArrayAsync(CancellationToken);
+
+		CollectionAssert.AreEqual(new[] { "success-1", "success-2" }, signatures);
+		AreEqual(2, server.RequestTimes.Count);
+
+		var bounded = await client.GetHistorySignaturesAsync(pool, recent.AddSeconds(-1), recent, 3, CancellationToken)
+			.ToArrayAsync(CancellationToken);
+		CollectionAssert.AreEqual(new[] { "success-0", "success-1" }, bounded);
+		AreEqual(4, server.RequestTimes.Count);
+	}
+
+	[TestMethod]
+	[Timeout(10000, CooperativeCancellation = true)]
 	public async Task RpcHistoryWaitsForTheServersRetryAfter()
 	{
 		var attempts = 0;

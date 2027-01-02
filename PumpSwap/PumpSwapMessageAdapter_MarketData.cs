@@ -262,56 +262,27 @@ public partial class PumpSwapMessageAdapter
 		to = to.ToUniversalTime();
 		maximum = maximum.Min(MaximumHistoryTransactions).Max(1);
 		var trades = new List<PumpSwapTrade>();
-		var inspected = 0;
-		string before = null;
-		var isOldRangeReached = false;
 
-		while (inspected < MaximumHistoryTransactions &&
-			trades.Count < maximum && !isOldRangeReached)
+		await foreach (var signature in RpcClient.GetHistorySignaturesAsync(
+			market.PoolAddress, from, to, MaximumHistoryTransactions, cancellationToken))
 		{
-			var pageSize = (MaximumHistoryTransactions - inspected)
-				.Min(100).Max(1);
-			var signatures = await RpcClient.GetSignaturesAsync(
-				market.PoolAddress, before, pageSize, cancellationToken) ?? [];
-			if (signatures.Length == 0)
-				break;
+			var transaction = await RpcClient.GetTransactionAsync(
+				signature, cancellationToken);
+			if (transaction?.Meta?.Error is not null)
+				continue;
 
-			foreach (var signature in signatures)
+			foreach (var pumpEvent in PumpSwapExtensions.DecodeEvents(
+				signature, transaction?.Meta?.LogMessages ?? []))
 			{
-				inspected++;
-				if (signature.BlockTime is long seconds)
-				{
-					var signatureTime = seconds.FromUnix();
-					if (signatureTime < from)
-					{
-						isOldRangeReached = true;
-						break;
-					}
-					if (signatureTime > to)
-						continue;
-				}
-				if (signature.Error is not null)
+				if (!pumpEvent.PoolAddress.Equals(market.PoolAddress,
+					StringComparison.Ordinal))
 					continue;
-				var transaction = await RpcClient.GetTransactionAsync(
-					signature.Signature, cancellationToken);
-				if (transaction?.Meta?.Error is not null)
-					continue;
-
-				foreach (var pumpEvent in PumpSwapExtensions.DecodeEvents(
-					signature.Signature,
-					transaction?.Meta?.LogMessages ?? []))
-				{
-					if (!pumpEvent.PoolAddress.Equals(market.PoolAddress,
-						StringComparison.Ordinal))
-						continue;
-					var trade = ToTrade(market, pumpEvent);
-					if (trade is not null && trade.Time >= from && trade.Time <= to)
-						trades.Add(trade);
-				}
+				var trade = ToTrade(market, pumpEvent);
+				if (trade is not null && trade.Time >= from && trade.Time <= to)
+					trades.Add(trade);
 			}
 
-			before = signatures[^1].Signature;
-			if (signatures.Length < pageSize)
+			if (trades.Count >= maximum)
 				break;
 		}
 
